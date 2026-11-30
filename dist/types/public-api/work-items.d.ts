@@ -1,6 +1,6 @@
 import { z } from "zod";
 /**
- * Deprecated `/work-items*` alias operations (ENG-6687). The canonical
+ * Deprecated `/work-items*` alias operations. The canonical
  * tracker-task operations live in `tasks-write.ts` (`POST /tasks*`); these
  * aliases keep the original wire shapes (`itemId` path param, `work-items.*`
  * operation ids) and are served by the same handlers until their removal in

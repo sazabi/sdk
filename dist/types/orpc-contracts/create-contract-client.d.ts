@@ -7,7 +7,7 @@ export interface ContractClientOptions {
     /**
      * This client's own target service name, in the preview naming
      * contract's vocabulary (e.g. `"auth"`, `"durable-agent"`) — the `<svc>`
-     * token in `<svc>-pr<n>.preview.development.sazabi.dev` (ENG-7247).
+     * token in `<svc>-pr<n>.preview.development.sazabi.dev`.
      *
      * Optional and opt-in. Omit it for a client whose target service is
      * never deployed as a preview variant (Exec, Chatterbox, LLM Config —
@@ -35,23 +35,13 @@ export interface ContractClientOptions {
     previewVariantRegistry?: PreviewVariantRegistry;
 }
 /**
- * Merges the caller-supplied headers with the ambient preview-id (ENG-7201)
- * bound via `@sazabi/preview-context`'s AsyncLocalStorage store, when one is
- * set. Every oRPC contract client gets this automatically — no per-client
- * change needed to thread a preview-id through. A request with no bound
- * preview-id sends no preview header at all (never an empty-string value,
- * which a future consumer could misread as "previewed with the empty
- * string").
- */
-export declare const buildOutgoingHeaders: (options: ContractClientOptions) => (() => Promise<Record<string, string>>);
-/**
  * Resolves which hostname an outgoing request should actually target,
  * given this client's `serviceName` (if any), the hostname this client
  * was actually configured for (`expectedHostname`, derived from its own
  * `baseUrl`), and the ambient preview id (if any). Four "don't rewrite"
  * states are distinct, not one collapsed boolean, even though they
  * currently all resolve to the same fallback — the request unchanged
- * (ENG-7247 pre-push rule: model unknown explicitly):
+ * (pre-push rule: model unknown explicitly):
  *
  *   1. No `serviceName` configured — this client's target is never
  *      previewable; not even a preview-id check runs.
@@ -81,13 +71,4 @@ export declare const buildOutgoingHeaders: (options: ContractClientOptions) => (
  * Alternative 2 and the "silent-fallback risk" discussion).
  */
 export declare const resolvePreviewFetchTarget: (input: Parameters<typeof fetch>[0], serviceName: string, registry: PreviewVariantRegistry, expectedHostname: string | undefined) => Promise<Parameters<typeof fetch>[0]>;
-/**
- * Wraps `baseFetch` so every outgoing request is checked against the live
- * preview-variant set before it goes out, when `serviceName` is set.
- * Returns `baseFetch` completely unwrapped when it isn't — see
- * `ContractClientOptions.serviceName`'s doc comment for why that matters:
- * a client that never opts in gets the exact same function reference it
- * got before this change, not a passthrough wrapper around it.
- */
-export declare const buildPreviewAwareFetch: (options: ContractClientOptions) => typeof globalThis.fetch | undefined;
 export declare const createContractClient: <TContract extends AnyContractRouter>(contract: TContract, options: ContractClientOptions) => ContractRouterClient<TContract>;

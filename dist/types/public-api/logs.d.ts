@@ -47,6 +47,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
@@ -65,6 +68,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }>, unknown>>;
         dimensions: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
             kind: z.ZodLiteral<"service">;
@@ -103,6 +109,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
         }, z.core.$strict>, z.ZodObject<{
             kind: z.ZodLiteral<"body_json">;
             path: z.ZodArray<z.ZodString>;
+        }, z.core.$strict>, z.ZodObject<{
+            kind: z.ZodLiteral<"key">;
+            key: z.ZodString;
         }, z.core.$strict>], "kind">>;
         measure: z.ZodDiscriminatedUnion<[z.ZodObject<{
             op: z.ZodLiteral<"count">;
@@ -128,6 +137,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown, z.core.$ZodTypeInternals<{
                 kind: "body_json";
                 path: string[];
@@ -146,6 +158,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown>>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"numeric">;
@@ -167,6 +182,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown, z.core.$ZodTypeInternals<{
                 kind: "body_json";
                 path: string[];
@@ -185,6 +203,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown>>;
             parseAs: z.ZodLiteral<"float64">;
             aggregate: z.ZodEnum<{
@@ -221,6 +242,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown, z.core.$ZodTypeInternals<{
                 kind: "body_json";
                 path: string[];
@@ -239,6 +263,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown>>>>;
             order: z.ZodOptional<z.ZodEnum<{
                 newest: "newest";
@@ -278,6 +305,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
@@ -296,6 +326,9 @@ export declare const ExecuteLogQueryInputSchema: z.ZodObject<{
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }>, unknown>>;
         }, z.core.$strict>], "op">;
         bucket: z.ZodOptional<z.ZodEnum<{
@@ -363,12 +396,14 @@ export type LogAskStatus = z.infer<typeof LogAskStatusSchema>;
  * same refusal. A question no query answered is not refused: nothing was
  * found (`status` `not_found`).
  */
-export declare const LOG_ASK_REJECTION_CODES: readonly [...("bucket_too_fine" | "time_range_too_wide" | "unsupported_query")[], "not_about_logs", "other_project"];
+export declare const LOG_ASK_REJECTION_CODES: readonly [...("bucket_too_fine" | "field_unresolved" | "request_rule_missing" | "time_range_too_wide" | "unsupported_query")[], "not_about_logs", "other_project"];
 export declare const LogAskRejectionSchema: z.ZodObject<{
     code: z.ZodEnum<{
         bucket_too_fine: "bucket_too_fine";
+        field_unresolved: "field_unresolved";
         not_about_logs: "not_about_logs";
         other_project: "other_project";
+        request_rule_missing: "request_rule_missing";
         time_range_too_wide: "time_range_too_wide";
         unsupported_query: "unsupported_query";
     }>;
@@ -398,6 +433,7 @@ export declare const LogAskResultsSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
             attributes: z.ZodRecord<z.ZodString, z.ZodString>;
             traceId: z.ZodString;
             spanId: z.ZodString;
+            fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
         }, z.core.$strip>>;
     }, z.core.$strip>>;
     matched: z.ZodNullable<z.ZodNumber>;
@@ -416,6 +452,7 @@ export declare const LogAskResultsSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         attributes: z.ZodRecord<z.ZodString, z.ZodString>;
         traceId: z.ZodString;
         spanId: z.ZodString;
+        fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
     }, z.core.$strip>>;
     matched: z.ZodNullable<z.ZodNumber>;
     truncated: z.ZodBoolean;
@@ -553,6 +590,7 @@ export declare const LogAskEnvelopeSchema: z.ZodObject<{
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
@@ -571,6 +609,7 @@ export declare const LogAskEnvelopeSchema: z.ZodObject<{
             attributes: z.ZodRecord<z.ZodString, z.ZodString>;
             traceId: z.ZodString;
             spanId: z.ZodString;
+            fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
         truncated: z.ZodBoolean;
@@ -678,6 +717,7 @@ export declare const LogAskEnvelopeSchema: z.ZodObject<{
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
@@ -696,6 +736,7 @@ export declare const LogAskEnvelopeSchema: z.ZodObject<{
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
             truncated: z.ZodBoolean;
@@ -790,8 +831,10 @@ export declare const LogAskEnvelopeSchema: z.ZodObject<{
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
+            field_unresolved: "field_unresolved";
             not_about_logs: "not_about_logs";
             other_project: "other_project";
+            request_rule_missing: "request_rule_missing";
             time_range_too_wide: "time_range_too_wide";
             unsupported_query: "unsupported_query";
         }>;
@@ -846,6 +889,7 @@ export declare const AskLogsOutputSchema: z.ZodObject<{
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
@@ -864,6 +908,7 @@ export declare const AskLogsOutputSchema: z.ZodObject<{
             attributes: z.ZodRecord<z.ZodString, z.ZodString>;
             traceId: z.ZodString;
             spanId: z.ZodString;
+            fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
         truncated: z.ZodBoolean;
@@ -971,6 +1016,7 @@ export declare const AskLogsOutputSchema: z.ZodObject<{
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
@@ -989,6 +1035,7 @@ export declare const AskLogsOutputSchema: z.ZodObject<{
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
             truncated: z.ZodBoolean;
@@ -1083,8 +1130,10 @@ export declare const AskLogsOutputSchema: z.ZodObject<{
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
+            field_unresolved: "field_unresolved";
             not_about_logs: "not_about_logs";
             other_project: "other_project";
+            request_rule_missing: "request_rule_missing";
             time_range_too_wide: "time_range_too_wide";
             unsupported_query: "unsupported_query";
         }>;
@@ -1139,6 +1188,7 @@ export declare const ExecuteLogQueryOutputSchema: z.ZodObject<{
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
@@ -1157,6 +1207,7 @@ export declare const ExecuteLogQueryOutputSchema: z.ZodObject<{
             attributes: z.ZodRecord<z.ZodString, z.ZodString>;
             traceId: z.ZodString;
             spanId: z.ZodString;
+            fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
         truncated: z.ZodBoolean;
@@ -1264,6 +1315,7 @@ export declare const ExecuteLogQueryOutputSchema: z.ZodObject<{
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
@@ -1282,6 +1334,7 @@ export declare const ExecuteLogQueryOutputSchema: z.ZodObject<{
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
             truncated: z.ZodBoolean;
@@ -1376,8 +1429,10 @@ export declare const ExecuteLogQueryOutputSchema: z.ZodObject<{
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
+            field_unresolved: "field_unresolved";
             not_about_logs: "not_about_logs";
             other_project: "other_project";
+            request_rule_missing: "request_rule_missing";
             time_range_too_wide: "time_range_too_wide";
             unsupported_query: "unsupported_query";
         }>;
@@ -1445,6 +1500,7 @@ export declare const askLogs: import("../orpc-contracts/index.js").OperationDefi
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
@@ -1463,6 +1519,7 @@ export declare const askLogs: import("../orpc-contracts/index.js").OperationDefi
             attributes: z.ZodRecord<z.ZodString, z.ZodString>;
             traceId: z.ZodString;
             spanId: z.ZodString;
+            fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
         truncated: z.ZodBoolean;
@@ -1570,6 +1627,7 @@ export declare const askLogs: import("../orpc-contracts/index.js").OperationDefi
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
@@ -1588,6 +1646,7 @@ export declare const askLogs: import("../orpc-contracts/index.js").OperationDefi
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
             truncated: z.ZodBoolean;
@@ -1682,8 +1741,10 @@ export declare const askLogs: import("../orpc-contracts/index.js").OperationDefi
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
+            field_unresolved: "field_unresolved";
             not_about_logs: "not_about_logs";
             other_project: "other_project";
+            request_rule_missing: "request_rule_missing";
             time_range_too_wide: "time_range_too_wide";
             unsupported_query: "unsupported_query";
         }>;
@@ -1725,6 +1786,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
@@ -1743,6 +1807,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }>, unknown>>;
         dimensions: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
             kind: z.ZodLiteral<"service">;
@@ -1781,6 +1848,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
         }, z.core.$strict>, z.ZodObject<{
             kind: z.ZodLiteral<"body_json">;
             path: z.ZodArray<z.ZodString>;
+        }, z.core.$strict>, z.ZodObject<{
+            kind: z.ZodLiteral<"key">;
+            key: z.ZodString;
         }, z.core.$strict>], "kind">>;
         measure: z.ZodDiscriminatedUnion<[z.ZodObject<{
             op: z.ZodLiteral<"count">;
@@ -1806,6 +1876,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown, z.core.$ZodTypeInternals<{
                 kind: "body_json";
                 path: string[];
@@ -1824,6 +1897,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown>>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"numeric">;
@@ -1845,6 +1921,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown, z.core.$ZodTypeInternals<{
                 kind: "body_json";
                 path: string[];
@@ -1863,6 +1942,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown>>;
             parseAs: z.ZodLiteral<"float64">;
             aggregate: z.ZodEnum<{
@@ -1899,6 +1981,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown, z.core.$ZodTypeInternals<{
                 kind: "body_json";
                 path: string[];
@@ -1917,6 +2002,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }, unknown>>>>;
             order: z.ZodOptional<z.ZodEnum<{
                 newest: "newest";
@@ -1956,6 +2044,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
@@ -1974,6 +2065,9 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }>, unknown>>;
         }, z.core.$strict>], "op">;
         bucket: z.ZodOptional<z.ZodEnum<{
@@ -2057,6 +2151,7 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
@@ -2075,6 +2170,7 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
             attributes: z.ZodRecord<z.ZodString, z.ZodString>;
             traceId: z.ZodString;
             spanId: z.ZodString;
+            fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
         truncated: z.ZodBoolean;
@@ -2182,6 +2278,7 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
@@ -2200,6 +2297,7 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
             truncated: z.ZodBoolean;
@@ -2294,8 +2392,10 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
+            field_unresolved: "field_unresolved";
             not_about_logs: "not_about_logs";
             other_project: "other_project";
+            request_rule_missing: "request_rule_missing";
             time_range_too_wide: "time_range_too_wide";
             unsupported_query: "unsupported_query";
         }>;
@@ -2385,6 +2485,7 @@ export declare const executeLogQueryById: import("../orpc-contracts/index.js").O
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
@@ -2403,6 +2504,7 @@ export declare const executeLogQueryById: import("../orpc-contracts/index.js").O
             attributes: z.ZodRecord<z.ZodString, z.ZodString>;
             traceId: z.ZodString;
             spanId: z.ZodString;
+            fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
         }, z.core.$strip>>;
         matched: z.ZodNullable<z.ZodNumber>;
         truncated: z.ZodBoolean;
@@ -2510,6 +2612,7 @@ export declare const executeLogQueryById: import("../orpc-contracts/index.js").O
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
@@ -2528,6 +2631,7 @@ export declare const executeLogQueryById: import("../orpc-contracts/index.js").O
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
             truncated: z.ZodBoolean;
@@ -2622,8 +2726,10 @@ export declare const executeLogQueryById: import("../orpc-contracts/index.js").O
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
+            field_unresolved: "field_unresolved";
             not_about_logs: "not_about_logs";
             other_project: "other_project";
+            request_rule_missing: "request_rule_missing";
             time_range_too_wide: "time_range_too_wide";
             unsupported_query: "unsupported_query";
         }>;
@@ -2798,6 +2904,7 @@ export declare const logsContract: {
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
@@ -2816,6 +2923,7 @@ export declare const logsContract: {
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
             truncated: z.ZodBoolean;
@@ -2923,6 +3031,7 @@ export declare const logsContract: {
                         attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                         traceId: z.ZodString;
                         spanId: z.ZodString;
+                        fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>>;
                 matched: z.ZodNullable<z.ZodNumber>;
@@ -2941,6 +3050,7 @@ export declare const logsContract: {
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
                 matched: z.ZodNullable<z.ZodNumber>;
                 truncated: z.ZodBoolean;
@@ -3035,8 +3145,10 @@ export declare const logsContract: {
         rejection: z.ZodOptional<z.ZodObject<{
             code: z.ZodEnum<{
                 bucket_too_fine: "bucket_too_fine";
+                field_unresolved: "field_unresolved";
                 not_about_logs: "not_about_logs";
                 other_project: "other_project";
+                request_rule_missing: "request_rule_missing";
                 time_range_too_wide: "time_range_too_wide";
                 unsupported_query: "unsupported_query";
             }>;
@@ -3078,6 +3190,9 @@ export declare const logsContract: {
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
@@ -3096,6 +3211,9 @@ export declare const logsContract: {
                 kind: "body";
             } | {
                 kind: "message";
+            } | {
+                kind: "key";
+                key: string;
             }>, unknown>>;
             dimensions: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 kind: z.ZodLiteral<"service">;
@@ -3134,6 +3252,9 @@ export declare const logsContract: {
             }, z.core.$strict>, z.ZodObject<{
                 kind: z.ZodLiteral<"body_json">;
                 path: z.ZodArray<z.ZodString>;
+            }, z.core.$strict>, z.ZodObject<{
+                kind: z.ZodLiteral<"key">;
+                key: z.ZodString;
             }, z.core.$strict>], "kind">>;
             measure: z.ZodDiscriminatedUnion<[z.ZodObject<{
                 op: z.ZodLiteral<"count">;
@@ -3159,6 +3280,9 @@ export declare const logsContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }, unknown, z.core.$ZodTypeInternals<{
                     kind: "body_json";
                     path: string[];
@@ -3177,6 +3301,9 @@ export declare const logsContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }, unknown>>;
             }, z.core.$strict>, z.ZodObject<{
                 op: z.ZodLiteral<"numeric">;
@@ -3198,6 +3325,9 @@ export declare const logsContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }, unknown, z.core.$ZodTypeInternals<{
                     kind: "body_json";
                     path: string[];
@@ -3216,6 +3346,9 @@ export declare const logsContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }, unknown>>;
                 parseAs: z.ZodLiteral<"float64">;
                 aggregate: z.ZodEnum<{
@@ -3252,6 +3385,9 @@ export declare const logsContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }, unknown, z.core.$ZodTypeInternals<{
                     kind: "body_json";
                     path: string[];
@@ -3270,6 +3406,9 @@ export declare const logsContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }, unknown>>>>;
                 order: z.ZodOptional<z.ZodEnum<{
                     newest: "newest";
@@ -3309,6 +3448,9 @@ export declare const logsContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                     kind: "body_json";
                     path: string[];
@@ -3327,6 +3469,9 @@ export declare const logsContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }>, unknown>>;
             }, z.core.$strict>], "op">;
             bucket: z.ZodOptional<z.ZodEnum<{
@@ -3410,6 +3555,7 @@ export declare const logsContract: {
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
@@ -3428,6 +3574,7 @@ export declare const logsContract: {
                 attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                 traceId: z.ZodString;
                 spanId: z.ZodString;
+                fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
             }, z.core.$strip>>;
             matched: z.ZodNullable<z.ZodNumber>;
             truncated: z.ZodBoolean;
@@ -3535,6 +3682,7 @@ export declare const logsContract: {
                         attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                         traceId: z.ZodString;
                         spanId: z.ZodString;
+                        fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                     }, z.core.$strip>>;
                 }, z.core.$strip>>;
                 matched: z.ZodNullable<z.ZodNumber>;
@@ -3553,6 +3701,7 @@ export declare const logsContract: {
                     attributes: z.ZodRecord<z.ZodString, z.ZodString>;
                     traceId: z.ZodString;
                     spanId: z.ZodString;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodNullable<z.ZodUnion<readonly [z.ZodString, z.ZodNumber, z.ZodBoolean]>>>>;
                 }, z.core.$strip>>;
                 matched: z.ZodNullable<z.ZodNumber>;
                 truncated: z.ZodBoolean;
@@ -3647,8 +3796,10 @@ export declare const logsContract: {
         rejection: z.ZodOptional<z.ZodObject<{
             code: z.ZodEnum<{
                 bucket_too_fine: "bucket_too_fine";
+                field_unresolved: "field_unresolved";
                 not_about_logs: "not_about_logs";
                 other_project: "other_project";
+                request_rule_missing: "request_rule_missing";
                 time_range_too_wide: "time_range_too_wide";
                 unsupported_query: "unsupported_query";
             }>;

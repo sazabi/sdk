@@ -1,6 +1,7 @@
 // src/index.ts
 import { createORPCClient, ORPCError as ORPCError2 } from "@orpc/client";
 import { OpenAPILink } from "@orpc/openapi-client/fetch";
+import { z as z3 } from "zod";
 // ../../contracts/public-api/src/agent-stream.ts
 import { z } from "zod";
 var RunStartedStreamEventSchema = z.object({
@@ -708,6 +709,32 @@ var createMissingContextError = (operationId, message, missingContext) => {
 // src/public-api-client-contract.gen.json
 var public_api_client_contract_gen_default = {
   agentDispatches: {
+    create: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "agentDispatches.create",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "POST",
+          path: "/agent-dispatches",
+          tags: ["AgentDispatches"],
+          operationId: "agentDispatches.create",
+          summary: "Hand a task to a coding agent from a thread",
+          description: "Hand work to a connected coding agent from any thread, with no issue. The attempt's brief carries the task and a link to the thread; the agent's questions and result land in the thread, and `agentDispatches.get`, `replies.create` and `cancel` follow it like an issue fix's attempt. The requester is the authenticated person. At most five attempts outside issues are active per project at once."
+        }
+      }
+    },
     list: {
       "~orpc": {
         errorMap: {},
@@ -716,7 +743,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -724,7 +757,7 @@ var public_api_client_contract_gen_default = {
           tags: ["AgentDispatches"],
           operationId: "agentDispatches.list",
           summary: "List agent dispatches",
-          description: "Read the coding agent attempts on an issue."
+          description: "Read the coding agent attempts in a project, on an issue or in a thread."
         }
       }
     },
@@ -736,7 +769,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -757,7 +796,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -778,7 +823,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -799,7 +850,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -807,7 +864,7 @@ var public_api_client_contract_gen_default = {
             tags: ["AgentDispatches"],
             operationId: "agentDispatches.projectDefault.get",
             summary: "Read the project's fix setting",
-            description: "The project's fix setting: the agent `issues.fixes.create` hands off to when it names no `agent`, a connected coding agent account (with the vendor environment the next launch prefers) or Sazabi's agent, and whether every new issue starts a fix. Set only with `agentDispatches.projectDefault.update`; a handoff no longer records the agent it used. `connectionBroken` says the selected connection is disconnected or needs attention, so fixes go to Sazabi's agent until it reconnects."
+            description: "The project's fix setting: the agent `issues.fixes.create` hands off to when it names no `agent`, a connected coding agent account (with the vendor environment the next launch prefers) or Sazabi's agent, and whether every new issue starts a fix. Set only by a person, with `agentDispatches.projectDefault.update` or the dashboard (the project's Code settings, Make default on the connection page, the Fix dialog); a handoff never sets or changes it. With no selection and several coding agents connected, an `issues.fixes.create` that names no `agent` is refused. `connectionBroken` says the selected connection is disconnected or needs attention, so fixes go to Sazabi's agent until it reconnects."
           }
         }
       },
@@ -819,7 +876,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PUT",
@@ -827,7 +890,7 @@ var public_api_client_contract_gen_default = {
             tags: ["AgentDispatches"],
             operationId: "agentDispatches.projectDefault.update",
             summary: "Set or clear the project's fix setting",
-            description: "Set the agent the project's fixes go to, a coding agent account or Sazabi's agent, and whether every new issue starts a fix (`autoFix`); null clears the selection and the switch. A coding agent account must be an active connection without attention, and `autoFix: true` with no agent selected is refused. A project setting shared by everyone who presses Fix: needs the project's `settings:write`, and nothing else writes the selected agent."
+            description: "Set the agent the project's fixes go to, a coding agent account or Sazabi's agent, whether every new issue starts a fix (`autoFix`), and the lowest severity a new issue needs for that (`autoFixMinSeverity`); null clears the selection and the switch. A coding agent account must be an active connection without attention, and `autoFix: true` with no agent selected is refused. A project setting shared by everyone who presses Fix: needs the project's `settings:write`, and nothing else writes the selected agent."
           }
         }
       }
@@ -841,7 +904,13 @@ var public_api_client_contract_gen_default = {
         backend: "api",
         pagination: "none",
         async: "sync",
-        examples: []
+        examples: [],
+        mcpSafety: {
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false
+        }
       },
       route: {
         method: "GET",
@@ -862,7 +931,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -882,7 +957,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -902,7 +983,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -923,7 +1010,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -943,7 +1036,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -963,7 +1062,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -983,7 +1088,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -1003,7 +1114,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -1024,7 +1141,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -1046,7 +1169,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "cursor",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -1066,7 +1195,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -1086,7 +1221,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -1109,7 +1250,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1129,7 +1276,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1149,7 +1302,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1169,7 +1328,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1189,7 +1354,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -1212,7 +1383,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1232,7 +1409,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -1253,7 +1436,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1275,7 +1464,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1295,7 +1490,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1315,7 +1516,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -1335,7 +1542,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -1355,7 +1568,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -1375,7 +1594,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -1396,7 +1621,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PUT",
@@ -1418,7 +1649,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -1438,7 +1675,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PATCH",
@@ -1458,7 +1701,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "DELETE",
@@ -1480,7 +1729,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -1500,7 +1755,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PATCH",
@@ -1520,7 +1781,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "DELETE",
@@ -1542,7 +1809,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "cursor",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -1562,7 +1835,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -1582,7 +1861,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -1602,7 +1887,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -1623,7 +1914,13 @@ var public_api_client_contract_gen_default = {
               backend: "api",
               pagination: "none",
               async: "sync",
-              examples: []
+              examples: [],
+              mcpSafety: {
+                readOnlyHint: false,
+                destructiveHint: true,
+                idempotentHint: false,
+                openWorldHint: false
+              }
             },
             route: {
               method: "POST",
@@ -1644,7 +1941,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "DELETE",
@@ -1666,7 +1969,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -1687,7 +1996,13 @@ var public_api_client_contract_gen_default = {
               backend: "api",
               pagination: "none",
               async: "sync",
-              examples: []
+              examples: [],
+              mcpSafety: {
+                readOnlyHint: true,
+                destructiveHint: false,
+                idempotentHint: true,
+                openWorldHint: false
+              }
             },
             route: {
               method: "GET",
@@ -1707,7 +2022,13 @@ var public_api_client_contract_gen_default = {
               backend: "api",
               pagination: "none",
               async: "sync",
-              examples: []
+              examples: [],
+              mcpSafety: {
+                readOnlyHint: true,
+                destructiveHint: false,
+                idempotentHint: true,
+                openWorldHint: false
+              }
             },
             route: {
               method: "GET",
@@ -1745,6 +2066,7 @@ var public_api_client_contract_gen_default = {
                     slug: "service-health",
                     title: "Service health",
                     description: "Errors across services",
+                    version: 1,
                     revision: 1,
                     createdAt: "2026-09-29T09:00:00.000Z",
                     updatedAt: "2026-09-29T09:00:00.000Z",
@@ -1757,7 +2079,13 @@ var public_api_client_contract_gen_default = {
                 nextCursor: null
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1790,6 +2118,7 @@ var public_api_client_contract_gen_default = {
                 definitionHash: "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
                 title: "Service health",
                 description: "Errors across services",
+                version: 1,
                 source: `<DashboardMeta
   version={1}
   title="Service health"
@@ -1839,11 +2168,16 @@ var public_api_client_contract_gen_default = {
     />
   </GridItem>
 </Grid>
-`,
-                fileDescriptors: []
+`
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -1851,7 +2185,33 @@ var public_api_client_contract_gen_default = {
           tags: ["Dashboards"],
           operationId: "dashboards.get",
           summary: "Get a dashboard",
-          description: "Read a dashboard's current MDX source, metadata, and static file descriptors. Editable dashboards include an edit base so their source can be passed back to dashboards.update. Set includeFiles to also receive static file contents. Built-in dashboards are read-only; create an independent copy with dashboards.create using input.dashboard.id and input.dashboard.revision before editing. Never runs queries."
+          description: "Read a dashboard's metadata and, for a version 1 dashboard, its MDX source. Editable version 1 dashboards include an edit base so their source can be passed back to dashboards.update. A version 2 dashboard answers metadata only (its revision, params, the host functions it calls, and its size); read its source with dashboards.download, and pass this revision as baseRevision when you update it. Built-in dashboards are read-only; create an independent copy with dashboards.create using input.dashboard.id and input.dashboard.revision before editing. Never runs queries."
+        }
+      }
+    },
+    download: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "dashboards.download",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "GET",
+          path: "/dashboards/{id}/content",
+          tags: ["Dashboards"],
+          operationId: "dashboards.download",
+          summary: "Get a dashboard's source",
+          description: "Read the current revision's MDX source exactly as it was saved, as text/markdown. Version 2 sources live in object storage and are passed through without parsing; version 1 sources come back without an edit base. To edit a version 2 dashboard, read its revision with dashboards.get, download the source, change it, and send the whole source to dashboards.update with that revision as baseRevision. Never runs queries."
         }
       }
     },
@@ -1925,7 +2285,13 @@ var public_api_client_contract_gen_default = {
                 diagnostics: []
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -1933,7 +2299,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Dashboards"],
           operationId: "dashboards.validate",
           summary: "Validate a dashboard",
-          description: "Check dashboard MDX, static files, layout, query shapes, and your permission without saving or running queries. Optional: create and update always validate too and return nonblocking warnings on success. Diagnostics include a code and message, with source line and column, component id, and repair hint when available. Query errors on named-query bindings point to the Query declaration while retaining the consuming component id; document-wide and permission diagnostics may have no source location."
+          description: "Check dashboard MDX, layout, query shapes, and your permission without saving or running queries. Optional: create and update always validate too and return nonblocking warnings on success. Diagnostics include a code and message, with source line and column, component id, and repair hint when available. Query errors on named-query bindings point to the Query declaration while retaining the consuming component id; document-wide and permission diagnostics may have no source location."
         }
       }
     },
@@ -2017,7 +2383,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2025,7 +2397,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Dashboards"],
           operationId: "dashboards.create",
           summary: "Create a dashboard",
-          description: "Save a new dashboard from one MDX document (DashboardMeta, layout, and inline Log Query Spec v2 artifacts) plus any static files it references by path. Generate the id yourself and reuse it on retries: an identical retry returns the original result. The response's editBase goes into DashboardMeta before the next update.",
+          description: "Save a new dashboard. A new dashboard is version 2: input { version: 2, title, description, source }, where source is MDX with exported cells, param() filters and await queryLogs({ spec, window: range }) over a Log Query Spec v2; it is compiled, never run, before saving. A version 1 source (DashboardMeta first, inline artifacts) is still accepted, and its response's editBase goes into DashboardMeta before the next update. Generate the id yourself and reuse it on retries: an identical retry returns the original result. The response's revision is the baseRevision of a version 2 dashboard's next update.",
           successStatus: 201
         }
       }
@@ -2111,7 +2483,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -2119,7 +2497,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Dashboards"],
           operationId: "dashboards.update",
           summary: "Update a dashboard",
-          description: "Save the next revision from a complete edited MDX document. DashboardMeta.editBase must name the revision you edited (from dashboards.get or the last create/update); if the dashboard changed since, the update is rejected with 409 and the current revision so you can reconcile."
+          description: "Save the next revision from a complete edited MDX document. A version 2 edit sends { version: 2, title, description, source, baseRevision }, where baseRevision is the revision you downloaded and edited; a version 1 edit's DashboardMeta.editBase names it instead. If the dashboard changed since, nothing is saved and the update is rejected with 409: download the current source again, redo your edit on it, and update with the new revision. Never resend the same base revision, and never overwrite the newer change."
         }
       }
     },
@@ -2131,7 +2509,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2139,7 +2523,35 @@ var public_api_client_contract_gen_default = {
           tags: ["Dashboards"],
           operationId: "dashboards.render",
           summary: "Render a dashboard",
-          description: "Run a saved dashboard's queries over one time window and return its layout with one outcome per requested component (ok, empty, rejected, or error). Omit timeRange for the dashboard's default window, revision for the current one, and componentIds for every bound component."
+          description: "Run a saved version 1 dashboard's queries over one time window and return its layout with one outcome per requested component (ok, empty, rejected, or error). A version 2 dashboard runs its cells in the viewer's browser or in `sazabi dashboards render`, not here. Omit timeRange for the dashboard's default window, revision for the current one, and componentIds for every bound component."
+        }
+      }
+    },
+    records: {
+      list: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "dashboards.records.list",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/dashboards/{id}/records",
+            tags: ["Dashboards"],
+            operationId: "dashboards.records.list",
+            summary: "List the records behind a dashboard element",
+            description: `Run the clicked component's own query with a filter for the clicked value and return the matching records, bounded to 200 rows. The click names its dimension values as a chart selection (category, series) or a table row's rowId; a selection that matches none of the component's dimensions returns status "unmatched".`
+          }
         }
       }
     },
@@ -2151,7 +2563,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -2173,7 +2591,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2181,7 +2605,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Logs"],
           operationId: "logs.ask",
           summary: "Ask about logs",
-          description: 'Answer a natural-language question about one project\'s stored logs. Returns a plain-language `answer`, what was measured over which window (`explanation`, `window`), the part of the window the numbers cover (`meta`), and a `queryId`. An overview (what is broken, recent errors, what changed, what is new, with no specific topic, field or request for lines) is searched: its results are the window\'s kinds of log lines, with their counts in the window and the window before and example lines; every other question is measured exactly. A question may be asked in any language, and is answered in it. The period it names is read from it, on the clock of `timeZone` ("the last 6 hours", "this afternoon", "since midnight", "between 18:00 and 19:00", "this hour against the previous hour", which reads both hours and compares them); a `window` replaces that period, and the answer says so. A period that cannot be read is said to be, and the last hour is read instead. With `results: true` it also returns the rows, value, table, series or kinds of log lines the answer was written from. Pass the `queryId` to `logs.executeQuery` to run the same query again over any window with no model involved. When nothing matches, `status` is `not_found`: the answer names the window that was read, `interpretedAs` how the question was read, and the `queryId` runs the same query over a wider window. A question that asks nothing about the project\'s logs, or about another project\'s, is refused with nothing searched (`status` `error`, `rejection.code` `not_about_logs` or `other_project`, no `queryId`), and one no query answered is `not_found` with no `queryId`; one that asks to change or delete logs is answered with the lines it names (`writeDeclined`), since logs are read-only.'
+          description: 'Answer a natural-language question about one project\'s stored logs. Returns a plain-language `answer`, what was measured over which window (`explanation`, `window`), the part of the window the numbers cover (`meta`), how the question was read (`interpretedAs`), and a `queryId`. Every question is answered by one measured query, read once: the answer is written from exactly that query\'s results, which `results: true` also returns (each matching line with its stored fields as `attributes`), and `logs.executeQuery` with the `queryId` returns the same results over the same window with no model involved, or over any other window. A question may be asked in any language, and is answered in it. The period it names is read from it, on the clock of `timeZone` ("the last 6 hours", "this afternoon", "since midnight", "between 18:00 and 19:00"), or the last hour when it names none; a `window` replaces that period. When nothing matches, `status` is `not_found`: the answer names the window that was read, `interpretedAs` how the question was read, and the `queryId` runs the same query over a wider window. A question that asks nothing about the project\'s logs, or about another project\'s, is refused with nothing searched (`status` `error`, `rejection.code` `not_about_logs` or `other_project`, no `queryId`); one that asks to change or delete logs is answered with the lines it names (`writeDeclined`), since logs are read-only.'
         }
       }
     },
@@ -2313,7 +2737,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2333,7 +2763,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2355,7 +2791,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -2375,7 +2817,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "cursor",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -2398,7 +2846,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2418,7 +2872,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2438,7 +2898,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2459,7 +2925,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2479,7 +2951,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2499,7 +2977,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -2507,7 +2991,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Log Sources"],
           operationId: "logSources.update",
           summary: "Update a log source",
-          description: "Update a log source: pause or resume ingestion across its log streams, and/or set or clear its ongoing auto-provisioning filter. Log sources cannot be renamed — their generated names are immutable."
+          description: "Update a log source: pause or resume ingestion across its log streams. Log sources cannot be renamed — their generated names are immutable."
         }
       }
     },
@@ -2519,7 +3003,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -2542,7 +3032,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2562,7 +3058,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2583,7 +3085,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2604,7 +3112,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2623,7 +3137,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2643,7 +3163,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -2663,7 +3189,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -2684,7 +3216,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2705,7 +3243,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2727,7 +3271,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "DELETE",
@@ -2751,7 +3301,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2772,7 +3328,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2792,7 +3354,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2812,7 +3380,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -2834,7 +3408,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2854,7 +3434,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2874,7 +3460,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2895,7 +3487,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -2917,7 +3515,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -2938,7 +3542,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -2958,7 +3568,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -2979,7 +3595,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -3001,7 +3623,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -3021,7 +3649,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -3041,7 +3675,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -3061,7 +3701,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -3083,7 +3729,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -3103,7 +3755,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -3124,7 +3782,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3144,7 +3808,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3164,7 +3834,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -3184,7 +3860,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -3204,7 +3886,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -3212,7 +3900,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Integrations"],
           operationId: "integrations.updateLinearAutomationConfiguration",
           summary: "Update Linear issue automation configuration",
-          description: "Set the Linear team, optional project, and per-severity ticket creation rules for detected issues."
+          description: "Change the Linear team, optional project, and per-severity ticket creation rules for detected issues. Settings the request leaves out keep their saved values, and a new team with no project clears the saved project."
         }
       }
     },
@@ -3224,7 +3912,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3244,7 +3938,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -3264,7 +3964,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3284,7 +3990,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -3304,7 +4016,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3324,7 +4042,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3344,7 +4068,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -3364,7 +4094,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -3385,7 +4121,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3405,7 +4147,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PUT",
@@ -3425,7 +4173,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -3445,7 +4199,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3465,7 +4225,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PUT",
@@ -3485,7 +4251,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -3506,7 +4278,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -3526,7 +4304,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PATCH",
@@ -3548,7 +4332,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -3568,7 +4358,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PATCH",
@@ -3590,7 +4386,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -3612,7 +4414,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -3632,7 +4440,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PUT",
@@ -3652,7 +4466,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "DELETE",
@@ -3675,7 +4495,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3697,7 +4523,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3717,7 +4549,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3737,7 +4575,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -3757,7 +4601,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PUT",
@@ -3777,7 +4627,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -3799,7 +4655,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3819,7 +4681,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3839,7 +4707,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -3860,7 +4734,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -3880,7 +4760,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -3900,7 +4786,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -3922,7 +4814,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3942,7 +4840,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -3962,7 +4866,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -3984,7 +4894,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4004,7 +4920,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4024,7 +4946,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4044,7 +4972,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4056,66 +4990,6 @@ var public_api_client_contract_gen_default = {
         }
       }
     },
-    search: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "mcpConnectors.search",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: []
-        },
-        route: {
-          method: "GET",
-          path: "/mcp-connectors/tools/search",
-          tags: ["MCP Connectors"],
-          operationId: "mcpConnectors.search",
-          summary: "Search MCP connector tools",
-          description: "Search executable third-party MCP connector tools by free-text query. Empty query lists connectors; empty query plus namespace enumerates that connector. Hits omit input schemas unless includeInputSchema is true, which requires one exact namespaced tool and always returns at most one hit."
-        }
-      }
-    },
-    describe: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "mcpConnectors.describe",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: []
-        },
-        route: {
-          method: "GET",
-          path: "/mcp-connectors/tools/describe",
-          tags: ["MCP Connectors"],
-          operationId: "mcpConnectors.describe",
-          summary: "Describe an MCP connector tool",
-          description: "Load one executable third-party MCP connector tool, including its input schema."
-        }
-      }
-    },
-    call: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "mcpConnectors.call",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: []
-        },
-        route: {
-          method: "POST",
-          path: "/mcp-connectors/tools/call",
-          tags: ["MCP Connectors"],
-          operationId: "mcpConnectors.call",
-          summary: "Call an MCP connector tool",
-          description: "Invoke one executable third-party MCP connector tool using that connection's stored credential."
-        }
-      }
-    },
     create: {
       "~orpc": {
         errorMap: {},
@@ -4124,7 +4998,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4145,7 +5025,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -4165,7 +5051,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -4186,7 +5078,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -4206,7 +5104,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4227,7 +5131,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4249,7 +5159,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4269,7 +5185,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4289,7 +5211,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4310,7 +5238,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -4332,7 +5266,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4352,7 +5292,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PUT",
@@ -4373,7 +5319,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -4395,7 +5347,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -4415,7 +5373,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4435,7 +5399,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4455,7 +5425,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4475,7 +5451,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4495,7 +5477,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4518,7 +5506,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4538,7 +5532,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4558,7 +5558,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4579,7 +5585,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -4599,7 +5611,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -4622,7 +5640,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PUT",
@@ -4642,7 +5666,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4663,7 +5693,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -4683,7 +5719,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4703,7 +5745,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4723,7 +5771,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4743,7 +5797,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -4766,7 +5826,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4787,7 +5853,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4807,7 +5879,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4827,7 +5905,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4850,6 +5934,12 @@ var public_api_client_contract_gen_default = {
           pagination: "none",
           async: "sync",
           examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          },
           published: false
         },
         route: {
@@ -4870,7 +5960,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4890,7 +5986,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -4910,7 +6012,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4930,7 +6038,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4950,7 +6064,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4971,7 +6091,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -4992,7 +6118,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -5013,7 +6145,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -5035,7 +6173,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5055,7 +6199,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5075,7 +6225,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -5112,7 +6268,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -5121,6 +6283,88 @@ var public_api_client_contract_gen_default = {
           operationId: "organizations.update",
           summary: "Update an organization",
           description: "Update one organization."
+        }
+      }
+    },
+    domainJoin: {
+      list: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "organizations.domainJoin.list",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "GET",
+            path: "/domain-join/organizations",
+            tags: ["Organizations"],
+            operationId: "organizations.domainJoin.list",
+            summary: "List organizations you can join by email domain",
+            description: "List the organizations you can join, or ask to join, because one of their owners shares your verified company email domain. Empty once you belong to any organization."
+          }
+        }
+      },
+      create: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "organizations.domainJoin.create",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/domain-join/memberships",
+            tags: ["Organizations"],
+            operationId: "organizations.domainJoin.create",
+            summary: "Join an organization by email domain",
+            description: "Join, as a member, an organization from the domain-join list that has room. Refused when you already belong to an organization or it is full; ask to join a full one instead."
+          }
+        }
+      }
+    },
+    domainJoinRequests: {
+      create: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "organizations.domainJoinRequests.create",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/domain-join/requests",
+            tags: ["Organizations"],
+            operationId: "organizations.domainJoinRequests.create",
+            summary: "Ask to join a full organization by email domain",
+            description: "Ask the admins of a full organization from the domain-join list to make room. Sazabi emails you when you can join."
+          }
         }
       }
     }
@@ -5149,12 +6393,19 @@ var public_api_client_contract_gen_default = {
                     email: "alex@example.com",
                     imageUrl: null,
                     role: "admin",
+                    isOwner: true,
                     createdAt: "2026-01-01T00:00:00.000Z"
                   }
                 ]
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5190,11 +6441,18 @@ var public_api_client_contract_gen_default = {
                   email: "mina@example.com",
                   imageUrl: null,
                   role: "admin",
+                  isOwner: false,
                   createdAt: "2026-01-01T00:00:00.000Z"
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -5214,7 +6472,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -5254,7 +6518,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -5294,7 +6564,13 @@ var public_api_client_contract_gen_default = {
                 ]
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5314,7 +6590,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -5355,7 +6637,13 @@ var public_api_client_contract_gen_default = {
                 ]
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5400,7 +6688,13 @@ var public_api_client_contract_gen_default = {
                 ]
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5420,7 +6714,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -5441,7 +6741,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -5461,7 +6767,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -5482,7 +6794,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -5503,7 +6821,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -5524,7 +6848,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5569,7 +6899,13 @@ var public_api_client_contract_gen_default = {
                 nextCursor: null
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5609,7 +6945,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5649,7 +6991,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -5690,7 +7038,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -5710,7 +7064,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -5734,7 +7094,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -5754,7 +7120,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PUT",
@@ -5774,7 +7146,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "DELETE",
@@ -5794,7 +7172,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -5815,7 +7199,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -5859,7 +7249,13 @@ var public_api_client_contract_gen_default = {
                   ]
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -5903,7 +7299,13 @@ var public_api_client_contract_gen_default = {
                   created: true
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -5948,7 +7350,13 @@ var public_api_client_contract_gen_default = {
                   outcome: "found"
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -5980,7 +7388,13 @@ var public_api_client_contract_gen_default = {
                   domainId: "7b0f0d4e-3c8a-4c55-9a51-2f1d1f6e8a10"
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "DELETE",
@@ -6021,7 +7435,13 @@ var public_api_client_contract_gen_default = {
                   ]
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -6060,7 +7480,13 @@ var public_api_client_contract_gen_default = {
                   ]
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PUT",
@@ -6113,7 +7539,13 @@ var public_api_client_contract_gen_default = {
                   }
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -6166,7 +7598,13 @@ var public_api_client_contract_gen_default = {
                   token: "sazabi_scim_Q2x9aB..."
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -6218,7 +7656,13 @@ var public_api_client_contract_gen_default = {
                   token: "sazabi_scim_Hk3mZp..."
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -6260,7 +7704,13 @@ var public_api_client_contract_gen_default = {
                   revokedTokenCount: 1
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -6312,7 +7762,13 @@ var public_api_client_contract_gen_default = {
                   paused: true
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -6364,7 +7820,13 @@ var public_api_client_contract_gen_default = {
                   resumed: true
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -6416,7 +7878,13 @@ var public_api_client_contract_gen_default = {
                   }
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -6469,7 +7937,13 @@ var public_api_client_contract_gen_default = {
                     }
                   }
                 }
-              ]
+              ],
+              mcpSafety: {
+                readOnlyHint: true,
+                destructiveHint: false,
+                idempotentHint: true,
+                openWorldHint: false
+              }
             },
             route: {
               method: "GET",
@@ -6515,7 +7989,13 @@ var public_api_client_contract_gen_default = {
                   nextCursor: null
                 }
               }
-            ]
+            ],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -6558,7 +8038,13 @@ var public_api_client_contract_gen_default = {
                 nextCursor: null
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -6595,7 +8081,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -6633,7 +8125,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -6672,7 +8170,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -6692,7 +8196,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -6716,7 +8226,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -6736,7 +8252,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -6757,7 +8279,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -6777,7 +8305,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "PATCH",
@@ -6800,6 +8334,12 @@ var public_api_client_contract_gen_default = {
             pagination: "none",
             async: "sync",
             examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            },
             published: false
           },
           route: {
@@ -6821,6 +8361,12 @@ var public_api_client_contract_gen_default = {
             pagination: "none",
             async: "sync",
             examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            },
             published: false
           },
           route: {
@@ -6842,7 +8388,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -6862,7 +8414,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -6882,7 +8440,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -6903,7 +8467,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -6923,7 +8493,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -6947,6 +8523,12 @@ var public_api_client_contract_gen_default = {
           pagination: "cursor",
           async: "sync",
           examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          },
           published: false
         },
         route: {
@@ -6968,6 +8550,12 @@ var public_api_client_contract_gen_default = {
           pagination: "none",
           async: "sync",
           examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          },
           published: false
         },
         route: {
@@ -6989,6 +8577,12 @@ var public_api_client_contract_gen_default = {
           pagination: "none",
           async: "sync",
           examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          },
           published: false
         },
         route: {
@@ -7012,6 +8606,12 @@ var public_api_client_contract_gen_default = {
           pagination: "none",
           async: "sync",
           examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          },
           published: false
         },
         route: {
@@ -7033,6 +8633,12 @@ var public_api_client_contract_gen_default = {
           pagination: "cursor",
           async: "sync",
           examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          },
           published: false
         },
         route: {
@@ -7087,7 +8693,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7139,7 +8751,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7153,6 +8771,90 @@ var public_api_client_contract_gen_default = {
     }
   },
   messages: {
+    get: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "messages.get",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [
+            {
+              name: "pending-correction",
+              input: {
+                messageId: "33333333-3333-4333-8333-333333333333"
+              },
+              output: {
+                completed: false,
+                threadId: "22222222-2222-4222-8222-222222222222",
+                runId: "44444444-4444-4444-8444-444444444444",
+                messageId: "33333333-3333-4333-8333-333333333333",
+                status: "processing",
+                response: null,
+                failureClass: null,
+                failureRetryable: null,
+                delivery: {
+                  mode: "steer",
+                  state: "pending"
+                }
+              }
+            }
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "GET",
+          path: "/messages/{messageId}",
+          tags: ["Messages"],
+          operationId: "messages.get",
+          summary: "Get a message's delivery and answer",
+          description: "Follow a message through steering and authorized approval continuations to the execution that answers it."
+        }
+      }
+    },
+    cancel: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "messages.cancel",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [
+            {
+              name: "withdrawn-correction",
+              input: {
+                messageId: "33333333-3333-4333-8333-333333333333"
+              },
+              output: {
+                outcome: "cancelled",
+                success: true
+              }
+            }
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "POST",
+          path: "/messages/{messageId}/cancel",
+          tags: ["Messages"],
+          operationId: "messages.cancel",
+          summary: "Withdraw a waiting message",
+          description: "Withdraw an unclaimed steering input or queued message. Once consumption starts, use Stop separately to stop the execution."
+        }
+      }
+    },
     list: {
       "~orpc": {
         errorMap: {},
@@ -7186,7 +8888,13 @@ var public_api_client_contract_gen_default = {
                 nextCursor: null
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7244,7 +8952,13 @@ var public_api_client_contract_gen_default = {
                 failureRetryable: null
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -7252,7 +8966,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Messages"],
           operationId: "messages.append",
           summary: "Append a message to a thread",
-          description: "Append a user message to an existing thread and trigger a deferred run. When the thread already has a run in flight the message is queued, not refused: the response reports `queued` with the run ID the message's own run will start under after the earlier run ends. Queued messages run one at a time in the order they were appended. With wait, the server waits for the message's own run and never returns the earlier run's result.",
+          description: "Append a user message. By default an eligible active execution consumes it at its next safe boundary; delivery reports steering and its actual run. Explicit delivery=queue requests a separate ordered run. Unsupported or incompatible executions retain queue behavior. Poll messages.get by messageId to follow steering through approval continuations; runs.get describes a physical run. Waiting on steering never mistakes an approval pause for its final answer.",
           successStatus: 201
         }
       }
@@ -7290,7 +9004,13 @@ var public_api_client_contract_gen_default = {
                 nextCursor: null
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7310,7 +9030,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7341,7 +9067,13 @@ var public_api_client_contract_gen_default = {
                 lastRunStatus: null
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7371,7 +9103,13 @@ var public_api_client_contract_gen_default = {
                 success: true
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -7410,7 +9148,13 @@ var public_api_client_contract_gen_default = {
                 failureRetryable: null
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -7450,7 +9194,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -7489,7 +9239,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -7530,7 +9286,13 @@ var public_api_client_contract_gen_default = {
                 visibility: "private"
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -7565,7 +9327,13 @@ var public_api_client_contract_gen_default = {
                 }
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -7603,7 +9371,13 @@ var public_api_client_contract_gen_default = {
                 ]
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7623,7 +9397,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -7646,7 +9426,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7666,7 +9452,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7717,7 +9509,13 @@ var public_api_client_contract_gen_default = {
                 failureRetryable: true
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7747,7 +9545,13 @@ var public_api_client_contract_gen_default = {
                 success: true
               }
             }
-          ]
+          ],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -7769,7 +9573,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7791,7 +9601,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -7812,7 +9628,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7832,7 +9654,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7852,7 +9680,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7872,7 +9706,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -7892,7 +9732,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7912,7 +9758,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -7932,7 +9784,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -7944,6 +9802,34 @@ var public_api_client_contract_gen_default = {
         }
       }
     },
+    tasks: {
+      create: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "issues.tasks.create",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/issues/{issueId}/tasks/create",
+            tags: ["Issues"],
+            operationId: "issues.tasks.create",
+            summary: "Create a task for an issue",
+            description: "File a task for the issue in the Linear team the project files into and link it to the issue. The task carries the issue's brief for a coding agent and links back to the issue. An issue that already has a task gets that task back."
+          }
+        }
+      }
+    },
     unlinkPullRequest: {
       "~orpc": {
         errorMap: {},
@@ -7952,7 +9838,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -7972,7 +9864,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -7992,7 +9890,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8012,7 +9916,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8032,7 +9942,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8052,7 +9968,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8072,7 +9994,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8092,7 +10020,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8112,7 +10046,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8132,7 +10072,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8152,7 +10098,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8173,7 +10125,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -8182,6 +10140,118 @@ var public_api_client_contract_gen_default = {
             operationId: "issues.history.list",
             summary: "List an issue's history",
             description: "List an issue's activity oldest first, as the issue page shows it: who did what and when, with the note and the document each entry carries. The `created` entry carries the issue's report."
+          }
+        }
+      }
+    },
+    events: {
+      list: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "issues.events.list",
+            backend: "api",
+            pagination: "cursor",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            },
+            published: false
+          },
+          route: {
+            method: "POST",
+            path: "/issues/events/list",
+            tags: ["Issues"],
+            operationId: "issues.events.list",
+            summary: "Read issue events",
+            description: "Read one project's issue events after a cursor, oldest first: issues created, updated, resolved, ignored or reopened, as Sazabi announced them. Events are kept for a bounded time; a cursor older than that answers `truncated`. Answers what the caller may read of the project's issues."
+          }
+        }
+      },
+      subscribe: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "issues.events.subscribe",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            },
+            published: false
+          },
+          route: {
+            method: "POST",
+            path: "/issues/events/subscriptions",
+            tags: ["Issues"],
+            operationId: "issues.events.subscribe",
+            summary: "Subscribe to issue events",
+            description: "Deliver one project's issue events to an HTTPS callback, signed with Standard Webhooks. The callback must answer a signed verification challenge first. Subscribing again with the same project, event, arguments and URL refreshes the subscription. Only a person can subscribe."
+          }
+        }
+      },
+      unsubscribe: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "issues.events.unsubscribe",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            },
+            published: false
+          },
+          route: {
+            method: "POST",
+            path: "/issues/events/subscriptions/delete",
+            tags: ["Issues"],
+            operationId: "issues.events.unsubscribe",
+            summary: "Unsubscribe from issue events",
+            description: "End the caller's subscription for this project, event, arguments and URL, and stop its queued deliveries. Answers the same whether or not one existed."
+          }
+        }
+      },
+      subscriptions: {
+        get: {
+          "~orpc": {
+            errorMap: {},
+            meta: {
+              operationId: "issues.events.subscriptions.get",
+              backend: "api",
+              pagination: "none",
+              async: "sync",
+              examples: [],
+              mcpSafety: {
+                readOnlyHint: true,
+                destructiveHint: false,
+                idempotentHint: true,
+                openWorldHint: false
+              },
+              published: false
+            },
+            route: {
+              method: "POST",
+              path: "/issues/events/subscriptions/get",
+              tags: ["Issues"],
+              operationId: "issues.events.subscriptions.get",
+              summary: "Read an issue event subscription",
+              description: "Read one of the caller's issue event subscriptions and its newest deliveries."
+            }
           }
         }
       }
@@ -8195,7 +10265,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
           },
           route: {
             method: "POST",
@@ -8219,7 +10295,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8241,7 +10323,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8262,7 +10350,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8285,7 +10379,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8305,7 +10405,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8325,7 +10431,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8346,7 +10458,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PUT",
@@ -8366,7 +10484,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -8387,7 +10511,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8407,7 +10537,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8427,7 +10563,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8447,7 +10589,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8468,7 +10616,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -8489,7 +10643,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8511,7 +10671,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8531,7 +10697,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8551,7 +10723,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8572,7 +10750,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "none",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -8593,7 +10777,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8613,7 +10803,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8633,7 +10829,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "page",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8653,7 +10855,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8673,7 +10881,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PUT",
@@ -8693,7 +10907,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8713,7 +10933,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8733,7 +10959,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8753,7 +10985,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8773,7 +11011,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8793,7 +11037,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8813,7 +11063,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8833,7 +11089,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8853,7 +11115,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8873,7 +11141,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8893,7 +11167,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8913,7 +11193,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -8933,7 +11219,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -8953,7 +11245,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -8973,7 +11271,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -8995,7 +11299,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9015,7 +11325,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9035,7 +11351,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9055,7 +11377,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9076,7 +11404,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9096,7 +11430,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9118,7 +11458,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9138,7 +11484,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9160,7 +11512,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9168,7 +11526,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Recommendations"],
           operationId: "recommendations.list",
           summary: "List recommendations",
-          description: "List a project's configuration recommendations (data sources, MCP connectors, sandbox CLIs, and integrations) with each item's live connection status."
+          description: "List a project's configuration recommendations (data sources, MCP connectors, sandbox CLIs, integrations, and unlinked repositories) with each item's live connection status."
         }
       }
     }
@@ -9182,7 +11540,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9202,7 +11566,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9224,7 +11594,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9244,7 +11620,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9252,7 +11634,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Repos"],
           operationId: "repos.list",
           summary: "List repositories",
-          description: "List the repositories available to a project — every repository reachable through the organization's GitHub App installations, the caller's personal forge connections, and integrations — with each one's linked status."
+          description: "List the repositories available to a project — every repository reachable through the organization's GitHub App installations, the caller's personal forge connections, and integrations — with each one's linked status. Archived repositories are hidden unless includeArchived is set or the repository is already linked."
         }
       }
     },
@@ -9264,7 +11646,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9284,7 +11672,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "DELETE",
@@ -9307,7 +11701,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "cursor",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9327,7 +11727,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9347,7 +11753,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9367,7 +11779,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9375,7 +11793,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Components"],
           operationId: "components.deregister",
           summary: "Deregister a component",
-          description: "Withdraw this credential's component observation, or — for a human caller — preview the deregistration and confirm it by resubmitting with the previewed componentRevisions."
+          description: "Deregister a component directly with a sandbox system key. A customer secret key withdraws its own observation. A signed-in person previews deregistration and confirms it with the previewed component revisions."
         }
       }
     },
@@ -9387,7 +11805,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9407,7 +11831,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PATCH",
@@ -9427,7 +11857,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "PUT",
@@ -9447,7 +11883,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9467,7 +11909,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9487,7 +11935,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9507,7 +11961,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
         },
         route: {
           method: "POST",
@@ -9528,7 +11988,13 @@ var public_api_client_contract_gen_default = {
             backend: "api",
             pagination: "cursor",
             async: "sync",
-            examples: []
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
           },
           route: {
             method: "GET",
@@ -9549,7 +12015,13 @@ var public_api_client_contract_gen_default = {
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: []
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
         },
         route: {
           method: "GET",
@@ -9615,7 +12087,10 @@ var createClient = (options) => {
           ...apiError.retryAfterSeconds !== undefined ? { retryAfterSeconds: apiError.retryAfterSeconds } : {},
           ...apiError.issues !== undefined ? { issues: apiError.issues } : {},
           ...apiError.diagnostics !== undefined ? { diagnostics: apiError.diagnostics } : {},
-          ...apiError.currentRevision !== undefined ? { currentRevision: apiError.currentRevision } : {}
+          ...apiError.currentRevision !== undefined ? { currentRevision: apiError.currentRevision } : {},
+          ...apiError.immediateBlockAcknowledgement !== undefined ? {
+            immediateBlockAcknowledgement: apiError.immediateBlockAcknowledgement
+          } : {}
         }
       });
     }
@@ -9676,6 +12151,9 @@ var createClient = (options) => {
       create: async (input) => raw.dashboards.create(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.create")),
       update: async (input) => raw.dashboards.update(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.update")),
       render: async (input) => raw.dashboards.render(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.render")),
+      records: {
+        list: async (input) => raw.dashboards.records.list(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.records.list"))
+      },
       delete: async (input) => raw.dashboards.delete(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.delete"))
     },
     statusPages: {
@@ -9831,6 +12309,8 @@ var createClient = (options) => {
       delete: async (input) => raw.projects.delete(input)
     },
     messages: {
+      get: async (input) => raw.messages.get(input),
+      cancel: async (input) => raw.messages.cancel(input),
       list: async (input) => raw.messages.list(input),
       append: async (input) => createDeferredHandle(raw, await raw.messages.append(resolveAppendMessageInput(input)))
     },
@@ -9897,10 +12377,10 @@ var createClient = (options) => {
       getActiveCLIAttempt: async (input) => raw.integrations.getActiveCLIAttempt(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.getActiveCLIAttempt")),
       getLinearAutomationConfiguration: async (input) => raw.integrations.getLinearAutomationConfiguration(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.getLinearAutomationConfiguration")),
       updateLinearAutomationConfiguration: async (input) => raw.integrations.updateLinearAutomationConfiguration(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.updateLinearAutomationConfiguration")),
-      getOrganizationExternalIdentityJitPolicy: async (input = {}) => raw.integrations.getOrganizationExternalIdentityJitPolicy(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.getOrganizationExternalIdentityJitPolicy")),
-      updateOrganizationExternalIdentityJitPolicy: async (input) => raw.integrations.updateOrganizationExternalIdentityJitPolicy(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.updateOrganizationExternalIdentityJitPolicy")),
-      getConnectionExternalIdentityJitPolicy: async (input) => raw.integrations.getConnectionExternalIdentityJitPolicy(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.getConnectionExternalIdentityJitPolicy")),
-      updateConnectionExternalIdentityJitPolicy: async (input) => raw.integrations.updateConnectionExternalIdentityJitPolicy(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.updateConnectionExternalIdentityJitPolicy")),
+      getOrganizationExternalIdentityJitPolicy: async (input = {}) => raw.integrations.getOrganizationExternalIdentityJitPolicy(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+      updateOrganizationExternalIdentityJitPolicy: async (input) => raw.integrations.updateOrganizationExternalIdentityJitPolicy(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+      getConnectionExternalIdentityJitPolicy: async (input) => raw.integrations.getConnectionExternalIdentityJitPolicy(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+      updateConnectionExternalIdentityJitPolicy: async (input) => raw.integrations.updateConnectionExternalIdentityJitPolicy(await resolveOrganizationScopedInput(options.credentialProvider, input)),
       getMicrosoftTeamsAdminConsent: async (input) => raw.integrations.getMicrosoftTeamsAdminConsent(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.getMicrosoftTeamsAdminConsent")),
       getSlackConfiguration: async (input) => raw.integrations.getSlackConfiguration(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.getSlackConfiguration")),
       updateSlackConfiguration: async (input) => raw.integrations.updateSlackConfiguration(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.updateSlackConfiguration")),
@@ -9932,9 +12412,6 @@ var createClient = (options) => {
       get: async (input) => raw.mcpConnectors.get(await resolveProjectScopedInput(options.credentialProvider, input)),
       details: async (input) => raw.mcpConnectors.details(await resolveProjectScopedInput(options.credentialProvider, input)),
       listProviders: async () => raw.mcpConnectors.listProviders({}),
-      search: async (input = {}) => raw.mcpConnectors.search(await resolveProjectScopedInput(options.credentialProvider, input)),
-      describe: async (input) => raw.mcpConnectors.describe(await resolveProjectScopedInput(options.credentialProvider, input)),
-      call: async (input) => raw.mcpConnectors.call(await resolveProjectScopedInput(options.credentialProvider, input)),
       create: async (input) => raw.mcpConnectors.create(await resolveProjectScopedInput(options.credentialProvider, input)),
       update: async (input) => raw.mcpConnectors.update(await resolveProjectScopedInput(options.credentialProvider, input)),
       disconnect: async (input) => {
@@ -10005,6 +12482,9 @@ var createClient = (options) => {
       linkPullRequest: async (input) => raw.issues.linkPullRequest({ relation: "fixes", ...input }),
       unlinkPullRequest: async (input) => raw.issues.unlinkPullRequest(input),
       linkTask: async (input) => raw.issues.linkTask(input),
+      tasks: {
+        create: async (input) => raw.issues.tasks.create(input)
+      },
       getRejectionContext: async (input) => raw.issues.getRejectionContext(input),
       reject: async (input) => raw.issues.reject(input),
       resolve: async (input) => raw.issues.resolve(input),
@@ -10016,6 +12496,7 @@ var createClient = (options) => {
       reassignAndReopen: async (input) => raw.issues.reassignAndReopen(input)
     },
     agentDispatches: {
+      create: async (input) => raw.agentDispatches.create(input),
       list: async (input) => raw.agentDispatches.list(input),
       get: async (input) => raw.agentDispatches.get(input),
       replies: {
@@ -10067,6 +12548,10 @@ var createClient = (options) => {
       resumeSubscriptionCancellation: async (input = {}) => raw.billing.resumeSubscriptionCancellation(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.resumeSubscriptionCancellation")),
       getAutoTopUp: async (input = {}) => raw.billing.getAutoTopUp(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.getAutoTopUp")),
       updateAutoTopUp: async (input) => raw.billing.updateAutoTopUp(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.updateAutoTopUp")),
+      listUsageBudgets: async (input = {}) => raw.billing.listUsageBudgets(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.listUsageBudgets")),
+      createUsageBudget: async (input) => raw.billing.createUsageBudget(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.createUsageBudget")),
+      updateUsageBudget: async (input) => raw.billing.updateUsageBudget(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.updateUsageBudget")),
+      deleteUsageBudget: async (input) => raw.billing.deleteUsageBudget(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.deleteUsageBudget")),
       purchaseCredits: async (input) => raw.billing.purchaseCredits(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.purchaseCredits")),
       listPlans: async (input = {}) => raw.billing.listPlans(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.listPlans")),
       previewPlanChange: async (input) => raw.billing.previewPlanChange(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.previewPlanChange")),
@@ -10288,6 +12773,7 @@ var resolveAppendMessageInput = (input) => {
   return {
     threadId: input.threadId,
     message: input.message,
+    ...input.delivery ? { delivery: input.delivery } : {},
     wait: input.wait ?? true,
     timeoutSeconds: input.timeoutSeconds ?? 20,
     ...input.automationId !== undefined ? { automationId: input.automationId } : {}
@@ -10320,8 +12806,28 @@ var toApiErrorPayload = (value) => {
     ...Array.isArray(record.issues) ? { issues: toApiErrorIssues(record.issues) } : {},
     ...toApiErrorDetails(record.details),
     ...Array.isArray(record.diagnostics) ? { diagnostics: record.diagnostics } : {},
-    ...typeof record.currentRevision === "number" ? { currentRevision: record.currentRevision } : {}
+    ...typeof record.currentRevision === "number" ? { currentRevision: record.currentRevision } : {},
+    ...toImmediateBlockAcknowledgement(record.immediateBlockAcknowledgement)
   };
+};
+var decimalAmount = /^\d+(?:\.\d{1,6})?$/;
+var ImmediateBlockAcknowledgementSchema = z3.object({
+  scope: z3.enum([
+    "all_usage",
+    "issues_created",
+    "automation_runs_completed",
+    "pull_requests_created",
+    "pull_request_reviews_completed"
+  ]),
+  billingCycleId: z3.string().uuid(),
+  usedAmount: z3.string().regex(decimalAmount),
+  reservedAmount: z3.string().regex(decimalAmount),
+  limitAmount: z3.string().regex(decimalAmount),
+  endsAt: z3.string().datetime()
+});
+var toImmediateBlockAcknowledgement = (value) => {
+  const parsed = ImmediateBlockAcknowledgementSchema.safeParse(value);
+  return parsed.success ? { immediateBlockAcknowledgement: parsed.data } : {};
 };
 var toApiErrorDetails = (value) => {
   if (!value || typeof value !== "object" || Array.isArray(value))
@@ -10364,7 +12870,7 @@ var getFetch = (fetchImpl) => {
 };
 var createDeferredHandle = (raw, result) => ({
   result,
-  poll: () => raw.runs.get({ runId: result.runId }),
+  poll: () => result.delivery?.mode === "steer" && result.messageId ? raw.messages.get({ messageId: result.messageId }) : raw.runs.get({ runId: result.runId }),
   waitForCompletion: async (options = {}) => waitForDeferredCompletion(raw, result, options)
 });
 var waitForDeferredCompletion = async (raw, initialResult, options) => {
@@ -10379,7 +12885,7 @@ var waitForDeferredCompletion = async (raw, initialResult, options) => {
       return currentResult;
     }
     await delay2(intervalMs);
-    currentResult = await raw.runs.get({ runId: currentResult.runId });
+    currentResult = initialResult.delivery?.mode === "steer" && initialResult.messageId ? await raw.messages.get({ messageId: initialResult.messageId }) : await raw.runs.get({ runId: currentResult.runId });
   }
   return currentResult;
 };

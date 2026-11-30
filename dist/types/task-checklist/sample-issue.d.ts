@@ -1,6 +1,5 @@
 /**
- * The onboarding test issue — one payload, both surfaces (ENG-7652,
- * ENG-9697).
+ * The onboarding test issue — one payload, both surfaces.
  *
  * The `trigger_sample_issue` card shows the user an issue before their own
  * telemetry has produced one, and resolving it is how the card is completed.
@@ -11,7 +10,7 @@
  * package described the card in copy that matched neither. This module is the
  * canonical one; neither surface keeps a copy.
  *
- * Since ENG-9697 a **real issue row** is seeded from the same payload when
+ * A **real issue row** is seeded from the same payload when
  * an organization's first project is created: `SAMPLE_ISSUE.name`,
  * `contentMdx`, `description`, and `severity` are what services/core's
  * `seedOnboardingTestIssue` writes, and the step finds the row by `name`,
@@ -47,7 +46,7 @@ export declare const SAMPLE_ISSUE_CARD_ID: "trigger_sample_issue";
  */
 export type SampleIssueStatus = "open" | "resolved";
 /**
- * The test issue itself: the single seed payload (ENG-9697) and the card's
+ * The test issue itself: the single seed payload and the card's
  * copy. One title line's worth of identity plus one description paragraph —
  * deliberately the shape of a real issue card, not a bespoke walkthrough. The
  * CLI used to split this into Issue details / What happened / Why it happened
@@ -79,24 +78,11 @@ export declare const SAMPLE_ISSUE_DISABLED_ACTION_REASON = "Disabled for the tes
  * for a way forward.
  */
 export declare const SAMPLE_ISSUE_INTRO = "Sazabi opens an issue when something breaks, with details on what happened and how to fix it. Resolve this one to continue.";
-/** The status word each state renders. */
-export declare const SAMPLE_ISSUE_STATUS_LABEL: {
-    readonly open: "Open";
-    readonly resolved: "Resolved";
-};
 /**
  * How long ago the exhibit "happened". Recent enough to read as an incident
  * caught this hour, far enough back that it is not pretending to be live.
  */
 export declare const SAMPLE_ISSUE_AGE_MS: number;
-/**
- * The exhibit's timestamp, relative to the moment it is rendered. Derived
- * rather than stored: a fixed date in the definition would read "8 months
- * ago" by the time the next cohort onboards, and a fixed *string* would
- * disagree with any absolute timestamp a surface derived beside it. `now` is
- * a parameter so tests and frozen-clock stories are deterministic.
- */
-export declare const sampleIssueOccurredAt: (now?: Date) => Date;
 /**
  * The relative timestamp the card's footer renders, computed from the same
  * age constant. It is always "45m ago" because the age is measured back from

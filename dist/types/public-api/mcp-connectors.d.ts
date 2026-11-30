@@ -1,21 +1,10 @@
 /**
- * Public API contracts for MCP connector inspection, management, and tool dispatch.
+ * Public API contracts for MCP connector inspection and management.
  *
- * List, get, details, providers, search, and describe expose configured
- * connectors and their executable tool surface without secret material.
- * `call` invokes one vendor tool through that connection's own credential.
- * Create, update, disconnect, setReadOnly, and OAuth endpoints mutate connectors.
+ * List, get, details, and providers expose configured connectors without
+ * secret material. Create, update, disconnect, setReadOnly, and OAuth endpoints mutate connectors.
  */
 import { z } from "zod";
-/**
- * Self-asserted request-purpose header. The MCP gateway sets it on its own
- * handshake-time connector inventory reads so public-api can label them
- * `gateway_inventory` instead of `absent` (ENG-9573). It never authorizes,
- * bills, or limits anything.
- */
-export declare const REQUEST_PURPOSE_HEADER = "x-sazabi-request-purpose";
-/** The `REQUEST_PURPOSE_HEADER` value for the MCP gateway's inventory reads. */
-export declare const GATEWAY_INVENTORY_REQUEST_PURPOSE = "gateway-inventory";
 /** Install status values mirroring the MCP connection lifecycle. */
 export declare const MCP_CONNECTOR_INSTALL_STATUS_VALUES: readonly ["configured", "authorizing", "connected", "error"];
 /** Connection source: a built-in preset provider or a custom server. */
@@ -41,6 +30,7 @@ export declare const McpConnectorSchema: z.ZodObject<{
             connecting: "connecting";
             needs_attention: "needs_attention";
             not_connected: "not_connected";
+            update_permissions: "update_permissions";
         }>;
         reasonCode: z.ZodNullable<z.ZodEnum<{
             configuration_invalid: "configuration_invalid";
@@ -167,6 +157,7 @@ export declare const ListMcpConnectorsOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -283,6 +274,7 @@ export declare const listMcpConnectors: import("../orpc-contracts/index.js").Ope
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -398,6 +390,7 @@ export declare const GetMcpConnectorOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -514,6 +507,7 @@ export declare const getMcpConnector: import("../orpc-contracts/index.js").Opera
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -629,6 +623,7 @@ export declare const GetMcpConnectorDetailsOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -752,6 +747,7 @@ export declare const getMcpConnectorDetails: import("../orpc-contracts/index.js"
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -932,165 +928,6 @@ export declare const listMcpProviders: import("../orpc-contracts/index.js").Oper
         serverUrlRequired: z.ZodBoolean;
     }, z.core.$strip>>;
 }, z.core.$strip>, "api">;
-export declare const McpConnectorIndexEntrySchema: z.ZodObject<{
-    connectionKey: z.ZodString;
-    displayName: z.ZodString;
-    providerId: z.ZodString;
-    toolCount: z.ZodNumber;
-}, z.core.$strip>;
-export type McpConnectorIndexEntry = z.infer<typeof McpConnectorIndexEntrySchema>;
-export declare const McpConnectorToolSearchHitSchema: z.ZodObject<{
-    connectionKey: z.ZodString;
-    toolName: z.ZodString;
-    providerId: z.ZodString;
-    displayName: z.ZodString;
-    isReadOnly: z.ZodBoolean;
-    description: z.ZodString;
-    score: z.ZodNumber;
-    inputSchema: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-}, z.core.$strip>;
-export type McpConnectorToolSearchHit = z.infer<typeof McpConnectorToolSearchHitSchema>;
-export declare const SearchMcpConnectorToolsInputSchema: z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodString>;
-    query: z.ZodOptional<z.ZodString>;
-    namespace: z.ZodOptional<z.ZodString>;
-    limit: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-    offset: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-    includeInputSchema: z.ZodOptional<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
-}, z.core.$strip>;
-export declare const SearchMcpConnectorToolsOutputSchema: z.ZodObject<{
-    kind: z.ZodEnum<{
-        connectors: "connectors";
-        tools: "tools";
-    }>;
-    total: z.ZodNumber;
-    connectors: z.ZodArray<z.ZodObject<{
-        connectionKey: z.ZodString;
-        displayName: z.ZodString;
-        providerId: z.ZodString;
-        toolCount: z.ZodNumber;
-    }, z.core.$strip>>;
-    tools: z.ZodArray<z.ZodObject<{
-        connectionKey: z.ZodString;
-        toolName: z.ZodString;
-        providerId: z.ZodString;
-        displayName: z.ZodString;
-        isReadOnly: z.ZodBoolean;
-        description: z.ZodString;
-        score: z.ZodNumber;
-        inputSchema: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-    }, z.core.$strip>>;
-}, z.core.$strip>;
-export type SearchMcpConnectorToolsInput = z.infer<typeof SearchMcpConnectorToolsInputSchema>;
-export type SearchMcpConnectorToolsOutput = z.infer<typeof SearchMcpConnectorToolsOutputSchema>;
-export declare const searchMcpConnectorTools: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodString>;
-    query: z.ZodOptional<z.ZodString>;
-    namespace: z.ZodOptional<z.ZodString>;
-    limit: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-    offset: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-    includeInputSchema: z.ZodOptional<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
-}, z.core.$strip>, z.ZodObject<{
-    kind: z.ZodEnum<{
-        connectors: "connectors";
-        tools: "tools";
-    }>;
-    total: z.ZodNumber;
-    connectors: z.ZodArray<z.ZodObject<{
-        connectionKey: z.ZodString;
-        displayName: z.ZodString;
-        providerId: z.ZodString;
-        toolCount: z.ZodNumber;
-    }, z.core.$strip>>;
-    tools: z.ZodArray<z.ZodObject<{
-        connectionKey: z.ZodString;
-        toolName: z.ZodString;
-        providerId: z.ZodString;
-        displayName: z.ZodString;
-        isReadOnly: z.ZodBoolean;
-        description: z.ZodString;
-        score: z.ZodNumber;
-        inputSchema: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-    }, z.core.$strip>>;
-}, z.core.$strip>, "api">;
-export declare const DescribeMcpConnectorToolInputSchema: z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodString>;
-    connectionKey: z.ZodString;
-    toolName: z.ZodString;
-}, z.core.$strip>;
-export declare const DescribeMcpConnectorToolOutputSchema: z.ZodObject<{
-    connectionKey: z.ZodString;
-    toolName: z.ZodString;
-    providerId: z.ZodString;
-    displayName: z.ZodString;
-    title: z.ZodString;
-    description: z.ZodString;
-    isReadOnly: z.ZodBoolean;
-    inputSchema: z.ZodRecord<z.ZodString, z.ZodUnknown>;
-}, z.core.$strip>;
-export type DescribeMcpConnectorToolInput = z.infer<typeof DescribeMcpConnectorToolInputSchema>;
-export type DescribeMcpConnectorToolOutput = z.infer<typeof DescribeMcpConnectorToolOutputSchema>;
-export declare const describeMcpConnectorTool: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodString>;
-    connectionKey: z.ZodString;
-    toolName: z.ZodString;
-}, z.core.$strip>, z.ZodObject<{
-    connectionKey: z.ZodString;
-    toolName: z.ZodString;
-    providerId: z.ZodString;
-    displayName: z.ZodString;
-    title: z.ZodString;
-    description: z.ZodString;
-    isReadOnly: z.ZodBoolean;
-    inputSchema: z.ZodRecord<z.ZodString, z.ZodUnknown>;
-}, z.core.$strip>, "api">;
-export declare const CallMcpConnectorToolInputSchema: z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodString>;
-    connectionKey: z.ZodString;
-    toolName: z.ZodString;
-    arguments: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-}, z.core.$strip>;
-export declare const CallMcpConnectorToolOutputSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
-    ok: z.ZodLiteral<true>;
-    connectionKey: z.ZodString;
-    toolName: z.ZodString;
-    result: z.ZodOptional<z.ZodUnknown>;
-    structuredContent: z.ZodOptional<z.ZodUnknown>;
-    content: z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-    text: z.ZodNullable<z.ZodString>;
-}, z.core.$strip>, z.ZodObject<{
-    ok: z.ZodLiteral<false>;
-    code: z.ZodEnum<{
-        MCP_ERROR: "MCP_ERROR";
-        READ_ONLY: "READ_ONLY";
-        TOOL_NOT_ENABLED: "TOOL_NOT_ENABLED";
-    }>;
-    message: z.ZodString;
-}, z.core.$strip>], "ok">;
-export type CallMcpConnectorToolInput = z.infer<typeof CallMcpConnectorToolInputSchema>;
-export type CallMcpConnectorToolOutput = z.infer<typeof CallMcpConnectorToolOutputSchema>;
-export declare const callMcpConnectorTool: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodString>;
-    connectionKey: z.ZodString;
-    toolName: z.ZodString;
-    arguments: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-}, z.core.$strip>, z.ZodDiscriminatedUnion<[z.ZodObject<{
-    ok: z.ZodLiteral<true>;
-    connectionKey: z.ZodString;
-    toolName: z.ZodString;
-    result: z.ZodOptional<z.ZodUnknown>;
-    structuredContent: z.ZodOptional<z.ZodUnknown>;
-    content: z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-    text: z.ZodNullable<z.ZodString>;
-}, z.core.$strip>, z.ZodObject<{
-    ok: z.ZodLiteral<false>;
-    code: z.ZodEnum<{
-        MCP_ERROR: "MCP_ERROR";
-        READ_ONLY: "READ_ONLY";
-        TOOL_NOT_ENABLED: "TOOL_NOT_ENABLED";
-    }>;
-    message: z.ZodString;
-}, z.core.$strip>], "ok">, "api">;
 export declare const McpConnectorHeaderSchema: z.ZodObject<{
     id: z.ZodString;
     name: z.ZodString;
@@ -1139,6 +976,7 @@ export declare const CreateMcpConnectorOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1272,6 +1110,7 @@ export declare const createMcpConnector: import("../orpc-contracts/index.js").Op
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1404,6 +1243,7 @@ export declare const UpdateMcpConnectorOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1537,6 +1377,7 @@ export declare const updateMcpConnector: import("../orpc-contracts/index.js").Op
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1663,6 +1504,7 @@ export declare const SetMcpConnectorReadOnlyOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1780,6 +1622,7 @@ export declare const setMcpConnectorReadOnly: import("../orpc-contracts/index.js
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1932,6 +1775,7 @@ export declare const GetMcpOAuthInstallAttemptOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -2054,6 +1898,7 @@ export declare const getMcpOAuthInstallAttempt: import("../orpc-contracts/index.
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -2169,6 +2014,7 @@ export declare const mcpConnectorsContract: {
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -2283,6 +2129,7 @@ export declare const mcpConnectorsContract: {
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -2397,6 +2244,7 @@ export declare const mcpConnectorsContract: {
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -2525,72 +2373,6 @@ export declare const mcpConnectorsContract: {
             serverUrlRequired: z.ZodBoolean;
         }, z.core.$strip>>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-    readonly search: import("@orpc/contract").ContractProcedure<z.ZodObject<{
-        projectId: z.ZodOptional<z.ZodString>;
-        query: z.ZodOptional<z.ZodString>;
-        namespace: z.ZodOptional<z.ZodString>;
-        limit: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-        offset: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-        includeInputSchema: z.ZodOptional<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
-    }, z.core.$strip>, z.ZodObject<{
-        kind: z.ZodEnum<{
-            connectors: "connectors";
-            tools: "tools";
-        }>;
-        total: z.ZodNumber;
-        connectors: z.ZodArray<z.ZodObject<{
-            connectionKey: z.ZodString;
-            displayName: z.ZodString;
-            providerId: z.ZodString;
-            toolCount: z.ZodNumber;
-        }, z.core.$strip>>;
-        tools: z.ZodArray<z.ZodObject<{
-            connectionKey: z.ZodString;
-            toolName: z.ZodString;
-            providerId: z.ZodString;
-            displayName: z.ZodString;
-            isReadOnly: z.ZodBoolean;
-            description: z.ZodString;
-            score: z.ZodNumber;
-            inputSchema: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-        }, z.core.$strip>>;
-    }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-    readonly describe: import("@orpc/contract").ContractProcedure<z.ZodObject<{
-        projectId: z.ZodOptional<z.ZodString>;
-        connectionKey: z.ZodString;
-        toolName: z.ZodString;
-    }, z.core.$strip>, z.ZodObject<{
-        connectionKey: z.ZodString;
-        toolName: z.ZodString;
-        providerId: z.ZodString;
-        displayName: z.ZodString;
-        title: z.ZodString;
-        description: z.ZodString;
-        isReadOnly: z.ZodBoolean;
-        inputSchema: z.ZodRecord<z.ZodString, z.ZodUnknown>;
-    }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-    readonly call: import("@orpc/contract").ContractProcedure<z.ZodObject<{
-        projectId: z.ZodOptional<z.ZodString>;
-        connectionKey: z.ZodString;
-        toolName: z.ZodString;
-        arguments: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-    }, z.core.$strip>, z.ZodDiscriminatedUnion<[z.ZodObject<{
-        ok: z.ZodLiteral<true>;
-        connectionKey: z.ZodString;
-        toolName: z.ZodString;
-        result: z.ZodOptional<z.ZodUnknown>;
-        structuredContent: z.ZodOptional<z.ZodUnknown>;
-        content: z.ZodArray<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
-        text: z.ZodNullable<z.ZodString>;
-    }, z.core.$strip>, z.ZodObject<{
-        ok: z.ZodLiteral<false>;
-        code: z.ZodEnum<{
-            MCP_ERROR: "MCP_ERROR";
-            READ_ONLY: "READ_ONLY";
-            TOOL_NOT_ENABLED: "TOOL_NOT_ENABLED";
-        }>;
-        message: z.ZodString;
-    }, z.core.$strip>], "ok">, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly create: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         projectId: z.ZodOptional<z.ZodString>;
         serverUrl: z.ZodOptional<z.ZodString>;
@@ -2625,6 +2407,7 @@ export declare const mcpConnectorsContract: {
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -2756,6 +2539,7 @@ export declare const mcpConnectorsContract: {
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -2875,6 +2659,7 @@ export declare const mcpConnectorsContract: {
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -3009,6 +2794,7 @@ export declare const mcpConnectorsContract: {
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";

@@ -12,6 +12,7 @@ export declare const OrganizationMemberSchema: z.ZodObject<{
         admin: "admin";
         member: "member";
     }>;
+    isOwner: z.ZodOptional<z.ZodBoolean>;
     createdAt: z.ZodString;
 }, z.core.$strip>;
 /**
@@ -54,6 +55,7 @@ export declare const ListMembersOutputSchema: z.ZodObject<{
             admin: "admin";
             member: "member";
         }>;
+        isOwner: z.ZodOptional<z.ZodBoolean>;
         createdAt: z.ZodString;
     }, z.core.$strip>>;
 }, z.core.$strip>;
@@ -82,6 +84,7 @@ export declare const UpdateMemberRoleOutputSchema: z.ZodObject<{
             admin: "admin";
             member: "member";
         }>;
+        isOwner: z.ZodOptional<z.ZodBoolean>;
         createdAt: z.ZodString;
     }, z.core.$strip>;
 }, z.core.$strip>;
@@ -125,6 +128,7 @@ export declare const listMembers: import("../orpc-contracts/index.js").Operation
             admin: "admin";
             member: "member";
         }>;
+        isOwner: z.ZodOptional<z.ZodBoolean>;
         createdAt: z.ZodString;
     }, z.core.$strip>>;
 }, z.core.$strip>, "api">;
@@ -149,6 +153,7 @@ export declare const updateMemberRole: import("../orpc-contracts/index.js").Oper
             admin: "admin";
             member: "member";
         }>;
+        isOwner: z.ZodOptional<z.ZodBoolean>;
         createdAt: z.ZodString;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
@@ -323,6 +328,7 @@ export declare const membersContract: {
                 admin: "admin";
                 member: "member";
             }>;
+            isOwner: z.ZodOptional<z.ZodBoolean>;
             createdAt: z.ZodString;
         }, z.core.$strip>>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
@@ -344,6 +350,7 @@ export declare const membersContract: {
                 admin: "admin";
                 member: "member";
             }>;
+            isOwner: z.ZodOptional<z.ZodBoolean>;
             createdAt: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;

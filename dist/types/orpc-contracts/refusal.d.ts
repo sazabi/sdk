@@ -46,17 +46,76 @@ export type AdminRefusalAnswer = {
 /**
  * Each front door's exact answer to a refusal, where today's answer is one
  * its table can't express: a code or status outside the table, a message, or
- * a `data` shape of its own (ENG-9255). Keyed by the front door, as
+ * a `data` shape of its own. Keyed by the front door, as
  * `@sazabi/service-http`'s `ForwardedSurface` names it. A front door with no
  * answer here uses its table. The front doors render an answer verbatim and
  * never translate per operation; the owner, which keeps each surface's
  * behavior, writes it. Answers that differ by surface are compatibility
- * shims, removed under ENG-9260.
+ * shims, to be removed.
  */
 export type RefusalAnswers = {
     dashboard?: DashboardRefusalAnswer;
     public_api?: PublicApiRefusalAnswer;
     admin?: AdminRefusalAnswer;
+};
+/**
+ * The HTTP statuses a published error may answer with, each with the tRPC
+ * code the dashboard API answers it with: the code tRPC v11 itself answers
+ * that status for (`getHTTPStatusCodeFromError`), so a published error has
+ * one status on every front door.
+ */
+export declare const PUBLISHED_ERROR_TRPC_CODES: {
+    readonly 400: "BAD_REQUEST";
+    readonly 401: "UNAUTHORIZED";
+    readonly 402: "PAYMENT_REQUIRED";
+    readonly 403: "FORBIDDEN";
+    readonly 404: "NOT_FOUND";
+    readonly 408: "TIMEOUT";
+    readonly 409: "CONFLICT";
+    readonly 412: "PRECONDITION_FAILED";
+    readonly 413: "PAYLOAD_TOO_LARGE";
+    readonly 415: "UNSUPPORTED_MEDIA_TYPE";
+    readonly 422: "UNPROCESSABLE_CONTENT";
+    readonly 428: "PRECONDITION_REQUIRED";
+    readonly 429: "TOO_MANY_REQUESTS";
+    readonly 503: "SERVICE_UNAVAILABLE";
+};
+export type PublishedErrorStatus = keyof typeof PUBLISHED_ERROR_TRPC_CODES;
+/**
+ * The public error a refusal publishes instead of its table's answer: a
+ * status, code and `data` the public API already answers with and the CLI,
+ * MCP and SDKs read, which stay stable (Dan Young's shapes-only rule,
+ * 2026-11-10; "make a table change once", 2026-11-11). It is one answer for
+ * every front door:
+ *
+ * - the public API and the admin API answer `status`, `code` and `data`
+ *   exactly;
+ * - the dashboard API answers the tRPC code for `status`
+ *   ({@link PUBLISHED_ERROR_TRPC_CODES}) with `data` as the error's
+ *   `data.detail`, and a 429 or 503 whose `data` names `retryAfterSeconds`
+ *   carries it as `data.retryAfterSeconds` and `Retry-After` too, as the
+ *   public API does.
+ *
+ * The message is the refusal's own, as for any refusal. A refusal that
+ * publishes an error needs no per-surface `answers` (those shims are
+ * going away), and every front door ignores any it carries; one that publishes
+ * none answers through each front door's table.
+ */
+export type PublishedRefusalError = {
+    status: PublishedErrorStatus;
+    code: string;
+    /** The error's `data`; absent, it has none. */
+    data?: Record<string, unknown>;
+};
+/**
+ * How a refusal answers beyond its kind's table: one published error for
+ * every front door, else each front door's own answer in `answers`. When
+ * both are present the published error wins on every front door, so a
+ * caller that adds `answers` to a refusal it was handed never splits one.
+ */
+type RefusalAnswering = {
+    published?: PublishedRefusalError;
+    answers?: RefusalAnswers;
 };
 /**
  * The closed set of answers a domain owner gives instead of a result
@@ -65,9 +124,10 @@ export type RefusalAnswers = {
  * {@link REFUSAL_TRPC_CODES} for the dashboard API,
  * {@link REFUSAL_PUBLIC_API_ERRORS} for the public API, and
  * {@link REFUSAL_ADMIN_API_ERRORS} for the admin API, unless the refusal
- * carries that front door's own answer in `answers`. `permission` is a
- * `@sazabi/auth` permission name; a contract cannot import that package, so it
- * travels as a string.
+ * publishes an error ({@link PublishedRefusalError}), which every front door
+ * answers, or carries that front door's own answer in `answers`.
+ * `permission` is a `@sazabi/auth` permission name; a contract cannot import
+ * that package, so it travels as a string.
  */
 export type Refusal = ({
     kind: "not_found";
@@ -89,13 +149,19 @@ export type Refusal = ({
     dependency: string;
     /**
      * How long the caller should wait before trying again, when the owner
-     * knows (ENG-9422: an outage answers with a 5-second delay). Optional
+     * knows (an outage answers with a 5-second delay). Optional
      * and additive: a reader that predates it ignores it.
      */
     retryAfterSeconds?: number;
-}) & {
-    answers?: RefusalAnswers;
-};
+} | {
+    /**
+     * A limit the caller reached (a rate, a concurrency or a spend cap):
+     * 429 `TOO_MANY_REQUESTS`, which the CLI retries once after
+     * `retryAfterSeconds` (whole seconds).
+     */
+    kind: "too_many_requests";
+    retryAfterSeconds: number;
+}) & RefusalAnswering;
 export type RefusalKind = Refusal["kind"];
 /** Parses a refusal read off the wire; the owner is the only writer. */
 export declare const refusalSchema: z.ZodType<Refusal>;
@@ -110,11 +176,13 @@ export declare const REFUSAL_TRPC_CODES: {
     readonly conflict: "CONFLICT";
     readonly invalid: "BAD_REQUEST";
     readonly unavailable: "SERVICE_UNAVAILABLE";
+    readonly too_many_requests: "TOO_MANY_REQUESTS";
 };
 /**
  * The public API's table: the HTTP status and error code each refusal answers
  * with. An owner answers on the wire with this table too, so the public API
- * passes a refusal through unchanged. `ENTITLEMENT_DENIED` is ENG-8007's 402.
+ * passes a refusal through unchanged unless it publishes an error.
+ * `ENTITLEMENT_DENIED` is the entitlement 402.
  */
 export declare const REFUSAL_PUBLIC_API_ERRORS: {
     readonly not_found: {
@@ -140,6 +208,10 @@ export declare const REFUSAL_PUBLIC_API_ERRORS: {
     readonly unavailable: {
         readonly status: 503;
         readonly code: "SERVICE_UNAVAILABLE";
+    };
+    readonly too_many_requests: {
+        readonly status: 429;
+        readonly code: "TOO_MANY_REQUESTS";
     };
 };
 /**
@@ -173,6 +245,10 @@ export declare const REFUSAL_ADMIN_API_ERRORS: {
         readonly status: 503;
         readonly code: "SERVICE_UNAVAILABLE";
     };
+    readonly too_many_requests: {
+        readonly status: 429;
+        readonly code: "TOO_MANY_REQUESTS";
+    };
 };
 /**
  * The refusal an owner answered with, read from the error its typed client
@@ -181,3 +257,4 @@ export declare const REFUSAL_ADMIN_API_ERRORS: {
  * a stray `data` payload is never read as a refusal.
  */
 export declare const readRefusal: (error: unknown) => Refusal | null;
+export {};

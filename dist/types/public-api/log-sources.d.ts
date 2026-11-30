@@ -2,7 +2,7 @@ import { z } from "zod";
 /**
  * Supported log source provider values derived from canonical catalog specs.
  */
-export declare const LOG_SOURCE_PROVIDER_VALUES: readonly ["vercel", "cloudflare", "railway", "render", "fly_io", "netlify", "northflank", "supabase", "digital_ocean", "inngest", "trigger_dev", "temporal", "mastra", "neon", "langchain", "daytona", "e2b", "cloudwatch", "cloudtrail", "convex", "datadog", "sentry", "sentry_platform", "openrouter", "posthog", "posthog_sdk", "gcp", "otel", "otel_metrics", "fluent_bit", "osquery", "vector", "grafana_alloy", "otel_collector", "cloudflare_workers", "elastic_cloud", "porter", "respan", "plain", "prometheus", "webhook_events", "github_webhooks", "stripe_webhooks", "shopify_webhooks", "linear_webhooks", "claude_code", "codex", "sazabi_browser_sdk", "oh_my_pi", "unkey", "evlog", "otel_traces", "sazabi_react_native_sdk", "devin_cli", "auditd", "github_copilot", "gemini_cli", "factory_droid", "cursor", "openhands", "palo_alto", "claude_agent_sdk", "doppler", "tailscale", "jamf_pro", "jenkins", "okta", "auth0", "aws_api_gateway", "zscaler", "vault", "workos", "aws_waf", "sentinelone", "aws_guardduty", "github_audit_log", "aws_vpc_flow_logs", "openclaw", "hermes_agent", "new_relic", "new_relic_browser", "signoz", "buildkite", "modal", "warpbuild", "runs_on"];
+export declare const LOG_SOURCE_PROVIDER_VALUES: readonly ["vercel", "cloudflare", "railway", "render", "fly_io", "netlify", "northflank", "supabase", "digital_ocean", "inngest", "trigger_dev", "temporal", "mastra", "neon", "langchain", "daytona", "e2b", "cloudwatch", "cloudtrail", "convex", "datadog", "sentry", "sentry_platform", "openrouter", "posthog", "posthog_sdk", "gcp", "otel", "otel_metrics", "fluent_bit", "osquery", "vector", "grafana_alloy", "otel_collector", "cloudflare_workers", "elastic_cloud", "porter", "respan", "plain", "prometheus", "webhook_events", "github_webhooks", "stripe_webhooks", "shopify_webhooks", "linear_webhooks", "cve_now", "claude_code", "codex", "sazabi_browser_sdk", "oh_my_pi", "unkey", "evlog", "otel_traces", "sazabi_react_native_sdk", "devin_cli", "auditd", "github_copilot", "gemini_cli", "factory_droid", "cursor", "openhands", "palo_alto", "claude_agent_sdk", "doppler", "tailscale", "jamf_pro", "jenkins", "okta", "auth0", "aws_api_gateway", "zscaler", "vault", "workos", "aws_waf", "sentinelone", "aws_guardduty", "github_audit_log", "aws_vpc_flow_logs", "openclaw", "hermes_agent", "new_relic", "new_relic_browser", "signoz", "buildkite", "modal", "warpbuild", "runs_on", "github_actions"];
 /**
  * Log source setup modes. `native` log sources hold vendor credentials that
  * Sazabi uses to provision delivery; `manual` log sources mint a keyed
@@ -12,30 +12,6 @@ export declare const LogSourceModeEnum: z.ZodEnum<{
     manual: "manual";
     native: "native";
 }>;
-/**
- * A log source's persisted, ongoing auto-provisioning selection scope
- * (ENG-6870, reshaped for allow-then-deny in ENG-7024; see
- * docs/design/app/log-source-auto-provisioning/design.md).
- *
- * `null` is manual — items the provider later reports are never provisioned
- * automatically. Otherwise both lists apply together: an item is provisioned
- * when it passes the include gate AND is not excluded. An empty `allowlist`
- * imposes no include restriction and an empty `denylist` excludes nothing,
- * so `{ allowlist: [], denylist: [] }` means everything.
- *
- * Patterns are whole-string globs: `*` matches any run of characters
- * (including none) and `?` matches exactly one; every other character is
- * literal. Deliberately not regular expressions — see
- * `packages/log-source-provider/src/server/auto-provision-filter.ts`.
- *
- * Each list holds at most `MAX_AUTO_PROVISION_FILTER_PATTERNS_PER_LIST`
- * patterns — a plain per-array bound, so this schema and the generated
- * OpenAPI document express exactly the same limit.
- */
-export declare const AutoProvisionFilterSchema: z.ZodObject<{
-    allowlist: z.ZodArray<z.ZodString>;
-    denylist: z.ZodArray<z.ZodString>;
-}, z.core.$strip>;
 /**
  * A log source provider with its supported setup modes and metadata
  * requirements.
@@ -127,14 +103,14 @@ export declare const SignatureVerificationInputSchema: z.ZodObject<{
     }, z.core.$strict>]>>;
 }, z.core.$strict>;
 export declare const GeneratedSecretSchema: z.ZodString;
-/** One webhook verification secret, without its value (ENG-11656). */
+/** One webhook verification secret, without its value. */
 export declare const SignatureSecretSummarySchema: z.ZodObject<{
     id: z.ZodString;
     last4: z.ZodString;
     createdAt: z.ZodString;
     retiresAt: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
-/** A log stream's webhook signature verification (ENG-11656). */
+/** A log stream's webhook signature verification. */
 export declare const LogStreamSignatureVerificationSchema: z.ZodNullable<z.ZodObject<{
     scheme: z.ZodString;
     mode: z.ZodEnum<{
@@ -165,10 +141,6 @@ export declare const LogStreamSchema: z.ZodObject<{
     }>;
     errorMessage: z.ZodNullable<z.ZodString>;
     enabled: z.ZodBoolean;
-    provisionedVia: z.ZodEnum<{
-        auto: "auto";
-        manual: "manual";
-    }>;
     createdAt: z.ZodString;
     endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
         id: z.ZodEnum<{
@@ -214,12 +186,20 @@ export declare const LogStreamSchema: z.ZodObject<{
  * `manual` (the sender pushes to a keyed Sazabi intake endpoint).
  */
 export declare const LogSourceSchema: z.ZodObject<{
+    ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        awaiting_first_log: "awaiting_first_log";
+        no_logs_received: "no_logs_received";
+        quiet: "quiet";
+        receiving: "receiving";
+    }>>>;
+    lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         state: z.ZodEnum<{
             connected: "connected";
             connecting: "connecting";
             needs_attention: "needs_attention";
             not_connected: "not_connected";
+            update_permissions: "update_permissions";
         }>;
         reasonCode: z.ZodNullable<z.ZodEnum<{
             configuration_invalid: "configuration_invalid";
@@ -284,6 +264,7 @@ export declare const LogSourceSchema: z.ZodObject<{
         codex: "codex";
         convex: "convex";
         cursor: "cursor";
+        cve_now: "cve_now";
         datadog: "datadog";
         daytona: "daytona";
         devin_cli: "devin_cli";
@@ -297,6 +278,7 @@ export declare const LogSourceSchema: z.ZodObject<{
         fly_io: "fly_io";
         gcp: "gcp";
         gemini_cli: "gemini_cli";
+        github_actions: "github_actions";
         github_audit_log: "github_audit_log";
         github_copilot: "github_copilot";
         github_webhooks: "github_webhooks";
@@ -362,22 +344,26 @@ export declare const LogSourceSchema: z.ZodObject<{
     name: z.ZodString;
     streamCount: z.ZodNumber;
     createdAt: z.ZodString;
-    streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-        allowlist: z.ZodArray<z.ZodString>;
-        denylist: z.ZodArray<z.ZodString>;
-    }, z.core.$strip>>;
 }, z.core.$strip>;
 /**
  * A log source with its log streams expanded. Log streams that carry their
  * own delivery key include server-computed `endpointCards`.
  */
 export declare const LogSourceDetailSchema: z.ZodObject<{
+    ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+        awaiting_first_log: "awaiting_first_log";
+        no_logs_received: "no_logs_received";
+        quiet: "quiet";
+        receiving: "receiving";
+    }>>>;
+    lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         state: z.ZodEnum<{
             connected: "connected";
             connecting: "connecting";
             needs_attention: "needs_attention";
             not_connected: "not_connected";
+            update_permissions: "update_permissions";
         }>;
         reasonCode: z.ZodNullable<z.ZodEnum<{
             configuration_invalid: "configuration_invalid";
@@ -442,6 +428,7 @@ export declare const LogSourceDetailSchema: z.ZodObject<{
         codex: "codex";
         convex: "convex";
         cursor: "cursor";
+        cve_now: "cve_now";
         datadog: "datadog";
         daytona: "daytona";
         devin_cli: "devin_cli";
@@ -455,6 +442,7 @@ export declare const LogSourceDetailSchema: z.ZodObject<{
         fly_io: "fly_io";
         gcp: "gcp";
         gemini_cli: "gemini_cli";
+        github_actions: "github_actions";
         github_audit_log: "github_audit_log";
         github_copilot: "github_copilot";
         github_webhooks: "github_webhooks";
@@ -520,10 +508,6 @@ export declare const LogSourceDetailSchema: z.ZodObject<{
     name: z.ZodString;
     streamCount: z.ZodNumber;
     createdAt: z.ZodString;
-    streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-        allowlist: z.ZodArray<z.ZodString>;
-        denylist: z.ZodArray<z.ZodString>;
-    }, z.core.$strip>>;
     streams: z.ZodArray<z.ZodObject<{
         id: z.ZodString;
         logSourceId: z.ZodString;
@@ -537,10 +521,6 @@ export declare const LogSourceDetailSchema: z.ZodObject<{
         }>;
         errorMessage: z.ZodNullable<z.ZodString>;
         enabled: z.ZodBoolean;
-        provisionedVia: z.ZodEnum<{
-            auto: "auto";
-            manual: "manual";
-        }>;
         createdAt: z.ZodString;
         endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodEnum<{
@@ -638,6 +618,7 @@ export declare const ListLogSourcesInputSchema: z.ZodObject<{
         codex: "codex";
         convex: "convex";
         cursor: "cursor";
+        cve_now: "cve_now";
         datadog: "datadog";
         daytona: "daytona";
         devin_cli: "devin_cli";
@@ -651,6 +632,7 @@ export declare const ListLogSourcesInputSchema: z.ZodObject<{
         fly_io: "fly_io";
         gcp: "gcp";
         gemini_cli: "gemini_cli";
+        github_actions: "github_actions";
         github_audit_log: "github_audit_log";
         github_copilot: "github_copilot";
         github_webhooks: "github_webhooks";
@@ -712,12 +694,20 @@ export declare const ListLogSourcesInputSchema: z.ZodObject<{
 }, z.core.$strip>;
 export declare const ListLogSourcesOutputSchema: z.ZodObject<{
     logSources: z.ZodArray<z.ZodObject<{
+        ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            awaiting_first_log: "awaiting_first_log";
+            no_logs_received: "no_logs_received";
+            quiet: "quiet";
+            receiving: "receiving";
+        }>>>;
+        lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             state: z.ZodEnum<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -782,6 +772,7 @@ export declare const ListLogSourcesOutputSchema: z.ZodObject<{
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -795,6 +786,7 @@ export declare const ListLogSourcesOutputSchema: z.ZodObject<{
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -860,10 +852,6 @@ export declare const ListLogSourcesOutputSchema: z.ZodObject<{
         name: z.ZodString;
         streamCount: z.ZodNumber;
         createdAt: z.ZodString;
-        streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>;
     }, z.core.$strip>>;
 }, z.core.$strip>;
 export type ListLogSourcesInput = z.infer<typeof ListLogSourcesInputSchema>;
@@ -887,6 +875,7 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
         codex: "codex";
         convex: "convex";
         cursor: "cursor";
+        cve_now: "cve_now";
         datadog: "datadog";
         daytona: "daytona";
         devin_cli: "devin_cli";
@@ -900,6 +889,7 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
         fly_io: "fly_io";
         gcp: "gcp";
         gemini_cli: "gemini_cli";
+        github_actions: "github_actions";
         github_audit_log: "github_audit_log";
         github_copilot: "github_copilot";
         github_webhooks: "github_webhooks";
@@ -960,12 +950,20 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
     }>>;
 }, z.core.$strip>, z.ZodObject<{
     logSources: z.ZodArray<z.ZodObject<{
+        ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            awaiting_first_log: "awaiting_first_log";
+            no_logs_received: "no_logs_received";
+            quiet: "quiet";
+            receiving: "receiving";
+        }>>>;
+        lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             state: z.ZodEnum<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1030,6 +1028,7 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -1043,6 +1042,7 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -1108,10 +1108,6 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
         name: z.ZodString;
         streamCount: z.ZodNumber;
         createdAt: z.ZodString;
-        streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>;
     }, z.core.$strip>>;
 }, z.core.$strip>, "api">;
 export declare const CreateLogSourceInputSchema: z.ZodObject<{
@@ -1133,6 +1129,7 @@ export declare const CreateLogSourceInputSchema: z.ZodObject<{
         codex: "codex";
         convex: "convex";
         cursor: "cursor";
+        cve_now: "cve_now";
         datadog: "datadog";
         daytona: "daytona";
         devin_cli: "devin_cli";
@@ -1146,6 +1143,7 @@ export declare const CreateLogSourceInputSchema: z.ZodObject<{
         fly_io: "fly_io";
         gcp: "gcp";
         gemini_cli: "gemini_cli";
+        github_actions: "github_actions";
         github_audit_log: "github_audit_log";
         github_copilot: "github_copilot";
         github_webhooks: "github_webhooks";
@@ -1241,12 +1239,20 @@ export declare const CreateLogSourceInputSchema: z.ZodObject<{
 }, z.core.$strict>;
 export declare const CreateLogSourceOutputSchema: z.ZodObject<{
     logSource: z.ZodObject<{
+        ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            awaiting_first_log: "awaiting_first_log";
+            no_logs_received: "no_logs_received";
+            quiet: "quiet";
+            receiving: "receiving";
+        }>>>;
+        lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             state: z.ZodEnum<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1311,6 +1317,7 @@ export declare const CreateLogSourceOutputSchema: z.ZodObject<{
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -1324,6 +1331,7 @@ export declare const CreateLogSourceOutputSchema: z.ZodObject<{
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -1389,10 +1397,6 @@ export declare const CreateLogSourceOutputSchema: z.ZodObject<{
         name: z.ZodString;
         streamCount: z.ZodNumber;
         createdAt: z.ZodString;
-        streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>;
     }, z.core.$strip>;
     streamId: z.ZodOptional<z.ZodString>;
     publicKey: z.ZodOptional<z.ZodString>;
@@ -1442,6 +1446,7 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
         codex: "codex";
         convex: "convex";
         cursor: "cursor";
+        cve_now: "cve_now";
         datadog: "datadog";
         daytona: "daytona";
         devin_cli: "devin_cli";
@@ -1455,6 +1460,7 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
         fly_io: "fly_io";
         gcp: "gcp";
         gemini_cli: "gemini_cli";
+        github_actions: "github_actions";
         github_audit_log: "github_audit_log";
         github_copilot: "github_copilot";
         github_webhooks: "github_webhooks";
@@ -1549,12 +1555,20 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
     }, z.core.$strict>>;
 }, z.core.$strict>, z.ZodObject<{
     logSource: z.ZodObject<{
+        ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            awaiting_first_log: "awaiting_first_log";
+            no_logs_received: "no_logs_received";
+            quiet: "quiet";
+            receiving: "receiving";
+        }>>>;
+        lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             state: z.ZodEnum<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1619,6 +1633,7 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -1632,6 +1647,7 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -1697,10 +1713,6 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
         name: z.ZodString;
         streamCount: z.ZodNumber;
         createdAt: z.ZodString;
-        streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>;
     }, z.core.$strip>;
     streamId: z.ZodOptional<z.ZodString>;
     publicKey: z.ZodOptional<z.ZodString>;
@@ -1734,12 +1746,20 @@ export declare const GetLogSourceInputSchema: z.ZodObject<{
 }, z.core.$strip>;
 export declare const GetLogSourceOutputSchema: z.ZodObject<{
     logSource: z.ZodObject<{
+        ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            awaiting_first_log: "awaiting_first_log";
+            no_logs_received: "no_logs_received";
+            quiet: "quiet";
+            receiving: "receiving";
+        }>>>;
+        lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             state: z.ZodEnum<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1804,6 +1824,7 @@ export declare const GetLogSourceOutputSchema: z.ZodObject<{
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -1817,6 +1838,7 @@ export declare const GetLogSourceOutputSchema: z.ZodObject<{
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -1882,10 +1904,6 @@ export declare const GetLogSourceOutputSchema: z.ZodObject<{
         name: z.ZodString;
         streamCount: z.ZodNumber;
         createdAt: z.ZodString;
-        streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>;
         streams: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             logSourceId: z.ZodString;
@@ -1899,10 +1917,6 @@ export declare const GetLogSourceOutputSchema: z.ZodObject<{
             }>;
             errorMessage: z.ZodNullable<z.ZodString>;
             enabled: z.ZodBoolean;
-            provisionedVia: z.ZodEnum<{
-                auto: "auto";
-                manual: "manual";
-            }>;
             createdAt: z.ZodString;
             endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 id: z.ZodEnum<{
@@ -1950,12 +1964,20 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
     logSourceId: z.ZodString;
 }, z.core.$strip>, z.ZodObject<{
     logSource: z.ZodObject<{
+        ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            awaiting_first_log: "awaiting_first_log";
+            no_logs_received: "no_logs_received";
+            quiet: "quiet";
+            receiving: "receiving";
+        }>>>;
+        lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             state: z.ZodEnum<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -2020,6 +2042,7 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -2033,6 +2056,7 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -2098,10 +2122,6 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
         name: z.ZodString;
         streamCount: z.ZodNumber;
         createdAt: z.ZodString;
-        streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>;
         streams: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             logSourceId: z.ZodString;
@@ -2115,10 +2135,6 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
             }>;
             errorMessage: z.ZodNullable<z.ZodString>;
             enabled: z.ZodBoolean;
-            provisionedVia: z.ZodEnum<{
-                auto: "auto";
-                manual: "manual";
-            }>;
             createdAt: z.ZodString;
             endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 id: z.ZodEnum<{
@@ -2164,19 +2180,23 @@ export declare const UpdateLogSourceInputSchema: z.ZodObject<{
     credentials: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     logSourceId: z.ZodString;
     enabled: z.ZodOptional<z.ZodBoolean>;
-    streamAutoProvisionFilter: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        allowlist: z.ZodArray<z.ZodString>;
-        denylist: z.ZodArray<z.ZodString>;
-    }, z.core.$strip>>>;
 }, z.core.$strict>;
 export declare const UpdateLogSourceOutputSchema: z.ZodObject<{
     logSource: z.ZodObject<{
+        ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            awaiting_first_log: "awaiting_first_log";
+            no_logs_received: "no_logs_received";
+            quiet: "quiet";
+            receiving: "receiving";
+        }>>>;
+        lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             state: z.ZodEnum<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -2241,6 +2261,7 @@ export declare const UpdateLogSourceOutputSchema: z.ZodObject<{
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -2254,6 +2275,7 @@ export declare const UpdateLogSourceOutputSchema: z.ZodObject<{
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -2319,10 +2341,6 @@ export declare const UpdateLogSourceOutputSchema: z.ZodObject<{
         name: z.ZodString;
         streamCount: z.ZodNumber;
         createdAt: z.ZodString;
-        streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type UpdateLogSourceInput = z.infer<typeof UpdateLogSourceInputSchema>;
@@ -2331,18 +2349,22 @@ export declare const updateLogSource: import("../orpc-contracts/index.js").Opera
     credentials: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     logSourceId: z.ZodString;
     enabled: z.ZodOptional<z.ZodBoolean>;
-    streamAutoProvisionFilter: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        allowlist: z.ZodArray<z.ZodString>;
-        denylist: z.ZodArray<z.ZodString>;
-    }, z.core.$strip>>>;
 }, z.core.$strict>, z.ZodObject<{
     logSource: z.ZodObject<{
+        ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+            awaiting_first_log: "awaiting_first_log";
+            no_logs_received: "no_logs_received";
+            quiet: "quiet";
+            receiving: "receiving";
+        }>>>;
+        lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             state: z.ZodEnum<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -2407,6 +2429,7 @@ export declare const updateLogSource: import("../orpc-contracts/index.js").Opera
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -2420,6 +2443,7 @@ export declare const updateLogSource: import("../orpc-contracts/index.js").Opera
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -2485,10 +2509,6 @@ export declare const updateLogSource: import("../orpc-contracts/index.js").Opera
         name: z.ZodString;
         streamCount: z.ZodNumber;
         createdAt: z.ZodString;
-        streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 export declare const DeleteLogSourceInputSchema: z.ZodObject<{
@@ -2544,6 +2564,7 @@ export declare const logSourcesContract: {
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -2557,6 +2578,7 @@ export declare const logSourcesContract: {
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -2617,12 +2639,20 @@ export declare const logSourcesContract: {
         }>>;
     }, z.core.$strip>, z.ZodObject<{
         logSources: z.ZodArray<z.ZodObject<{
+            ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                awaiting_first_log: "awaiting_first_log";
+                no_logs_received: "no_logs_received";
+                quiet: "quiet";
+                receiving: "receiving";
+            }>>>;
+            lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
                 state: z.ZodEnum<{
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -2687,6 +2717,7 @@ export declare const logSourcesContract: {
                 codex: "codex";
                 convex: "convex";
                 cursor: "cursor";
+                cve_now: "cve_now";
                 datadog: "datadog";
                 daytona: "daytona";
                 devin_cli: "devin_cli";
@@ -2700,6 +2731,7 @@ export declare const logSourcesContract: {
                 fly_io: "fly_io";
                 gcp: "gcp";
                 gemini_cli: "gemini_cli";
+                github_actions: "github_actions";
                 github_audit_log: "github_audit_log";
                 github_copilot: "github_copilot";
                 github_webhooks: "github_webhooks";
@@ -2765,10 +2797,6 @@ export declare const logSourcesContract: {
             name: z.ZodString;
             streamCount: z.ZodNumber;
             createdAt: z.ZodString;
-            streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-                allowlist: z.ZodArray<z.ZodString>;
-                denylist: z.ZodArray<z.ZodString>;
-            }, z.core.$strip>>;
         }, z.core.$strip>>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly create: import("@orpc/contract").ContractProcedure<z.ZodObject<{
@@ -2790,6 +2818,7 @@ export declare const logSourcesContract: {
             codex: "codex";
             convex: "convex";
             cursor: "cursor";
+            cve_now: "cve_now";
             datadog: "datadog";
             daytona: "daytona";
             devin_cli: "devin_cli";
@@ -2803,6 +2832,7 @@ export declare const logSourcesContract: {
             fly_io: "fly_io";
             gcp: "gcp";
             gemini_cli: "gemini_cli";
+            github_actions: "github_actions";
             github_audit_log: "github_audit_log";
             github_copilot: "github_copilot";
             github_webhooks: "github_webhooks";
@@ -2897,12 +2927,20 @@ export declare const logSourcesContract: {
         }, z.core.$strict>>;
     }, z.core.$strict>, z.ZodObject<{
         logSource: z.ZodObject<{
+            ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                awaiting_first_log: "awaiting_first_log";
+                no_logs_received: "no_logs_received";
+                quiet: "quiet";
+                receiving: "receiving";
+            }>>>;
+            lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
                 state: z.ZodEnum<{
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -2967,6 +3005,7 @@ export declare const logSourcesContract: {
                 codex: "codex";
                 convex: "convex";
                 cursor: "cursor";
+                cve_now: "cve_now";
                 datadog: "datadog";
                 daytona: "daytona";
                 devin_cli: "devin_cli";
@@ -2980,6 +3019,7 @@ export declare const logSourcesContract: {
                 fly_io: "fly_io";
                 gcp: "gcp";
                 gemini_cli: "gemini_cli";
+                github_actions: "github_actions";
                 github_audit_log: "github_audit_log";
                 github_copilot: "github_copilot";
                 github_webhooks: "github_webhooks";
@@ -3045,10 +3085,6 @@ export declare const logSourcesContract: {
             name: z.ZodString;
             streamCount: z.ZodNumber;
             createdAt: z.ZodString;
-            streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-                allowlist: z.ZodArray<z.ZodString>;
-                denylist: z.ZodArray<z.ZodString>;
-            }, z.core.$strip>>;
         }, z.core.$strip>;
         streamId: z.ZodOptional<z.ZodString>;
         publicKey: z.ZodOptional<z.ZodString>;
@@ -3081,12 +3117,20 @@ export declare const logSourcesContract: {
         logSourceId: z.ZodString;
     }, z.core.$strip>, z.ZodObject<{
         logSource: z.ZodObject<{
+            ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                awaiting_first_log: "awaiting_first_log";
+                no_logs_received: "no_logs_received";
+                quiet: "quiet";
+                receiving: "receiving";
+            }>>>;
+            lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
                 state: z.ZodEnum<{
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -3151,6 +3195,7 @@ export declare const logSourcesContract: {
                 codex: "codex";
                 convex: "convex";
                 cursor: "cursor";
+                cve_now: "cve_now";
                 datadog: "datadog";
                 daytona: "daytona";
                 devin_cli: "devin_cli";
@@ -3164,6 +3209,7 @@ export declare const logSourcesContract: {
                 fly_io: "fly_io";
                 gcp: "gcp";
                 gemini_cli: "gemini_cli";
+                github_actions: "github_actions";
                 github_audit_log: "github_audit_log";
                 github_copilot: "github_copilot";
                 github_webhooks: "github_webhooks";
@@ -3229,10 +3275,6 @@ export declare const logSourcesContract: {
             name: z.ZodString;
             streamCount: z.ZodNumber;
             createdAt: z.ZodString;
-            streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-                allowlist: z.ZodArray<z.ZodString>;
-                denylist: z.ZodArray<z.ZodString>;
-            }, z.core.$strip>>;
             streams: z.ZodArray<z.ZodObject<{
                 id: z.ZodString;
                 logSourceId: z.ZodString;
@@ -3246,10 +3288,6 @@ export declare const logSourcesContract: {
                 }>;
                 errorMessage: z.ZodNullable<z.ZodString>;
                 enabled: z.ZodBoolean;
-                provisionedVia: z.ZodEnum<{
-                    auto: "auto";
-                    manual: "manual";
-                }>;
                 createdAt: z.ZodString;
                 endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
                     id: z.ZodEnum<{
@@ -3295,18 +3333,22 @@ export declare const logSourcesContract: {
         credentials: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
         logSourceId: z.ZodString;
         enabled: z.ZodOptional<z.ZodBoolean>;
-        streamAutoProvisionFilter: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>>;
     }, z.core.$strict>, z.ZodObject<{
         logSource: z.ZodObject<{
+            ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                awaiting_first_log: "awaiting_first_log";
+                no_logs_received: "no_logs_received";
+                quiet: "quiet";
+                receiving: "receiving";
+            }>>>;
+            lastIngestedAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             connectionStatus: z.ZodOptional<z.ZodNullable<z.ZodObject<{
                 state: z.ZodEnum<{
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";
@@ -3371,6 +3413,7 @@ export declare const logSourcesContract: {
                 codex: "codex";
                 convex: "convex";
                 cursor: "cursor";
+                cve_now: "cve_now";
                 datadog: "datadog";
                 daytona: "daytona";
                 devin_cli: "devin_cli";
@@ -3384,6 +3427,7 @@ export declare const logSourcesContract: {
                 fly_io: "fly_io";
                 gcp: "gcp";
                 gemini_cli: "gemini_cli";
+                github_actions: "github_actions";
                 github_audit_log: "github_audit_log";
                 github_copilot: "github_copilot";
                 github_webhooks: "github_webhooks";
@@ -3449,10 +3493,6 @@ export declare const logSourcesContract: {
             name: z.ZodString;
             streamCount: z.ZodNumber;
             createdAt: z.ZodString;
-            streamAutoProvisionFilter: z.ZodNullable<z.ZodObject<{
-                allowlist: z.ZodArray<z.ZodString>;
-                denylist: z.ZodArray<z.ZodString>;
-            }, z.core.$strip>>;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly delete: import("@orpc/contract").ContractProcedure<z.ZodObject<{

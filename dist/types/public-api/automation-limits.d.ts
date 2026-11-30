@@ -1,5 +1,7 @@
 export declare const AUTOMATION_NAME_MAX_CHARACTERS = 200;
 export declare const AUTOMATION_DESCRIPTION_MAX_CHARACTERS = 2000;
+export declare const AUTOMATION_NAME_REQUIRED_MESSAGE = "name can't be empty or only spaces. Give the automation a name.";
+export declare const AUTOMATION_NAME_LIMIT_MESSAGE = "name must be at most 200 characters. Shorten it and try again.";
 export declare const AUTOMATION_DESCRIPTION_LIMIT_MESSAGE: string;
 /**
  * The largest JSON payload, in UTF-8 bytes of its serialized form, that a

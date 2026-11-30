@@ -34,7 +34,7 @@ export declare const OnboardingInvitationSchema: z.ZodObject<{
 }, z.core.$strip>;
 /**
  * The organization's Slack Connect channel for the "Connect with us on
- * Slack" onboarding card (ENG-9842), or `null` when the card does not apply
+ * Slack" onboarding card, or `null` when the card does not apply
  * (no channel, no recorded invitee, not `channel_created`/`invited`, or
  * unlinked). The CLI prints the same notice the dashboard card shows.
  */
@@ -43,7 +43,7 @@ export declare const OnboardingSlackConnectSchema: z.ZodNullable<z.ZodObject<{
     invitedEmail: z.ZodString;
 }, z.core.$strip>>;
 /**
- * One task's server-evaluated status on the onboarding snapshot (ENG-7745):
+ * One task's server-evaluated status on the onboarding snapshot:
  * the row every current surface renders card state from. Keyed by the task
  * list's own ids and covering setup tasks; copy comes from the registry.
  */
@@ -395,7 +395,7 @@ export declare const ContinueOnboardingWithFreeOutputSchema: z.ZodObject<{
     completed: z.ZodLiteral<true>;
 }, z.core.$strip>;
 /**
- * Unpublished while Free isn't offered as a plan to choose (ENG-10018): the
+ * Unpublished while Free isn't offered as a plan to choose: the
  * route keeps serving, and the core decides who may continue with Free. The
  * `feature-flags-in-public-contracts` check publishes it once that rollout
  * is on by default.
@@ -463,7 +463,7 @@ export declare const CompleteOnboardingSampleIssueOutputSchema: z.ZodObject<{
     completed: z.ZodLiteral<true>;
 }, z.core.$strip>;
 /**
- * Completes the sample-issue onboarding step (ENG-7347): the step is a static
+ * Completes the sample-issue onboarding step: the step is a static
  * exhibit viewed in the dashboard (or acknowledged from the CLI), and this
  * stamp is its only completion path. Mirrors the dashboard tRPC
  * `onboarding.completeSampleIssue` mutation (self-use §4.c parity).
@@ -481,7 +481,7 @@ export declare const FinishOnboardingSlackConnectOutputSchema: z.ZodObject<{
     completed: z.ZodLiteral<true>;
 }, z.core.$strip>;
 /**
- * Completes the "Connect with us on Slack" onboarding step (ENG-9842): the
+ * Completes the "Connect with us on Slack" onboarding step: the
  * card is a notice, so this stamp is its only completion path. Mirrors the
  * dashboard tRPC `onboarding.completeSlackConnect` mutation (self-use §4.c
  * parity).
@@ -717,7 +717,7 @@ export declare const EnsureOnboardingDefaultProjectOutputSchema: z.ZodObject<{
     created: z.ZodBoolean;
 }, z.core.$strip>;
 /**
- * The onboarding project gate (ENG-7857). Creating a project and checking
+ * The onboarding project gate. Creating a project and checking
  * whether one exists are one server-side decision under a per-organization
  * lock, so two onboarding surfaces running side by side (the dashboard and
  * the CLI) cannot both create the organization's first project.

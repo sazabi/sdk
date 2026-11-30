@@ -93,6 +93,7 @@ export declare const ConnectedAccountSchema: z.ZodObject<{
             connecting: "connecting";
             needs_attention: "needs_attention";
             not_connected: "not_connected";
+            update_permissions: "update_permissions";
         }>;
         reasonCode: z.ZodNullable<z.ZodEnum<{
             configuration_invalid: "configuration_invalid";
@@ -159,6 +160,7 @@ export declare const ListConnectedAccountsOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -231,6 +233,7 @@ export declare const listConnectedAccounts: import("../orpc-contracts/index.js")
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";

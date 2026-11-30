@@ -196,6 +196,7 @@ export declare const IntegrationConnectionSchema: z.ZodObject<{
             connecting: "connecting";
             needs_attention: "needs_attention";
             not_connected: "not_connected";
+            update_permissions: "update_permissions";
         }>;
         reasonCode: z.ZodNullable<z.ZodEnum<{
             configuration_invalid: "configuration_invalid";
@@ -447,6 +448,7 @@ export declare const ListIntegrationConnectionsOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -582,6 +584,7 @@ export declare const listIntegrationConnections: import("../orpc-contracts/index
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -781,6 +784,7 @@ export declare const GetIntegrationConnectionOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -891,6 +895,7 @@ export declare const getIntegrationConnection: import("../orpc-contracts/index.j
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1028,6 +1033,7 @@ export declare const CreateIntegrationConnectionOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1166,6 +1172,7 @@ export declare const createIntegrationConnection: import("../orpc-contracts/inde
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1364,6 +1371,7 @@ export declare const GetIntegrationConnectAttemptOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1483,6 +1491,7 @@ export declare const getIntegrationConnectAttempt: import("../orpc-contracts/ind
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1609,6 +1618,7 @@ export declare const UpdateIntegrationConnectionCredentialsOutputSchema: z.ZodOb
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1721,6 +1731,7 @@ export declare const updateIntegrationConnectionCredentials: import("../orpc-con
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -1873,11 +1884,21 @@ export declare const getMicrosoftTeamsAdminConsent: import("../orpc-contracts/in
     grantedAt: z.ZodNullable<z.ZodString>;
     consentUrl: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, "api">;
+export declare const SLACK_MENTION_RULE_MAX_TARGETS = 21;
 export declare const SlackConfigurationSchema: z.ZodObject<{
     connectionId: z.ZodString;
     defaultProjectId: z.ZodNullable<z.ZodString>;
     automaticResponses: z.ZodBoolean;
     acknowledgementMessage: z.ZodBoolean;
+    mentionRules: z.ZodArray<z.ZodObject<{
+        severity: z.ZodEnum<{
+            critical: "critical";
+            high: "high";
+            low: "low";
+            medium: "medium";
+        }>;
+        targets: z.ZodArray<z.ZodUnion<readonly [z.ZodLiteral<"@here">, z.ZodLiteral<"@channel">, z.ZodString]>>;
+    }, z.core.$strict>>;
 }, z.core.$strip>;
 export type SlackConfiguration = z.infer<typeof SlackConfigurationSchema>;
 export declare const GetSlackConfigurationInputSchema: z.ZodObject<{
@@ -1894,6 +1915,15 @@ export declare const getSlackConfiguration: import("../orpc-contracts/index.js")
     defaultProjectId: z.ZodNullable<z.ZodString>;
     automaticResponses: z.ZodBoolean;
     acknowledgementMessage: z.ZodBoolean;
+    mentionRules: z.ZodArray<z.ZodObject<{
+        severity: z.ZodEnum<{
+            critical: "critical";
+            high: "high";
+            low: "low";
+            medium: "medium";
+        }>;
+        targets: z.ZodArray<z.ZodUnion<readonly [z.ZodLiteral<"@here">, z.ZodLiteral<"@channel">, z.ZodString]>>;
+    }, z.core.$strict>>;
 }, z.core.$strip>, "api">;
 export declare const UpdateSlackConfigurationInputSchema: z.ZodObject<{
     organizationId: z.ZodOptional<z.ZodString>;
@@ -1901,6 +1931,15 @@ export declare const UpdateSlackConfigurationInputSchema: z.ZodObject<{
     defaultProjectId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     automaticResponses: z.ZodOptional<z.ZodBoolean>;
     acknowledgementMessage: z.ZodOptional<z.ZodBoolean>;
+    mentionRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        severity: z.ZodEnum<{
+            critical: "critical";
+            high: "high";
+            low: "low";
+            medium: "medium";
+        }>;
+        targets: z.ZodArray<z.ZodUnion<readonly [z.ZodLiteral<"@here">, z.ZodLiteral<"@channel">, z.ZodString]>>;
+    }, z.core.$strict>>>;
 }, z.core.$strip>;
 export type UpdateSlackConfigurationInput = z.infer<typeof UpdateSlackConfigurationInputSchema>;
 export type UpdateSlackConfigurationOutput = z.infer<typeof SlackConfigurationSchema>;
@@ -1910,11 +1949,29 @@ export declare const updateSlackConfiguration: import("../orpc-contracts/index.j
     defaultProjectId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     automaticResponses: z.ZodOptional<z.ZodBoolean>;
     acknowledgementMessage: z.ZodOptional<z.ZodBoolean>;
+    mentionRules: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        severity: z.ZodEnum<{
+            critical: "critical";
+            high: "high";
+            low: "low";
+            medium: "medium";
+        }>;
+        targets: z.ZodArray<z.ZodUnion<readonly [z.ZodLiteral<"@here">, z.ZodLiteral<"@channel">, z.ZodString]>>;
+    }, z.core.$strict>>>;
 }, z.core.$strip>, z.ZodObject<{
     connectionId: z.ZodString;
     defaultProjectId: z.ZodNullable<z.ZodString>;
     automaticResponses: z.ZodBoolean;
     acknowledgementMessage: z.ZodBoolean;
+    mentionRules: z.ZodArray<z.ZodObject<{
+        severity: z.ZodEnum<{
+            critical: "critical";
+            high: "high";
+            low: "low";
+            medium: "medium";
+        }>;
+        targets: z.ZodArray<z.ZodUnion<readonly [z.ZodLiteral<"@here">, z.ZodLiteral<"@channel">, z.ZodString]>>;
+    }, z.core.$strict>>;
 }, z.core.$strip>, "api">;
 export declare const CreateSlackChannelInputSchema: z.ZodObject<{
     organizationId: z.ZodOptional<z.ZodString>;
@@ -2018,13 +2075,18 @@ export declare const getLinearAutomationConfiguration: import("../orpc-contracts
         }>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
+/**
+ * A change to the automation, merged into what is saved: each setting the
+ * request names replaces the saved one, and a request naming every setting
+ * replaces the whole automation. A request naming none is refused.
+ */
 export declare const UpdateLinearAutomationConfigurationInputSchema: z.ZodObject<{
     organizationId: z.ZodOptional<z.ZodString>;
     connectionId: z.ZodString;
-    enabled: z.ZodBoolean;
-    teamId: z.ZodNullable<z.ZodString>;
-    projectId: z.ZodNullable<z.ZodString>;
-    severityRules: z.ZodObject<{
+    enabled: z.ZodOptional<z.ZodBoolean>;
+    teamId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    projectId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    severityRules: z.ZodOptional<z.ZodObject<{
         low: z.ZodEnum<{
             create: "create";
             skip: "skip";
@@ -2041,17 +2103,17 @@ export declare const UpdateLinearAutomationConfigurationInputSchema: z.ZodObject
             create: "create";
             skip: "skip";
         }>;
-    }, z.core.$strip>;
+    }, z.core.$strip>>;
 }, z.core.$strip>;
 export type UpdateLinearAutomationConfigurationInput = z.infer<typeof UpdateLinearAutomationConfigurationInputSchema>;
 export type UpdateLinearAutomationConfigurationOutput = LinearAutomationConfiguration;
 export declare const updateLinearAutomationConfiguration: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     organizationId: z.ZodOptional<z.ZodString>;
     connectionId: z.ZodString;
-    enabled: z.ZodBoolean;
-    teamId: z.ZodNullable<z.ZodString>;
-    projectId: z.ZodNullable<z.ZodString>;
-    severityRules: z.ZodObject<{
+    enabled: z.ZodOptional<z.ZodBoolean>;
+    teamId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    projectId: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    severityRules: z.ZodOptional<z.ZodObject<{
         low: z.ZodEnum<{
             create: "create";
             skip: "skip";
@@ -2068,7 +2130,7 @@ export declare const updateLinearAutomationConfiguration: import("../orpc-contra
             create: "create";
             skip: "skip";
         }>;
-    }, z.core.$strip>;
+    }, z.core.$strip>>;
 }, z.core.$strip>, z.ZodObject<{
     connectionId: z.ZodString;
     enabled: z.ZodBoolean;

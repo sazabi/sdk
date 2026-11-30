@@ -10,7 +10,7 @@ export declare const TaskListSchema: z.ZodEnum<{
     onboarding: "onboarding";
 }>;
 /**
- * Who a task's completion belongs to (ENG-8097): `user` for the personal
+ * Who a task's completion belongs to: `user` for the personal
  * setup tasks, which report the caller's own progress in every
  * organization, and `organization` or `project` for the shared ones.
  */
@@ -20,7 +20,7 @@ export declare const TaskScopeSchema: z.ZodEnum<{
     user: "user";
 }>;
 /**
- * The server-evaluated task status (ENG-7745). Both task-list routers emit
+ * The server-evaluated task status. Both task-list routers emit
  * it from the one registry function, so a client renders it instead of
  * re-deriving skips and skipped dependencies from the onboarding snapshot.
  * `completed` and `skipped` stay on the row for published clients; this

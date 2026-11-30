@@ -26,10 +26,6 @@ export declare const ListLogStreamsOutputSchema: z.ZodObject<{
         }>;
         errorMessage: z.ZodNullable<z.ZodString>;
         enabled: z.ZodBoolean;
-        provisionedVia: z.ZodEnum<{
-            auto: "auto";
-            manual: "manual";
-        }>;
         createdAt: z.ZodString;
         endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodEnum<{
@@ -89,10 +85,6 @@ export declare const listLogStreams: import("../orpc-contracts/index.js").Operat
         }>;
         errorMessage: z.ZodNullable<z.ZodString>;
         enabled: z.ZodBoolean;
-        provisionedVia: z.ZodEnum<{
-            auto: "auto";
-            manual: "manual";
-        }>;
         createdAt: z.ZodString;
         endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodEnum<{
@@ -156,10 +148,6 @@ export declare const CreateLogStreamsInputSchema: z.ZodObject<{
     streams: z.ZodArray<z.ZodObject<{
         config: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strict>>;
-    setAutoProvisionFilter: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        allowlist: z.ZodArray<z.ZodString>;
-        denylist: z.ZodArray<z.ZodString>;
-    }, z.core.$strip>>>;
 }, z.core.$strict>;
 export declare const CreateLogStreamsAcceptedItemSchema: z.ZodObject<{
     streamId: z.ZodString;
@@ -176,10 +164,6 @@ export declare const createLogStreams: import("../orpc-contracts/index.js").Oper
     streams: z.ZodArray<z.ZodObject<{
         config: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strict>>;
-    setAutoProvisionFilter: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        allowlist: z.ZodArray<z.ZodString>;
-        denylist: z.ZodArray<z.ZodString>;
-    }, z.core.$strip>>>;
 }, z.core.$strict>, z.ZodObject<{
     accepted: z.ZodArray<z.ZodObject<{
         streamId: z.ZodString;
@@ -238,10 +222,6 @@ export declare const GetLogStreamOutputSchema: z.ZodObject<{
         }>;
         errorMessage: z.ZodNullable<z.ZodString>;
         enabled: z.ZodBoolean;
-        provisionedVia: z.ZodEnum<{
-            auto: "auto";
-            manual: "manual";
-        }>;
         createdAt: z.ZodString;
         endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodEnum<{
@@ -300,10 +280,6 @@ export declare const getLogStream: import("../orpc-contracts/index.js").Operatio
         }>;
         errorMessage: z.ZodNullable<z.ZodString>;
         enabled: z.ZodBoolean;
-        provisionedVia: z.ZodEnum<{
-            auto: "auto";
-            manual: "manual";
-        }>;
         createdAt: z.ZodString;
         endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodEnum<{
@@ -391,10 +367,6 @@ export declare const UpdateLogStreamOutputSchema: z.ZodObject<{
         }>;
         errorMessage: z.ZodNullable<z.ZodString>;
         enabled: z.ZodBoolean;
-        provisionedVia: z.ZodEnum<{
-            auto: "auto";
-            manual: "manual";
-        }>;
         createdAt: z.ZodString;
         endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodEnum<{
@@ -484,10 +456,6 @@ export declare const updateLogStream: import("../orpc-contracts/index.js").Opera
         }>;
         errorMessage: z.ZodNullable<z.ZodString>;
         enabled: z.ZodBoolean;
-        provisionedVia: z.ZodEnum<{
-            auto: "auto";
-            manual: "manual";
-        }>;
         createdAt: z.ZodString;
         endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodEnum<{
@@ -560,10 +528,6 @@ export declare const ReassignLogStreamOutputSchema: z.ZodObject<{
         }>;
         errorMessage: z.ZodNullable<z.ZodString>;
         enabled: z.ZodBoolean;
-        provisionedVia: z.ZodEnum<{
-            auto: "auto";
-            manual: "manual";
-        }>;
         createdAt: z.ZodString;
         endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodEnum<{
@@ -623,10 +587,6 @@ export declare const reassignLogStream: import("../orpc-contracts/index.js").Ope
         }>;
         errorMessage: z.ZodNullable<z.ZodString>;
         enabled: z.ZodBoolean;
-        provisionedVia: z.ZodEnum<{
-            auto: "auto";
-            manual: "manual";
-        }>;
         createdAt: z.ZodString;
         endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodEnum<{
@@ -779,10 +739,6 @@ export declare const logStreamsContract: {
             }>;
             errorMessage: z.ZodNullable<z.ZodString>;
             enabled: z.ZodBoolean;
-            provisionedVia: z.ZodEnum<{
-                auto: "auto";
-                manual: "manual";
-            }>;
             createdAt: z.ZodString;
             endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 id: z.ZodEnum<{
@@ -834,10 +790,6 @@ export declare const logStreamsContract: {
         streams: z.ZodArray<z.ZodObject<{
             config: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
         }, z.core.$strict>>;
-        setAutoProvisionFilter: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-            allowlist: z.ZodArray<z.ZodString>;
-            denylist: z.ZodArray<z.ZodString>;
-        }, z.core.$strip>>>;
     }, z.core.$strict>, z.ZodObject<{
         accepted: z.ZodArray<z.ZodObject<{
             streamId: z.ZodString;
@@ -872,10 +824,6 @@ export declare const logStreamsContract: {
             }>;
             errorMessage: z.ZodNullable<z.ZodString>;
             enabled: z.ZodBoolean;
-            provisionedVia: z.ZodEnum<{
-                auto: "auto";
-                manual: "manual";
-            }>;
             createdAt: z.ZodString;
             endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 id: z.ZodEnum<{
@@ -962,10 +910,6 @@ export declare const logStreamsContract: {
             }>;
             errorMessage: z.ZodNullable<z.ZodString>;
             enabled: z.ZodBoolean;
-            provisionedVia: z.ZodEnum<{
-                auto: "auto";
-                manual: "manual";
-            }>;
             createdAt: z.ZodString;
             endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 id: z.ZodEnum<{
@@ -1029,10 +973,6 @@ export declare const logStreamsContract: {
             }>;
             errorMessage: z.ZodNullable<z.ZodString>;
             enabled: z.ZodBoolean;
-            provisionedVia: z.ZodEnum<{
-                auto: "auto";
-                manual: "manual";
-            }>;
             createdAt: z.ZodString;
             endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
                 id: z.ZodEnum<{

@@ -1,5 +1,5 @@
 /**
- * Task-card registry (the data-driven-onboarding design, ENG-6410; flow and
+ * Task-card registry (the data-driven-onboarding design; flow and
  * verb shape from the onboarding-task-registry-v2 design).
  *
  * Packaging contract:
@@ -27,7 +27,7 @@
  *   `tasks.list` contract and the dashboard `taskChecklist` router as-is.
  * - **Card-keyed shared copy that is NOT a card field** lives in its own
  *   sibling module, keyed to the card by id: `sample-issue.ts` holds the
- *   test-issue exhibit both onboarding surfaces render (ENG-7652). It is
+ *   test-issue exhibit both onboarding surfaces render. It is
  *   here rather than in a new package because both surfaces already depend
  *   on this root, and it is a sibling rather than a `Task` field because the
  *   wire contract carries cards, not exhibits.
@@ -37,10 +37,9 @@
 import { type OnboardingFlowEntry } from "./onboarding-tasks.js";
 import { type TaskApplicabilityRule } from "./rules.js";
 export { CONNECT_LOG_SOURCES_CARD, ONBOARDING_CARD_BY_ID, ONBOARDING_FLOW, ONBOARDING_TASKS, type OnboardingFlowEntry, type OnboardingTaskKey, } from "./onboarding-tasks.js";
-export { SAMPLE_ISSUE, SAMPLE_ISSUE_AGE_MS, SAMPLE_ISSUE_CARD_ID, SAMPLE_ISSUE_DESCRIPTION_LABEL, SAMPLE_ISSUE_DISABLED_ACTION_REASON, SAMPLE_ISSUE_INTRO, SAMPLE_ISSUE_LABEL, SAMPLE_ISSUE_STATUS_LABEL, sampleIssueAgeLabel, sampleIssueOccurredAt, type SampleIssueStatus, } from "./sample-issue.js";
-export { NAVIGATION_SCENARIOS, type NavigationAction, type NavigationLedger, type NavigationPosition, type NavigationScenario, } from "./navigation-scenarios.js";
+export { SAMPLE_ISSUE, SAMPLE_ISSUE_AGE_MS, SAMPLE_ISSUE_CARD_ID, SAMPLE_ISSUE_DESCRIPTION_LABEL, SAMPLE_ISSUE_DISABLED_ACTION_REASON, SAMPLE_ISSUE_INTRO, SAMPLE_ISSUE_LABEL, sampleIssueAgeLabel, type SampleIssueStatus, } from "./sample-issue.js";
 export { SETUP_TASKS, type SetupTaskKey } from "./setup-tasks.js";
-export { applicabilityFor, CARDS_WITHOUT_BACK, COMMITMENT_FLOW_ENTRIES, dependenciesFor, isCommitmentFlowEntry, isSkippable, isTaskSkippedInLedger, offersBack, type OrgTaskSkipLedger, SKIPPABLE_TASKS, TASK_APPLICABILITY, TASK_APPLICABILITY_RULES, TASK_DEPENDENCIES, type TaskApplicabilityRule, TASKS_WITH_SKIP_LEDGER, type TaskWithSkipLedger, } from "./rules.js";
+export { applicabilityFor, CARDS_WITHOUT_BACK, COMMITMENT_FLOW_ENTRIES, dependenciesFor, isCommitmentFlowEntry, isSkippable, isTaskSkippedInLedger, offersBack, type OrgTaskSkipLedger, SKIPPABLE_TASKS, TASK_APPLICABILITY, TASK_APPLICABILITY_RULES, TASK_DEPENDENCIES, type TaskApplicabilityRule, TASKS_WITH_SKIP_LEDGER, } from "./rules.js";
 export declare const TASK_KEYS: readonly ["set_up_billing", "connect_github_account", "install_github_app", "configure_code_search", "install_slack_app", "configure_slack_alerts", "join_slack_connect_channel", "trigger_sample_issue", "invite_team", "connect_log_sources", "add_mcp_connectors", "install_cli", "customize_sandbox", "send_message", "explore_integrations", "visit_status_page", "configure_auto_top_up"];
 export type TaskKey = (typeof TASK_KEYS)[number];
 /** Task keys written to org_task_completions. */
@@ -51,7 +50,7 @@ export declare const PROJECT_TASK_KEYS: readonly ["configure_code_search", "trig
 export type ProjectTaskKey = (typeof PROJECT_TASK_KEYS)[number];
 /**
  * Task keys written to user_task_completions: the personal setup tasks (the
- * per-person-setup-tasks design, ENG-8097). Each one teaches Sazabi itself,
+ * per-person-setup-tasks design). Each one teaches Sazabi itself,
  * so a person does it once and it stays done in every organization they
  * belong to, like a connected account. Their status is the viewer's own row
  * alone, with no live check, and a key-based caller (no person) gets no row.
@@ -164,7 +163,7 @@ export declare const areDependenciesSkipped: (id: TaskKey, skipped: (id: TaskKey
  * while {@link adjacentFlowEntry} admits them (a satisfied card is a valid
  * navigation target that renders its done/skipped state).
  *
- * This is the ONE card-level eligibility rule (ENG-7688). Both surfaces call
+ * This is the ONE card-level eligibility rule. Both surfaces call
  * it: the CLI through {@link adjacentFlowEntry} and {@link nextCard}, the web
  * through its screen-level adapter, which maps each card to its screen chain
  * locally and asks here whether the card participates at all. The web used to
@@ -187,7 +186,7 @@ export type TaskStatus = (typeof TASK_STATUSES)[number];
 /**
  * One task's server-evaluated status with the card fields a surface needs
  * to render it: the row `onboarding.getState` carries for every task on
- * both routers (ENG-7745). Copy comes from the registry by id; nothing else
+ * both routers. Copy comes from the registry by id; nothing else
  * about the card travels on the wire.
  */
 export type TaskStatusRow = {
@@ -196,7 +195,7 @@ export type TaskStatusRow = {
 } & TaskCardProjection;
 /**
  * One task's status from current facts, evaluated on the server so neither
- * surface derives it again (ENG-7745). Precedence, in order: a done task is
+ * surface derives it again. Precedence, in order: a done task is
  * `complete` whatever the ledger says (completion outranks a recorded
  * skip); a ledger skip is `skipped`; a task whose dependencies were all
  * skipped ({@link areDependenciesSkipped}) is `unavailable`; everything
@@ -250,7 +249,7 @@ export type OnboardingFlowEntryId = OnboardingFlowEntry["id"];
  *
  * A backward walk never lands on a commitment step
  * ({@link COMMITMENT_FLOW_ENTRIES}: billing and the project gate) or on any
- * entry before one (`bylaws/design.yaml` §4.f.ii, ENG-8077): Back from the
+ * entry before one (`bylaws/design.yaml` §4.f.ii): Back from the
  * first card after the gate, and from the gate itself, is refused. Forward
  * moves still land on the gate.
  *
@@ -289,7 +288,7 @@ export type TaskChecklistStatus = {
          * Whether someone continued past the Slack Connect notice, or `null`
          * when the card does not apply (no channel with a recorded invitee) —
          * hidden from the checklist rather than stranded incomplete, like
-         * {@link setUpBilling} (ENG-9842).
+         * {@link setUpBilling}.
          */
         joinSlackConnectChannel: boolean | null;
     };

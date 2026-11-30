@@ -2,8 +2,8 @@ import { z } from "zod";
 /**
  * Tracker-task write operations (`POST /tasks*`) over the organization's
  * connected task provider (Linear, Jira, GitHub). These are the canonical
- * replacements for the deprecated work-item operations in `work-items.ts`
- * (ENG-6687); the alias routes forward to the same handlers until v2.0
+ * replacements for the deprecated work-item operations in `work-items.ts`;
+ * the alias routes forward to the same handlers until v2.0
  * (2027-03-01).
  *
  * Deliberately separate from `tasks.ts`, which owns the onboarding

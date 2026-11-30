@@ -60,7 +60,6 @@ export declare const IssueSlackChannelSchema: z.ZodObject<{
     permalink: z.ZodNullable<z.ZodString>;
     workspaceName: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
-export type IssueSlackChannel = z.infer<typeof IssueSlackChannelSchema>;
 /**
  * The other apps an issue was delivered to, one list per app beside
  * `slackChannels`. Each entry names what was opened there and links to it;
@@ -95,7 +94,6 @@ export declare const IssueTaskLinkSchema: z.ZodObject<{
     identifier: z.ZodString;
     url: z.ZodString;
 }, z.core.$strip>;
-export type IssueTaskLink = z.infer<typeof IssueTaskLinkSchema>;
 export declare const IssuePullRequestSchema: z.ZodObject<{
     id: z.ZodString;
     number: z.ZodNumber;
@@ -1195,6 +1193,23 @@ export declare const LinkIssueTaskOutputSchema: z.ZodObject<{
     created: z.ZodBoolean;
 }, z.core.$strip>;
 export type LinkIssueTaskOutput = z.infer<typeof LinkIssueTaskOutputSchema>;
+export declare const CreateIssueTaskInputSchema: z.ZodObject<{
+    issueId: z.ZodString;
+}, z.core.$strip>;
+export type CreateIssueTaskInput = z.infer<typeof CreateIssueTaskInputSchema>;
+export declare const CreateIssueTaskOutputSchema: z.ZodObject<{
+    taskLink: z.ZodObject<{
+        provider: z.ZodEnum<{
+            github: "github";
+            jira: "jira";
+            linear: "linear";
+        }>;
+        identifier: z.ZodString;
+        url: z.ZodString;
+    }, z.core.$strip>;
+    created: z.ZodBoolean;
+}, z.core.$strip>;
+export type CreateIssueTaskOutput = z.infer<typeof CreateIssueTaskOutputSchema>;
 export declare const UnlinkIssuePullRequestInputSchema: z.ZodObject<{
     issueId: z.ZodString;
     url: z.ZodString;
@@ -2734,6 +2749,20 @@ export declare const linkIssuePullRequest: import("../orpc-contracts/index.js").
 export declare const linkIssueTask: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     issueId: z.ZodString;
     task: z.ZodString;
+}, z.core.$strip>, z.ZodObject<{
+    taskLink: z.ZodObject<{
+        provider: z.ZodEnum<{
+            github: "github";
+            jira: "jira";
+            linear: "linear";
+        }>;
+        identifier: z.ZodString;
+        url: z.ZodString;
+    }, z.core.$strip>;
+    created: z.ZodBoolean;
+}, z.core.$strip>, "api">;
+export declare const createIssueTask: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+    issueId: z.ZodString;
 }, z.core.$strip>, z.ZodObject<{
     taskLink: z.ZodObject<{
         provider: z.ZodEnum<{

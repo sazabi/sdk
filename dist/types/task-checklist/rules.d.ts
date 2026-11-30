@@ -47,7 +47,6 @@ export declare const dependenciesFor: (id: TaskKey) => readonly TaskKey[];
  * the column-pair mapping below cannot drift.
  */
 export declare const TASKS_WITH_SKIP_LEDGER: readonly ["connect_github_account", "install_github_app", "install_slack_app", "trigger_sample_issue", "connect_log_sources"];
-export type TaskWithSkipLedger = (typeof TASKS_WITH_SKIP_LEDGER)[number];
 /**
  * The cards whose walks actually OFFER Skip — a strict subset of
  * {@link TASKS_WITH_SKIP_LEDGER} (guard-tested), not the same set.
@@ -76,9 +75,9 @@ export type TaskApplicabilityRule = (typeof TASK_APPLICABILITY_RULES)[number];
 /**
  * Which cards a surface must ask about before walking them. Billing asks
  * whether the step is enabled for the organization; the Slack Connect card
- * (ENG-9842) asks whether the organization has a linked channel with a
+ * asks whether the organization has a linked channel with a
  * recorded invitee in `channel_created` or `invited` (the onboarding
- * snapshot's `slackConnect` is non-null); the log sources card (ENG-10136)
+ * snapshot's `slackConnect` is non-null); the log sources card
  * asks whether the `onboarding-log-sources-step` flag is on for the caller,
  * read from the resolved flag map because a flag never rides the onboarding
  * snapshot (`check:feature-flags-in-public-contracts`) — a card with no entry
@@ -102,7 +101,7 @@ export declare const offersBack: (id: TaskKey) => boolean;
  * The commitment steps: flow entries whose completion cannot be undone.
  * Billing chooses the plan, and the project gate provisions the project and
  * its regional resources and fixes the region. Onboarding Back never lands
- * on one or on any entry before it (`bylaws/design.yaml` §4.f.ii, ENG-8077),
+ * on one or on any entry before it (`bylaws/design.yaml` §4.f.ii),
  * so the project gate offers no Back and the first card after it cannot
  * back into it. Both walks read this through `adjacentFlowEntry` (the web
  * through its screen adapter), so neither renders a Back the other would

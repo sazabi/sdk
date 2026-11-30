@@ -6,6 +6,13 @@ import type { SignedOAuthStateKind } from "./signed-oauth-state.js";
 import type { VendorLookupKind } from "./vendor-lookup.js";
 export type OperationPagination = "none" | "cursor" | "page";
 export type OperationAsyncMode = "sync" | "deferred" | "returns-redirect-url" | "websocket";
+/** MCP safety hints for clients that present approval decisions. */
+export interface OperationMcpSafety {
+    readOnlyHint: boolean;
+    destructiveHint: boolean;
+    idempotentHint: boolean;
+    openWorldHint: boolean;
+}
 export interface OperationRouteDefinition {
     method: NonNullable<Route["method"]>;
     path: NonNullable<Route["path"]>;
@@ -81,7 +88,7 @@ export interface SelfAccess {
     /**
      * Also lets a background job (a `system` principal on the system or agent
      * surface) reach the operation for the person it names as the forwarded
-     * actor, when the owner admits that person (ENG-9565: core requires a live
+     * actor, when the owner admits that person (core requires a live
      * member of the job's organization). The handler then acts on that
      * person's id, as for their own session. Omitted, only the person's own
      * session reaches it.
@@ -93,7 +100,7 @@ export interface SelfAccess {
      * or reads there, rather than acting in no organization. An identity token
      * caller must then name an organization, but the token's organization
      * does not bound the handler, which decides as for today's caller, in the
-     * organization the records name (ENG-9874, Ed's Q1 ruling).
+     * organization the records name (Ed's Q1 ruling).
      */
     decidesOrganization?: true;
 }
@@ -127,7 +134,7 @@ export interface OperatorAccess {
 }
 /**
  * A background job resolving a vendor id to its tenant before it knows the
- * organization (ENG-9566): only a forwarded `vendor_lookup` principal on the
+ * organization: only a forwarded `vendor_lookup` principal on the
  * `system` surface reaches the handler, with no scope; every other principal
  * is refused, and that principal reaches nothing else. The output may carry
  * only the keys `VENDOR_LOOKUP_OUTPUT_KEYS` lists for `vendorLookup`.
@@ -136,8 +143,8 @@ export interface VendorLookupAccess {
     vendorLookup: VendorLookupKind;
 }
 /**
- * A background job's maintenance write across every tenant at once (ENG-9717,
- * Ed's D4 ruling): only a forwarded `fleet_job` principal on the `system`
+ * A background job's maintenance write across every tenant at once
+ * (Ed's D4 ruling): only a forwarded `fleet_job` principal on the `system`
  * surface reaches the handler, with no scope; every other principal is
  * refused, and that principal reaches nothing else. The output may carry only
  * the keys `FLEET_JOB_OUTPUT_KEYS` lists for `fleetJob`.
@@ -147,7 +154,7 @@ export interface FleetJobAccess {
 }
 /**
  * An unauthenticated OAuth callback's write, authorized by the signed state
- * the callback carries and nothing else (ENG-9086, Ed's ruling 2026-10-14):
+ * the callback carries and nothing else (Ed's ruling 2026-10-14):
  * only a forwarded `oauth_callback` principal on the `dashboard` surface
  * reaches the handler. The owner verifies the input's `state` (signature and
  * age, with the key and limit the callback route uses), refuses one that
@@ -189,7 +196,7 @@ export interface ShareLinkAccess {
 }
 /**
  * A partner key's caller acting on an organization or project that belongs
- * to its superorganization (ENG-9358; bylaws/identity-and-auth.yaml §6.a,
+ * to its superorganization (bylaws/identity-and-auth.yaml §6.a,
  * §6.b, §7.c): only a forwarded `partner` principal on the `public_api`
  * surface reaches the handler, and every other principal is refused. `partner`
  * names what the request path targets: an `organization`, or a `project`
@@ -200,8 +207,8 @@ export interface ShareLinkAccess {
  * superorganization, organization and project.
  *
  * `superorganization` is for an operation that names no organization: the
- * partner's own list of its organizations and the creation of one in it
- * (ENG-9371). Its target is the principal's own superorganization, so there
+ * partner's own list of its organizations and the creation of one in it.
+ * Its target is the principal's own superorganization, so there
  * is nothing to prove and no organization is faked; the handler is handed
  * only that superorganization, and the owner binds it with its own binder.
  *
@@ -220,6 +227,12 @@ export interface OperationContractMetadata<TBackend extends string = string> {
     access?: OperationAccess;
     /** See {@link OperationDefinition.published}. */
     published?: false;
+    /**
+     * MCP annotations for this operation. When omitted, defineOperation applies
+     * conservative method-based defaults; operations whose effects differ from
+     * their HTTP verb must declare the correct values here.
+     */
+    mcpSafety?: OperationMcpSafety;
 }
 export interface OperationDefinition<InputSchema extends AnySchema, OutputSchema extends AnySchema, TBackend extends string = string> {
     operationId: string;
@@ -246,6 +259,8 @@ export interface OperationDefinition<InputSchema extends AnySchema, OutputSchema
      * who may call it.
      */
     published?: false;
+    /** Caller-facing safety hints; authorization remains in the owner. */
+    mcpSafety?: Partial<OperationMcpSafety>;
     examples?: readonly OperationExample<InferSchemaInput<InputSchema>, InferSchemaOutput<OutputSchema>>[];
     contract: ContractProcedure<InputSchema, OutputSchema, Record<never, never>, OperationContractMetadata<TBackend>>;
 }

@@ -11,9 +11,9 @@
  * `getting-started` spelling for published-client compatibility) are shown in
  * the web Setup guide and the CLI's `sazabi setup-tasks list` in this order,
  * and walked by neither onboarding tour unless `onboarding-tasks.ts` gives
- * one a place in the flow as well (`connect_log_sources`, ENG-10136), which
+ * one a place in the flow as well (`connect_log_sources`), which
  * keeps it here; `sazabi setup-tasks get <id>` names
- * the standalone command that completes each card (ENG-7562 — the onboarding
+ * the standalone command that completes each card (the onboarding
  * walk never mentions or chains into the setup checklist; its recap ends at
  * "Onboarding complete."). Promoting a card into the tour is a cut-paste into
  * `onboarding-tasks.ts` plus a flow line.

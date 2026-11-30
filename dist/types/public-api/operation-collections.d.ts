@@ -7,10 +7,6 @@ import type { OperationDefinition } from "./types.js";
  */
 export type AnyOperationDefinition = OperationDefinition<AnySchema, AnySchema>;
 /**
- * Checks whether one unknown value is a contract-first operation definition.
- */
-export declare const isOperationDefinition: (value: unknown) => value is AnyOperationDefinition;
-/**
  * Lists all operation definitions reachable from one nested tree.
  */
 export declare const listOperations: (root: unknown) => AnyOperationDefinition[];

@@ -106,7 +106,7 @@ export declare const ONBOARDING_FLOW: readonly OnboardingFlowEntry[];
  * and the setup cards the tour also walks.
  */
 export declare const ONBOARDING_CARD_BY_ID: ReadonlyMap<TaskKey, Task>;
-/** The log sources step's card (ENG-10136): its label and copy head the step. */
+/** The log sources step's card: its label and copy head the step. */
 export declare const CONNECT_LOG_SOURCES_CARD: Task;
 /**
  * The onboarding tour's cards in walk order, derived from

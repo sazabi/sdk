@@ -3,10 +3,116 @@
  */
 export declare const publicApiContract: {
     readonly agentDispatches: {
+        readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            organizationId: import("zod").ZodString;
+            projectId: import("zod").ZodString;
+            threadId: import("zod").ZodString;
+            agent: import("zod").ZodObject<{
+                provider: import("zod").ZodEnum<{
+                    capy: "capy";
+                    claude: "claude";
+                    codex: "codex";
+                    cursor: "cursor";
+                    devin: "devin";
+                    hoplite: "hoplite";
+                    replicas: "replicas";
+                    tembo: "tembo";
+                    warp: "warp";
+                }>;
+                connectionId: import("zod").ZodOptional<import("zod").ZodString>;
+                repositoryUrl: import("zod").ZodOptional<import("zod").ZodString>;
+                baseBranch: import("zod").ZodOptional<import("zod").ZodString>;
+                environmentId: import("zod").ZodOptional<import("zod").ZodString>;
+            }, import("zod/v4/core").$strip>;
+            task: import("zod").ZodString;
+            clientRequestId: import("zod").ZodOptional<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            organizationId: import("zod").ZodString;
+            projectId: import("zod").ZodString;
+            id: import("zod").ZodString;
+            issueFixId: import("zod").ZodNullable<import("zod").ZodString>;
+            issueId: import("zod").ZodNullable<import("zod").ZodString>;
+            threadId: import("zod").ZodString;
+            connectionId: import("zod").ZodString;
+            provider: import("zod").ZodString;
+            requesterUserId: import("zod").ZodNullable<import("zod").ZodString>;
+            connectionOwnerUserId: import("zod").ZodString;
+            clientRequestId: import("zod").ZodString;
+            status: import("zod").ZodEnum<{
+                cancel_requested: "cancel_requested";
+                cancelled: "cancelled";
+                completed: "completed";
+                failed: "failed";
+                paused: "paused";
+                queued: "queued";
+                running: "running";
+                unknown: "unknown";
+                waiting: "waiting";
+            }>;
+            externalSessionId: import("zod").ZodNullable<import("zod").ZodString>;
+            externalTurnId: import("zod").ZodNullable<import("zod").ZodString>;
+            sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
+            repositoryUrl: import("zod").ZodString;
+            baseBranch: import("zod").ZodString;
+            environment: import("zod").ZodNullable<import("zod").ZodString>;
+            result: import("zod").ZodNullable<import("zod").ZodString>;
+            turns: import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                direction: import("zod").ZodEnum<{
+                    inbound: "inbound";
+                    outbound: "outbound";
+                }>;
+                text: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodNullable<import("zod").ZodEnum<{
+                    cancel_requested: "cancel_requested";
+                    cancelled: "cancelled";
+                    completed: "completed";
+                    failed: "failed";
+                    paused: "paused";
+                    queued: "queued";
+                    running: "running";
+                    unknown: "unknown";
+                    waiting: "waiting";
+                }>>;
+                requestId: import("zod").ZodNullable<import("zod").ZodString>;
+                userId: import("zod").ZodNullable<import("zod").ZodString>;
+                externalId: import("zod").ZodNullable<import("zod").ZodString>;
+                messageId: import("zod").ZodString;
+                sentAt: import("zod").ZodNullable<import("zod").ZodString>;
+                settledAt: import("zod").ZodNullable<import("zod").ZodString>;
+                deliveredAt: import("zod").ZodNullable<import("zod").ZodString>;
+                createdAt: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>>;
+            pullRequests: import("zod").ZodArray<import("zod").ZodString>;
+            pullRequestDetails: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                url: import("zod").ZodString;
+                number: import("zod").ZodNumber;
+                repositoryFullName: import("zod").ZodString;
+                title: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodNullable<import("zod").ZodEnum<{
+                    closed: "closed";
+                    merged: "merged";
+                    open: "open";
+                }>>;
+            }, import("zod/v4/core").$strip>>>;
+            progress: import("zod").ZodArray<import("zod").ZodObject<{
+                at: import("zod").ZodString;
+                role: import("zod").ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                }>;
+                text: import("zod").ZodString;
+                vendorMessageId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>>;
+            reopenable: import("zod").ZodBoolean;
+            createdAt: import("zod").ZodString;
+            updatedAt: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             organizationId: import("zod").ZodString;
             projectId: import("zod").ZodString;
             issueId: import("zod").ZodOptional<import("zod").ZodString>;
+            threadId: import("zod").ZodOptional<import("zod").ZodString>;
             connectionId: import("zod").ZodOptional<import("zod").ZodString>;
             status: import("zod").ZodOptional<import("zod").ZodEnum<{
                 cancel_requested: "cancel_requested";
@@ -49,6 +155,7 @@ export declare const publicApiContract: {
                 sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
                 repositoryUrl: import("zod").ZodString;
                 baseBranch: import("zod").ZodString;
+                environment: import("zod").ZodNullable<import("zod").ZodString>;
                 result: import("zod").ZodNullable<import("zod").ZodString>;
                 turns: import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodString;
@@ -135,6 +242,7 @@ export declare const publicApiContract: {
             sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
             repositoryUrl: import("zod").ZodString;
             baseBranch: import("zod").ZodString;
+            environment: import("zod").ZodNullable<import("zod").ZodString>;
             result: import("zod").ZodNullable<import("zod").ZodString>;
             turns: import("zod").ZodArray<import("zod").ZodObject<{
                 id: import("zod").ZodString;
@@ -223,6 +331,7 @@ export declare const publicApiContract: {
                 sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
                 repositoryUrl: import("zod").ZodString;
                 baseBranch: import("zod").ZodString;
+                environment: import("zod").ZodNullable<import("zod").ZodString>;
                 result: import("zod").ZodNullable<import("zod").ZodString>;
                 turns: import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodString;
@@ -309,6 +418,7 @@ export declare const publicApiContract: {
             sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
             repositoryUrl: import("zod").ZodString;
             baseBranch: import("zod").ZodString;
+            environment: import("zod").ZodNullable<import("zod").ZodString>;
             result: import("zod").ZodNullable<import("zod").ZodString>;
             turns: import("zod").ZodArray<import("zod").ZodObject<{
                 id: import("zod").ZodString;
@@ -388,6 +498,12 @@ export declare const publicApiContract: {
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 autoFix: import("zod").ZodBoolean;
+                autoFixMinSeverity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
                 connectionBroken: import("zod").ZodBoolean;
                 agents: import("zod").ZodArray<import("zod").ZodObject<{
                     provider: import("zod").ZodEnum<{
@@ -425,8 +541,15 @@ export declare const publicApiContract: {
                     provider: import("zod").ZodLiteral<"sazabi">;
                 }, import("zod/v4/core").$strip>]>>;
                 autoFix: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                autoFixMinSeverity: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
                 clearEnvironment: import("zod").ZodDefault<import("zod").ZodBoolean>;
                 environmentId: import("zod").ZodOptional<import("zod").ZodString>;
+                onlyIfUnset: import("zod").ZodDefault<import("zod").ZodBoolean>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                 default: import("zod").ZodNullable<import("zod").ZodObject<{
                     provider: import("zod").ZodEnum<{
@@ -449,6 +572,12 @@ export declare const publicApiContract: {
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 autoFix: import("zod").ZodBoolean;
+                autoFixMinSeverity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
                 connectionBroken: import("zod").ZodBoolean;
                 agents: import("zod").ZodArray<import("zod").ZodObject<{
                     provider: import("zod").ZodEnum<{
@@ -2366,6 +2495,12 @@ export declare const publicApiContract: {
                     }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                         kind: import("zod").ZodLiteral<"relative">;
                         lookbackSeconds: import("zod").ZodNumber;
+                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                        kind: import("zod").ZodLiteral<"anchored">;
+                        from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                            firstData: "firstData";
+                            startOfYear: "startOfYear";
+                        }>]>;
                     }, import("zod/v4/core").$strict>], "kind">;
                 }, import("zod/v4/core").$strict>;
                 requiredPermissions: import("zod").ZodArray<import("zod").ZodEnum<{
@@ -2377,6 +2512,7 @@ export declare const publicApiContract: {
                 slug: import("zod").ZodString;
                 title: import("zod").ZodString;
                 description: import("zod").ZodString;
+                version: import("zod").ZodUnion<readonly [import("zod").ZodLiteral<1>, import("zod").ZodLiteral<2>]>;
                 revision: import("zod").ZodNumber;
                 createdAt: import("zod").ZodISODateTime;
                 updatedAt: import("zod").ZodISODateTime;
@@ -2392,6 +2528,11 @@ export declare const publicApiContract: {
             includeFiles: import("zod").ZodDefault<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
             projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+            params: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                name: import("zod").ZodString;
+                default: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean, import("zod").ZodNull]>;
+            }, import("zod/v4/core").$strict>>>;
+            functions: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
             origin: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                 kind: import("zod").ZodLiteral<"dashboard">;
                 dashboardId: import("zod").ZodUUID;
@@ -2411,6 +2552,12 @@ export declare const publicApiContract: {
                     }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                         kind: import("zod").ZodLiteral<"relative">;
                         lookbackSeconds: import("zod").ZodNumber;
+                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                        kind: import("zod").ZodLiteral<"anchored">;
+                        from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                            firstData: "firstData";
+                            startOfYear: "startOfYear";
+                        }>]>;
                     }, import("zod/v4/core").$strict>], "kind">;
                 }, import("zod/v4/core").$strict>;
             }, import("zod/v4/core").$strict>], "kind">>;
@@ -2419,708 +2566,31 @@ export declare const publicApiContract: {
             definitionHash: import("zod").ZodString;
             title: import("zod").ZodString;
             description: import("zod").ZodString;
-            source: import("zod").ZodString;
-            fileDescriptors: import("zod").ZodArray<import("zod").ZodObject<{
-                path: import("zod").ZodString;
-                type: import("zod").ZodEnum<{
-                    area_chart: "area_chart";
-                    bar_chart: "bar_chart";
-                    flame_chart: "flame_chart";
-                    graph_chart: "graph_chart";
-                    metric: "metric";
-                    table: "table";
-                    timeseries: "timeseries";
-                    treemap_chart: "treemap_chart";
-                    waterfall_chart: "waterfall_chart";
-                }>;
-                bytes: import("zod").ZodNumber;
-                contentHash: import("zod").ZodString;
-            }, import("zod/v4/core").$strict>>;
-            files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"flame_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"waterfall_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        start: import("zod").ZodNumber;
-                        duration: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"area_chart">;
-                data: import("zod").ZodObject<{
-                    series: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        points: import("zod").ZodArray<import("zod").ZodObject<{
-                            x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                            y: import("zod").ZodNumber;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                    stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"treemap_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"graph_chart">;
-                data: import("zod").ZodObject<{
-                    nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    edges: import("zod").ZodArray<import("zod").ZodObject<{
-                        from: import("zod").ZodString;
-                        to: import("zod").ZodString;
-                        label: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>], "type">, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"area_chart">;
-                data: import("zod").ZodObject<{
-                    series: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        points: import("zod").ZodArray<import("zod").ZodObject<{
-                            x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                            y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"bar_chart">;
-                data: import("zod").ZodObject<{
-                    series: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        points: import("zod").ZodArray<import("zod").ZodObject<{
-                            x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                            y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"timeseries">;
-                data: import("zod").ZodObject<{
-                    series: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        points: import("zod").ZodArray<import("zod").ZodObject<{
-                            x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                            y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    mode: import("zod").ZodOptional<import("zod").ZodEnum<{
-                        area: "area";
-                        bar: "bar";
-                        line: "line";
-                    }>>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"table">;
-                data: import("zod").ZodObject<{
-                    rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
-                        field: import("zod").ZodString;
-                        label: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>>;
-                    pivot: import("zod").ZodOptional<import("zod").ZodObject<{
-                        field: import("zod").ZodString;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"metric">;
-                data: import("zod").ZodObject<{
-                    value: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodString]>;
-                    previous: import("zod").ZodOptional<import("zod").ZodObject<{
-                        value: import("zod").ZodNullable<import("zod").ZodNumber>;
-                        from: import("zod").ZodISODateTime;
-                        to: import("zod").ZodISODateTime;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    compare: import("zod").ZodOptional<import("zod").ZodEnum<{
-                        previous_period: "previous_period";
-                    }>>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"flame_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"waterfall_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        start: import("zod").ZodNumber;
-                        duration: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"treemap_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"graph_chart">;
-                data: import("zod").ZodObject<{
-                    nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    edges: import("zod").ZodArray<import("zod").ZodObject<{
-                        from: import("zod").ZodString;
-                        to: import("zod").ZodString;
-                        label: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>], "type">]>>>;
+            version: import("zod").ZodUnion<readonly [import("zod").ZodLiteral<1>, import("zod").ZodLiteral<2>]>;
+            source: import("zod").ZodOptional<import("zod").ZodString>;
+            byteSize: import("zod").ZodOptional<import("zod").ZodNumber>;
         }, import("zod/v4/core").$strict>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly download: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            id: import("zod").ZodUUID;
+            projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
+        }, import("zod/v4/core").$strict>, import("zod").ZodFile, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly validate: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            input: import("zod").ZodObject<{
+            input: import("zod").ZodUnion<readonly [import("zod").ZodObject<{
                 source: import("zod").ZodString;
-                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNumber;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>], "type">, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"bar_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"timeseries">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        mode: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            area: "area";
-                            bar: "bar";
-                            line: "line";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"table">;
-                    data: import("zod").ZodObject<{
-                        rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>>;
-                        pivot: import("zod").ZodOptional<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"metric">;
-                    data: import("zod").ZodObject<{
-                        value: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodString]>;
-                        previous: import("zod").ZodOptional<import("zod").ZodObject<{
-                            value: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            from: import("zod").ZodISODateTime;
-                            to: import("zod").ZodISODateTime;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        compare: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            previous_period: "previous_period";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>], "type">]>>>;
-            }, import("zod/v4/core").$strict>;
+                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                version: import("zod").ZodLiteral<2>;
+                title: import("zod").ZodString;
+                description: import("zod").ZodString;
+                source: import("zod").ZodString;
+            }, import("zod/v4/core").$strict>]>;
             projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+            params: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                name: import("zod").ZodString;
+                default: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean, import("zod").ZodNull]>;
+            }, import("zod/v4/core").$strict>>>;
+            functions: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
             valid: import("zod").ZodBoolean;
             diagnostics: import("zod").ZodArray<import("zod").ZodObject<{
                 code: import("zod").ZodString;
@@ -3132,7 +2602,6 @@ export declare const publicApiContract: {
                 line: import("zod").ZodOptional<import("zod").ZodNumber>;
                 column: import("zod").ZodOptional<import("zod").ZodNumber>;
                 componentId: import("zod").ZodOptional<import("zod").ZodString>;
-                filePath: import("zod").ZodOptional<import("zod").ZodString>;
                 artifactPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 propPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 repairHint: import("zod").ZodOptional<import("zod").ZodString>;
@@ -3142,345 +2611,12 @@ export declare const publicApiContract: {
             id: import("zod").ZodUUID;
             input: import("zod").ZodUnion<readonly [import("zod").ZodObject<{
                 source: import("zod").ZodString;
-                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNumber;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>], "type">, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"bar_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"timeseries">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        mode: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            area: "area";
-                            bar: "bar";
-                            line: "line";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"table">;
-                    data: import("zod").ZodObject<{
-                        rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>>;
-                        pivot: import("zod").ZodOptional<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"metric">;
-                    data: import("zod").ZodObject<{
-                        value: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodString]>;
-                        previous: import("zod").ZodOptional<import("zod").ZodObject<{
-                            value: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            from: import("zod").ZodISODateTime;
-                            to: import("zod").ZodISODateTime;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        compare: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            previous_period: "previous_period";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>], "type">]>>>;
+                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                version: import("zod").ZodLiteral<2>;
+                title: import("zod").ZodString;
+                description: import("zod").ZodString;
+                source: import("zod").ZodString;
             }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                 template: import("zod").ZodObject<{
                     key: import("zod").ZodString;
@@ -3494,6 +2630,12 @@ export declare const publicApiContract: {
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"relative">;
                             lookbackSeconds: import("zod").ZodNumber;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"anchored">;
+                            from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                                firstData: "firstData";
+                                startOfYear: "startOfYear";
+                            }>]>;
                         }, import("zod/v4/core").$strict>], "kind">>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>;
@@ -3526,7 +2668,6 @@ export declare const publicApiContract: {
                 line: import("zod").ZodOptional<import("zod").ZodNumber>;
                 column: import("zod").ZodOptional<import("zod").ZodNumber>;
                 componentId: import("zod").ZodOptional<import("zod").ZodString>;
-                filePath: import("zod").ZodOptional<import("zod").ZodString>;
                 artifactPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 propPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 repairHint: import("zod").ZodOptional<import("zod").ZodString>;
@@ -3534,348 +2675,16 @@ export declare const publicApiContract: {
         }, import("zod/v4/core").$strict>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly update: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             id: import("zod").ZodUUID;
-            input: import("zod").ZodObject<{
+            input: import("zod").ZodUnion<readonly [import("zod").ZodObject<{
                 source: import("zod").ZodString;
-                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNumber;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>], "type">, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"bar_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"timeseries">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        mode: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            area: "area";
-                            bar: "bar";
-                            line: "line";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"table">;
-                    data: import("zod").ZodObject<{
-                        rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>>;
-                        pivot: import("zod").ZodOptional<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"metric">;
-                    data: import("zod").ZodObject<{
-                        value: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodString]>;
-                        previous: import("zod").ZodOptional<import("zod").ZodObject<{
-                            value: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            from: import("zod").ZodISODateTime;
-                            to: import("zod").ZodISODateTime;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        compare: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            previous_period: "previous_period";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>], "type">]>>>;
-            }, import("zod/v4/core").$strict>;
+                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                version: import("zod").ZodLiteral<2>;
+                title: import("zod").ZodString;
+                description: import("zod").ZodString;
+                source: import("zod").ZodString;
+                baseRevision: import("zod").ZodNumber;
+            }, import("zod/v4/core").$strict>]>;
             projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             id: import("zod").ZodUUID;
@@ -3899,7 +2708,6 @@ export declare const publicApiContract: {
                 line: import("zod").ZodOptional<import("zod").ZodNumber>;
                 column: import("zod").ZodOptional<import("zod").ZodNumber>;
                 componentId: import("zod").ZodOptional<import("zod").ZodString>;
-                filePath: import("zod").ZodOptional<import("zod").ZodString>;
                 artifactPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 propPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 repairHint: import("zod").ZodOptional<import("zod").ZodString>;
@@ -3915,10 +2723,25 @@ export declare const publicApiContract: {
             }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                 kind: import("zod").ZodLiteral<"relative">;
                 lookbackSeconds: import("zod").ZodNumber;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                kind: import("zod").ZodLiteral<"anchored">;
+                from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                    firstData: "firstData";
+                    startOfYear: "startOfYear";
+                }>]>;
             }, import("zod/v4/core").$strict>], "kind">>;
             componentIds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+            componentTimeRanges: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                kind: import("zod").ZodLiteral<"absolute">;
+                from: import("zod").ZodISODateTime;
+                to: import("zod").ZodISODateTime;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                kind: import("zod").ZodLiteral<"relative">;
+                lookbackSeconds: import("zod").ZodNumber;
+            }, import("zod/v4/core").$strict>], "kind">>>;
             variables: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>>;
             refresh: import("zod").ZodOptional<import("zod").ZodBoolean>;
+            includeDataStart: import("zod").ZodOptional<import("zod").ZodBoolean>;
             projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             id: import("zod").ZodUUID;
@@ -3931,6 +2754,7 @@ export declare const publicApiContract: {
                 from: import("zod").ZodISODateTime;
                 to: import("zod").ZodISODateTime;
             }, import("zod/v4/core").$strict>;
+            dataStart: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodISODateTime>>;
             document: import("zod").ZodObject<{
                 version: import("zod").ZodLiteral<1>;
                 root: import("zod").ZodType<import("../mdx-document/index.js").SazabiMdxRootNode, unknown, import("zod/v4/core").$ZodTypeInternals<import("../mdx-document/index.js").SazabiMdxRootNode, unknown>>;
@@ -3974,6 +2798,10 @@ export declare const publicApiContract: {
                         title: import("zod").ZodOptional<import("zod").ZodString>;
                         unit: import("zod").ZodOptional<import("zod").ZodString>;
                         stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                        interval: import("zod").ZodOptional<import("zod").ZodEnum<{
+                            auto: "auto";
+                            fixed: "fixed";
+                        }>>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     version: import("zod").ZodLiteral<2>;
@@ -3999,6 +2827,78 @@ export declare const publicApiContract: {
                         title: import("zod").ZodOptional<import("zod").ZodString>;
                         unit: import("zod").ZodOptional<import("zod").ZodString>;
                         stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                    }, import("zod/v4/core").$strict>>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    version: import("zod").ZodLiteral<2>;
+                    type: import("zod").ZodLiteral<"pie_chart">;
+                    data: import("zod").ZodObject<{
+                        slices: import("zod").ZodArray<import("zod").ZodObject<{
+                            name: import("zod").ZodString;
+                            value: import("zod").ZodNumber;
+                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                critical: "critical";
+                                danger: "danger";
+                                info: "info";
+                                neutral: "neutral";
+                                success: "success";
+                                warning: "warning";
+                            }>>;
+                        }, import("zod/v4/core").$strict>>;
+                    }, import("zod/v4/core").$strict>;
+                    view: import("zod").ZodOptional<import("zod").ZodObject<{
+                        title: import("zod").ZodOptional<import("zod").ZodString>;
+                        unit: import("zod").ZodOptional<import("zod").ZodString>;
+                        donut: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                    }, import("zod/v4/core").$strict>>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    version: import("zod").ZodLiteral<2>;
+                    type: import("zod").ZodLiteral<"heatmap_chart">;
+                    data: import("zod").ZodObject<{
+                        columns: import("zod").ZodArray<import("zod").ZodString>;
+                        rows: import("zod").ZodArray<import("zod").ZodObject<{
+                            name: import("zod").ZodString;
+                            values: import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodNumber>>;
+                        }, import("zod/v4/core").$strict>>;
+                    }, import("zod/v4/core").$strict>;
+                    view: import("zod").ZodOptional<import("zod").ZodObject<{
+                        title: import("zod").ZodOptional<import("zod").ZodString>;
+                        unit: import("zod").ZodOptional<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strict>>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    version: import("zod").ZodLiteral<2>;
+                    type: import("zod").ZodLiteral<"gauge_chart">;
+                    data: import("zod").ZodObject<{
+                        min: import("zod").ZodOptional<import("zod").ZodNumber>;
+                        max: import("zod").ZodNumber;
+                        thresholds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            at: import("zod").ZodNumber;
+                            tone: import("zod").ZodEnum<{
+                                critical: "critical";
+                                danger: "danger";
+                                info: "info";
+                                neutral: "neutral";
+                                success: "success";
+                                warning: "warning";
+                            }>;
+                        }, import("zod/v4/core").$strict>>>;
+                        value: import("zod").ZodNumber;
+                    }, import("zod/v4/core").$strict>;
+                    view: import("zod").ZodOptional<import("zod").ZodObject<{
+                        min: import("zod").ZodOptional<import("zod").ZodNumber>;
+                        thresholds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            at: import("zod").ZodNumber;
+                            tone: import("zod").ZodEnum<{
+                                critical: "critical";
+                                danger: "danger";
+                                info: "info";
+                                neutral: "neutral";
+                                success: "success";
+                                warning: "warning";
+                            }>;
+                        }, import("zod/v4/core").$strict>>>;
+                        title: import("zod").ZodOptional<import("zod").ZodString>;
+                        unit: import("zod").ZodOptional<import("zod").ZodString>;
+                        max: import("zod").ZodOptional<import("zod").ZodNumber>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     version: import("zod").ZodLiteral<2>;
@@ -4028,22 +2928,545 @@ export declare const publicApiContract: {
                             bar: "bar";
                             line: "line";
                         }>>;
+                        interval: import("zod").ZodOptional<import("zod").ZodEnum<{
+                            auto: "auto";
+                            fixed: "fixed";
+                        }>>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     version: import("zod").ZodLiteral<2>;
                     type: import("zod").ZodLiteral<"table">;
                     data: import("zod").ZodObject<{
                         rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
+                        rowKinds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                            cohort: "cohort";
+                            data: "data";
+                            subtotal: "subtotal";
+                            total: "total";
+                        }>>>;
                     }, import("zod/v4/core").$strict>;
                     view: import("zod").ZodOptional<import("zod").ZodObject<{
                         title: import("zod").ZodOptional<import("zod").ZodString>;
+                        dataset: import("zod").ZodOptional<import("zod").ZodPipe<import("zod").ZodUnknown, import("zod").ZodObject<{
+                            sources: import("zod").ZodArray<import("zod").ZodObject<{
+                                id: import("zod").ZodString;
+                                query: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    version: import("zod").ZodLiteral<2>;
+                                    predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown>>;
+                                    dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"service">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"severity">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"column">;
+                                        name: import("zod").ZodEnum<{
+                                            "deployment.environment": "deployment.environment";
+                                            "event.name": "event.name";
+                                            "http.request.body.size": "http.request.body.size";
+                                            "http.request.method": "http.request.method";
+                                            "http.response.body.size": "http.response.body.size";
+                                            "http.response.status_code": "http.response.status_code";
+                                            "http.route": "http.route";
+                                            "k8s.pod.name": "k8s.pod.name";
+                                            operation_kind: "operation_kind";
+                                            "server.address": "server.address";
+                                            severity_text: "severity_text";
+                                            span_id: "span_id";
+                                            trace_id: "trace_id";
+                                            "url.path": "url.path";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"attribute">;
+                                        source: import("zod").ZodEnum<{
+                                            log: "log";
+                                            resource: "resource";
+                                            scope: "scope";
+                                        }>;
+                                        key: import("zod").ZodString;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"body">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"message">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"body_json">;
+                                        path: import("zod").ZodArray<import("zod").ZodString>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"key">;
+                                        key: import("zod").ZodString;
+                                    }, import("zod/v4/core").$strict>], "kind">>;
+                                    measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"count">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"event_rate">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"distinct">;
+                                        field: import("zod").ZodType<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown>>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"numeric">;
+                                        field: import("zod").ZodType<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown>>;
+                                        parseAs: import("zod").ZodLiteral<"float64">;
+                                        aggregate: import("zod").ZodEnum<{
+                                            avg: "avg";
+                                            max: "max";
+                                            min: "min";
+                                            p50: "p50";
+                                            p95: "p95";
+                                            p99: "p99";
+                                            sum: "sum";
+                                        }>;
+                                        invalidValues: import("zod").ZodEnum<{
+                                            drop: "drop";
+                                            error: "error";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"recent_rows">;
+                                        limit: import("zod").ZodType<number, unknown, import("zod/v4/core").$ZodTypeInternals<number, unknown>>;
+                                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown>>>>;
+                                        order: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                            newest: "newest";
+                                            oldest: "oldest";
+                                        }>>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"request_count">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"error_count">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"duration">;
+                                        aggregate: import("zod").ZodEnum<{
+                                            avg: "avg";
+                                            max: "max";
+                                            p50: "p50";
+                                            p95: "p95";
+                                            p99: "p99";
+                                            sum: "sum";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"ratio">;
+                                        numerator: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }>, unknown>>;
+                                    }, import("zod/v4/core").$strict>], "op">;
+                                    bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        "10m": "10m";
+                                        "12h": "12h";
+                                        "15m": "15m";
+                                        "1d": "1d";
+                                        "1h": "1h";
+                                        "1m": "1m";
+                                        "1w": "1w";
+                                        "30m": "30m";
+                                        "5m": "5m";
+                                        "6h": "6h";
+                                    }>>;
+                                    output: import("zod").ZodEnum<{
+                                        evidence: "evidence";
+                                        series: "series";
+                                        table: "table";
+                                    }>;
+                                    series: import("zod").ZodOptional<import("zod").ZodObject<{
+                                        limit: import("zod").ZodNumber;
+                                        overflow: import("zod").ZodEnum<{
+                                            drop: "drop";
+                                            other: "other";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>>;
+                                    order: import("zod").ZodOptional<import("zod").ZodObject<{
+                                        by: import("zod").ZodEnum<{
+                                            dimension: "dimension";
+                                            value: "value";
+                                        }>;
+                                        direction: import("zod").ZodEnum<{
+                                            asc: "asc";
+                                            desc: "desc";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>>;
+                                    times: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                                }, import("zod/v4/core").$strict>>;
+                                lookbackSeconds: import("zod").ZodInt;
+                                offsetSeconds: import("zod").ZodOptional<import("zod").ZodInt>;
+                                availableFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                            }, import("zod/v4/core").$strict>>;
+                            rowSource: import("zod").ZodOptional<import("zod").ZodObject<{
+                                sources: import("zod").ZodArray<import("zod").ZodString>;
+                                key: import("zod").ZodString;
+                                where: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<import("../artifacts/index.js").TableDatasetFilter, unknown, import("zod/v4/core").$ZodTypeInternals<import("../artifacts/index.js").TableDatasetFilter, unknown>>>>;
+                                cells: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodType<import("../artifacts/index.js").TableDatasetExpression, unknown, import("zod/v4/core").$ZodTypeInternals<import("../artifacts/index.js").TableDatasetExpression, unknown>>>;
+                                orderBy: import("zod").ZodOptional<import("zod").ZodString>;
+                                emptyRow: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    cells: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodType<import("../artifacts/index.js").TableDatasetExpression, unknown, import("zod/v4/core").$ZodTypeInternals<import("../artifacts/index.js").TableDatasetExpression, unknown>>>;
+                                    kind: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        cohort: "cohort";
+                                        data: "data";
+                                        subtotal: "subtotal";
+                                        total: "total";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>>;
+                            }, import("zod/v4/core").$strict>>;
+                            rows: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                                cells: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodType<import("../artifacts/index.js").TableDatasetExpression, unknown, import("zod/v4/core").$ZodTypeInternals<import("../artifacts/index.js").TableDatasetExpression, unknown>>>;
+                                kind: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                    cohort: "cohort";
+                                    data: "data";
+                                    subtotal: "subtotal";
+                                    total: "total";
+                                }>>;
+                            }, import("zod/v4/core").$strict>>>;
+                        }, import("zod/v4/core").$strict>>>;
+                        maxWindowSeconds: import("zod").ZodOptional<import("zod").ZodInt>;
                         columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                             field: import("zod").ZodString;
                             label: import("zod").ZodOptional<import("zod").ZodString>;
                             unit: import("zod").ZodOptional<import("zod").ZodString>;
+                            signed: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            changeColor: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                "negative-good": "negative-good";
+                                "positive-good": "positive-good";
+                            }>>;
+                            formula: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                op: import("zod").ZodLiteral<"sum">;
+                                fields: import("zod").ZodArray<import("zod").ZodString>;
+                            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                op: import("zod").ZodEnum<{
+                                    add: "add";
+                                    divide: "divide";
+                                    multiply: "multiply";
+                                    subtract: "subtract";
+                                }>;
+                                left: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodObject<{
+                                    field: import("zod").ZodString;
+                                    row: import("zod").ZodOptional<import("zod").ZodString>;
+                                    period: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        current: "current";
+                                        previous: "previous";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>]>;
+                                right: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodObject<{
+                                    field: import("zod").ZodString;
+                                    row: import("zod").ZodOptional<import("zod").ZodString>;
+                                    period: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        current: "current";
+                                        previous: "previous";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>]>;
+                            }, import("zod/v4/core").$strict>], "op">>;
+                            link: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodObject<{
+                                field: import("zod").ZodString;
+                            }, import("zod/v4/core").$strict>]>>;
                         }, import("zod/v4/core").$strict>>>;
                         pivot: import("zod").ZodOptional<import("zod").ZodObject<{
                             field: import("zod").ZodString;
+                            values: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                            fill: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodLiteral<0>, import("zod").ZodNull]>>;
+                        }, import("zod/v4/core").$strict>>;
+                        rows: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            id: import("zod").ZodString;
+                            label: import("zod").ZodString;
+                            predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }>, unknown>>;
+                            kind: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                cohort: "cohort";
+                                data: "data";
+                                subtotal: "subtotal";
+                                total: "total";
+                            }>>;
+                            dateWindow: import("zod").ZodOptional<import("zod").ZodObject<{
+                                field: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"service">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"severity">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"column">;
+                                    name: import("zod").ZodEnum<{
+                                        "deployment.environment": "deployment.environment";
+                                        "event.name": "event.name";
+                                        "http.request.body.size": "http.request.body.size";
+                                        "http.request.method": "http.request.method";
+                                        "http.response.body.size": "http.response.body.size";
+                                        "http.response.status_code": "http.response.status_code";
+                                        "http.route": "http.route";
+                                        "k8s.pod.name": "k8s.pod.name";
+                                        operation_kind: "operation_kind";
+                                        "server.address": "server.address";
+                                        severity_text: "severity_text";
+                                        span_id: "span_id";
+                                        trace_id: "trace_id";
+                                        "url.path": "url.path";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"attribute">;
+                                    source: import("zod").ZodEnum<{
+                                        log: "log";
+                                        resource: "resource";
+                                        scope: "scope";
+                                    }>;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"message">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body_json">;
+                                    path: import("zod").ZodArray<import("zod").ZodString>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"key">;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>], "kind">;
+                                days: import("zod").ZodInt;
+                            }, import("zod/v4/core").$strict>>;
+                        }, import("zod/v4/core").$strict>>>;
+                        rowField: import("zod").ZodOptional<import("zod").ZodString>;
+                        compare: import("zod").ZodOptional<import("zod").ZodObject<{
+                            offsetSeconds: import("zod").ZodInt;
+                            emptyAsUnknown: import("zod").ZodOptional<import("zod").ZodBoolean>;
                         }, import("zod/v4/core").$strict>>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
@@ -4190,6 +3613,9 @@ export declare const publicApiContract: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
@@ -4208,6 +3634,9 @@ export declare const publicApiContract: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown>>;
                         dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"service">;
@@ -4246,6 +3675,9 @@ export declare const publicApiContract: {
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"body_json">;
                             path: import("zod").ZodArray<import("zod").ZodString>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"key">;
+                            key: import("zod").ZodString;
                         }, import("zod/v4/core").$strict>], "kind">>;
                         measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"count">;
@@ -4271,6 +3703,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -4289,6 +3724,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"numeric">;
@@ -4310,6 +3748,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -4328,6 +3769,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                             parseAs: import("zod").ZodLiteral<"float64">;
                             aggregate: import("zod").ZodEnum<{
@@ -4364,6 +3808,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -4382,6 +3829,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>>>;
                             order: import("zod").ZodOptional<import("zod").ZodEnum<{
                                 newest: "newest";
@@ -4421,6 +3871,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                                 kind: "body_json";
                                 path: string[];
@@ -4439,6 +3892,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown>>;
                         }, import("zod/v4/core").$strict>], "op">;
                         bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
@@ -4500,12 +3956,415 @@ export declare const publicApiContract: {
                             openBucketFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
                         }, import("zod/v4/core").$strict>;
                     }, import("zod/v4/core").$strict>;
+                    rowCompleteness: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                        status: import("zod").ZodLiteral<"complete">;
+                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                        status: import("zod").ZodLiteral<"truncated">;
+                        reason: import("zod").ZodEnum<{
+                            group_limit: "group_limit";
+                            recent_rows_limit: "recent_rows_limit";
+                            row_limit: "row_limit";
+                        }>;
+                    }, import("zod/v4/core").$strict>], "status">>;
                     took: import("zod").ZodNumber;
                     executionMs: import("zod").ZodNumber;
                     readRows: import("zod").ZodOptional<import("zod").ZodNumber>;
                     readBytes: import("zod").ZodOptional<import("zod").ZodNumber>;
                     sharedQuery: import("zod").ZodOptional<import("zod").ZodBoolean>;
                     cachedAt: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                    sources: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                        row: import("zod").ZodString;
+                        period: import("zod").ZodEnum<{
+                            current: "current";
+                            previous: "previous";
+                        }>;
+                        execution: import("zod").ZodObject<{
+                            spec: import("zod").ZodObject<{
+                                version: import("zod").ZodLiteral<2>;
+                                predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                    kind: "body_json";
+                                    path: string[];
+                                } | {
+                                    kind: "service";
+                                } | {
+                                    kind: "severity";
+                                } | {
+                                    kind: "column";
+                                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                } | {
+                                    kind: "attribute";
+                                    source: "log" | "resource" | "scope";
+                                    key: string;
+                                } | {
+                                    kind: "body";
+                                } | {
+                                    kind: "message";
+                                } | {
+                                    kind: "key";
+                                    key: string;
+                                }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                    kind: "body_json";
+                                    path: string[];
+                                } | {
+                                    kind: "service";
+                                } | {
+                                    kind: "severity";
+                                } | {
+                                    kind: "column";
+                                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                } | {
+                                    kind: "attribute";
+                                    source: "log" | "resource" | "scope";
+                                    key: string;
+                                } | {
+                                    kind: "body";
+                                } | {
+                                    kind: "message";
+                                } | {
+                                    kind: "key";
+                                    key: string;
+                                }>, unknown>>;
+                                dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"service">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"severity">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"column">;
+                                    name: import("zod").ZodEnum<{
+                                        "deployment.environment": "deployment.environment";
+                                        "event.name": "event.name";
+                                        "http.request.body.size": "http.request.body.size";
+                                        "http.request.method": "http.request.method";
+                                        "http.response.body.size": "http.response.body.size";
+                                        "http.response.status_code": "http.response.status_code";
+                                        "http.route": "http.route";
+                                        "k8s.pod.name": "k8s.pod.name";
+                                        operation_kind: "operation_kind";
+                                        "server.address": "server.address";
+                                        severity_text: "severity_text";
+                                        span_id: "span_id";
+                                        trace_id: "trace_id";
+                                        "url.path": "url.path";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"attribute">;
+                                    source: import("zod").ZodEnum<{
+                                        log: "log";
+                                        resource: "resource";
+                                        scope: "scope";
+                                    }>;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"message">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body_json">;
+                                    path: import("zod").ZodArray<import("zod").ZodString>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"key">;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>], "kind">>;
+                                measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"event_rate">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"distinct">;
+                                    field: import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"numeric">;
+                                    field: import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>;
+                                    parseAs: import("zod").ZodLiteral<"float64">;
+                                    aggregate: import("zod").ZodEnum<{
+                                        avg: "avg";
+                                        max: "max";
+                                        min: "min";
+                                        p50: "p50";
+                                        p95: "p95";
+                                        p99: "p99";
+                                        sum: "sum";
+                                    }>;
+                                    invalidValues: import("zod").ZodEnum<{
+                                        drop: "drop";
+                                        error: "error";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"recent_rows">;
+                                    limit: import("zod").ZodType<number, unknown, import("zod/v4/core").$ZodTypeInternals<number, unknown>>;
+                                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>>>;
+                                    order: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        newest: "newest";
+                                        oldest: "oldest";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"request_count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"error_count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"duration">;
+                                    aggregate: import("zod").ZodEnum<{
+                                        avg: "avg";
+                                        max: "max";
+                                        p50: "p50";
+                                        p95: "p95";
+                                        p99: "p99";
+                                        sum: "sum";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"ratio">;
+                                    numerator: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown>>;
+                                }, import("zod/v4/core").$strict>], "op">;
+                                bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                    "10m": "10m";
+                                    "12h": "12h";
+                                    "15m": "15m";
+                                    "1d": "1d";
+                                    "1h": "1h";
+                                    "1m": "1m";
+                                    "1w": "1w";
+                                    "30m": "30m";
+                                    "5m": "5m";
+                                    "6h": "6h";
+                                }>>;
+                                output: import("zod").ZodEnum<{
+                                    evidence: "evidence";
+                                    series: "series";
+                                    table: "table";
+                                }>;
+                                series: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    limit: import("zod").ZodNumber;
+                                    overflow: import("zod").ZodEnum<{
+                                        drop: "drop";
+                                        other: "other";
+                                    }>;
+                                }, import("zod/v4/core").$strict>>;
+                                order: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    by: import("zod").ZodEnum<{
+                                        dimension: "dimension";
+                                        value: "value";
+                                    }>;
+                                    direction: import("zod").ZodEnum<{
+                                        asc: "asc";
+                                        desc: "desc";
+                                    }>;
+                                }, import("zod/v4/core").$strict>>;
+                                times: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            }, import("zod/v4/core").$strict>;
+                            resolvedTimeRange: import("zod").ZodObject<{
+                                from: import("zod").ZodISODateTime;
+                                to: import("zod").ZodISODateTime;
+                            }, import("zod/v4/core").$strict>;
+                            meta: import("zod").ZodObject<{
+                                coverage: import("zod").ZodObject<{
+                                    from: import("zod").ZodISODateTime;
+                                    to: import("zod").ZodISODateTime;
+                                    status: import("zod").ZodEnum<{
+                                        complete: "complete";
+                                        partial: "partial";
+                                    }>;
+                                    reason: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        read_limit: "read_limit";
+                                        request_columns: "request_columns";
+                                        stored_range: "stored_range";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>;
+                                freshness: import("zod").ZodObject<{
+                                    watermark: import("zod").ZodISODateTime;
+                                    openBucketFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                                }, import("zod/v4/core").$strict>;
+                            }, import("zod/v4/core").$strict>;
+                            rowCompleteness: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                status: import("zod").ZodLiteral<"complete">;
+                            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                status: import("zod").ZodLiteral<"truncated">;
+                                reason: import("zod").ZodEnum<{
+                                    group_limit: "group_limit";
+                                    recent_rows_limit: "recent_rows_limit";
+                                    row_limit: "row_limit";
+                                }>;
+                            }, import("zod/v4/core").$strict>], "status">>;
+                            took: import("zod").ZodNumber;
+                            executionMs: import("zod").ZodNumber;
+                            readRows: import("zod").ZodOptional<import("zod").ZodNumber>;
+                            readBytes: import("zod").ZodOptional<import("zod").ZodNumber>;
+                            sharedQuery: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            cachedAt: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                        }, import("zod/v4/core").$strict>;
+                    }, import("zod/v4/core").$strict>>>;
+                }, import("zod/v4/core").$strict>>;
+                snapshot: import("zod").ZodOptional<import("zod").ZodObject<{
+                    day: import("zod").ZodNullable<import("zod").ZodISODate>;
+                    stale: import("zod").ZodBoolean;
+                    searchedDays: import("zod").ZodNumber;
                 }, import("zod/v4/core").$strict>>;
             }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                 status: import("zod").ZodLiteral<"empty">;
@@ -4530,6 +4389,9 @@ export declare const publicApiContract: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
@@ -4548,6 +4410,9 @@ export declare const publicApiContract: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown>>;
                         dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"service">;
@@ -4586,6 +4451,9 @@ export declare const publicApiContract: {
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"body_json">;
                             path: import("zod").ZodArray<import("zod").ZodString>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"key">;
+                            key: import("zod").ZodString;
                         }, import("zod/v4/core").$strict>], "kind">>;
                         measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"count">;
@@ -4611,6 +4479,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -4629,6 +4500,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"numeric">;
@@ -4650,6 +4524,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -4668,6 +4545,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                             parseAs: import("zod").ZodLiteral<"float64">;
                             aggregate: import("zod").ZodEnum<{
@@ -4704,6 +4584,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -4722,6 +4605,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>>>;
                             order: import("zod").ZodOptional<import("zod").ZodEnum<{
                                 newest: "newest";
@@ -4761,6 +4647,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                                 kind: "body_json";
                                 path: string[];
@@ -4779,6 +4668,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown>>;
                         }, import("zod/v4/core").$strict>], "op">;
                         bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
@@ -4840,18 +4732,423 @@ export declare const publicApiContract: {
                             openBucketFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
                         }, import("zod/v4/core").$strict>;
                     }, import("zod/v4/core").$strict>;
+                    rowCompleteness: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                        status: import("zod").ZodLiteral<"complete">;
+                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                        status: import("zod").ZodLiteral<"truncated">;
+                        reason: import("zod").ZodEnum<{
+                            group_limit: "group_limit";
+                            recent_rows_limit: "recent_rows_limit";
+                            row_limit: "row_limit";
+                        }>;
+                    }, import("zod/v4/core").$strict>], "status">>;
                     took: import("zod").ZodNumber;
                     executionMs: import("zod").ZodNumber;
                     readRows: import("zod").ZodOptional<import("zod").ZodNumber>;
                     readBytes: import("zod").ZodOptional<import("zod").ZodNumber>;
                     sharedQuery: import("zod").ZodOptional<import("zod").ZodBoolean>;
                     cachedAt: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                    sources: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                        row: import("zod").ZodString;
+                        period: import("zod").ZodEnum<{
+                            current: "current";
+                            previous: "previous";
+                        }>;
+                        execution: import("zod").ZodObject<{
+                            spec: import("zod").ZodObject<{
+                                version: import("zod").ZodLiteral<2>;
+                                predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                    kind: "body_json";
+                                    path: string[];
+                                } | {
+                                    kind: "service";
+                                } | {
+                                    kind: "severity";
+                                } | {
+                                    kind: "column";
+                                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                } | {
+                                    kind: "attribute";
+                                    source: "log" | "resource" | "scope";
+                                    key: string;
+                                } | {
+                                    kind: "body";
+                                } | {
+                                    kind: "message";
+                                } | {
+                                    kind: "key";
+                                    key: string;
+                                }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                    kind: "body_json";
+                                    path: string[];
+                                } | {
+                                    kind: "service";
+                                } | {
+                                    kind: "severity";
+                                } | {
+                                    kind: "column";
+                                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                } | {
+                                    kind: "attribute";
+                                    source: "log" | "resource" | "scope";
+                                    key: string;
+                                } | {
+                                    kind: "body";
+                                } | {
+                                    kind: "message";
+                                } | {
+                                    kind: "key";
+                                    key: string;
+                                }>, unknown>>;
+                                dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"service">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"severity">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"column">;
+                                    name: import("zod").ZodEnum<{
+                                        "deployment.environment": "deployment.environment";
+                                        "event.name": "event.name";
+                                        "http.request.body.size": "http.request.body.size";
+                                        "http.request.method": "http.request.method";
+                                        "http.response.body.size": "http.response.body.size";
+                                        "http.response.status_code": "http.response.status_code";
+                                        "http.route": "http.route";
+                                        "k8s.pod.name": "k8s.pod.name";
+                                        operation_kind: "operation_kind";
+                                        "server.address": "server.address";
+                                        severity_text: "severity_text";
+                                        span_id: "span_id";
+                                        trace_id: "trace_id";
+                                        "url.path": "url.path";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"attribute">;
+                                    source: import("zod").ZodEnum<{
+                                        log: "log";
+                                        resource: "resource";
+                                        scope: "scope";
+                                    }>;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"message">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body_json">;
+                                    path: import("zod").ZodArray<import("zod").ZodString>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"key">;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>], "kind">>;
+                                measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"event_rate">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"distinct">;
+                                    field: import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"numeric">;
+                                    field: import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>;
+                                    parseAs: import("zod").ZodLiteral<"float64">;
+                                    aggregate: import("zod").ZodEnum<{
+                                        avg: "avg";
+                                        max: "max";
+                                        min: "min";
+                                        p50: "p50";
+                                        p95: "p95";
+                                        p99: "p99";
+                                        sum: "sum";
+                                    }>;
+                                    invalidValues: import("zod").ZodEnum<{
+                                        drop: "drop";
+                                        error: "error";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"recent_rows">;
+                                    limit: import("zod").ZodType<number, unknown, import("zod/v4/core").$ZodTypeInternals<number, unknown>>;
+                                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>>>;
+                                    order: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        newest: "newest";
+                                        oldest: "oldest";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"request_count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"error_count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"duration">;
+                                    aggregate: import("zod").ZodEnum<{
+                                        avg: "avg";
+                                        max: "max";
+                                        p50: "p50";
+                                        p95: "p95";
+                                        p99: "p99";
+                                        sum: "sum";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"ratio">;
+                                    numerator: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown>>;
+                                }, import("zod/v4/core").$strict>], "op">;
+                                bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                    "10m": "10m";
+                                    "12h": "12h";
+                                    "15m": "15m";
+                                    "1d": "1d";
+                                    "1h": "1h";
+                                    "1m": "1m";
+                                    "1w": "1w";
+                                    "30m": "30m";
+                                    "5m": "5m";
+                                    "6h": "6h";
+                                }>>;
+                                output: import("zod").ZodEnum<{
+                                    evidence: "evidence";
+                                    series: "series";
+                                    table: "table";
+                                }>;
+                                series: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    limit: import("zod").ZodNumber;
+                                    overflow: import("zod").ZodEnum<{
+                                        drop: "drop";
+                                        other: "other";
+                                    }>;
+                                }, import("zod/v4/core").$strict>>;
+                                order: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    by: import("zod").ZodEnum<{
+                                        dimension: "dimension";
+                                        value: "value";
+                                    }>;
+                                    direction: import("zod").ZodEnum<{
+                                        asc: "asc";
+                                        desc: "desc";
+                                    }>;
+                                }, import("zod/v4/core").$strict>>;
+                                times: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            }, import("zod/v4/core").$strict>;
+                            resolvedTimeRange: import("zod").ZodObject<{
+                                from: import("zod").ZodISODateTime;
+                                to: import("zod").ZodISODateTime;
+                            }, import("zod/v4/core").$strict>;
+                            meta: import("zod").ZodObject<{
+                                coverage: import("zod").ZodObject<{
+                                    from: import("zod").ZodISODateTime;
+                                    to: import("zod").ZodISODateTime;
+                                    status: import("zod").ZodEnum<{
+                                        complete: "complete";
+                                        partial: "partial";
+                                    }>;
+                                    reason: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        read_limit: "read_limit";
+                                        request_columns: "request_columns";
+                                        stored_range: "stored_range";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>;
+                                freshness: import("zod").ZodObject<{
+                                    watermark: import("zod").ZodISODateTime;
+                                    openBucketFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                                }, import("zod/v4/core").$strict>;
+                            }, import("zod/v4/core").$strict>;
+                            rowCompleteness: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                status: import("zod").ZodLiteral<"complete">;
+                            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                status: import("zod").ZodLiteral<"truncated">;
+                                reason: import("zod").ZodEnum<{
+                                    group_limit: "group_limit";
+                                    recent_rows_limit: "recent_rows_limit";
+                                    row_limit: "row_limit";
+                                }>;
+                            }, import("zod/v4/core").$strict>], "status">>;
+                            took: import("zod").ZodNumber;
+                            executionMs: import("zod").ZodNumber;
+                            readRows: import("zod").ZodOptional<import("zod").ZodNumber>;
+                            readBytes: import("zod").ZodOptional<import("zod").ZodNumber>;
+                            sharedQuery: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            cachedAt: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                        }, import("zod/v4/core").$strict>;
+                    }, import("zod/v4/core").$strict>>>;
                 }, import("zod/v4/core").$strict>;
+                snapshot: import("zod").ZodOptional<import("zod").ZodObject<{
+                    day: import("zod").ZodNullable<import("zod").ZodISODate>;
+                    stale: import("zod").ZodBoolean;
+                    searchedDays: import("zod").ZodNumber;
+                }, import("zod/v4/core").$strict>>;
             }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                 status: import("zod").ZodLiteral<"rejected">;
                 rejection: import("zod").ZodObject<{
                     code: import("zod").ZodEnum<{
                         bucket_too_fine: "bucket_too_fine";
+                        field_unresolved: "field_unresolved";
+                        request_rule_missing: "request_rule_missing";
                         time_range_too_wide: "time_range_too_wide";
                         unsupported_query: "unsupported_query";
                     }>;
@@ -4877,6 +5174,9 @@ export declare const publicApiContract: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
@@ -4895,6 +5195,9 @@ export declare const publicApiContract: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown>>;
                         dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"service">;
@@ -4933,6 +5236,9 @@ export declare const publicApiContract: {
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"body_json">;
                             path: import("zod").ZodArray<import("zod").ZodString>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"key">;
+                            key: import("zod").ZodString;
                         }, import("zod/v4/core").$strict>], "kind">>;
                         measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"count">;
@@ -4958,6 +5264,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -4976,6 +5285,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"numeric">;
@@ -4997,6 +5309,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -5015,6 +5330,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                             parseAs: import("zod").ZodLiteral<"float64">;
                             aggregate: import("zod").ZodEnum<{
@@ -5051,6 +5369,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -5069,6 +5390,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>>>;
                             order: import("zod").ZodOptional<import("zod").ZodEnum<{
                                 newest: "newest";
@@ -5108,6 +5432,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                                 kind: "body_json";
                                 path: string[];
@@ -5126,6 +5453,9 @@ export declare const publicApiContract: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown>>;
                         }, import("zod/v4/core").$strict>], "op">;
                         bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
@@ -5209,6 +5539,65 @@ export declare const publicApiContract: {
                 points: import("zod").ZodOptional<import("zod").ZodNumber>;
             }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strict>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly records: {
+            readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                id: import("zod").ZodUUID;
+                revision: import("zod").ZodOptional<import("zod").ZodNumber>;
+                componentId: import("zod").ZodString;
+                selection: import("zod").ZodObject<{
+                    category: import("zod").ZodOptional<import("zod").ZodString>;
+                    series: import("zod").ZodOptional<import("zod").ZodString>;
+                    rowId: import("zod").ZodOptional<import("zod").ZodString>;
+                    time: import("zod").ZodOptional<import("zod").ZodNumber>;
+                }, import("zod/v4/core").$strict>;
+                timeRange: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"absolute">;
+                    from: import("zod").ZodISODateTime;
+                    to: import("zod").ZodISODateTime;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"relative">;
+                    lookbackSeconds: import("zod").ZodNumber;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"anchored">;
+                    from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                        firstData: "firstData";
+                        startOfYear: "startOfYear";
+                    }>]>;
+                }, import("zod/v4/core").$strict>], "kind">>;
+                componentTimeRanges: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"absolute">;
+                    from: import("zod").ZodISODateTime;
+                    to: import("zod").ZodISODateTime;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"relative">;
+                    lookbackSeconds: import("zod").ZodNumber;
+                }, import("zod/v4/core").$strict>], "kind">>>;
+                variables: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>>;
+                limit: import("zod").ZodOptional<import("zod").ZodNumber>;
+                projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                status: import("zod").ZodLiteral<"ok">;
+                componentId: import("zod").ZodString;
+                matched: import("zod").ZodArray<import("zod").ZodObject<{
+                    field: import("zod").ZodString;
+                    value: import("zod").ZodString;
+                }, import("zod/v4/core").$strict>>;
+                records: import("zod").ZodArray<import("zod").ZodObject<{
+                    entity: import("zod").ZodNullable<import("zod").ZodObject<{
+                        kind: import("zod").ZodLiteral<"organization">;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strict>>;
+                    displayName: import("zod").ZodNullable<import("zod").ZodString>;
+                    timestamp: import("zod").ZodNullable<import("zod").ZodString>;
+                    fields: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean, import("zod").ZodNull]>>;
+                }, import("zod/v4/core").$strict>>;
+                truncated: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                status: import("zod").ZodLiteral<"unmatched">;
+                componentId: import("zod").ZodString;
+                message: import("zod").ZodString;
+            }, import("zod/v4/core").$strict>], "status">, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
         readonly delete: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             id: import("zod").ZodUUID;
             expectedRevision: import("zod").ZodNumber;
@@ -5268,6 +5657,7 @@ export declare const publicApiContract: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -5286,6 +5676,7 @@ export declare const publicApiContract: {
                     attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                     traceId: import("zod").ZodString;
                     spanId: import("zod").ZodString;
+                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                 truncated: import("zod").ZodBoolean;
@@ -5393,6 +5784,7 @@ export declare const publicApiContract: {
                             attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                             traceId: import("zod").ZodString;
                             spanId: import("zod").ZodString;
+                            fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -5411,6 +5803,7 @@ export declare const publicApiContract: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                     truncated: import("zod").ZodBoolean;
@@ -5505,8 +5898,10 @@ export declare const publicApiContract: {
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
+                    field_unresolved: "field_unresolved";
                     not_about_logs: "not_about_logs";
                     other_project: "other_project";
+                    request_rule_missing: "request_rule_missing";
                     time_range_too_wide: "time_range_too_wide";
                     unsupported_query: "unsupported_query";
                 }>;
@@ -5548,6 +5943,9 @@ export declare const publicApiContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                     kind: "body_json";
                     path: string[];
@@ -5566,6 +5964,9 @@ export declare const publicApiContract: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }>, unknown>>;
                 dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                     kind: import("zod").ZodLiteral<"service">;
@@ -5604,6 +6005,9 @@ export declare const publicApiContract: {
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     kind: import("zod").ZodLiteral<"body_json">;
                     path: import("zod").ZodArray<import("zod").ZodString>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"key">;
+                    key: import("zod").ZodString;
                 }, import("zod/v4/core").$strict>], "kind">>;
                 measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                     op: import("zod").ZodLiteral<"count">;
@@ -5629,6 +6033,9 @@ export declare const publicApiContract: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                         kind: "body_json";
                         path: string[];
@@ -5647,6 +6054,9 @@ export declare const publicApiContract: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     op: import("zod").ZodLiteral<"numeric">;
@@ -5668,6 +6078,9 @@ export declare const publicApiContract: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                         kind: "body_json";
                         path: string[];
@@ -5686,6 +6099,9 @@ export declare const publicApiContract: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown>>;
                     parseAs: import("zod").ZodLiteral<"float64">;
                     aggregate: import("zod").ZodEnum<{
@@ -5722,6 +6138,9 @@ export declare const publicApiContract: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                         kind: "body_json";
                         path: string[];
@@ -5740,6 +6159,9 @@ export declare const publicApiContract: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown>>>>;
                     order: import("zod").ZodOptional<import("zod").ZodEnum<{
                         newest: "newest";
@@ -5779,6 +6201,9 @@ export declare const publicApiContract: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
@@ -5797,6 +6222,9 @@ export declare const publicApiContract: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }>, unknown>>;
                 }, import("zod/v4/core").$strict>], "op">;
                 bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
@@ -5880,6 +6308,7 @@ export declare const publicApiContract: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -5898,6 +6327,7 @@ export declare const publicApiContract: {
                     attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                     traceId: import("zod").ZodString;
                     spanId: import("zod").ZodString;
+                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                 truncated: import("zod").ZodBoolean;
@@ -6005,6 +6435,7 @@ export declare const publicApiContract: {
                             attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                             traceId: import("zod").ZodString;
                             spanId: import("zod").ZodString;
+                            fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -6023,6 +6454,7 @@ export declare const publicApiContract: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                     truncated: import("zod").ZodBoolean;
@@ -6117,8 +6549,10 @@ export declare const publicApiContract: {
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
+                    field_unresolved: "field_unresolved";
                     not_about_logs: "not_about_logs";
                     other_project: "other_project";
+                    request_rule_missing: "request_rule_missing";
                     time_range_too_wide: "time_range_too_wide";
                     unsupported_query: "unsupported_query";
                 }>;
@@ -6184,6 +6618,7 @@ export declare const publicApiContract: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -6202,6 +6637,7 @@ export declare const publicApiContract: {
                     attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                     traceId: import("zod").ZodString;
                     spanId: import("zod").ZodString;
+                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                 truncated: import("zod").ZodBoolean;
@@ -6309,6 +6745,7 @@ export declare const publicApiContract: {
                             attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                             traceId: import("zod").ZodString;
                             spanId: import("zod").ZodString;
+                            fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -6327,6 +6764,7 @@ export declare const publicApiContract: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                     truncated: import("zod").ZodBoolean;
@@ -6421,8 +6859,10 @@ export declare const publicApiContract: {
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
+                    field_unresolved: "field_unresolved";
                     not_about_logs: "not_about_logs";
                     other_project: "other_project";
+                    request_rule_missing: "request_rule_missing";
                     time_range_too_wide: "time_range_too_wide";
                     unsupported_query: "unsupported_query";
                 }>;
@@ -6517,6 +6957,7 @@ export declare const publicApiContract: {
                 codex: "codex";
                 convex: "convex";
                 cursor: "cursor";
+                cve_now: "cve_now";
                 datadog: "datadog";
                 daytona: "daytona";
                 devin_cli: "devin_cli";
@@ -6530,6 +6971,7 @@ export declare const publicApiContract: {
                 fly_io: "fly_io";
                 gcp: "gcp";
                 gemini_cli: "gemini_cli";
+                github_actions: "github_actions";
                 github_audit_log: "github_audit_log";
                 github_copilot: "github_copilot";
                 github_webhooks: "github_webhooks";
@@ -6590,12 +7032,20 @@ export declare const publicApiContract: {
             }>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             logSources: import("zod").ZodArray<import("zod").ZodObject<{
+                ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
+                    awaiting_first_log: "awaiting_first_log";
+                    no_logs_received: "no_logs_received";
+                    quiet: "quiet";
+                    receiving: "receiving";
+                }>>>;
+                lastIngestedAt: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                 connectionStatus: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                     state: import("zod").ZodEnum<{
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -6660,6 +7110,7 @@ export declare const publicApiContract: {
                     codex: "codex";
                     convex: "convex";
                     cursor: "cursor";
+                    cve_now: "cve_now";
                     datadog: "datadog";
                     daytona: "daytona";
                     devin_cli: "devin_cli";
@@ -6673,6 +7124,7 @@ export declare const publicApiContract: {
                     fly_io: "fly_io";
                     gcp: "gcp";
                     gemini_cli: "gemini_cli";
+                    github_actions: "github_actions";
                     github_audit_log: "github_audit_log";
                     github_copilot: "github_copilot";
                     github_webhooks: "github_webhooks";
@@ -6738,10 +7190,6 @@ export declare const publicApiContract: {
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
                 createdAt: import("zod").ZodString;
-                streamAutoProvisionFilter: import("zod").ZodNullable<import("zod").ZodObject<{
-                    allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                    denylist: import("zod").ZodArray<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
@@ -6763,6 +7211,7 @@ export declare const publicApiContract: {
                 codex: "codex";
                 convex: "convex";
                 cursor: "cursor";
+                cve_now: "cve_now";
                 datadog: "datadog";
                 daytona: "daytona";
                 devin_cli: "devin_cli";
@@ -6776,6 +7225,7 @@ export declare const publicApiContract: {
                 fly_io: "fly_io";
                 gcp: "gcp";
                 gemini_cli: "gemini_cli";
+                github_actions: "github_actions";
                 github_audit_log: "github_audit_log";
                 github_copilot: "github_copilot";
                 github_webhooks: "github_webhooks";
@@ -6870,12 +7320,20 @@ export declare const publicApiContract: {
             }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             logSource: import("zod").ZodObject<{
+                ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
+                    awaiting_first_log: "awaiting_first_log";
+                    no_logs_received: "no_logs_received";
+                    quiet: "quiet";
+                    receiving: "receiving";
+                }>>>;
+                lastIngestedAt: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                 connectionStatus: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                     state: import("zod").ZodEnum<{
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -6940,6 +7398,7 @@ export declare const publicApiContract: {
                     codex: "codex";
                     convex: "convex";
                     cursor: "cursor";
+                    cve_now: "cve_now";
                     datadog: "datadog";
                     daytona: "daytona";
                     devin_cli: "devin_cli";
@@ -6953,6 +7412,7 @@ export declare const publicApiContract: {
                     fly_io: "fly_io";
                     gcp: "gcp";
                     gemini_cli: "gemini_cli";
+                    github_actions: "github_actions";
                     github_audit_log: "github_audit_log";
                     github_copilot: "github_copilot";
                     github_webhooks: "github_webhooks";
@@ -7018,10 +7478,6 @@ export declare const publicApiContract: {
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
                 createdAt: import("zod").ZodString;
-                streamAutoProvisionFilter: import("zod").ZodNullable<import("zod").ZodObject<{
-                    allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                    denylist: import("zod").ZodArray<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>;
             streamId: import("zod").ZodOptional<import("zod").ZodString>;
             publicKey: import("zod").ZodOptional<import("zod").ZodString>;
@@ -7054,12 +7510,20 @@ export declare const publicApiContract: {
             logSourceId: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             logSource: import("zod").ZodObject<{
+                ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
+                    awaiting_first_log: "awaiting_first_log";
+                    no_logs_received: "no_logs_received";
+                    quiet: "quiet";
+                    receiving: "receiving";
+                }>>>;
+                lastIngestedAt: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                 connectionStatus: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                     state: import("zod").ZodEnum<{
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -7124,6 +7588,7 @@ export declare const publicApiContract: {
                     codex: "codex";
                     convex: "convex";
                     cursor: "cursor";
+                    cve_now: "cve_now";
                     datadog: "datadog";
                     daytona: "daytona";
                     devin_cli: "devin_cli";
@@ -7137,6 +7602,7 @@ export declare const publicApiContract: {
                     fly_io: "fly_io";
                     gcp: "gcp";
                     gemini_cli: "gemini_cli";
+                    github_actions: "github_actions";
                     github_audit_log: "github_audit_log";
                     github_copilot: "github_copilot";
                     github_webhooks: "github_webhooks";
@@ -7202,10 +7668,6 @@ export declare const publicApiContract: {
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
                 createdAt: import("zod").ZodString;
-                streamAutoProvisionFilter: import("zod").ZodNullable<import("zod").ZodObject<{
-                    allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                    denylist: import("zod").ZodArray<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
                 streams: import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodString;
                     logSourceId: import("zod").ZodString;
@@ -7219,10 +7681,6 @@ export declare const publicApiContract: {
                     }>;
                     errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                     enabled: import("zod").ZodBoolean;
-                    provisionedVia: import("zod").ZodEnum<{
-                        auto: "auto";
-                        manual: "manual";
-                    }>;
                     createdAt: import("zod").ZodString;
                     endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                         id: import("zod").ZodEnum<{
@@ -7279,18 +7737,22 @@ export declare const publicApiContract: {
             credentials: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>>;
             logSourceId: import("zod").ZodString;
             enabled: import("zod").ZodOptional<import("zod").ZodBoolean>;
-            streamAutoProvisionFilter: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
-                allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                denylist: import("zod").ZodArray<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             logSource: import("zod").ZodObject<{
+                ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
+                    awaiting_first_log: "awaiting_first_log";
+                    no_logs_received: "no_logs_received";
+                    quiet: "quiet";
+                    receiving: "receiving";
+                }>>>;
+                lastIngestedAt: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                 connectionStatus: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                     state: import("zod").ZodEnum<{
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -7355,6 +7817,7 @@ export declare const publicApiContract: {
                     codex: "codex";
                     convex: "convex";
                     cursor: "cursor";
+                    cve_now: "cve_now";
                     datadog: "datadog";
                     daytona: "daytona";
                     devin_cli: "devin_cli";
@@ -7368,6 +7831,7 @@ export declare const publicApiContract: {
                     fly_io: "fly_io";
                     gcp: "gcp";
                     gemini_cli: "gemini_cli";
+                    github_actions: "github_actions";
                     github_audit_log: "github_audit_log";
                     github_copilot: "github_copilot";
                     github_webhooks: "github_webhooks";
@@ -7433,10 +7897,6 @@ export declare const publicApiContract: {
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
                 createdAt: import("zod").ZodString;
-                streamAutoProvisionFilter: import("zod").ZodNullable<import("zod").ZodObject<{
-                    allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                    denylist: import("zod").ZodArray<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly delete: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
@@ -7464,10 +7924,6 @@ export declare const publicApiContract: {
                 }>;
                 errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                 enabled: import("zod").ZodBoolean;
-                provisionedVia: import("zod").ZodEnum<{
-                    auto: "auto";
-                    manual: "manual";
-                }>;
                 createdAt: import("zod").ZodString;
                 endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodEnum<{
@@ -7519,10 +7975,6 @@ export declare const publicApiContract: {
             streams: import("zod").ZodArray<import("zod").ZodObject<{
                 config: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strict>>;
-            setAutoProvisionFilter: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
-                allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                denylist: import("zod").ZodArray<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             accepted: import("zod").ZodArray<import("zod").ZodObject<{
                 streamId: import("zod").ZodString;
@@ -7557,10 +8009,6 @@ export declare const publicApiContract: {
                 }>;
                 errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                 enabled: import("zod").ZodBoolean;
-                provisionedVia: import("zod").ZodEnum<{
-                    auto: "auto";
-                    manual: "manual";
-                }>;
                 createdAt: import("zod").ZodString;
                 endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodEnum<{
@@ -7647,10 +8095,6 @@ export declare const publicApiContract: {
                 }>;
                 errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                 enabled: import("zod").ZodBoolean;
-                provisionedVia: import("zod").ZodEnum<{
-                    auto: "auto";
-                    manual: "manual";
-                }>;
                 createdAt: import("zod").ZodString;
                 endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodEnum<{
@@ -7714,10 +8158,6 @@ export declare const publicApiContract: {
                 }>;
                 errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                 enabled: import("zod").ZodBoolean;
-                provisionedVia: import("zod").ZodEnum<{
-                    auto: "auto";
-                    manual: "manual";
-                }>;
                 createdAt: import("zod").ZodString;
                 endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodEnum<{
@@ -7847,6 +8287,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -8014,6 +8455,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -8122,6 +8564,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -8322,6 +8765,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -8537,6 +8981,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -8685,6 +9130,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -8785,10 +9231,10 @@ export declare const publicApiContract: {
         readonly updateLinearAutomationConfiguration: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;
             connectionId: import("zod").ZodString;
-            enabled: import("zod").ZodBoolean;
-            teamId: import("zod").ZodNullable<import("zod").ZodString>;
-            projectId: import("zod").ZodNullable<import("zod").ZodString>;
-            severityRules: import("zod").ZodObject<{
+            enabled: import("zod").ZodOptional<import("zod").ZodBoolean>;
+            teamId: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+            projectId: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+            severityRules: import("zod").ZodOptional<import("zod").ZodObject<{
                 low: import("zod").ZodEnum<{
                     create: "create";
                     skip: "skip";
@@ -8805,7 +9251,7 @@ export declare const publicApiContract: {
                     create: "create";
                     skip: "skip";
                 }>;
-            }, import("zod/v4/core").$strip>;
+            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             connectionId: import("zod").ZodString;
             enabled: import("zod").ZodBoolean;
@@ -8880,6 +9326,15 @@ export declare const publicApiContract: {
             defaultProjectId: import("zod").ZodNullable<import("zod").ZodString>;
             automaticResponses: import("zod").ZodBoolean;
             acknowledgementMessage: import("zod").ZodBoolean;
+            mentionRules: import("zod").ZodArray<import("zod").ZodObject<{
+                severity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                targets: import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodLiteral<"@here">, import("zod").ZodLiteral<"@channel">, import("zod").ZodString]>>;
+            }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly updateSlackConfiguration: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -8887,11 +9342,29 @@ export declare const publicApiContract: {
             defaultProjectId: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             automaticResponses: import("zod").ZodOptional<import("zod").ZodBoolean>;
             acknowledgementMessage: import("zod").ZodOptional<import("zod").ZodBoolean>;
+            mentionRules: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                severity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                targets: import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodLiteral<"@here">, import("zod").ZodLiteral<"@channel">, import("zod").ZodString]>>;
+            }, import("zod/v4/core").$strict>>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             connectionId: import("zod").ZodString;
             defaultProjectId: import("zod").ZodNullable<import("zod").ZodString>;
             automaticResponses: import("zod").ZodBoolean;
             acknowledgementMessage: import("zod").ZodBoolean;
+            mentionRules: import("zod").ZodArray<import("zod").ZodObject<{
+                severity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                targets: import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodLiteral<"@here">, import("zod").ZodLiteral<"@channel">, import("zod").ZodString]>>;
+            }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly createSlackChannel: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -10097,6 +10570,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -10211,6 +10685,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -10325,6 +10800,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -10429,72 +10905,6 @@ export declare const publicApiContract: {
                 enabled: import("zod").ZodBoolean;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly search: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            query: import("zod").ZodOptional<import("zod").ZodString>;
-            namespace: import("zod").ZodOptional<import("zod").ZodString>;
-            limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            offset: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            includeInputSchema: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            kind: import("zod").ZodEnum<{
-                connectors: "connectors";
-                tools: "tools";
-            }>;
-            total: import("zod").ZodNumber;
-            connectors: import("zod").ZodArray<import("zod").ZodObject<{
-                connectionKey: import("zod").ZodString;
-                displayName: import("zod").ZodString;
-                providerId: import("zod").ZodString;
-                toolCount: import("zod").ZodNumber;
-            }, import("zod/v4/core").$strip>>;
-            tools: import("zod").ZodArray<import("zod").ZodObject<{
-                connectionKey: import("zod").ZodString;
-                toolName: import("zod").ZodString;
-                providerId: import("zod").ZodString;
-                displayName: import("zod").ZodString;
-                isReadOnly: import("zod").ZodBoolean;
-                description: import("zod").ZodString;
-                score: import("zod").ZodNumber;
-                inputSchema: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
-            }, import("zod/v4/core").$strip>>;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly describe: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            connectionKey: import("zod").ZodString;
-            toolName: import("zod").ZodString;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            connectionKey: import("zod").ZodString;
-            toolName: import("zod").ZodString;
-            providerId: import("zod").ZodString;
-            displayName: import("zod").ZodString;
-            title: import("zod").ZodString;
-            description: import("zod").ZodString;
-            isReadOnly: import("zod").ZodBoolean;
-            inputSchema: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly call: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            connectionKey: import("zod").ZodString;
-            toolName: import("zod").ZodString;
-            arguments: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-            ok: import("zod").ZodLiteral<true>;
-            connectionKey: import("zod").ZodString;
-            toolName: import("zod").ZodString;
-            result: import("zod").ZodOptional<import("zod").ZodUnknown>;
-            structuredContent: import("zod").ZodOptional<import("zod").ZodUnknown>;
-            content: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
-            text: import("zod").ZodNullable<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            ok: import("zod").ZodLiteral<false>;
-            code: import("zod").ZodEnum<{
-                MCP_ERROR: "MCP_ERROR";
-                READ_ONLY: "READ_ONLY";
-                TOOL_NOT_ENABLED: "TOOL_NOT_ENABLED";
-            }>;
-            message: import("zod").ZodString;
-        }, import("zod/v4/core").$strip>], "ok">, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
             serverUrl: import("zod").ZodOptional<import("zod").ZodString>;
@@ -10529,6 +10939,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -10660,6 +11071,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -10779,6 +11191,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -10913,6 +11326,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -11094,6 +11508,7 @@ export declare const publicApiContract: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -11772,6 +12187,8 @@ export declare const publicApiContract: {
                     admin: "admin";
                     member: "member";
                 }>>;
+                isOwner: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                isCveNowWorkspace: import("zod").ZodOptional<import("zod").ZodBoolean>;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
@@ -11805,6 +12222,31 @@ export declare const publicApiContract: {
                 logo: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly domainJoin: {
+            readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                organizations: import("zod").ZodArray<import("zod").ZodObject<{
+                    id: import("zod").ZodString;
+                    name: import("zod").ZodString;
+                    logo: import("zod").ZodNullable<import("zod").ZodString>;
+                    ownerName: import("zod").ZodString;
+                    domain: import("zod").ZodString;
+                    hasOpenSeat: import("zod").ZodBoolean;
+                    adminNames: import("zod").ZodArray<import("zod").ZodString>;
+                }, import("zod/v4/core").$strip>>;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+            readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                organizationId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                organizationId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
+        readonly domainJoinRequests: {
+            readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                organizationId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                organizationId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
     };
     readonly members: {
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
@@ -11820,6 +12262,7 @@ export declare const publicApiContract: {
                     admin: "admin";
                     member: "member";
                 }>;
+                isOwner: import("zod").ZodOptional<import("zod").ZodBoolean>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
@@ -11841,6 +12284,7 @@ export declare const publicApiContract: {
                     admin: "admin";
                     member: "member";
                 }>;
+                isOwner: import("zod").ZodOptional<import("zod").ZodBoolean>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
@@ -13058,6 +13502,7 @@ export declare const publicApiContract: {
                     traffic: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<true>;
                         baselineWeeks: import("zod").ZodNumber;
+                        requestBaselineWeeks: import("zod").ZodOptional<import("zod").ZodNumber>;
                         services: import("zod").ZodArray<import("zod").ZodObject<{
                             serviceName: import("zod").ZodString;
                             requests: import("zod").ZodNumber;
@@ -13084,6 +13529,13 @@ export declare const publicApiContract: {
                             errors: import("zod").ZodNumber;
                             baselineCount: import("zod").ZodNullable<import("zod").ZodNumber>;
                         }, import("zod/v4/core").$strip>>;
+                        hours: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            hour: import("zod").ZodString;
+                            requests: import("zod").ZodNumber;
+                            errors: import("zod").ZodNumber;
+                            baselineRequests: import("zod").ZodNullable<import("zod").ZodNumber>;
+                            baselineErrors: import("zod").ZodNullable<import("zod").ZodNumber>;
+                        }, import("zod/v4/core").$strip>>>;
                     }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<false>;
                         reason: import("zod").ZodString;
@@ -13114,6 +13566,47 @@ export declare const publicApiContract: {
                         available: import("zod").ZodLiteral<true>;
                         timeZone: import("zod").ZodString;
                         count: import("zod").ZodNumber;
+                        services: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            service: import("zod").ZodString;
+                            environment: import("zod").ZodNullable<import("zod").ZodString>;
+                            count: import("zod").ZodNumber;
+                            rollbacks: import("zod").ZodNumber;
+                            firstDeployedAt: import("zod").ZodString;
+                            flagged: import("zod").ZodBoolean;
+                            latest: import("zod").ZodObject<{
+                                service: import("zod").ZodString;
+                                environment: import("zod").ZodNullable<import("zod").ZodString>;
+                                version: import("zod").ZodString;
+                                previousVersion: import("zod").ZodNullable<import("zod").ZodString>;
+                                deployedAt: import("zod").ZodString;
+                                firstSeenAt: import("zod").ZodNullable<import("zod").ZodString>;
+                                rolloutEndAt: import("zod").ZodNullable<import("zod").ZodString>;
+                                rollback: import("zod").ZodBoolean;
+                                source: import("zod").ZodEnum<{
+                                    both: "both";
+                                    logs: "logs";
+                                    recorded: "recorded";
+                                }>;
+                                commitSha: import("zod").ZodNullable<import("zod").ZodString>;
+                                url: import("zod").ZodNullable<import("zod").ZodString>;
+                                pullRequests: import("zod").ZodArray<import("zod").ZodObject<{
+                                    repository: import("zod").ZodString;
+                                    number: import("zod").ZodNumber;
+                                    title: import("zod").ZodString;
+                                    url: import("zod").ZodString;
+                                }, import("zod/v4/core").$strip>>;
+                                hourBefore: import("zod").ZodNullable<import("zod").ZodObject<{
+                                    requests: import("zod").ZodNumber;
+                                    errorRate: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                    p95Ms: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                }, import("zod/v4/core").$strip>>;
+                                hourAfter: import("zod").ZodNullable<import("zod").ZodObject<{
+                                    requests: import("zod").ZodNumber;
+                                    errorRate: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                    p95Ms: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                }, import("zod/v4/core").$strip>>;
+                            }, import("zod/v4/core").$strip>;
+                        }, import("zod/v4/core").$strip>>>;
                         deploys: import("zod").ZodArray<import("zod").ZodObject<{
                             service: import("zod").ZodString;
                             environment: import("zod").ZodNullable<import("zod").ZodString>;
@@ -13184,7 +13677,365 @@ export declare const publicApiContract: {
                 }, import("zod/v4/core").$strip>;
                 reasons: import("zod").ZodArray<import("zod").ZodString>;
                 text: import("zod").ZodString;
+                mdx: import("zod").ZodNullable<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>;
+            liveCharts: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodObject<{
+                artifact: import("zod").ZodObject<{
+                    version: import("zod").ZodLiteral<2>;
+                    type: import("zod").ZodLiteral<"timeseries">;
+                    query: import("zod").ZodObject<{
+                        version: import("zod").ZodLiteral<2>;
+                        predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                            kind: "body_json";
+                            path: string[];
+                        } | {
+                            kind: "service";
+                        } | {
+                            kind: "severity";
+                        } | {
+                            kind: "column";
+                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                        } | {
+                            kind: "attribute";
+                            source: "log" | "resource" | "scope";
+                            key: string;
+                        } | {
+                            kind: "body";
+                        } | {
+                            kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
+                        }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                            kind: "body_json";
+                            path: string[];
+                        } | {
+                            kind: "service";
+                        } | {
+                            kind: "severity";
+                        } | {
+                            kind: "column";
+                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                        } | {
+                            kind: "attribute";
+                            source: "log" | "resource" | "scope";
+                            key: string;
+                        } | {
+                            kind: "body";
+                        } | {
+                            kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
+                        }>, unknown>>;
+                        dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"service">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"severity">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"column">;
+                            name: import("zod").ZodEnum<{
+                                "deployment.environment": "deployment.environment";
+                                "event.name": "event.name";
+                                "http.request.body.size": "http.request.body.size";
+                                "http.request.method": "http.request.method";
+                                "http.response.body.size": "http.response.body.size";
+                                "http.response.status_code": "http.response.status_code";
+                                "http.route": "http.route";
+                                "k8s.pod.name": "k8s.pod.name";
+                                operation_kind: "operation_kind";
+                                "server.address": "server.address";
+                                severity_text: "severity_text";
+                                span_id: "span_id";
+                                trace_id: "trace_id";
+                                "url.path": "url.path";
+                            }>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"attribute">;
+                            source: import("zod").ZodEnum<{
+                                log: "log";
+                                resource: "resource";
+                                scope: "scope";
+                            }>;
+                            key: import("zod").ZodString;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"body">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"message">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"body_json">;
+                            path: import("zod").ZodArray<import("zod").ZodString>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"key">;
+                            key: import("zod").ZodString;
+                        }, import("zod/v4/core").$strict>], "kind">>;
+                        measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"count">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"event_rate">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"distinct">;
+                            field: import("zod").ZodType<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown>>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"numeric">;
+                            field: import("zod").ZodType<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown>>;
+                            parseAs: import("zod").ZodLiteral<"float64">;
+                            aggregate: import("zod").ZodEnum<{
+                                avg: "avg";
+                                max: "max";
+                                min: "min";
+                                p50: "p50";
+                                p95: "p95";
+                                p99: "p99";
+                                sum: "sum";
+                            }>;
+                            invalidValues: import("zod").ZodEnum<{
+                                drop: "drop";
+                                error: "error";
+                            }>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"recent_rows">;
+                            limit: import("zod").ZodType<number, unknown, import("zod/v4/core").$ZodTypeInternals<number, unknown>>;
+                            fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown>>>>;
+                            order: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                newest: "newest";
+                                oldest: "oldest";
+                            }>>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"request_count">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"error_count">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"duration">;
+                            aggregate: import("zod").ZodEnum<{
+                                avg: "avg";
+                                max: "max";
+                                p50: "p50";
+                                p95: "p95";
+                                p99: "p99";
+                                sum: "sum";
+                            }>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"ratio">;
+                            numerator: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }>, unknown>>;
+                        }, import("zod/v4/core").$strict>], "op">;
+                        bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
+                            "10m": "10m";
+                            "12h": "12h";
+                            "15m": "15m";
+                            "1d": "1d";
+                            "1h": "1h";
+                            "1m": "1m";
+                            "1w": "1w";
+                            "30m": "30m";
+                            "5m": "5m";
+                            "6h": "6h";
+                        }>>;
+                        output: import("zod").ZodEnum<{
+                            evidence: "evidence";
+                            series: "series";
+                            table: "table";
+                        }>;
+                        series: import("zod").ZodOptional<import("zod").ZodObject<{
+                            limit: import("zod").ZodNumber;
+                            overflow: import("zod").ZodEnum<{
+                                drop: "drop";
+                                other: "other";
+                            }>;
+                        }, import("zod/v4/core").$strict>>;
+                        order: import("zod").ZodOptional<import("zod").ZodObject<{
+                            by: import("zod").ZodEnum<{
+                                dimension: "dimension";
+                                value: "value";
+                            }>;
+                            direction: import("zod").ZodEnum<{
+                                asc: "asc";
+                                desc: "desc";
+                            }>;
+                        }, import("zod/v4/core").$strict>>;
+                        times: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                    }, import("zod/v4/core").$strict>;
+                    view: import("zod").ZodObject<{
+                        title: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                }, import("zod/v4/core").$strip>;
+                timeRange: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"absolute">;
+                    from: import("zod").ZodISODateTime;
+                    to: import("zod").ZodISODateTime;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"relative">;
+                    lookbackSeconds: import("zod").ZodNumber;
+                }, import("zod/v4/core").$strict>], "kind">;
+            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly render: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -13275,6 +14126,7 @@ export declare const publicApiContract: {
                     traffic: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<true>;
                         baselineWeeks: import("zod").ZodNumber;
+                        requestBaselineWeeks: import("zod").ZodOptional<import("zod").ZodNumber>;
                         services: import("zod").ZodArray<import("zod").ZodObject<{
                             serviceName: import("zod").ZodString;
                             requests: import("zod").ZodNumber;
@@ -13301,6 +14153,13 @@ export declare const publicApiContract: {
                             errors: import("zod").ZodNumber;
                             baselineCount: import("zod").ZodNullable<import("zod").ZodNumber>;
                         }, import("zod/v4/core").$strip>>;
+                        hours: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            hour: import("zod").ZodString;
+                            requests: import("zod").ZodNumber;
+                            errors: import("zod").ZodNumber;
+                            baselineRequests: import("zod").ZodNullable<import("zod").ZodNumber>;
+                            baselineErrors: import("zod").ZodNullable<import("zod").ZodNumber>;
+                        }, import("zod/v4/core").$strip>>>;
                     }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<false>;
                         reason: import("zod").ZodString;
@@ -13331,6 +14190,47 @@ export declare const publicApiContract: {
                         available: import("zod").ZodLiteral<true>;
                         timeZone: import("zod").ZodString;
                         count: import("zod").ZodNumber;
+                        services: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            service: import("zod").ZodString;
+                            environment: import("zod").ZodNullable<import("zod").ZodString>;
+                            count: import("zod").ZodNumber;
+                            rollbacks: import("zod").ZodNumber;
+                            firstDeployedAt: import("zod").ZodString;
+                            flagged: import("zod").ZodBoolean;
+                            latest: import("zod").ZodObject<{
+                                service: import("zod").ZodString;
+                                environment: import("zod").ZodNullable<import("zod").ZodString>;
+                                version: import("zod").ZodString;
+                                previousVersion: import("zod").ZodNullable<import("zod").ZodString>;
+                                deployedAt: import("zod").ZodString;
+                                firstSeenAt: import("zod").ZodNullable<import("zod").ZodString>;
+                                rolloutEndAt: import("zod").ZodNullable<import("zod").ZodString>;
+                                rollback: import("zod").ZodBoolean;
+                                source: import("zod").ZodEnum<{
+                                    both: "both";
+                                    logs: "logs";
+                                    recorded: "recorded";
+                                }>;
+                                commitSha: import("zod").ZodNullable<import("zod").ZodString>;
+                                url: import("zod").ZodNullable<import("zod").ZodString>;
+                                pullRequests: import("zod").ZodArray<import("zod").ZodObject<{
+                                    repository: import("zod").ZodString;
+                                    number: import("zod").ZodNumber;
+                                    title: import("zod").ZodString;
+                                    url: import("zod").ZodString;
+                                }, import("zod/v4/core").$strip>>;
+                                hourBefore: import("zod").ZodNullable<import("zod").ZodObject<{
+                                    requests: import("zod").ZodNumber;
+                                    errorRate: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                    p95Ms: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                }, import("zod/v4/core").$strip>>;
+                                hourAfter: import("zod").ZodNullable<import("zod").ZodObject<{
+                                    requests: import("zod").ZodNumber;
+                                    errorRate: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                    p95Ms: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                }, import("zod/v4/core").$strip>>;
+                            }, import("zod/v4/core").$strip>;
+                        }, import("zod/v4/core").$strip>>>;
                         deploys: import("zod").ZodArray<import("zod").ZodObject<{
                             service: import("zod").ZodString;
                             environment: import("zod").ZodNullable<import("zod").ZodString>;
@@ -13401,6 +14301,7 @@ export declare const publicApiContract: {
                 }, import("zod/v4/core").$strip>;
                 reasons: import("zod").ZodArray<import("zod").ZodString>;
                 text: import("zod").ZodString;
+                mdx: import("zod").ZodNullable<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
@@ -13514,6 +14415,77 @@ export declare const publicApiContract: {
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
     readonly messages: {
+        readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            messageId: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            failureRetryable: import("zod").ZodNullable<import("zod").ZodBoolean>;
+            completed: import("zod").ZodBoolean;
+            threadId: import("zod").ZodString;
+            runId: import("zod").ZodString;
+            status: import("zod").ZodEnum<{
+                aborted: "aborted";
+                completed: "completed";
+                error: "error";
+                processing: "processing";
+                queued: "queued";
+            }>;
+            response: import("zod").ZodNullable<import("zod").ZodString>;
+            failureClass: import("zod").ZodNullable<import("zod").ZodEnum<{
+                billing_account_missing: "billing_account_missing";
+                billing_admission_unavailable: "billing_admission_unavailable";
+                cancelled: "cancelled";
+                credit_balance_depleted: "credit_balance_depleted";
+                credit_balance_missing: "credit_balance_missing";
+                grpc_message_too_large: "grpc_message_too_large";
+                permission: "permission";
+                policy: "policy";
+                provider: "provider";
+                provider_rejected: "provider_rejected";
+                rate_limit: "rate_limit";
+                sandbox_concurrency: "sandbox_concurrency";
+                sandbox_failed: "sandbox_failed";
+                sandbox_missing: "sandbox_missing";
+                subscription_blocked: "subscription_blocked";
+                subscription_missing: "subscription_missing";
+                timeout: "timeout";
+                tool_failed: "tool_failed";
+                unknown: "unknown";
+                workflow_died: "workflow_died";
+                workflow_start_failed: "workflow_start_failed";
+            }>>;
+            messageId: import("zod").ZodString;
+            delivery: import("zod").ZodObject<{
+                mode: import("zod").ZodEnum<{
+                    queue: "queue";
+                    started: "started";
+                    steer: "steer";
+                }>;
+                state: import("zod").ZodEnum<{
+                    applied: "applied";
+                    cancelled: "cancelled";
+                    claimed: "claimed";
+                    completed: "completed";
+                    not_applied: "not_applied";
+                    pending: "pending";
+                    processing: "processing";
+                    queued: "queued";
+                }>;
+                targetRunId: import("zod").ZodOptional<import("zod").ZodString>;
+                consumingRunId: import("zod").ZodOptional<import("zod").ZodString>;
+                reason: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+            }, import("zod/v4/core").$strip>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly cancel: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            messageId: import("zod").ZodString;
+            threadId: import("zod").ZodOptional<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            outcome: import("zod").ZodEnum<{
+                already_settled: "already_settled";
+                cancelled: "cancelled";
+                consumption_started: "consumption_started";
+            }>;
+            success: import("zod").ZodBoolean;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             threadId: import("zod").ZodString;
             limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
@@ -13628,6 +14600,10 @@ export declare const publicApiContract: {
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly append: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             threadId: import("zod").ZodString;
+            delivery: import("zod").ZodOptional<import("zod").ZodEnum<{
+                queue: "queue";
+                steer: "steer";
+            }>>;
             message: import("zod").ZodString;
             wait: import("zod").ZodDefault<import("zod").ZodBoolean>;
             timeoutSeconds: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
@@ -13670,6 +14646,26 @@ export declare const publicApiContract: {
                 queued: "queued";
             }>;
             response: import("zod").ZodNullable<import("zod").ZodString>;
+            delivery: import("zod").ZodOptional<import("zod").ZodObject<{
+                mode: import("zod").ZodEnum<{
+                    queue: "queue";
+                    started: "started";
+                    steer: "steer";
+                }>;
+                state: import("zod").ZodEnum<{
+                    applied: "applied";
+                    cancelled: "cancelled";
+                    claimed: "claimed";
+                    completed: "completed";
+                    not_applied: "not_applied";
+                    pending: "pending";
+                    processing: "processing";
+                    queued: "queued";
+                }>;
+                targetRunId: import("zod").ZodOptional<import("zod").ZodString>;
+                consumingRunId: import("zod").ZodOptional<import("zod").ZodString>;
+                reason: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
     readonly threads: {
@@ -14986,6 +15982,22 @@ export declare const publicApiContract: {
             }, import("zod/v4/core").$strip>;
             created: import("zod").ZodBoolean;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly tasks: {
+            readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                issueId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                taskLink: import("zod").ZodObject<{
+                    provider: import("zod").ZodEnum<{
+                        github: "github";
+                        jira: "jira";
+                        linear: "linear";
+                    }>;
+                    identifier: import("zod").ZodString;
+                    url: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>;
+                created: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
         readonly unlinkPullRequest: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             issueId: import("zod").ZodString;
             url: import("zod").ZodString;
@@ -15509,6 +16521,191 @@ export declare const publicApiContract: {
                 }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         };
+        readonly events: {
+            readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                eventName: import("zod").ZodEnum<{
+                    "issue.created": "issue.created";
+                    "issue.ignored": "issue.ignored";
+                    "issue.reopened": "issue.reopened";
+                    "issue.resolved": "issue.resolved";
+                    "issue.updated": "issue.updated";
+                }>;
+                severities: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                componentIds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                types: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                cursor: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+                maxEvents: import("zod").ZodOptional<import("zod").ZodNumber>;
+                maxAgeMs: import("zod").ZodOptional<import("zod").ZodNumber>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                events: import("zod").ZodArray<import("zod").ZodObject<{
+                    eventId: import("zod").ZodString;
+                    name: import("zod").ZodEnum<{
+                        "issue.created": "issue.created";
+                        "issue.ignored": "issue.ignored";
+                        "issue.reopened": "issue.reopened";
+                        "issue.resolved": "issue.resolved";
+                        "issue.updated": "issue.updated";
+                    }>;
+                    timestamp: import("zod").ZodString;
+                    data: import("zod").ZodObject<{
+                        sourceEventId: import("zod").ZodString;
+                        occurredAt: import("zod").ZodString;
+                        issue: import("zod").ZodObject<{
+                            id: import("zod").ZodString;
+                            projectId: import("zod").ZodString;
+                            name: import("zod").ZodString;
+                            status: import("zod").ZodEnum<{
+                                ignored: "ignored";
+                                open: "open";
+                                resolved: "resolved";
+                            }>;
+                            severity: import("zod").ZodNullable<import("zod").ZodEnum<{
+                                critical: "critical";
+                                high: "high";
+                                low: "low";
+                                medium: "medium";
+                            }>>;
+                            types: import("zod").ZodArray<import("zod").ZodEnum<{
+                                correctness: "correctness";
+                                efficiency: "efficiency";
+                                reliability: "reliability";
+                                security: "security";
+                            }>>;
+                            componentId: import("zod").ZodNullable<import("zod").ZodString>;
+                            componentName: import("zod").ZodNullable<import("zod").ZodString>;
+                            url: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                        actor: import("zod").ZodNullable<import("zod").ZodObject<{
+                            type: import("zod").ZodEnum<{
+                                agent: "agent";
+                                system: "system";
+                                user: "user";
+                            }>;
+                        }, import("zod/v4/core").$strip>>;
+                        note: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                }, import("zod/v4/core").$strip>>;
+                cursor: import("zod").ZodString;
+                truncated: import("zod").ZodBoolean;
+                hasMore: import("zod").ZodBoolean;
+                nextPollMs: import("zod").ZodNumber;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+            readonly subscribe: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                eventName: import("zod").ZodEnum<{
+                    "issue.created": "issue.created";
+                    "issue.ignored": "issue.ignored";
+                    "issue.reopened": "issue.reopened";
+                    "issue.resolved": "issue.resolved";
+                    "issue.updated": "issue.updated";
+                }>;
+                arguments: import("zod").ZodDefault<import("zod").ZodObject<{
+                    severities: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>>;
+                    componentIds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                    types: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>>>;
+                }, import("zod/v4/core").$strict>>;
+                callbackUrl: import("zod").ZodString;
+                profile: import("zod").ZodEnum<{
+                    "webhook-compat-2026-11": "webhook-compat-2026-11";
+                }>;
+                signingSecret: import("zod").ZodString;
+                ttlMs: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                refreshBefore: import("zod").ZodString;
+                cursor: import("zod").ZodNull;
+                truncated: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+            readonly unsubscribe: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                eventName: import("zod").ZodEnum<{
+                    "issue.created": "issue.created";
+                    "issue.ignored": "issue.ignored";
+                    "issue.reopened": "issue.reopened";
+                    "issue.resolved": "issue.resolved";
+                    "issue.updated": "issue.updated";
+                }>;
+                arguments: import("zod").ZodDefault<import("zod").ZodObject<{
+                    severities: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>>;
+                    componentIds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                    types: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>>>;
+                }, import("zod/v4/core").$strict>>;
+                callbackUrl: import("zod").ZodString;
+                forget: import("zod").ZodOptional<import("zod").ZodBoolean>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{}, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+            readonly subscriptions: {
+                readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                    projectId: import("zod").ZodString;
+                    subscriptionId: import("zod").ZodString;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    subscription: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        eventName: import("zod").ZodEnum<{
+                            "issue.created": "issue.created";
+                            "issue.ignored": "issue.ignored";
+                            "issue.reopened": "issue.reopened";
+                            "issue.resolved": "issue.resolved";
+                            "issue.updated": "issue.updated";
+                        }>;
+                        profile: import("zod").ZodEnum<{
+                            "webhook-compat-2026-11": "webhook-compat-2026-11";
+                        }>;
+                        active: import("zod").ZodBoolean;
+                        refreshBefore: import("zod").ZodString;
+                        endedReason: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            expired: "expired";
+                            revoked: "revoked";
+                            unsubscribed: "unsubscribed";
+                        }>>;
+                    }, import("zod/v4/core").$strip>;
+                    deliveries: import("zod").ZodArray<import("zod").ZodObject<{
+                        eventId: import("zod").ZodString;
+                        state: import("zod").ZodEnum<{
+                            delivered: "delivered";
+                            failed: "failed";
+                            pending: "pending";
+                            processing: "processing";
+                            suppressed: "suppressed";
+                            uncertain: "uncertain";
+                        }>;
+                        attempts: import("zod").ZodNumber;
+                        httpStatus: import("zod").ZodNullable<import("zod").ZodNumber>;
+                        deliveredAt: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>>;
+                }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+            };
+        };
         readonly fixes: {
             readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
                 issueId: import("zod").ZodString;
@@ -15813,8 +17010,8 @@ export declare const publicApiContract: {
                     pull_requests_created: "pull_requests_created";
                 }>;
                 used: import("zod").ZodString;
-                included: import("zod").ZodString;
                 resetAt: import("zod").ZodString;
+                included: import("zod").ZodNullable<import("zod").ZodString>;
                 enforced: import("zod").ZodBoolean;
                 allowed: import("zod").ZodBoolean;
             }, import("zod/v4/core").$strip>>;
@@ -15899,7 +17096,7 @@ export declare const publicApiContract: {
                     pull_request_reviews_completed: "pull_request_reviews_completed";
                     pull_requests_created: "pull_requests_created";
                 }>;
-                value: import("zod").ZodString;
+                value: import("zod").ZodNullable<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                 label: import("zod").ZodOptional<import("zod").ZodString>;
                 description: import("zod").ZodOptional<import("zod").ZodString>;
@@ -15987,7 +17184,7 @@ export declare const publicApiContract: {
                         pull_request_reviews_completed: "pull_request_reviews_completed";
                         pull_requests_created: "pull_requests_created";
                     }>;
-                    value: import("zod").ZodString;
+                    value: import("zod").ZodNullable<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     label: import("zod").ZodOptional<import("zod").ZodString>;
                     description: import("zod").ZodOptional<import("zod").ZodString>;
@@ -16104,7 +17301,7 @@ export declare const publicApiContract: {
                 usageDescription: import("zod").ZodOptional<import("zod").ZodString>;
                 grantedUsageDescription: import("zod").ZodOptional<import("zod").ZodString>;
                 meteredQuantity: import("zod").ZodString;
-                includedQuantity: import("zod").ZodString;
+                includedQuantity: import("zod").ZodNullable<import("zod").ZodString>;
                 overageQuantity: import("zod").ZodString;
                 unitPrice: import("zod").ZodString;
                 amount: import("zod").ZodString;
@@ -16120,7 +17317,7 @@ export declare const publicApiContract: {
                 cycleStartsAt: import("zod").ZodOptional<import("zod").ZodString>;
                 occurredAtFrom: import("zod").ZodOptional<import("zod").ZodString>;
                 occurredAtBefore: import("zod").ZodOptional<import("zod").ZodString>;
-                bucketMinutes: import("zod").ZodPipe<import("zod").ZodCoercedNumber<unknown>, import("zod").ZodUnion<readonly [import("zod").ZodLiteral<15>, import("zod").ZodLiteral<30>, import("zod").ZodLiteral<60>, import("zod").ZodLiteral<1440>]>>;
+                bucketMinutes: import("zod").ZodPipe<import("zod").ZodCoercedNumber<unknown>, import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodLiteral<1440>]>>;
                 bucketOriginStartsAt: import("zod").ZodOptional<import("zod").ZodString>;
                 organizationId: import("zod").ZodOptional<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
@@ -16148,6 +17345,7 @@ export declare const publicApiContract: {
                     }>;
                     quantity: import("zod").ZodNullable<import("zod").ZodString>;
                     includedQuantity: import("zod").ZodNullable<import("zod").ZodString>;
+                    includedUnlimited: import("zod").ZodOptional<import("zod").ZodBoolean>;
                     grantedQuantity: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                     valueCents: import("zod").ZodNullable<import("zod").ZodString>;
                     chargeCents: import("zod").ZodNullable<import("zod").ZodString>;
@@ -16246,7 +17444,7 @@ export declare const publicApiContract: {
                     usageDescription: import("zod").ZodOptional<import("zod").ZodString>;
                     grantedUsageDescription: import("zod").ZodOptional<import("zod").ZodString>;
                     meteredQuantity: import("zod").ZodString;
-                    includedQuantity: import("zod").ZodString;
+                    includedQuantity: import("zod").ZodNullable<import("zod").ZodString>;
                     overageQuantity: import("zod").ZodString;
                     unitPrice: import("zod").ZodString;
                     amount: import("zod").ZodString;
@@ -16364,8 +17562,8 @@ export declare const publicApiContract: {
                 currency: import("zod").ZodString;
                 cycleCredits: import("zod").ZodNullable<import("zod").ZodString>;
                 targetCreditBalance: import("zod").ZodNullable<import("zod").ZodString>;
-                logsIncludedBytes: import("zod").ZodString;
-                aiTokensIncluded: import("zod").ZodString;
+                logsIncludedBytes: import("zod").ZodNullable<import("zod").ZodString>;
+                aiTokensIncluded: import("zod").ZodNullable<import("zod").ZodString>;
                 entitlements: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodObject<{
                     label: import("zod").ZodOptional<import("zod").ZodString>;
                     description: import("zod").ZodOptional<import("zod").ZodString>;
@@ -16405,7 +17603,7 @@ export declare const publicApiContract: {
                         pull_request_reviews_completed: "pull_request_reviews_completed";
                         pull_requests_created: "pull_requests_created";
                     }>;
-                    value: import("zod").ZodString;
+                    value: import("zod").ZodNullable<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     label: import("zod").ZodOptional<import("zod").ZodString>;
                     description: import("zod").ZodOptional<import("zod").ZodString>;
@@ -16871,9 +18069,11 @@ export declare const publicApiContract: {
                     integration: "integration";
                     log_source: "log_source";
                     mcp_connector: "mcp_connector";
+                    repository: "repository";
                     sandbox_cli: "sandbox_cli";
                 }>;
                 targetId: import("zod").ZodString;
+                reason: import("zod").ZodNullable<import("zod").ZodString>;
                 status: import("zod").ZodEnum<{
                     connected: "connected";
                     recommended: "recommended";
@@ -16883,6 +18083,21 @@ export declare const publicApiContract: {
                     id: import("zod").ZodString;
                     name: import("zod").ZodString;
                 }, import("zod/v4/core").$strip>>;
+                provenance: import("zod").ZodObject<{
+                    signalSources: import("zod").ZodArray<import("zod").ZodEnum<{
+                        connection: "connection";
+                        logs: "logs";
+                        repo: "repo";
+                        slack: "slack";
+                        website: "website";
+                    }>>;
+                    repositories: import("zod").ZodArray<import("zod").ZodObject<{
+                        sourceType: import("zod").ZodLiteral<"repo">;
+                        sourceKey: import("zod").ZodString;
+                        firstSeenAt: import("zod").ZodString;
+                        lastSeenAt: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>>;
+                }, import("zod/v4/core").$strip>;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
@@ -17116,6 +18331,7 @@ export declare const publicApiContract: {
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            includeArchived: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             repos: import("zod").ZodArray<import("zod").ZodObject<{
                 id: import("zod").ZodString;
@@ -17136,6 +18352,7 @@ export declare const publicApiContract: {
                 fullName: import("zod").ZodString;
                 defaultBranch: import("zod").ZodNullable<import("zod").ZodString>;
                 isPrivate: import("zod").ZodBoolean;
+                isArchived: import("zod").ZodOptional<import("zod").ZodBoolean>;
                 linked: import("zod").ZodBoolean;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
@@ -17163,6 +18380,7 @@ export declare const publicApiContract: {
                 fullName: import("zod").ZodString;
                 defaultBranch: import("zod").ZodNullable<import("zod").ZodString>;
                 isPrivate: import("zod").ZodBoolean;
+                isArchived: import("zod").ZodOptional<import("zod").ZodBoolean>;
                 linked: import("zod").ZodBoolean;
             }, import("zod/v4/core").$strip>>;
             results: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
@@ -17728,10 +18946,116 @@ export declare const publicApiContract: {
  */
 export declare const publicApiOperations: {
     readonly agentDispatches: {
+        readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            organizationId: import("zod").ZodString;
+            projectId: import("zod").ZodString;
+            threadId: import("zod").ZodString;
+            agent: import("zod").ZodObject<{
+                provider: import("zod").ZodEnum<{
+                    capy: "capy";
+                    claude: "claude";
+                    codex: "codex";
+                    cursor: "cursor";
+                    devin: "devin";
+                    hoplite: "hoplite";
+                    replicas: "replicas";
+                    tembo: "tembo";
+                    warp: "warp";
+                }>;
+                connectionId: import("zod").ZodOptional<import("zod").ZodString>;
+                repositoryUrl: import("zod").ZodOptional<import("zod").ZodString>;
+                baseBranch: import("zod").ZodOptional<import("zod").ZodString>;
+                environmentId: import("zod").ZodOptional<import("zod").ZodString>;
+            }, import("zod/v4/core").$strip>;
+            task: import("zod").ZodString;
+            clientRequestId: import("zod").ZodOptional<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            organizationId: import("zod").ZodString;
+            projectId: import("zod").ZodString;
+            id: import("zod").ZodString;
+            issueFixId: import("zod").ZodNullable<import("zod").ZodString>;
+            issueId: import("zod").ZodNullable<import("zod").ZodString>;
+            threadId: import("zod").ZodString;
+            connectionId: import("zod").ZodString;
+            provider: import("zod").ZodString;
+            requesterUserId: import("zod").ZodNullable<import("zod").ZodString>;
+            connectionOwnerUserId: import("zod").ZodString;
+            clientRequestId: import("zod").ZodString;
+            status: import("zod").ZodEnum<{
+                cancel_requested: "cancel_requested";
+                cancelled: "cancelled";
+                completed: "completed";
+                failed: "failed";
+                paused: "paused";
+                queued: "queued";
+                running: "running";
+                unknown: "unknown";
+                waiting: "waiting";
+            }>;
+            externalSessionId: import("zod").ZodNullable<import("zod").ZodString>;
+            externalTurnId: import("zod").ZodNullable<import("zod").ZodString>;
+            sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
+            repositoryUrl: import("zod").ZodString;
+            baseBranch: import("zod").ZodString;
+            environment: import("zod").ZodNullable<import("zod").ZodString>;
+            result: import("zod").ZodNullable<import("zod").ZodString>;
+            turns: import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                direction: import("zod").ZodEnum<{
+                    inbound: "inbound";
+                    outbound: "outbound";
+                }>;
+                text: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodNullable<import("zod").ZodEnum<{
+                    cancel_requested: "cancel_requested";
+                    cancelled: "cancelled";
+                    completed: "completed";
+                    failed: "failed";
+                    paused: "paused";
+                    queued: "queued";
+                    running: "running";
+                    unknown: "unknown";
+                    waiting: "waiting";
+                }>>;
+                requestId: import("zod").ZodNullable<import("zod").ZodString>;
+                userId: import("zod").ZodNullable<import("zod").ZodString>;
+                externalId: import("zod").ZodNullable<import("zod").ZodString>;
+                messageId: import("zod").ZodString;
+                sentAt: import("zod").ZodNullable<import("zod").ZodString>;
+                settledAt: import("zod").ZodNullable<import("zod").ZodString>;
+                deliveredAt: import("zod").ZodNullable<import("zod").ZodString>;
+                createdAt: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>>;
+            pullRequests: import("zod").ZodArray<import("zod").ZodString>;
+            pullRequestDetails: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                url: import("zod").ZodString;
+                number: import("zod").ZodNumber;
+                repositoryFullName: import("zod").ZodString;
+                title: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodNullable<import("zod").ZodEnum<{
+                    closed: "closed";
+                    merged: "merged";
+                    open: "open";
+                }>>;
+            }, import("zod/v4/core").$strip>>>;
+            progress: import("zod").ZodArray<import("zod").ZodObject<{
+                at: import("zod").ZodString;
+                role: import("zod").ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                }>;
+                text: import("zod").ZodString;
+                vendorMessageId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>>;
+            reopenable: import("zod").ZodBoolean;
+            createdAt: import("zod").ZodString;
+            updatedAt: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, "api">;
         readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             organizationId: import("zod").ZodString;
             projectId: import("zod").ZodString;
             issueId: import("zod").ZodOptional<import("zod").ZodString>;
+            threadId: import("zod").ZodOptional<import("zod").ZodString>;
             connectionId: import("zod").ZodOptional<import("zod").ZodString>;
             status: import("zod").ZodOptional<import("zod").ZodEnum<{
                 cancel_requested: "cancel_requested";
@@ -17774,6 +19098,7 @@ export declare const publicApiOperations: {
                 sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
                 repositoryUrl: import("zod").ZodString;
                 baseBranch: import("zod").ZodString;
+                environment: import("zod").ZodNullable<import("zod").ZodString>;
                 result: import("zod").ZodNullable<import("zod").ZodString>;
                 turns: import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodString;
@@ -17860,6 +19185,7 @@ export declare const publicApiOperations: {
             sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
             repositoryUrl: import("zod").ZodString;
             baseBranch: import("zod").ZodString;
+            environment: import("zod").ZodNullable<import("zod").ZodString>;
             result: import("zod").ZodNullable<import("zod").ZodString>;
             turns: import("zod").ZodArray<import("zod").ZodObject<{
                 id: import("zod").ZodString;
@@ -17948,6 +19274,7 @@ export declare const publicApiOperations: {
                 sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
                 repositoryUrl: import("zod").ZodString;
                 baseBranch: import("zod").ZodString;
+                environment: import("zod").ZodNullable<import("zod").ZodString>;
                 result: import("zod").ZodNullable<import("zod").ZodString>;
                 turns: import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodString;
@@ -18034,6 +19361,7 @@ export declare const publicApiOperations: {
             sessionUrl: import("zod").ZodNullable<import("zod").ZodString>;
             repositoryUrl: import("zod").ZodString;
             baseBranch: import("zod").ZodString;
+            environment: import("zod").ZodNullable<import("zod").ZodString>;
             result: import("zod").ZodNullable<import("zod").ZodString>;
             turns: import("zod").ZodArray<import("zod").ZodObject<{
                 id: import("zod").ZodString;
@@ -18113,6 +19441,12 @@ export declare const publicApiOperations: {
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 autoFix: import("zod").ZodBoolean;
+                autoFixMinSeverity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
                 connectionBroken: import("zod").ZodBoolean;
                 agents: import("zod").ZodArray<import("zod").ZodObject<{
                     provider: import("zod").ZodEnum<{
@@ -18150,8 +19484,15 @@ export declare const publicApiOperations: {
                     provider: import("zod").ZodLiteral<"sazabi">;
                 }, import("zod/v4/core").$strip>]>>;
                 autoFix: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                autoFixMinSeverity: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
                 clearEnvironment: import("zod").ZodDefault<import("zod").ZodBoolean>;
                 environmentId: import("zod").ZodOptional<import("zod").ZodString>;
+                onlyIfUnset: import("zod").ZodDefault<import("zod").ZodBoolean>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                 default: import("zod").ZodNullable<import("zod").ZodObject<{
                     provider: import("zod").ZodEnum<{
@@ -18174,6 +19515,12 @@ export declare const publicApiOperations: {
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 autoFix: import("zod").ZodBoolean;
+                autoFixMinSeverity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
                 connectionBroken: import("zod").ZodBoolean;
                 agents: import("zod").ZodArray<import("zod").ZodObject<{
                     provider: import("zod").ZodEnum<{
@@ -20091,6 +21438,12 @@ export declare const publicApiOperations: {
                     }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                         kind: import("zod").ZodLiteral<"relative">;
                         lookbackSeconds: import("zod").ZodNumber;
+                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                        kind: import("zod").ZodLiteral<"anchored">;
+                        from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                            firstData: "firstData";
+                            startOfYear: "startOfYear";
+                        }>]>;
                     }, import("zod/v4/core").$strict>], "kind">;
                 }, import("zod/v4/core").$strict>;
                 requiredPermissions: import("zod").ZodArray<import("zod").ZodEnum<{
@@ -20102,6 +21455,7 @@ export declare const publicApiOperations: {
                 slug: import("zod").ZodString;
                 title: import("zod").ZodString;
                 description: import("zod").ZodString;
+                version: import("zod").ZodUnion<readonly [import("zod").ZodLiteral<1>, import("zod").ZodLiteral<2>]>;
                 revision: import("zod").ZodNumber;
                 createdAt: import("zod").ZodISODateTime;
                 updatedAt: import("zod").ZodISODateTime;
@@ -20117,6 +21471,11 @@ export declare const publicApiOperations: {
             includeFiles: import("zod").ZodDefault<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
             projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+            params: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                name: import("zod").ZodString;
+                default: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean, import("zod").ZodNull]>;
+            }, import("zod/v4/core").$strict>>>;
+            functions: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
             origin: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                 kind: import("zod").ZodLiteral<"dashboard">;
                 dashboardId: import("zod").ZodUUID;
@@ -20136,6 +21495,12 @@ export declare const publicApiOperations: {
                     }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                         kind: import("zod").ZodLiteral<"relative">;
                         lookbackSeconds: import("zod").ZodNumber;
+                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                        kind: import("zod").ZodLiteral<"anchored">;
+                        from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                            firstData: "firstData";
+                            startOfYear: "startOfYear";
+                        }>]>;
                     }, import("zod/v4/core").$strict>], "kind">;
                 }, import("zod/v4/core").$strict>;
             }, import("zod/v4/core").$strict>], "kind">>;
@@ -20144,708 +21509,31 @@ export declare const publicApiOperations: {
             definitionHash: import("zod").ZodString;
             title: import("zod").ZodString;
             description: import("zod").ZodString;
-            source: import("zod").ZodString;
-            fileDescriptors: import("zod").ZodArray<import("zod").ZodObject<{
-                path: import("zod").ZodString;
-                type: import("zod").ZodEnum<{
-                    area_chart: "area_chart";
-                    bar_chart: "bar_chart";
-                    flame_chart: "flame_chart";
-                    graph_chart: "graph_chart";
-                    metric: "metric";
-                    table: "table";
-                    timeseries: "timeseries";
-                    treemap_chart: "treemap_chart";
-                    waterfall_chart: "waterfall_chart";
-                }>;
-                bytes: import("zod").ZodNumber;
-                contentHash: import("zod").ZodString;
-            }, import("zod/v4/core").$strict>>;
-            files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"flame_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"waterfall_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        start: import("zod").ZodNumber;
-                        duration: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"area_chart">;
-                data: import("zod").ZodObject<{
-                    series: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        points: import("zod").ZodArray<import("zod").ZodObject<{
-                            x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                            y: import("zod").ZodNumber;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                    stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"treemap_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<1>;
-                type: import("zod").ZodLiteral<"graph_chart">;
-                data: import("zod").ZodObject<{
-                    nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    edges: import("zod").ZodArray<import("zod").ZodObject<{
-                        from: import("zod").ZodString;
-                        to: import("zod").ZodString;
-                        label: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>;
-            }, import("zod/v4/core").$strict>], "type">, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"area_chart">;
-                data: import("zod").ZodObject<{
-                    series: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        points: import("zod").ZodArray<import("zod").ZodObject<{
-                            x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                            y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"bar_chart">;
-                data: import("zod").ZodObject<{
-                    series: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        points: import("zod").ZodArray<import("zod").ZodObject<{
-                            x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                            y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"timeseries">;
-                data: import("zod").ZodObject<{
-                    series: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        points: import("zod").ZodArray<import("zod").ZodObject<{
-                            x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                            y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    mode: import("zod").ZodOptional<import("zod").ZodEnum<{
-                        area: "area";
-                        bar: "bar";
-                        line: "line";
-                    }>>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"table">;
-                data: import("zod").ZodObject<{
-                    rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
-                        field: import("zod").ZodString;
-                        label: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>>;
-                    pivot: import("zod").ZodOptional<import("zod").ZodObject<{
-                        field: import("zod").ZodString;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"metric">;
-                data: import("zod").ZodObject<{
-                    value: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodString]>;
-                    previous: import("zod").ZodOptional<import("zod").ZodObject<{
-                        value: import("zod").ZodNullable<import("zod").ZodNumber>;
-                        from: import("zod").ZodISODateTime;
-                        to: import("zod").ZodISODateTime;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    compare: import("zod").ZodOptional<import("zod").ZodEnum<{
-                        previous_period: "previous_period";
-                    }>>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"flame_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"waterfall_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        start: import("zod").ZodNumber;
-                        duration: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"treemap_chart">;
-                data: import("zod").ZodObject<{
-                    items: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        parent: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodNumber;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                    unit: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                version: import("zod").ZodLiteral<2>;
-                type: import("zod").ZodLiteral<"graph_chart">;
-                data: import("zod").ZodObject<{
-                    nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                        name: import("zod").ZodString;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                        value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                        detail: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                    edges: import("zod").ZodArray<import("zod").ZodObject<{
-                        from: import("zod").ZodString;
-                        to: import("zod").ZodString;
-                        label: import("zod").ZodOptional<import("zod").ZodString>;
-                        value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                        tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            critical: "critical";
-                            danger: "danger";
-                            info: "info";
-                            neutral: "neutral";
-                            success: "success";
-                            warning: "warning";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>;
-                view: import("zod").ZodOptional<import("zod").ZodObject<{
-                    title: import("zod").ZodOptional<import("zod").ZodString>;
-                }, import("zod/v4/core").$strict>>;
-            }, import("zod/v4/core").$strict>], "type">]>>>;
+            version: import("zod").ZodUnion<readonly [import("zod").ZodLiteral<1>, import("zod").ZodLiteral<2>]>;
+            source: import("zod").ZodOptional<import("zod").ZodString>;
+            byteSize: import("zod").ZodOptional<import("zod").ZodNumber>;
         }, import("zod/v4/core").$strict>, "api">;
+        readonly download: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            id: import("zod").ZodUUID;
+            projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
+        }, import("zod/v4/core").$strict>, import("zod").ZodFile, "api">;
         readonly validate: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            input: import("zod").ZodObject<{
+            input: import("zod").ZodUnion<readonly [import("zod").ZodObject<{
                 source: import("zod").ZodString;
-                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNumber;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>], "type">, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"bar_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"timeseries">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        mode: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            area: "area";
-                            bar: "bar";
-                            line: "line";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"table">;
-                    data: import("zod").ZodObject<{
-                        rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>>;
-                        pivot: import("zod").ZodOptional<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"metric">;
-                    data: import("zod").ZodObject<{
-                        value: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodString]>;
-                        previous: import("zod").ZodOptional<import("zod").ZodObject<{
-                            value: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            from: import("zod").ZodISODateTime;
-                            to: import("zod").ZodISODateTime;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        compare: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            previous_period: "previous_period";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>], "type">]>>>;
-            }, import("zod/v4/core").$strict>;
+                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                version: import("zod").ZodLiteral<2>;
+                title: import("zod").ZodString;
+                description: import("zod").ZodString;
+                source: import("zod").ZodString;
+            }, import("zod/v4/core").$strict>]>;
             projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+            params: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                name: import("zod").ZodString;
+                default: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean, import("zod").ZodNull]>;
+            }, import("zod/v4/core").$strict>>>;
+            functions: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
             valid: import("zod").ZodBoolean;
             diagnostics: import("zod").ZodArray<import("zod").ZodObject<{
                 code: import("zod").ZodString;
@@ -20857,7 +21545,6 @@ export declare const publicApiOperations: {
                 line: import("zod").ZodOptional<import("zod").ZodNumber>;
                 column: import("zod").ZodOptional<import("zod").ZodNumber>;
                 componentId: import("zod").ZodOptional<import("zod").ZodString>;
-                filePath: import("zod").ZodOptional<import("zod").ZodString>;
                 artifactPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 propPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 repairHint: import("zod").ZodOptional<import("zod").ZodString>;
@@ -20867,345 +21554,12 @@ export declare const publicApiOperations: {
             id: import("zod").ZodUUID;
             input: import("zod").ZodUnion<readonly [import("zod").ZodObject<{
                 source: import("zod").ZodString;
-                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNumber;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>], "type">, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"bar_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"timeseries">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        mode: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            area: "area";
-                            bar: "bar";
-                            line: "line";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"table">;
-                    data: import("zod").ZodObject<{
-                        rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>>;
-                        pivot: import("zod").ZodOptional<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"metric">;
-                    data: import("zod").ZodObject<{
-                        value: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodString]>;
-                        previous: import("zod").ZodOptional<import("zod").ZodObject<{
-                            value: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            from: import("zod").ZodISODateTime;
-                            to: import("zod").ZodISODateTime;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        compare: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            previous_period: "previous_period";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>], "type">]>>>;
+                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                version: import("zod").ZodLiteral<2>;
+                title: import("zod").ZodString;
+                description: import("zod").ZodString;
+                source: import("zod").ZodString;
             }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                 template: import("zod").ZodObject<{
                     key: import("zod").ZodString;
@@ -21219,6 +21573,12 @@ export declare const publicApiOperations: {
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"relative">;
                             lookbackSeconds: import("zod").ZodNumber;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"anchored">;
+                            from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                                firstData: "firstData";
+                                startOfYear: "startOfYear";
+                            }>]>;
                         }, import("zod/v4/core").$strict>], "kind">>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>;
@@ -21251,7 +21611,6 @@ export declare const publicApiOperations: {
                 line: import("zod").ZodOptional<import("zod").ZodNumber>;
                 column: import("zod").ZodOptional<import("zod").ZodNumber>;
                 componentId: import("zod").ZodOptional<import("zod").ZodString>;
-                filePath: import("zod").ZodOptional<import("zod").ZodString>;
                 artifactPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 propPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 repairHint: import("zod").ZodOptional<import("zod").ZodString>;
@@ -21259,348 +21618,16 @@ export declare const publicApiOperations: {
         }, import("zod/v4/core").$strict>, "api">;
         readonly update: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             id: import("zod").ZodUUID;
-            input: import("zod").ZodObject<{
+            input: import("zod").ZodUnion<readonly [import("zod").ZodObject<{
                 source: import("zod").ZodString;
-                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNumber;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<1>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>;
-                }, import("zod/v4/core").$strict>], "type">, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"area_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"bar_chart">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"timeseries">;
-                    data: import("zod").ZodObject<{
-                        series: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            points: import("zod").ZodArray<import("zod").ZodObject<{
-                                x: import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>;
-                                y: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            }, import("zod/v4/core").$strict>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        mode: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            area: "area";
-                            bar: "bar";
-                            line: "line";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"table">;
-                    data: import("zod").ZodObject<{
-                        rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>>;
-                        pivot: import("zod").ZodOptional<import("zod").ZodObject<{
-                            field: import("zod").ZodString;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"metric">;
-                    data: import("zod").ZodObject<{
-                        value: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodString]>;
-                        previous: import("zod").ZodOptional<import("zod").ZodObject<{
-                            value: import("zod").ZodNullable<import("zod").ZodNumber>;
-                            from: import("zod").ZodISODateTime;
-                            to: import("zod").ZodISODateTime;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                        compare: import("zod").ZodOptional<import("zod").ZodEnum<{
-                            previous_period: "previous_period";
-                        }>>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"flame_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"waterfall_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            start: import("zod").ZodNumber;
-                            duration: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"treemap_chart">;
-                    data: import("zod").ZodObject<{
-                        items: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            parent: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodNumber;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                        unit: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-                    version: import("zod").ZodLiteral<2>;
-                    type: import("zod").ZodLiteral<"graph_chart">;
-                    data: import("zod").ZodObject<{
-                        nodes: import("zod").ZodArray<import("zod").ZodObject<{
-                            name: import("zod").ZodString;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            detail: import("zod").ZodOptional<import("zod").ZodString>;
-                        }, import("zod/v4/core").$strict>>;
-                        edges: import("zod").ZodArray<import("zod").ZodObject<{
-                            from: import("zod").ZodString;
-                            to: import("zod").ZodString;
-                            label: import("zod").ZodOptional<import("zod").ZodString>;
-                            value: import("zod").ZodOptional<import("zod").ZodNumber>;
-                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
-                                critical: "critical";
-                                danger: "danger";
-                                info: "info";
-                                neutral: "neutral";
-                                success: "success";
-                                warning: "warning";
-                            }>>;
-                        }, import("zod/v4/core").$strict>>;
-                    }, import("zod/v4/core").$strict>;
-                    view: import("zod").ZodOptional<import("zod").ZodObject<{
-                        title: import("zod").ZodOptional<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strict>>;
-                }, import("zod/v4/core").$strict>], "type">]>>>;
-            }, import("zod/v4/core").$strict>;
+                files: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                version: import("zod").ZodLiteral<2>;
+                title: import("zod").ZodString;
+                description: import("zod").ZodString;
+                source: import("zod").ZodString;
+                baseRevision: import("zod").ZodNumber;
+            }, import("zod/v4/core").$strict>]>;
             projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             id: import("zod").ZodUUID;
@@ -21624,7 +21651,6 @@ export declare const publicApiOperations: {
                 line: import("zod").ZodOptional<import("zod").ZodNumber>;
                 column: import("zod").ZodOptional<import("zod").ZodNumber>;
                 componentId: import("zod").ZodOptional<import("zod").ZodString>;
-                filePath: import("zod").ZodOptional<import("zod").ZodString>;
                 artifactPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 propPath: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber]>>>;
                 repairHint: import("zod").ZodOptional<import("zod").ZodString>;
@@ -21640,10 +21666,25 @@ export declare const publicApiOperations: {
             }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                 kind: import("zod").ZodLiteral<"relative">;
                 lookbackSeconds: import("zod").ZodNumber;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                kind: import("zod").ZodLiteral<"anchored">;
+                from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                    firstData: "firstData";
+                    startOfYear: "startOfYear";
+                }>]>;
             }, import("zod/v4/core").$strict>], "kind">>;
             componentIds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+            componentTimeRanges: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                kind: import("zod").ZodLiteral<"absolute">;
+                from: import("zod").ZodISODateTime;
+                to: import("zod").ZodISODateTime;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                kind: import("zod").ZodLiteral<"relative">;
+                lookbackSeconds: import("zod").ZodNumber;
+            }, import("zod/v4/core").$strict>], "kind">>>;
             variables: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>>;
             refresh: import("zod").ZodOptional<import("zod").ZodBoolean>;
+            includeDataStart: import("zod").ZodOptional<import("zod").ZodBoolean>;
             projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             id: import("zod").ZodUUID;
@@ -21656,6 +21697,7 @@ export declare const publicApiOperations: {
                 from: import("zod").ZodISODateTime;
                 to: import("zod").ZodISODateTime;
             }, import("zod/v4/core").$strict>;
+            dataStart: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodISODateTime>>;
             document: import("zod").ZodObject<{
                 version: import("zod").ZodLiteral<1>;
                 root: import("zod").ZodType<import("../mdx-document/index.js").SazabiMdxRootNode, unknown, import("zod/v4/core").$ZodTypeInternals<import("../mdx-document/index.js").SazabiMdxRootNode, unknown>>;
@@ -21699,6 +21741,10 @@ export declare const publicApiOperations: {
                         title: import("zod").ZodOptional<import("zod").ZodString>;
                         unit: import("zod").ZodOptional<import("zod").ZodString>;
                         stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                        interval: import("zod").ZodOptional<import("zod").ZodEnum<{
+                            auto: "auto";
+                            fixed: "fixed";
+                        }>>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     version: import("zod").ZodLiteral<2>;
@@ -21724,6 +21770,78 @@ export declare const publicApiOperations: {
                         title: import("zod").ZodOptional<import("zod").ZodString>;
                         unit: import("zod").ZodOptional<import("zod").ZodString>;
                         stacked: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                    }, import("zod/v4/core").$strict>>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    version: import("zod").ZodLiteral<2>;
+                    type: import("zod").ZodLiteral<"pie_chart">;
+                    data: import("zod").ZodObject<{
+                        slices: import("zod").ZodArray<import("zod").ZodObject<{
+                            name: import("zod").ZodString;
+                            value: import("zod").ZodNumber;
+                            tone: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                critical: "critical";
+                                danger: "danger";
+                                info: "info";
+                                neutral: "neutral";
+                                success: "success";
+                                warning: "warning";
+                            }>>;
+                        }, import("zod/v4/core").$strict>>;
+                    }, import("zod/v4/core").$strict>;
+                    view: import("zod").ZodOptional<import("zod").ZodObject<{
+                        title: import("zod").ZodOptional<import("zod").ZodString>;
+                        unit: import("zod").ZodOptional<import("zod").ZodString>;
+                        donut: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                    }, import("zod/v4/core").$strict>>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    version: import("zod").ZodLiteral<2>;
+                    type: import("zod").ZodLiteral<"heatmap_chart">;
+                    data: import("zod").ZodObject<{
+                        columns: import("zod").ZodArray<import("zod").ZodString>;
+                        rows: import("zod").ZodArray<import("zod").ZodObject<{
+                            name: import("zod").ZodString;
+                            values: import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodNumber>>;
+                        }, import("zod/v4/core").$strict>>;
+                    }, import("zod/v4/core").$strict>;
+                    view: import("zod").ZodOptional<import("zod").ZodObject<{
+                        title: import("zod").ZodOptional<import("zod").ZodString>;
+                        unit: import("zod").ZodOptional<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strict>>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    version: import("zod").ZodLiteral<2>;
+                    type: import("zod").ZodLiteral<"gauge_chart">;
+                    data: import("zod").ZodObject<{
+                        min: import("zod").ZodOptional<import("zod").ZodNumber>;
+                        max: import("zod").ZodNumber;
+                        thresholds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            at: import("zod").ZodNumber;
+                            tone: import("zod").ZodEnum<{
+                                critical: "critical";
+                                danger: "danger";
+                                info: "info";
+                                neutral: "neutral";
+                                success: "success";
+                                warning: "warning";
+                            }>;
+                        }, import("zod/v4/core").$strict>>>;
+                        value: import("zod").ZodNumber;
+                    }, import("zod/v4/core").$strict>;
+                    view: import("zod").ZodOptional<import("zod").ZodObject<{
+                        min: import("zod").ZodOptional<import("zod").ZodNumber>;
+                        thresholds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            at: import("zod").ZodNumber;
+                            tone: import("zod").ZodEnum<{
+                                critical: "critical";
+                                danger: "danger";
+                                info: "info";
+                                neutral: "neutral";
+                                success: "success";
+                                warning: "warning";
+                            }>;
+                        }, import("zod/v4/core").$strict>>>;
+                        title: import("zod").ZodOptional<import("zod").ZodString>;
+                        unit: import("zod").ZodOptional<import("zod").ZodString>;
+                        max: import("zod").ZodOptional<import("zod").ZodNumber>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     version: import("zod").ZodLiteral<2>;
@@ -21753,22 +21871,545 @@ export declare const publicApiOperations: {
                             bar: "bar";
                             line: "line";
                         }>>;
+                        interval: import("zod").ZodOptional<import("zod").ZodEnum<{
+                            auto: "auto";
+                            fixed: "fixed";
+                        }>>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     version: import("zod").ZodLiteral<2>;
                     type: import("zod").ZodLiteral<"table">;
                     data: import("zod").ZodObject<{
                         rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodNull, import("zod").ZodBoolean, import("zod").ZodNumber, import("zod").ZodString]>>>;
+                        rowKinds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                            cohort: "cohort";
+                            data: "data";
+                            subtotal: "subtotal";
+                            total: "total";
+                        }>>>;
                     }, import("zod/v4/core").$strict>;
                     view: import("zod").ZodOptional<import("zod").ZodObject<{
                         title: import("zod").ZodOptional<import("zod").ZodString>;
+                        dataset: import("zod").ZodOptional<import("zod").ZodPipe<import("zod").ZodUnknown, import("zod").ZodObject<{
+                            sources: import("zod").ZodArray<import("zod").ZodObject<{
+                                id: import("zod").ZodString;
+                                query: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    version: import("zod").ZodLiteral<2>;
+                                    predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown>>;
+                                    dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"service">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"severity">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"column">;
+                                        name: import("zod").ZodEnum<{
+                                            "deployment.environment": "deployment.environment";
+                                            "event.name": "event.name";
+                                            "http.request.body.size": "http.request.body.size";
+                                            "http.request.method": "http.request.method";
+                                            "http.response.body.size": "http.response.body.size";
+                                            "http.response.status_code": "http.response.status_code";
+                                            "http.route": "http.route";
+                                            "k8s.pod.name": "k8s.pod.name";
+                                            operation_kind: "operation_kind";
+                                            "server.address": "server.address";
+                                            severity_text: "severity_text";
+                                            span_id: "span_id";
+                                            trace_id: "trace_id";
+                                            "url.path": "url.path";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"attribute">;
+                                        source: import("zod").ZodEnum<{
+                                            log: "log";
+                                            resource: "resource";
+                                            scope: "scope";
+                                        }>;
+                                        key: import("zod").ZodString;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"body">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"message">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"body_json">;
+                                        path: import("zod").ZodArray<import("zod").ZodString>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        kind: import("zod").ZodLiteral<"key">;
+                                        key: import("zod").ZodString;
+                                    }, import("zod/v4/core").$strict>], "kind">>;
+                                    measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"count">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"event_rate">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"distinct">;
+                                        field: import("zod").ZodType<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown>>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"numeric">;
+                                        field: import("zod").ZodType<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown>>;
+                                        parseAs: import("zod").ZodLiteral<"float64">;
+                                        aggregate: import("zod").ZodEnum<{
+                                            avg: "avg";
+                                            max: "max";
+                                            min: "min";
+                                            p50: "p50";
+                                            p95: "p95";
+                                            p99: "p99";
+                                            sum: "sum";
+                                        }>;
+                                        invalidValues: import("zod").ZodEnum<{
+                                            drop: "drop";
+                                            error: "error";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"recent_rows">;
+                                        limit: import("zod").ZodType<number, unknown, import("zod/v4/core").$ZodTypeInternals<number, unknown>>;
+                                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }, unknown>>>>;
+                                        order: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                            newest: "newest";
+                                            oldest: "oldest";
+                                        }>>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"request_count">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"error_count">;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"duration">;
+                                        aggregate: import("zod").ZodEnum<{
+                                            avg: "avg";
+                                            max: "max";
+                                            p50: "p50";
+                                            p95: "p95";
+                                            p99: "p99";
+                                            sum: "sum";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                        op: import("zod").ZodLiteral<"ratio">;
+                                        numerator: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                            kind: "body_json";
+                                            path: string[];
+                                        } | {
+                                            kind: "service";
+                                        } | {
+                                            kind: "severity";
+                                        } | {
+                                            kind: "column";
+                                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                        } | {
+                                            kind: "attribute";
+                                            source: "log" | "resource" | "scope";
+                                            key: string;
+                                        } | {
+                                            kind: "body";
+                                        } | {
+                                            kind: "message";
+                                        } | {
+                                            kind: "key";
+                                            key: string;
+                                        }>, unknown>>;
+                                    }, import("zod/v4/core").$strict>], "op">;
+                                    bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        "10m": "10m";
+                                        "12h": "12h";
+                                        "15m": "15m";
+                                        "1d": "1d";
+                                        "1h": "1h";
+                                        "1m": "1m";
+                                        "1w": "1w";
+                                        "30m": "30m";
+                                        "5m": "5m";
+                                        "6h": "6h";
+                                    }>>;
+                                    output: import("zod").ZodEnum<{
+                                        evidence: "evidence";
+                                        series: "series";
+                                        table: "table";
+                                    }>;
+                                    series: import("zod").ZodOptional<import("zod").ZodObject<{
+                                        limit: import("zod").ZodNumber;
+                                        overflow: import("zod").ZodEnum<{
+                                            drop: "drop";
+                                            other: "other";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>>;
+                                    order: import("zod").ZodOptional<import("zod").ZodObject<{
+                                        by: import("zod").ZodEnum<{
+                                            dimension: "dimension";
+                                            value: "value";
+                                        }>;
+                                        direction: import("zod").ZodEnum<{
+                                            asc: "asc";
+                                            desc: "desc";
+                                        }>;
+                                    }, import("zod/v4/core").$strict>>;
+                                    times: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                                }, import("zod/v4/core").$strict>>;
+                                lookbackSeconds: import("zod").ZodInt;
+                                offsetSeconds: import("zod").ZodOptional<import("zod").ZodInt>;
+                                availableFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                            }, import("zod/v4/core").$strict>>;
+                            rowSource: import("zod").ZodOptional<import("zod").ZodObject<{
+                                sources: import("zod").ZodArray<import("zod").ZodString>;
+                                key: import("zod").ZodString;
+                                where: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<import("../artifacts/index.js").TableDatasetFilter, unknown, import("zod/v4/core").$ZodTypeInternals<import("../artifacts/index.js").TableDatasetFilter, unknown>>>>;
+                                cells: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodType<import("../artifacts/index.js").TableDatasetExpression, unknown, import("zod/v4/core").$ZodTypeInternals<import("../artifacts/index.js").TableDatasetExpression, unknown>>>;
+                                orderBy: import("zod").ZodOptional<import("zod").ZodString>;
+                                emptyRow: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    cells: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodType<import("../artifacts/index.js").TableDatasetExpression, unknown, import("zod/v4/core").$ZodTypeInternals<import("../artifacts/index.js").TableDatasetExpression, unknown>>>;
+                                    kind: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        cohort: "cohort";
+                                        data: "data";
+                                        subtotal: "subtotal";
+                                        total: "total";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>>;
+                            }, import("zod/v4/core").$strict>>;
+                            rows: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                                cells: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodType<import("../artifacts/index.js").TableDatasetExpression, unknown, import("zod/v4/core").$ZodTypeInternals<import("../artifacts/index.js").TableDatasetExpression, unknown>>>;
+                                kind: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                    cohort: "cohort";
+                                    data: "data";
+                                    subtotal: "subtotal";
+                                    total: "total";
+                                }>>;
+                            }, import("zod/v4/core").$strict>>>;
+                        }, import("zod/v4/core").$strict>>>;
+                        maxWindowSeconds: import("zod").ZodOptional<import("zod").ZodInt>;
                         columns: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                             field: import("zod").ZodString;
                             label: import("zod").ZodOptional<import("zod").ZodString>;
                             unit: import("zod").ZodOptional<import("zod").ZodString>;
+                            signed: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            changeColor: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                "negative-good": "negative-good";
+                                "positive-good": "positive-good";
+                            }>>;
+                            formula: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                op: import("zod").ZodLiteral<"sum">;
+                                fields: import("zod").ZodArray<import("zod").ZodString>;
+                            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                op: import("zod").ZodEnum<{
+                                    add: "add";
+                                    divide: "divide";
+                                    multiply: "multiply";
+                                    subtract: "subtract";
+                                }>;
+                                left: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodObject<{
+                                    field: import("zod").ZodString;
+                                    row: import("zod").ZodOptional<import("zod").ZodString>;
+                                    period: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        current: "current";
+                                        previous: "previous";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>]>;
+                                right: import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodObject<{
+                                    field: import("zod").ZodString;
+                                    row: import("zod").ZodOptional<import("zod").ZodString>;
+                                    period: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        current: "current";
+                                        previous: "previous";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>]>;
+                            }, import("zod/v4/core").$strict>], "op">>;
+                            link: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodObject<{
+                                field: import("zod").ZodString;
+                            }, import("zod/v4/core").$strict>]>>;
                         }, import("zod/v4/core").$strict>>>;
                         pivot: import("zod").ZodOptional<import("zod").ZodObject<{
                             field: import("zod").ZodString;
+                            values: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                            fill: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodLiteral<0>, import("zod").ZodNull]>>;
+                        }, import("zod/v4/core").$strict>>;
+                        rows: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            id: import("zod").ZodString;
+                            label: import("zod").ZodString;
+                            predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }>, unknown>>;
+                            kind: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                cohort: "cohort";
+                                data: "data";
+                                subtotal: "subtotal";
+                                total: "total";
+                            }>>;
+                            dateWindow: import("zod").ZodOptional<import("zod").ZodObject<{
+                                field: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"service">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"severity">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"column">;
+                                    name: import("zod").ZodEnum<{
+                                        "deployment.environment": "deployment.environment";
+                                        "event.name": "event.name";
+                                        "http.request.body.size": "http.request.body.size";
+                                        "http.request.method": "http.request.method";
+                                        "http.response.body.size": "http.response.body.size";
+                                        "http.response.status_code": "http.response.status_code";
+                                        "http.route": "http.route";
+                                        "k8s.pod.name": "k8s.pod.name";
+                                        operation_kind: "operation_kind";
+                                        "server.address": "server.address";
+                                        severity_text: "severity_text";
+                                        span_id: "span_id";
+                                        trace_id: "trace_id";
+                                        "url.path": "url.path";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"attribute">;
+                                    source: import("zod").ZodEnum<{
+                                        log: "log";
+                                        resource: "resource";
+                                        scope: "scope";
+                                    }>;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"message">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body_json">;
+                                    path: import("zod").ZodArray<import("zod").ZodString>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"key">;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>], "kind">;
+                                days: import("zod").ZodInt;
+                            }, import("zod/v4/core").$strict>>;
+                        }, import("zod/v4/core").$strict>>>;
+                        rowField: import("zod").ZodOptional<import("zod").ZodString>;
+                        compare: import("zod").ZodOptional<import("zod").ZodObject<{
+                            offsetSeconds: import("zod").ZodInt;
+                            emptyAsUnknown: import("zod").ZodOptional<import("zod").ZodBoolean>;
                         }, import("zod/v4/core").$strict>>;
                     }, import("zod/v4/core").$strict>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
@@ -21915,6 +22556,9 @@ export declare const publicApiOperations: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
@@ -21933,6 +22577,9 @@ export declare const publicApiOperations: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown>>;
                         dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"service">;
@@ -21971,6 +22618,9 @@ export declare const publicApiOperations: {
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"body_json">;
                             path: import("zod").ZodArray<import("zod").ZodString>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"key">;
+                            key: import("zod").ZodString;
                         }, import("zod/v4/core").$strict>], "kind">>;
                         measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"count">;
@@ -21996,6 +22646,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -22014,6 +22667,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"numeric">;
@@ -22035,6 +22691,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -22053,6 +22712,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                             parseAs: import("zod").ZodLiteral<"float64">;
                             aggregate: import("zod").ZodEnum<{
@@ -22089,6 +22751,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -22107,6 +22772,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>>>;
                             order: import("zod").ZodOptional<import("zod").ZodEnum<{
                                 newest: "newest";
@@ -22146,6 +22814,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                                 kind: "body_json";
                                 path: string[];
@@ -22164,6 +22835,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown>>;
                         }, import("zod/v4/core").$strict>], "op">;
                         bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
@@ -22225,12 +22899,415 @@ export declare const publicApiOperations: {
                             openBucketFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
                         }, import("zod/v4/core").$strict>;
                     }, import("zod/v4/core").$strict>;
+                    rowCompleteness: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                        status: import("zod").ZodLiteral<"complete">;
+                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                        status: import("zod").ZodLiteral<"truncated">;
+                        reason: import("zod").ZodEnum<{
+                            group_limit: "group_limit";
+                            recent_rows_limit: "recent_rows_limit";
+                            row_limit: "row_limit";
+                        }>;
+                    }, import("zod/v4/core").$strict>], "status">>;
                     took: import("zod").ZodNumber;
                     executionMs: import("zod").ZodNumber;
                     readRows: import("zod").ZodOptional<import("zod").ZodNumber>;
                     readBytes: import("zod").ZodOptional<import("zod").ZodNumber>;
                     sharedQuery: import("zod").ZodOptional<import("zod").ZodBoolean>;
                     cachedAt: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                    sources: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                        row: import("zod").ZodString;
+                        period: import("zod").ZodEnum<{
+                            current: "current";
+                            previous: "previous";
+                        }>;
+                        execution: import("zod").ZodObject<{
+                            spec: import("zod").ZodObject<{
+                                version: import("zod").ZodLiteral<2>;
+                                predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                    kind: "body_json";
+                                    path: string[];
+                                } | {
+                                    kind: "service";
+                                } | {
+                                    kind: "severity";
+                                } | {
+                                    kind: "column";
+                                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                } | {
+                                    kind: "attribute";
+                                    source: "log" | "resource" | "scope";
+                                    key: string;
+                                } | {
+                                    kind: "body";
+                                } | {
+                                    kind: "message";
+                                } | {
+                                    kind: "key";
+                                    key: string;
+                                }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                    kind: "body_json";
+                                    path: string[];
+                                } | {
+                                    kind: "service";
+                                } | {
+                                    kind: "severity";
+                                } | {
+                                    kind: "column";
+                                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                } | {
+                                    kind: "attribute";
+                                    source: "log" | "resource" | "scope";
+                                    key: string;
+                                } | {
+                                    kind: "body";
+                                } | {
+                                    kind: "message";
+                                } | {
+                                    kind: "key";
+                                    key: string;
+                                }>, unknown>>;
+                                dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"service">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"severity">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"column">;
+                                    name: import("zod").ZodEnum<{
+                                        "deployment.environment": "deployment.environment";
+                                        "event.name": "event.name";
+                                        "http.request.body.size": "http.request.body.size";
+                                        "http.request.method": "http.request.method";
+                                        "http.response.body.size": "http.response.body.size";
+                                        "http.response.status_code": "http.response.status_code";
+                                        "http.route": "http.route";
+                                        "k8s.pod.name": "k8s.pod.name";
+                                        operation_kind: "operation_kind";
+                                        "server.address": "server.address";
+                                        severity_text: "severity_text";
+                                        span_id: "span_id";
+                                        trace_id: "trace_id";
+                                        "url.path": "url.path";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"attribute">;
+                                    source: import("zod").ZodEnum<{
+                                        log: "log";
+                                        resource: "resource";
+                                        scope: "scope";
+                                    }>;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"message">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body_json">;
+                                    path: import("zod").ZodArray<import("zod").ZodString>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"key">;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>], "kind">>;
+                                measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"event_rate">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"distinct">;
+                                    field: import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"numeric">;
+                                    field: import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>;
+                                    parseAs: import("zod").ZodLiteral<"float64">;
+                                    aggregate: import("zod").ZodEnum<{
+                                        avg: "avg";
+                                        max: "max";
+                                        min: "min";
+                                        p50: "p50";
+                                        p95: "p95";
+                                        p99: "p99";
+                                        sum: "sum";
+                                    }>;
+                                    invalidValues: import("zod").ZodEnum<{
+                                        drop: "drop";
+                                        error: "error";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"recent_rows">;
+                                    limit: import("zod").ZodType<number, unknown, import("zod/v4/core").$ZodTypeInternals<number, unknown>>;
+                                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>>>;
+                                    order: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        newest: "newest";
+                                        oldest: "oldest";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"request_count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"error_count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"duration">;
+                                    aggregate: import("zod").ZodEnum<{
+                                        avg: "avg";
+                                        max: "max";
+                                        p50: "p50";
+                                        p95: "p95";
+                                        p99: "p99";
+                                        sum: "sum";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"ratio">;
+                                    numerator: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown>>;
+                                }, import("zod/v4/core").$strict>], "op">;
+                                bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                    "10m": "10m";
+                                    "12h": "12h";
+                                    "15m": "15m";
+                                    "1d": "1d";
+                                    "1h": "1h";
+                                    "1m": "1m";
+                                    "1w": "1w";
+                                    "30m": "30m";
+                                    "5m": "5m";
+                                    "6h": "6h";
+                                }>>;
+                                output: import("zod").ZodEnum<{
+                                    evidence: "evidence";
+                                    series: "series";
+                                    table: "table";
+                                }>;
+                                series: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    limit: import("zod").ZodNumber;
+                                    overflow: import("zod").ZodEnum<{
+                                        drop: "drop";
+                                        other: "other";
+                                    }>;
+                                }, import("zod/v4/core").$strict>>;
+                                order: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    by: import("zod").ZodEnum<{
+                                        dimension: "dimension";
+                                        value: "value";
+                                    }>;
+                                    direction: import("zod").ZodEnum<{
+                                        asc: "asc";
+                                        desc: "desc";
+                                    }>;
+                                }, import("zod/v4/core").$strict>>;
+                                times: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            }, import("zod/v4/core").$strict>;
+                            resolvedTimeRange: import("zod").ZodObject<{
+                                from: import("zod").ZodISODateTime;
+                                to: import("zod").ZodISODateTime;
+                            }, import("zod/v4/core").$strict>;
+                            meta: import("zod").ZodObject<{
+                                coverage: import("zod").ZodObject<{
+                                    from: import("zod").ZodISODateTime;
+                                    to: import("zod").ZodISODateTime;
+                                    status: import("zod").ZodEnum<{
+                                        complete: "complete";
+                                        partial: "partial";
+                                    }>;
+                                    reason: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        read_limit: "read_limit";
+                                        request_columns: "request_columns";
+                                        stored_range: "stored_range";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>;
+                                freshness: import("zod").ZodObject<{
+                                    watermark: import("zod").ZodISODateTime;
+                                    openBucketFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                                }, import("zod/v4/core").$strict>;
+                            }, import("zod/v4/core").$strict>;
+                            rowCompleteness: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                status: import("zod").ZodLiteral<"complete">;
+                            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                status: import("zod").ZodLiteral<"truncated">;
+                                reason: import("zod").ZodEnum<{
+                                    group_limit: "group_limit";
+                                    recent_rows_limit: "recent_rows_limit";
+                                    row_limit: "row_limit";
+                                }>;
+                            }, import("zod/v4/core").$strict>], "status">>;
+                            took: import("zod").ZodNumber;
+                            executionMs: import("zod").ZodNumber;
+                            readRows: import("zod").ZodOptional<import("zod").ZodNumber>;
+                            readBytes: import("zod").ZodOptional<import("zod").ZodNumber>;
+                            sharedQuery: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            cachedAt: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                        }, import("zod/v4/core").$strict>;
+                    }, import("zod/v4/core").$strict>>>;
+                }, import("zod/v4/core").$strict>>;
+                snapshot: import("zod").ZodOptional<import("zod").ZodObject<{
+                    day: import("zod").ZodNullable<import("zod").ZodISODate>;
+                    stale: import("zod").ZodBoolean;
+                    searchedDays: import("zod").ZodNumber;
                 }, import("zod/v4/core").$strict>>;
             }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                 status: import("zod").ZodLiteral<"empty">;
@@ -22255,6 +23332,9 @@ export declare const publicApiOperations: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
@@ -22273,6 +23353,9 @@ export declare const publicApiOperations: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown>>;
                         dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"service">;
@@ -22311,6 +23394,9 @@ export declare const publicApiOperations: {
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"body_json">;
                             path: import("zod").ZodArray<import("zod").ZodString>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"key">;
+                            key: import("zod").ZodString;
                         }, import("zod/v4/core").$strict>], "kind">>;
                         measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"count">;
@@ -22336,6 +23422,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -22354,6 +23443,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"numeric">;
@@ -22375,6 +23467,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -22393,6 +23488,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                             parseAs: import("zod").ZodLiteral<"float64">;
                             aggregate: import("zod").ZodEnum<{
@@ -22429,6 +23527,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -22447,6 +23548,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>>>;
                             order: import("zod").ZodOptional<import("zod").ZodEnum<{
                                 newest: "newest";
@@ -22486,6 +23590,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                                 kind: "body_json";
                                 path: string[];
@@ -22504,6 +23611,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown>>;
                         }, import("zod/v4/core").$strict>], "op">;
                         bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
@@ -22565,18 +23675,423 @@ export declare const publicApiOperations: {
                             openBucketFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
                         }, import("zod/v4/core").$strict>;
                     }, import("zod/v4/core").$strict>;
+                    rowCompleteness: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                        status: import("zod").ZodLiteral<"complete">;
+                    }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                        status: import("zod").ZodLiteral<"truncated">;
+                        reason: import("zod").ZodEnum<{
+                            group_limit: "group_limit";
+                            recent_rows_limit: "recent_rows_limit";
+                            row_limit: "row_limit";
+                        }>;
+                    }, import("zod/v4/core").$strict>], "status">>;
                     took: import("zod").ZodNumber;
                     executionMs: import("zod").ZodNumber;
                     readRows: import("zod").ZodOptional<import("zod").ZodNumber>;
                     readBytes: import("zod").ZodOptional<import("zod").ZodNumber>;
                     sharedQuery: import("zod").ZodOptional<import("zod").ZodBoolean>;
                     cachedAt: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                    sources: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                        row: import("zod").ZodString;
+                        period: import("zod").ZodEnum<{
+                            current: "current";
+                            previous: "previous";
+                        }>;
+                        execution: import("zod").ZodObject<{
+                            spec: import("zod").ZodObject<{
+                                version: import("zod").ZodLiteral<2>;
+                                predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                    kind: "body_json";
+                                    path: string[];
+                                } | {
+                                    kind: "service";
+                                } | {
+                                    kind: "severity";
+                                } | {
+                                    kind: "column";
+                                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                } | {
+                                    kind: "attribute";
+                                    source: "log" | "resource" | "scope";
+                                    key: string;
+                                } | {
+                                    kind: "body";
+                                } | {
+                                    kind: "message";
+                                } | {
+                                    kind: "key";
+                                    key: string;
+                                }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                    kind: "body_json";
+                                    path: string[];
+                                } | {
+                                    kind: "service";
+                                } | {
+                                    kind: "severity";
+                                } | {
+                                    kind: "column";
+                                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                } | {
+                                    kind: "attribute";
+                                    source: "log" | "resource" | "scope";
+                                    key: string;
+                                } | {
+                                    kind: "body";
+                                } | {
+                                    kind: "message";
+                                } | {
+                                    kind: "key";
+                                    key: string;
+                                }>, unknown>>;
+                                dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"service">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"severity">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"column">;
+                                    name: import("zod").ZodEnum<{
+                                        "deployment.environment": "deployment.environment";
+                                        "event.name": "event.name";
+                                        "http.request.body.size": "http.request.body.size";
+                                        "http.request.method": "http.request.method";
+                                        "http.response.body.size": "http.response.body.size";
+                                        "http.response.status_code": "http.response.status_code";
+                                        "http.route": "http.route";
+                                        "k8s.pod.name": "k8s.pod.name";
+                                        operation_kind: "operation_kind";
+                                        "server.address": "server.address";
+                                        severity_text: "severity_text";
+                                        span_id: "span_id";
+                                        trace_id: "trace_id";
+                                        "url.path": "url.path";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"attribute">;
+                                    source: import("zod").ZodEnum<{
+                                        log: "log";
+                                        resource: "resource";
+                                        scope: "scope";
+                                    }>;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"message">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"body_json">;
+                                    path: import("zod").ZodArray<import("zod").ZodString>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    kind: import("zod").ZodLiteral<"key">;
+                                    key: import("zod").ZodString;
+                                }, import("zod/v4/core").$strict>], "kind">>;
+                                measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"event_rate">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"distinct">;
+                                    field: import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"numeric">;
+                                    field: import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>;
+                                    parseAs: import("zod").ZodLiteral<"float64">;
+                                    aggregate: import("zod").ZodEnum<{
+                                        avg: "avg";
+                                        max: "max";
+                                        min: "min";
+                                        p50: "p50";
+                                        p95: "p95";
+                                        p99: "p99";
+                                        sum: "sum";
+                                    }>;
+                                    invalidValues: import("zod").ZodEnum<{
+                                        drop: "drop";
+                                        error: "error";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"recent_rows">;
+                                    limit: import("zod").ZodType<number, unknown, import("zod/v4/core").$ZodTypeInternals<number, unknown>>;
+                                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }, unknown>>>>;
+                                    order: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        newest: "newest";
+                                        oldest: "oldest";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"request_count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"error_count">;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"duration">;
+                                    aggregate: import("zod").ZodEnum<{
+                                        avg: "avg";
+                                        max: "max";
+                                        p50: "p50";
+                                        p95: "p95";
+                                        p99: "p99";
+                                        sum: "sum";
+                                    }>;
+                                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                    op: import("zod").ZodLiteral<"ratio">;
+                                    numerator: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                        kind: "body_json";
+                                        path: string[];
+                                    } | {
+                                        kind: "service";
+                                    } | {
+                                        kind: "severity";
+                                    } | {
+                                        kind: "column";
+                                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                                    } | {
+                                        kind: "attribute";
+                                        source: "log" | "resource" | "scope";
+                                        key: string;
+                                    } | {
+                                        kind: "body";
+                                    } | {
+                                        kind: "message";
+                                    } | {
+                                        kind: "key";
+                                        key: string;
+                                    }>, unknown>>;
+                                }, import("zod/v4/core").$strict>], "op">;
+                                bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                    "10m": "10m";
+                                    "12h": "12h";
+                                    "15m": "15m";
+                                    "1d": "1d";
+                                    "1h": "1h";
+                                    "1m": "1m";
+                                    "1w": "1w";
+                                    "30m": "30m";
+                                    "5m": "5m";
+                                    "6h": "6h";
+                                }>>;
+                                output: import("zod").ZodEnum<{
+                                    evidence: "evidence";
+                                    series: "series";
+                                    table: "table";
+                                }>;
+                                series: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    limit: import("zod").ZodNumber;
+                                    overflow: import("zod").ZodEnum<{
+                                        drop: "drop";
+                                        other: "other";
+                                    }>;
+                                }, import("zod/v4/core").$strict>>;
+                                order: import("zod").ZodOptional<import("zod").ZodObject<{
+                                    by: import("zod").ZodEnum<{
+                                        dimension: "dimension";
+                                        value: "value";
+                                    }>;
+                                    direction: import("zod").ZodEnum<{
+                                        asc: "asc";
+                                        desc: "desc";
+                                    }>;
+                                }, import("zod/v4/core").$strict>>;
+                                times: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            }, import("zod/v4/core").$strict>;
+                            resolvedTimeRange: import("zod").ZodObject<{
+                                from: import("zod").ZodISODateTime;
+                                to: import("zod").ZodISODateTime;
+                            }, import("zod/v4/core").$strict>;
+                            meta: import("zod").ZodObject<{
+                                coverage: import("zod").ZodObject<{
+                                    from: import("zod").ZodISODateTime;
+                                    to: import("zod").ZodISODateTime;
+                                    status: import("zod").ZodEnum<{
+                                        complete: "complete";
+                                        partial: "partial";
+                                    }>;
+                                    reason: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                        read_limit: "read_limit";
+                                        request_columns: "request_columns";
+                                        stored_range: "stored_range";
+                                    }>>;
+                                }, import("zod/v4/core").$strict>;
+                                freshness: import("zod").ZodObject<{
+                                    watermark: import("zod").ZodISODateTime;
+                                    openBucketFrom: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                                }, import("zod/v4/core").$strict>;
+                            }, import("zod/v4/core").$strict>;
+                            rowCompleteness: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                                status: import("zod").ZodLiteral<"complete">;
+                            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                                status: import("zod").ZodLiteral<"truncated">;
+                                reason: import("zod").ZodEnum<{
+                                    group_limit: "group_limit";
+                                    recent_rows_limit: "recent_rows_limit";
+                                    row_limit: "row_limit";
+                                }>;
+                            }, import("zod/v4/core").$strict>], "status">>;
+                            took: import("zod").ZodNumber;
+                            executionMs: import("zod").ZodNumber;
+                            readRows: import("zod").ZodOptional<import("zod").ZodNumber>;
+                            readBytes: import("zod").ZodOptional<import("zod").ZodNumber>;
+                            sharedQuery: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                            cachedAt: import("zod").ZodOptional<import("zod").ZodISODateTime>;
+                        }, import("zod/v4/core").$strict>;
+                    }, import("zod/v4/core").$strict>>>;
                 }, import("zod/v4/core").$strict>;
+                snapshot: import("zod").ZodOptional<import("zod").ZodObject<{
+                    day: import("zod").ZodNullable<import("zod").ZodISODate>;
+                    stale: import("zod").ZodBoolean;
+                    searchedDays: import("zod").ZodNumber;
+                }, import("zod/v4/core").$strict>>;
             }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                 status: import("zod").ZodLiteral<"rejected">;
                 rejection: import("zod").ZodObject<{
                     code: import("zod").ZodEnum<{
                         bucket_too_fine: "bucket_too_fine";
+                        field_unresolved: "field_unresolved";
+                        request_rule_missing: "request_rule_missing";
                         time_range_too_wide: "time_range_too_wide";
                         unsupported_query: "unsupported_query";
                     }>;
@@ -22602,6 +24117,9 @@ export declare const publicApiOperations: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
@@ -22620,6 +24138,9 @@ export declare const publicApiOperations: {
                             kind: "body";
                         } | {
                             kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
                         }>, unknown>>;
                         dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"service">;
@@ -22658,6 +24179,9 @@ export declare const publicApiOperations: {
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             kind: import("zod").ZodLiteral<"body_json">;
                             path: import("zod").ZodArray<import("zod").ZodString>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"key">;
+                            key: import("zod").ZodString;
                         }, import("zod/v4/core").$strict>], "kind">>;
                         measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"count">;
@@ -22683,6 +24207,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -22701,6 +24228,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                             op: import("zod").ZodLiteral<"numeric">;
@@ -22722,6 +24252,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -22740,6 +24273,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>;
                             parseAs: import("zod").ZodLiteral<"float64">;
                             aggregate: import("zod").ZodEnum<{
@@ -22776,6 +24312,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                                 kind: "body_json";
                                 path: string[];
@@ -22794,6 +24333,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }, unknown>>>>;
                             order: import("zod").ZodOptional<import("zod").ZodEnum<{
                                 newest: "newest";
@@ -22833,6 +24375,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                                 kind: "body_json";
                                 path: string[];
@@ -22851,6 +24396,9 @@ export declare const publicApiOperations: {
                                 kind: "body";
                             } | {
                                 kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
                             }>, unknown>>;
                         }, import("zod/v4/core").$strict>], "op">;
                         bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
@@ -22934,6 +24482,65 @@ export declare const publicApiOperations: {
                 points: import("zod").ZodOptional<import("zod").ZodNumber>;
             }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strict>, "api">;
+        readonly records: {
+            readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                id: import("zod").ZodUUID;
+                revision: import("zod").ZodOptional<import("zod").ZodNumber>;
+                componentId: import("zod").ZodString;
+                selection: import("zod").ZodObject<{
+                    category: import("zod").ZodOptional<import("zod").ZodString>;
+                    series: import("zod").ZodOptional<import("zod").ZodString>;
+                    rowId: import("zod").ZodOptional<import("zod").ZodString>;
+                    time: import("zod").ZodOptional<import("zod").ZodNumber>;
+                }, import("zod/v4/core").$strict>;
+                timeRange: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"absolute">;
+                    from: import("zod").ZodISODateTime;
+                    to: import("zod").ZodISODateTime;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"relative">;
+                    lookbackSeconds: import("zod").ZodNumber;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"anchored">;
+                    from: import("zod").ZodUnion<readonly [import("zod").ZodISODateTime, import("zod").ZodEnum<{
+                        firstData: "firstData";
+                        startOfYear: "startOfYear";
+                    }>]>;
+                }, import("zod/v4/core").$strict>], "kind">>;
+                componentTimeRanges: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"absolute">;
+                    from: import("zod").ZodISODateTime;
+                    to: import("zod").ZodISODateTime;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"relative">;
+                    lookbackSeconds: import("zod").ZodNumber;
+                }, import("zod/v4/core").$strict>], "kind">>>;
+                variables: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>>;
+                limit: import("zod").ZodOptional<import("zod").ZodNumber>;
+                projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                status: import("zod").ZodLiteral<"ok">;
+                componentId: import("zod").ZodString;
+                matched: import("zod").ZodArray<import("zod").ZodObject<{
+                    field: import("zod").ZodString;
+                    value: import("zod").ZodString;
+                }, import("zod/v4/core").$strict>>;
+                records: import("zod").ZodArray<import("zod").ZodObject<{
+                    entity: import("zod").ZodNullable<import("zod").ZodObject<{
+                        kind: import("zod").ZodLiteral<"organization">;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strict>>;
+                    displayName: import("zod").ZodNullable<import("zod").ZodString>;
+                    timestamp: import("zod").ZodNullable<import("zod").ZodString>;
+                    fields: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean, import("zod").ZodNull]>>;
+                }, import("zod/v4/core").$strict>>;
+                truncated: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                status: import("zod").ZodLiteral<"unmatched">;
+                componentId: import("zod").ZodString;
+                message: import("zod").ZodString;
+            }, import("zod/v4/core").$strict>], "status">, "api">;
+        };
         readonly delete: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             id: import("zod").ZodUUID;
             expectedRevision: import("zod").ZodNumber;
@@ -22993,6 +24600,7 @@ export declare const publicApiOperations: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -23011,6 +24619,7 @@ export declare const publicApiOperations: {
                     attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                     traceId: import("zod").ZodString;
                     spanId: import("zod").ZodString;
+                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                 truncated: import("zod").ZodBoolean;
@@ -23118,6 +24727,7 @@ export declare const publicApiOperations: {
                             attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                             traceId: import("zod").ZodString;
                             spanId: import("zod").ZodString;
+                            fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -23136,6 +24746,7 @@ export declare const publicApiOperations: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                     truncated: import("zod").ZodBoolean;
@@ -23230,8 +24841,10 @@ export declare const publicApiOperations: {
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
+                    field_unresolved: "field_unresolved";
                     not_about_logs: "not_about_logs";
                     other_project: "other_project";
+                    request_rule_missing: "request_rule_missing";
                     time_range_too_wide: "time_range_too_wide";
                     unsupported_query: "unsupported_query";
                 }>;
@@ -23273,6 +24886,9 @@ export declare const publicApiOperations: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                     kind: "body_json";
                     path: string[];
@@ -23291,6 +24907,9 @@ export declare const publicApiOperations: {
                     kind: "body";
                 } | {
                     kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
                 }>, unknown>>;
                 dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                     kind: import("zod").ZodLiteral<"service">;
@@ -23329,6 +24948,9 @@ export declare const publicApiOperations: {
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     kind: import("zod").ZodLiteral<"body_json">;
                     path: import("zod").ZodArray<import("zod").ZodString>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"key">;
+                    key: import("zod").ZodString;
                 }, import("zod/v4/core").$strict>], "kind">>;
                 measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                     op: import("zod").ZodLiteral<"count">;
@@ -23354,6 +24976,9 @@ export declare const publicApiOperations: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                         kind: "body_json";
                         path: string[];
@@ -23372,6 +24997,9 @@ export declare const publicApiOperations: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown>>;
                 }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
                     op: import("zod").ZodLiteral<"numeric">;
@@ -23393,6 +25021,9 @@ export declare const publicApiOperations: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                         kind: "body_json";
                         path: string[];
@@ -23411,6 +25042,9 @@ export declare const publicApiOperations: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown>>;
                     parseAs: import("zod").ZodLiteral<"float64">;
                     aggregate: import("zod").ZodEnum<{
@@ -23447,6 +25081,9 @@ export declare const publicApiOperations: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown, import("zod/v4/core").$ZodTypeInternals<{
                         kind: "body_json";
                         path: string[];
@@ -23465,6 +25102,9 @@ export declare const publicApiOperations: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }, unknown>>>>;
                     order: import("zod").ZodOptional<import("zod").ZodEnum<{
                         newest: "newest";
@@ -23504,6 +25144,9 @@ export declare const publicApiOperations: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
@@ -23522,6 +25165,9 @@ export declare const publicApiOperations: {
                         kind: "body";
                     } | {
                         kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
                     }>, unknown>>;
                 }, import("zod/v4/core").$strict>], "op">;
                 bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
@@ -23605,6 +25251,7 @@ export declare const publicApiOperations: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -23623,6 +25270,7 @@ export declare const publicApiOperations: {
                     attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                     traceId: import("zod").ZodString;
                     spanId: import("zod").ZodString;
+                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                 truncated: import("zod").ZodBoolean;
@@ -23730,6 +25378,7 @@ export declare const publicApiOperations: {
                             attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                             traceId: import("zod").ZodString;
                             spanId: import("zod").ZodString;
+                            fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -23748,6 +25397,7 @@ export declare const publicApiOperations: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                     truncated: import("zod").ZodBoolean;
@@ -23842,8 +25492,10 @@ export declare const publicApiOperations: {
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
+                    field_unresolved: "field_unresolved";
                     not_about_logs: "not_about_logs";
                     other_project: "other_project";
+                    request_rule_missing: "request_rule_missing";
                     time_range_too_wide: "time_range_too_wide";
                     unsupported_query: "unsupported_query";
                 }>;
@@ -23909,6 +25561,7 @@ export declare const publicApiOperations: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -23927,6 +25580,7 @@ export declare const publicApiOperations: {
                     attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                     traceId: import("zod").ZodString;
                     spanId: import("zod").ZodString;
+                    fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                 }, import("zod/v4/core").$strip>>;
                 matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                 truncated: import("zod").ZodBoolean;
@@ -24034,6 +25688,7 @@ export declare const publicApiOperations: {
                             attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                             traceId: import("zod").ZodString;
                             spanId: import("zod").ZodString;
+                            fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
@@ -24052,6 +25707,7 @@ export declare const publicApiOperations: {
                         attributes: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>;
                         traceId: import("zod").ZodString;
                         spanId: import("zod").ZodString;
+                        fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodNullable<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>>>;
                     }, import("zod/v4/core").$strip>>;
                     matched: import("zod").ZodNullable<import("zod").ZodNumber>;
                     truncated: import("zod").ZodBoolean;
@@ -24146,8 +25802,10 @@ export declare const publicApiOperations: {
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
+                    field_unresolved: "field_unresolved";
                     not_about_logs: "not_about_logs";
                     other_project: "other_project";
+                    request_rule_missing: "request_rule_missing";
                     time_range_too_wide: "time_range_too_wide";
                     unsupported_query: "unsupported_query";
                 }>;
@@ -24242,6 +25900,7 @@ export declare const publicApiOperations: {
                 codex: "codex";
                 convex: "convex";
                 cursor: "cursor";
+                cve_now: "cve_now";
                 datadog: "datadog";
                 daytona: "daytona";
                 devin_cli: "devin_cli";
@@ -24255,6 +25914,7 @@ export declare const publicApiOperations: {
                 fly_io: "fly_io";
                 gcp: "gcp";
                 gemini_cli: "gemini_cli";
+                github_actions: "github_actions";
                 github_audit_log: "github_audit_log";
                 github_copilot: "github_copilot";
                 github_webhooks: "github_webhooks";
@@ -24315,12 +25975,20 @@ export declare const publicApiOperations: {
             }>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             logSources: import("zod").ZodArray<import("zod").ZodObject<{
+                ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
+                    awaiting_first_log: "awaiting_first_log";
+                    no_logs_received: "no_logs_received";
+                    quiet: "quiet";
+                    receiving: "receiving";
+                }>>>;
+                lastIngestedAt: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                 connectionStatus: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                     state: import("zod").ZodEnum<{
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -24385,6 +26053,7 @@ export declare const publicApiOperations: {
                     codex: "codex";
                     convex: "convex";
                     cursor: "cursor";
+                    cve_now: "cve_now";
                     datadog: "datadog";
                     daytona: "daytona";
                     devin_cli: "devin_cli";
@@ -24398,6 +26067,7 @@ export declare const publicApiOperations: {
                     fly_io: "fly_io";
                     gcp: "gcp";
                     gemini_cli: "gemini_cli";
+                    github_actions: "github_actions";
                     github_audit_log: "github_audit_log";
                     github_copilot: "github_copilot";
                     github_webhooks: "github_webhooks";
@@ -24463,10 +26133,6 @@ export declare const publicApiOperations: {
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
                 createdAt: import("zod").ZodString;
-                streamAutoProvisionFilter: import("zod").ZodNullable<import("zod").ZodObject<{
-                    allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                    denylist: import("zod").ZodArray<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
@@ -24488,6 +26154,7 @@ export declare const publicApiOperations: {
                 codex: "codex";
                 convex: "convex";
                 cursor: "cursor";
+                cve_now: "cve_now";
                 datadog: "datadog";
                 daytona: "daytona";
                 devin_cli: "devin_cli";
@@ -24501,6 +26168,7 @@ export declare const publicApiOperations: {
                 fly_io: "fly_io";
                 gcp: "gcp";
                 gemini_cli: "gemini_cli";
+                github_actions: "github_actions";
                 github_audit_log: "github_audit_log";
                 github_copilot: "github_copilot";
                 github_webhooks: "github_webhooks";
@@ -24595,12 +26263,20 @@ export declare const publicApiOperations: {
             }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             logSource: import("zod").ZodObject<{
+                ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
+                    awaiting_first_log: "awaiting_first_log";
+                    no_logs_received: "no_logs_received";
+                    quiet: "quiet";
+                    receiving: "receiving";
+                }>>>;
+                lastIngestedAt: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                 connectionStatus: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                     state: import("zod").ZodEnum<{
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -24665,6 +26341,7 @@ export declare const publicApiOperations: {
                     codex: "codex";
                     convex: "convex";
                     cursor: "cursor";
+                    cve_now: "cve_now";
                     datadog: "datadog";
                     daytona: "daytona";
                     devin_cli: "devin_cli";
@@ -24678,6 +26355,7 @@ export declare const publicApiOperations: {
                     fly_io: "fly_io";
                     gcp: "gcp";
                     gemini_cli: "gemini_cli";
+                    github_actions: "github_actions";
                     github_audit_log: "github_audit_log";
                     github_copilot: "github_copilot";
                     github_webhooks: "github_webhooks";
@@ -24743,10 +26421,6 @@ export declare const publicApiOperations: {
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
                 createdAt: import("zod").ZodString;
-                streamAutoProvisionFilter: import("zod").ZodNullable<import("zod").ZodObject<{
-                    allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                    denylist: import("zod").ZodArray<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>;
             streamId: import("zod").ZodOptional<import("zod").ZodString>;
             publicKey: import("zod").ZodOptional<import("zod").ZodString>;
@@ -24779,12 +26453,20 @@ export declare const publicApiOperations: {
             logSourceId: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             logSource: import("zod").ZodObject<{
+                ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
+                    awaiting_first_log: "awaiting_first_log";
+                    no_logs_received: "no_logs_received";
+                    quiet: "quiet";
+                    receiving: "receiving";
+                }>>>;
+                lastIngestedAt: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                 connectionStatus: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                     state: import("zod").ZodEnum<{
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -24849,6 +26531,7 @@ export declare const publicApiOperations: {
                     codex: "codex";
                     convex: "convex";
                     cursor: "cursor";
+                    cve_now: "cve_now";
                     datadog: "datadog";
                     daytona: "daytona";
                     devin_cli: "devin_cli";
@@ -24862,6 +26545,7 @@ export declare const publicApiOperations: {
                     fly_io: "fly_io";
                     gcp: "gcp";
                     gemini_cli: "gemini_cli";
+                    github_actions: "github_actions";
                     github_audit_log: "github_audit_log";
                     github_copilot: "github_copilot";
                     github_webhooks: "github_webhooks";
@@ -24927,10 +26611,6 @@ export declare const publicApiOperations: {
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
                 createdAt: import("zod").ZodString;
-                streamAutoProvisionFilter: import("zod").ZodNullable<import("zod").ZodObject<{
-                    allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                    denylist: import("zod").ZodArray<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
                 streams: import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodString;
                     logSourceId: import("zod").ZodString;
@@ -24944,10 +26624,6 @@ export declare const publicApiOperations: {
                     }>;
                     errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                     enabled: import("zod").ZodBoolean;
-                    provisionedVia: import("zod").ZodEnum<{
-                        auto: "auto";
-                        manual: "manual";
-                    }>;
                     createdAt: import("zod").ZodString;
                     endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                         id: import("zod").ZodEnum<{
@@ -25004,18 +26680,22 @@ export declare const publicApiOperations: {
             credentials: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>>;
             logSourceId: import("zod").ZodString;
             enabled: import("zod").ZodOptional<import("zod").ZodBoolean>;
-            streamAutoProvisionFilter: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
-                allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                denylist: import("zod").ZodArray<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             logSource: import("zod").ZodObject<{
+                ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
+                    awaiting_first_log: "awaiting_first_log";
+                    no_logs_received: "no_logs_received";
+                    quiet: "quiet";
+                    receiving: "receiving";
+                }>>>;
+                lastIngestedAt: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                 connectionStatus: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                     state: import("zod").ZodEnum<{
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -25080,6 +26760,7 @@ export declare const publicApiOperations: {
                     codex: "codex";
                     convex: "convex";
                     cursor: "cursor";
+                    cve_now: "cve_now";
                     datadog: "datadog";
                     daytona: "daytona";
                     devin_cli: "devin_cli";
@@ -25093,6 +26774,7 @@ export declare const publicApiOperations: {
                     fly_io: "fly_io";
                     gcp: "gcp";
                     gemini_cli: "gemini_cli";
+                    github_actions: "github_actions";
                     github_audit_log: "github_audit_log";
                     github_copilot: "github_copilot";
                     github_webhooks: "github_webhooks";
@@ -25158,10 +26840,6 @@ export declare const publicApiOperations: {
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
                 createdAt: import("zod").ZodString;
-                streamAutoProvisionFilter: import("zod").ZodNullable<import("zod").ZodObject<{
-                    allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                    denylist: import("zod").ZodArray<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly delete: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
@@ -25189,10 +26867,6 @@ export declare const publicApiOperations: {
                 }>;
                 errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                 enabled: import("zod").ZodBoolean;
-                provisionedVia: import("zod").ZodEnum<{
-                    auto: "auto";
-                    manual: "manual";
-                }>;
                 createdAt: import("zod").ZodString;
                 endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodEnum<{
@@ -25244,10 +26918,6 @@ export declare const publicApiOperations: {
             streams: import("zod").ZodArray<import("zod").ZodObject<{
                 config: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strict>>;
-            setAutoProvisionFilter: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
-                allowlist: import("zod").ZodArray<import("zod").ZodString>;
-                denylist: import("zod").ZodArray<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             accepted: import("zod").ZodArray<import("zod").ZodObject<{
                 streamId: import("zod").ZodString;
@@ -25282,10 +26952,6 @@ export declare const publicApiOperations: {
                 }>;
                 errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                 enabled: import("zod").ZodBoolean;
-                provisionedVia: import("zod").ZodEnum<{
-                    auto: "auto";
-                    manual: "manual";
-                }>;
                 createdAt: import("zod").ZodString;
                 endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodEnum<{
@@ -25372,10 +27038,6 @@ export declare const publicApiOperations: {
                 }>;
                 errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                 enabled: import("zod").ZodBoolean;
-                provisionedVia: import("zod").ZodEnum<{
-                    auto: "auto";
-                    manual: "manual";
-                }>;
                 createdAt: import("zod").ZodString;
                 endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodEnum<{
@@ -25439,10 +27101,6 @@ export declare const publicApiOperations: {
                 }>;
                 errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
                 enabled: import("zod").ZodBoolean;
-                provisionedVia: import("zod").ZodEnum<{
-                    auto: "auto";
-                    manual: "manual";
-                }>;
                 createdAt: import("zod").ZodString;
                 endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodEnum<{
@@ -25572,6 +27230,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -25739,6 +27398,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -25847,6 +27507,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -26047,6 +27708,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -26262,6 +27924,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -26410,6 +28073,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -26510,10 +28174,10 @@ export declare const publicApiOperations: {
         readonly updateLinearAutomationConfiguration: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;
             connectionId: import("zod").ZodString;
-            enabled: import("zod").ZodBoolean;
-            teamId: import("zod").ZodNullable<import("zod").ZodString>;
-            projectId: import("zod").ZodNullable<import("zod").ZodString>;
-            severityRules: import("zod").ZodObject<{
+            enabled: import("zod").ZodOptional<import("zod").ZodBoolean>;
+            teamId: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+            projectId: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+            severityRules: import("zod").ZodOptional<import("zod").ZodObject<{
                 low: import("zod").ZodEnum<{
                     create: "create";
                     skip: "skip";
@@ -26530,7 +28194,7 @@ export declare const publicApiOperations: {
                     create: "create";
                     skip: "skip";
                 }>;
-            }, import("zod/v4/core").$strip>;
+            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             connectionId: import("zod").ZodString;
             enabled: import("zod").ZodBoolean;
@@ -26605,6 +28269,15 @@ export declare const publicApiOperations: {
             defaultProjectId: import("zod").ZodNullable<import("zod").ZodString>;
             automaticResponses: import("zod").ZodBoolean;
             acknowledgementMessage: import("zod").ZodBoolean;
+            mentionRules: import("zod").ZodArray<import("zod").ZodObject<{
+                severity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                targets: import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodLiteral<"@here">, import("zod").ZodLiteral<"@channel">, import("zod").ZodString]>>;
+            }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly updateSlackConfiguration: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -26612,11 +28285,29 @@ export declare const publicApiOperations: {
             defaultProjectId: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             automaticResponses: import("zod").ZodOptional<import("zod").ZodBoolean>;
             acknowledgementMessage: import("zod").ZodOptional<import("zod").ZodBoolean>;
+            mentionRules: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                severity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                targets: import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodLiteral<"@here">, import("zod").ZodLiteral<"@channel">, import("zod").ZodString]>>;
+            }, import("zod/v4/core").$strict>>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             connectionId: import("zod").ZodString;
             defaultProjectId: import("zod").ZodNullable<import("zod").ZodString>;
             automaticResponses: import("zod").ZodBoolean;
             acknowledgementMessage: import("zod").ZodBoolean;
+            mentionRules: import("zod").ZodArray<import("zod").ZodObject<{
+                severity: import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                targets: import("zod").ZodArray<import("zod").ZodUnion<readonly [import("zod").ZodLiteral<"@here">, import("zod").ZodLiteral<"@channel">, import("zod").ZodString]>>;
+            }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly createSlackChannel: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -27822,6 +29513,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -27936,6 +29628,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -28050,6 +29743,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -28154,72 +29848,6 @@ export declare const publicApiOperations: {
                 enabled: import("zod").ZodBoolean;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
-        readonly search: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            query: import("zod").ZodOptional<import("zod").ZodString>;
-            namespace: import("zod").ZodOptional<import("zod").ZodString>;
-            limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            offset: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            includeInputSchema: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            kind: import("zod").ZodEnum<{
-                connectors: "connectors";
-                tools: "tools";
-            }>;
-            total: import("zod").ZodNumber;
-            connectors: import("zod").ZodArray<import("zod").ZodObject<{
-                connectionKey: import("zod").ZodString;
-                displayName: import("zod").ZodString;
-                providerId: import("zod").ZodString;
-                toolCount: import("zod").ZodNumber;
-            }, import("zod/v4/core").$strip>>;
-            tools: import("zod").ZodArray<import("zod").ZodObject<{
-                connectionKey: import("zod").ZodString;
-                toolName: import("zod").ZodString;
-                providerId: import("zod").ZodString;
-                displayName: import("zod").ZodString;
-                isReadOnly: import("zod").ZodBoolean;
-                description: import("zod").ZodString;
-                score: import("zod").ZodNumber;
-                inputSchema: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
-            }, import("zod/v4/core").$strip>>;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly describe: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            connectionKey: import("zod").ZodString;
-            toolName: import("zod").ZodString;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            connectionKey: import("zod").ZodString;
-            toolName: import("zod").ZodString;
-            providerId: import("zod").ZodString;
-            displayName: import("zod").ZodString;
-            title: import("zod").ZodString;
-            description: import("zod").ZodString;
-            isReadOnly: import("zod").ZodBoolean;
-            inputSchema: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly call: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            connectionKey: import("zod").ZodString;
-            toolName: import("zod").ZodString;
-            arguments: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
-            ok: import("zod").ZodLiteral<true>;
-            connectionKey: import("zod").ZodString;
-            toolName: import("zod").ZodString;
-            result: import("zod").ZodOptional<import("zod").ZodUnknown>;
-            structuredContent: import("zod").ZodOptional<import("zod").ZodUnknown>;
-            content: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
-            text: import("zod").ZodNullable<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            ok: import("zod").ZodLiteral<false>;
-            code: import("zod").ZodEnum<{
-                MCP_ERROR: "MCP_ERROR";
-                READ_ONLY: "READ_ONLY";
-                TOOL_NOT_ENABLED: "TOOL_NOT_ENABLED";
-            }>;
-            message: import("zod").ZodString;
-        }, import("zod/v4/core").$strip>], "ok">, "api">;
         readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
             serverUrl: import("zod").ZodOptional<import("zod").ZodString>;
@@ -28254,6 +29882,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -28385,6 +30014,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -28504,6 +30134,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -28638,6 +30269,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -28819,6 +30451,7 @@ export declare const publicApiOperations: {
                         connecting: "connecting";
                         needs_attention: "needs_attention";
                         not_connected: "not_connected";
+                        update_permissions: "update_permissions";
                     }>;
                     reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
                         configuration_invalid: "configuration_invalid";
@@ -29303,6 +30936,8 @@ export declare const publicApiOperations: {
                     admin: "admin";
                     member: "member";
                 }>>;
+                isOwner: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                isCveNowWorkspace: import("zod").ZodOptional<import("zod").ZodBoolean>;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
@@ -29336,6 +30971,31 @@ export declare const publicApiOperations: {
                 logo: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, "api">;
+        readonly domainJoin: {
+            readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                organizations: import("zod").ZodArray<import("zod").ZodObject<{
+                    id: import("zod").ZodString;
+                    name: import("zod").ZodString;
+                    logo: import("zod").ZodNullable<import("zod").ZodString>;
+                    ownerName: import("zod").ZodString;
+                    domain: import("zod").ZodString;
+                    hasOpenSeat: import("zod").ZodBoolean;
+                    adminNames: import("zod").ZodArray<import("zod").ZodString>;
+                }, import("zod/v4/core").$strip>>;
+            }, import("zod/v4/core").$strip>, "api">;
+            readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                organizationId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                organizationId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, "api">;
+        };
+        readonly domainJoinRequests: {
+            readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                organizationId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                organizationId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, "api">;
+        };
     };
     readonly onboarding: {
         readonly continueWithFree: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
@@ -29545,6 +31205,7 @@ export declare const publicApiOperations: {
                     admin: "admin";
                     member: "member";
                 }>;
+                isOwner: import("zod").ZodOptional<import("zod").ZodBoolean>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
@@ -29566,6 +31227,7 @@ export declare const publicApiOperations: {
                     admin: "admin";
                     member: "member";
                 }>;
+                isOwner: import("zod").ZodOptional<import("zod").ZodBoolean>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, "api">;
@@ -30783,6 +32445,7 @@ export declare const publicApiOperations: {
                     traffic: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<true>;
                         baselineWeeks: import("zod").ZodNumber;
+                        requestBaselineWeeks: import("zod").ZodOptional<import("zod").ZodNumber>;
                         services: import("zod").ZodArray<import("zod").ZodObject<{
                             serviceName: import("zod").ZodString;
                             requests: import("zod").ZodNumber;
@@ -30809,6 +32472,13 @@ export declare const publicApiOperations: {
                             errors: import("zod").ZodNumber;
                             baselineCount: import("zod").ZodNullable<import("zod").ZodNumber>;
                         }, import("zod/v4/core").$strip>>;
+                        hours: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            hour: import("zod").ZodString;
+                            requests: import("zod").ZodNumber;
+                            errors: import("zod").ZodNumber;
+                            baselineRequests: import("zod").ZodNullable<import("zod").ZodNumber>;
+                            baselineErrors: import("zod").ZodNullable<import("zod").ZodNumber>;
+                        }, import("zod/v4/core").$strip>>>;
                     }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<false>;
                         reason: import("zod").ZodString;
@@ -30839,6 +32509,47 @@ export declare const publicApiOperations: {
                         available: import("zod").ZodLiteral<true>;
                         timeZone: import("zod").ZodString;
                         count: import("zod").ZodNumber;
+                        services: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            service: import("zod").ZodString;
+                            environment: import("zod").ZodNullable<import("zod").ZodString>;
+                            count: import("zod").ZodNumber;
+                            rollbacks: import("zod").ZodNumber;
+                            firstDeployedAt: import("zod").ZodString;
+                            flagged: import("zod").ZodBoolean;
+                            latest: import("zod").ZodObject<{
+                                service: import("zod").ZodString;
+                                environment: import("zod").ZodNullable<import("zod").ZodString>;
+                                version: import("zod").ZodString;
+                                previousVersion: import("zod").ZodNullable<import("zod").ZodString>;
+                                deployedAt: import("zod").ZodString;
+                                firstSeenAt: import("zod").ZodNullable<import("zod").ZodString>;
+                                rolloutEndAt: import("zod").ZodNullable<import("zod").ZodString>;
+                                rollback: import("zod").ZodBoolean;
+                                source: import("zod").ZodEnum<{
+                                    both: "both";
+                                    logs: "logs";
+                                    recorded: "recorded";
+                                }>;
+                                commitSha: import("zod").ZodNullable<import("zod").ZodString>;
+                                url: import("zod").ZodNullable<import("zod").ZodString>;
+                                pullRequests: import("zod").ZodArray<import("zod").ZodObject<{
+                                    repository: import("zod").ZodString;
+                                    number: import("zod").ZodNumber;
+                                    title: import("zod").ZodString;
+                                    url: import("zod").ZodString;
+                                }, import("zod/v4/core").$strip>>;
+                                hourBefore: import("zod").ZodNullable<import("zod").ZodObject<{
+                                    requests: import("zod").ZodNumber;
+                                    errorRate: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                    p95Ms: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                }, import("zod/v4/core").$strip>>;
+                                hourAfter: import("zod").ZodNullable<import("zod").ZodObject<{
+                                    requests: import("zod").ZodNumber;
+                                    errorRate: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                    p95Ms: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                }, import("zod/v4/core").$strip>>;
+                            }, import("zod/v4/core").$strip>;
+                        }, import("zod/v4/core").$strip>>>;
                         deploys: import("zod").ZodArray<import("zod").ZodObject<{
                             service: import("zod").ZodString;
                             environment: import("zod").ZodNullable<import("zod").ZodString>;
@@ -30909,7 +32620,365 @@ export declare const publicApiOperations: {
                 }, import("zod/v4/core").$strip>;
                 reasons: import("zod").ZodArray<import("zod").ZodString>;
                 text: import("zod").ZodString;
+                mdx: import("zod").ZodNullable<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>;
+            liveCharts: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodObject<{
+                artifact: import("zod").ZodObject<{
+                    version: import("zod").ZodLiteral<2>;
+                    type: import("zod").ZodLiteral<"timeseries">;
+                    query: import("zod").ZodObject<{
+                        version: import("zod").ZodLiteral<2>;
+                        predicate: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                            kind: "body_json";
+                            path: string[];
+                        } | {
+                            kind: "service";
+                        } | {
+                            kind: "severity";
+                        } | {
+                            kind: "column";
+                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                        } | {
+                            kind: "attribute";
+                            source: "log" | "resource" | "scope";
+                            key: string;
+                        } | {
+                            kind: "body";
+                        } | {
+                            kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
+                        }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                            kind: "body_json";
+                            path: string[];
+                        } | {
+                            kind: "service";
+                        } | {
+                            kind: "severity";
+                        } | {
+                            kind: "column";
+                            name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                        } | {
+                            kind: "attribute";
+                            source: "log" | "resource" | "scope";
+                            key: string;
+                        } | {
+                            kind: "body";
+                        } | {
+                            kind: "message";
+                        } | {
+                            kind: "key";
+                            key: string;
+                        }>, unknown>>;
+                        dimensions: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"service">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"severity">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"column">;
+                            name: import("zod").ZodEnum<{
+                                "deployment.environment": "deployment.environment";
+                                "event.name": "event.name";
+                                "http.request.body.size": "http.request.body.size";
+                                "http.request.method": "http.request.method";
+                                "http.response.body.size": "http.response.body.size";
+                                "http.response.status_code": "http.response.status_code";
+                                "http.route": "http.route";
+                                "k8s.pod.name": "k8s.pod.name";
+                                operation_kind: "operation_kind";
+                                "server.address": "server.address";
+                                severity_text: "severity_text";
+                                span_id: "span_id";
+                                trace_id: "trace_id";
+                                "url.path": "url.path";
+                            }>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"attribute">;
+                            source: import("zod").ZodEnum<{
+                                log: "log";
+                                resource: "resource";
+                                scope: "scope";
+                            }>;
+                            key: import("zod").ZodString;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"body">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"message">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"body_json">;
+                            path: import("zod").ZodArray<import("zod").ZodString>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            kind: import("zod").ZodLiteral<"key">;
+                            key: import("zod").ZodString;
+                        }, import("zod/v4/core").$strict>], "kind">>;
+                        measure: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"count">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"event_rate">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"distinct">;
+                            field: import("zod").ZodType<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown>>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"numeric">;
+                            field: import("zod").ZodType<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown>>;
+                            parseAs: import("zod").ZodLiteral<"float64">;
+                            aggregate: import("zod").ZodEnum<{
+                                avg: "avg";
+                                max: "max";
+                                min: "min";
+                                p50: "p50";
+                                p95: "p95";
+                                p99: "p99";
+                                sum: "sum";
+                            }>;
+                            invalidValues: import("zod").ZodEnum<{
+                                drop: "drop";
+                                error: "error";
+                            }>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"recent_rows">;
+                            limit: import("zod").ZodType<number, unknown, import("zod/v4/core").$ZodTypeInternals<number, unknown>>;
+                            fields: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodType<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown, import("zod/v4/core").$ZodTypeInternals<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }, unknown>>>>;
+                            order: import("zod").ZodOptional<import("zod").ZodEnum<{
+                                newest: "newest";
+                                oldest: "oldest";
+                            }>>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"request_count">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"error_count">;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"duration">;
+                            aggregate: import("zod").ZodEnum<{
+                                avg: "avg";
+                                max: "max";
+                                p50: "p50";
+                                p95: "p95";
+                                p99: "p99";
+                                sum: "sum";
+                            }>;
+                        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                            op: import("zod").ZodLiteral<"ratio">;
+                            numerator: import("zod").ZodType<import("../log-query/index.js").PredicateTree<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }>, unknown, import("zod/v4/core").$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                                kind: "body_json";
+                                path: string[];
+                            } | {
+                                kind: "service";
+                            } | {
+                                kind: "severity";
+                            } | {
+                                kind: "column";
+                                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                            } | {
+                                kind: "attribute";
+                                source: "log" | "resource" | "scope";
+                                key: string;
+                            } | {
+                                kind: "body";
+                            } | {
+                                kind: "message";
+                            } | {
+                                kind: "key";
+                                key: string;
+                            }>, unknown>>;
+                        }, import("zod/v4/core").$strict>], "op">;
+                        bucket: import("zod").ZodOptional<import("zod").ZodEnum<{
+                            "10m": "10m";
+                            "12h": "12h";
+                            "15m": "15m";
+                            "1d": "1d";
+                            "1h": "1h";
+                            "1m": "1m";
+                            "1w": "1w";
+                            "30m": "30m";
+                            "5m": "5m";
+                            "6h": "6h";
+                        }>>;
+                        output: import("zod").ZodEnum<{
+                            evidence: "evidence";
+                            series: "series";
+                            table: "table";
+                        }>;
+                        series: import("zod").ZodOptional<import("zod").ZodObject<{
+                            limit: import("zod").ZodNumber;
+                            overflow: import("zod").ZodEnum<{
+                                drop: "drop";
+                                other: "other";
+                            }>;
+                        }, import("zod/v4/core").$strict>>;
+                        order: import("zod").ZodOptional<import("zod").ZodObject<{
+                            by: import("zod").ZodEnum<{
+                                dimension: "dimension";
+                                value: "value";
+                            }>;
+                            direction: import("zod").ZodEnum<{
+                                asc: "asc";
+                                desc: "desc";
+                            }>;
+                        }, import("zod/v4/core").$strict>>;
+                        times: import("zod").ZodOptional<import("zod").ZodBoolean>;
+                    }, import("zod/v4/core").$strict>;
+                    view: import("zod").ZodObject<{
+                        title: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                }, import("zod/v4/core").$strip>;
+                timeRange: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"absolute">;
+                    from: import("zod").ZodISODateTime;
+                    to: import("zod").ZodISODateTime;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    kind: import("zod").ZodLiteral<"relative">;
+                    lookbackSeconds: import("zod").ZodNumber;
+                }, import("zod/v4/core").$strict>], "kind">;
+            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly render: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -31000,6 +33069,7 @@ export declare const publicApiOperations: {
                     traffic: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<true>;
                         baselineWeeks: import("zod").ZodNumber;
+                        requestBaselineWeeks: import("zod").ZodOptional<import("zod").ZodNumber>;
                         services: import("zod").ZodArray<import("zod").ZodObject<{
                             serviceName: import("zod").ZodString;
                             requests: import("zod").ZodNumber;
@@ -31026,6 +33096,13 @@ export declare const publicApiOperations: {
                             errors: import("zod").ZodNumber;
                             baselineCount: import("zod").ZodNullable<import("zod").ZodNumber>;
                         }, import("zod/v4/core").$strip>>;
+                        hours: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            hour: import("zod").ZodString;
+                            requests: import("zod").ZodNumber;
+                            errors: import("zod").ZodNumber;
+                            baselineRequests: import("zod").ZodNullable<import("zod").ZodNumber>;
+                            baselineErrors: import("zod").ZodNullable<import("zod").ZodNumber>;
+                        }, import("zod/v4/core").$strip>>>;
                     }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<false>;
                         reason: import("zod").ZodString;
@@ -31056,6 +33133,47 @@ export declare const publicApiOperations: {
                         available: import("zod").ZodLiteral<true>;
                         timeZone: import("zod").ZodString;
                         count: import("zod").ZodNumber;
+                        services: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                            service: import("zod").ZodString;
+                            environment: import("zod").ZodNullable<import("zod").ZodString>;
+                            count: import("zod").ZodNumber;
+                            rollbacks: import("zod").ZodNumber;
+                            firstDeployedAt: import("zod").ZodString;
+                            flagged: import("zod").ZodBoolean;
+                            latest: import("zod").ZodObject<{
+                                service: import("zod").ZodString;
+                                environment: import("zod").ZodNullable<import("zod").ZodString>;
+                                version: import("zod").ZodString;
+                                previousVersion: import("zod").ZodNullable<import("zod").ZodString>;
+                                deployedAt: import("zod").ZodString;
+                                firstSeenAt: import("zod").ZodNullable<import("zod").ZodString>;
+                                rolloutEndAt: import("zod").ZodNullable<import("zod").ZodString>;
+                                rollback: import("zod").ZodBoolean;
+                                source: import("zod").ZodEnum<{
+                                    both: "both";
+                                    logs: "logs";
+                                    recorded: "recorded";
+                                }>;
+                                commitSha: import("zod").ZodNullable<import("zod").ZodString>;
+                                url: import("zod").ZodNullable<import("zod").ZodString>;
+                                pullRequests: import("zod").ZodArray<import("zod").ZodObject<{
+                                    repository: import("zod").ZodString;
+                                    number: import("zod").ZodNumber;
+                                    title: import("zod").ZodString;
+                                    url: import("zod").ZodString;
+                                }, import("zod/v4/core").$strip>>;
+                                hourBefore: import("zod").ZodNullable<import("zod").ZodObject<{
+                                    requests: import("zod").ZodNumber;
+                                    errorRate: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                    p95Ms: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                }, import("zod/v4/core").$strip>>;
+                                hourAfter: import("zod").ZodNullable<import("zod").ZodObject<{
+                                    requests: import("zod").ZodNumber;
+                                    errorRate: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                    p95Ms: import("zod").ZodNullable<import("zod").ZodNumber>;
+                                }, import("zod/v4/core").$strip>>;
+                            }, import("zod/v4/core").$strip>;
+                        }, import("zod/v4/core").$strip>>>;
                         deploys: import("zod").ZodArray<import("zod").ZodObject<{
                             service: import("zod").ZodString;
                             environment: import("zod").ZodNullable<import("zod").ZodString>;
@@ -31126,6 +33244,7 @@ export declare const publicApiOperations: {
                 }, import("zod/v4/core").$strip>;
                 reasons: import("zod").ZodArray<import("zod").ZodString>;
                 text: import("zod").ZodString;
+                mdx: import("zod").ZodNullable<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, "api">;
     };
@@ -31239,6 +33358,77 @@ export declare const publicApiOperations: {
         }, import("zod/v4/core").$strip>, "api">;
     };
     readonly messages: {
+        readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            messageId: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            failureRetryable: import("zod").ZodNullable<import("zod").ZodBoolean>;
+            completed: import("zod").ZodBoolean;
+            threadId: import("zod").ZodString;
+            runId: import("zod").ZodString;
+            status: import("zod").ZodEnum<{
+                aborted: "aborted";
+                completed: "completed";
+                error: "error";
+                processing: "processing";
+                queued: "queued";
+            }>;
+            response: import("zod").ZodNullable<import("zod").ZodString>;
+            failureClass: import("zod").ZodNullable<import("zod").ZodEnum<{
+                billing_account_missing: "billing_account_missing";
+                billing_admission_unavailable: "billing_admission_unavailable";
+                cancelled: "cancelled";
+                credit_balance_depleted: "credit_balance_depleted";
+                credit_balance_missing: "credit_balance_missing";
+                grpc_message_too_large: "grpc_message_too_large";
+                permission: "permission";
+                policy: "policy";
+                provider: "provider";
+                provider_rejected: "provider_rejected";
+                rate_limit: "rate_limit";
+                sandbox_concurrency: "sandbox_concurrency";
+                sandbox_failed: "sandbox_failed";
+                sandbox_missing: "sandbox_missing";
+                subscription_blocked: "subscription_blocked";
+                subscription_missing: "subscription_missing";
+                timeout: "timeout";
+                tool_failed: "tool_failed";
+                unknown: "unknown";
+                workflow_died: "workflow_died";
+                workflow_start_failed: "workflow_start_failed";
+            }>>;
+            messageId: import("zod").ZodString;
+            delivery: import("zod").ZodObject<{
+                mode: import("zod").ZodEnum<{
+                    queue: "queue";
+                    started: "started";
+                    steer: "steer";
+                }>;
+                state: import("zod").ZodEnum<{
+                    applied: "applied";
+                    cancelled: "cancelled";
+                    claimed: "claimed";
+                    completed: "completed";
+                    not_applied: "not_applied";
+                    pending: "pending";
+                    processing: "processing";
+                    queued: "queued";
+                }>;
+                targetRunId: import("zod").ZodOptional<import("zod").ZodString>;
+                consumingRunId: import("zod").ZodOptional<import("zod").ZodString>;
+                reason: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+            }, import("zod/v4/core").$strip>;
+        }, import("zod/v4/core").$strip>, "api">;
+        readonly cancel: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            messageId: import("zod").ZodString;
+            threadId: import("zod").ZodOptional<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            outcome: import("zod").ZodEnum<{
+                already_settled: "already_settled";
+                cancelled: "cancelled";
+                consumption_started: "consumption_started";
+            }>;
+            success: import("zod").ZodBoolean;
+        }, import("zod/v4/core").$strip>, "api">;
         readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             threadId: import("zod").ZodString;
             limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
@@ -31353,6 +33543,10 @@ export declare const publicApiOperations: {
         }, import("zod/v4/core").$strip>, "api">;
         readonly append: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             threadId: import("zod").ZodString;
+            delivery: import("zod").ZodOptional<import("zod").ZodEnum<{
+                queue: "queue";
+                steer: "steer";
+            }>>;
             message: import("zod").ZodString;
             wait: import("zod").ZodDefault<import("zod").ZodBoolean>;
             timeoutSeconds: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
@@ -31395,6 +33589,26 @@ export declare const publicApiOperations: {
                 queued: "queued";
             }>;
             response: import("zod").ZodNullable<import("zod").ZodString>;
+            delivery: import("zod").ZodOptional<import("zod").ZodObject<{
+                mode: import("zod").ZodEnum<{
+                    queue: "queue";
+                    started: "started";
+                    steer: "steer";
+                }>;
+                state: import("zod").ZodEnum<{
+                    applied: "applied";
+                    cancelled: "cancelled";
+                    claimed: "claimed";
+                    completed: "completed";
+                    not_applied: "not_applied";
+                    pending: "pending";
+                    processing: "processing";
+                    queued: "queued";
+                }>;
+                targetRunId: import("zod").ZodOptional<import("zod").ZodString>;
+                consumingRunId: import("zod").ZodOptional<import("zod").ZodString>;
+                reason: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
     };
     readonly threads: {
@@ -32663,6 +34877,22 @@ export declare const publicApiOperations: {
             }, import("zod/v4/core").$strip>;
             created: import("zod").ZodBoolean;
         }, import("zod/v4/core").$strip>, "api">;
+        readonly tasks: {
+            readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                issueId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                taskLink: import("zod").ZodObject<{
+                    provider: import("zod").ZodEnum<{
+                        github: "github";
+                        jira: "jira";
+                        linear: "linear";
+                    }>;
+                    identifier: import("zod").ZodString;
+                    url: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>;
+                created: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>, "api">;
+        };
         readonly unlinkPullRequest: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             issueId: import("zod").ZodString;
             url: import("zod").ZodString;
@@ -33186,6 +35416,191 @@ export declare const publicApiOperations: {
                 }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>, "api">;
         };
+        readonly events: {
+            readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                eventName: import("zod").ZodEnum<{
+                    "issue.created": "issue.created";
+                    "issue.ignored": "issue.ignored";
+                    "issue.reopened": "issue.reopened";
+                    "issue.resolved": "issue.resolved";
+                    "issue.updated": "issue.updated";
+                }>;
+                severities: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                componentIds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                types: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                cursor: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
+                maxEvents: import("zod").ZodOptional<import("zod").ZodNumber>;
+                maxAgeMs: import("zod").ZodOptional<import("zod").ZodNumber>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                events: import("zod").ZodArray<import("zod").ZodObject<{
+                    eventId: import("zod").ZodString;
+                    name: import("zod").ZodEnum<{
+                        "issue.created": "issue.created";
+                        "issue.ignored": "issue.ignored";
+                        "issue.reopened": "issue.reopened";
+                        "issue.resolved": "issue.resolved";
+                        "issue.updated": "issue.updated";
+                    }>;
+                    timestamp: import("zod").ZodString;
+                    data: import("zod").ZodObject<{
+                        sourceEventId: import("zod").ZodString;
+                        occurredAt: import("zod").ZodString;
+                        issue: import("zod").ZodObject<{
+                            id: import("zod").ZodString;
+                            projectId: import("zod").ZodString;
+                            name: import("zod").ZodString;
+                            status: import("zod").ZodEnum<{
+                                ignored: "ignored";
+                                open: "open";
+                                resolved: "resolved";
+                            }>;
+                            severity: import("zod").ZodNullable<import("zod").ZodEnum<{
+                                critical: "critical";
+                                high: "high";
+                                low: "low";
+                                medium: "medium";
+                            }>>;
+                            types: import("zod").ZodArray<import("zod").ZodEnum<{
+                                correctness: "correctness";
+                                efficiency: "efficiency";
+                                reliability: "reliability";
+                                security: "security";
+                            }>>;
+                            componentId: import("zod").ZodNullable<import("zod").ZodString>;
+                            componentName: import("zod").ZodNullable<import("zod").ZodString>;
+                            url: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                        actor: import("zod").ZodNullable<import("zod").ZodObject<{
+                            type: import("zod").ZodEnum<{
+                                agent: "agent";
+                                system: "system";
+                                user: "user";
+                            }>;
+                        }, import("zod/v4/core").$strip>>;
+                        note: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                }, import("zod/v4/core").$strip>>;
+                cursor: import("zod").ZodString;
+                truncated: import("zod").ZodBoolean;
+                hasMore: import("zod").ZodBoolean;
+                nextPollMs: import("zod").ZodNumber;
+            }, import("zod/v4/core").$strip>, "api">;
+            readonly subscribe: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                eventName: import("zod").ZodEnum<{
+                    "issue.created": "issue.created";
+                    "issue.ignored": "issue.ignored";
+                    "issue.reopened": "issue.reopened";
+                    "issue.resolved": "issue.resolved";
+                    "issue.updated": "issue.updated";
+                }>;
+                arguments: import("zod").ZodDefault<import("zod").ZodObject<{
+                    severities: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>>;
+                    componentIds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                    types: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>>>;
+                }, import("zod/v4/core").$strict>>;
+                callbackUrl: import("zod").ZodString;
+                profile: import("zod").ZodEnum<{
+                    "webhook-compat-2026-11": "webhook-compat-2026-11";
+                }>;
+                signingSecret: import("zod").ZodString;
+                ttlMs: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                refreshBefore: import("zod").ZodString;
+                cursor: import("zod").ZodNull;
+                truncated: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>, "api">;
+            readonly unsubscribe: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                eventName: import("zod").ZodEnum<{
+                    "issue.created": "issue.created";
+                    "issue.ignored": "issue.ignored";
+                    "issue.reopened": "issue.reopened";
+                    "issue.resolved": "issue.resolved";
+                    "issue.updated": "issue.updated";
+                }>;
+                arguments: import("zod").ZodDefault<import("zod").ZodObject<{
+                    severities: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>>;
+                    componentIds: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                    types: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>>>;
+                }, import("zod/v4/core").$strict>>;
+                callbackUrl: import("zod").ZodString;
+                forget: import("zod").ZodOptional<import("zod").ZodBoolean>;
+            }, import("zod/v4/core").$strict>, import("zod").ZodObject<{}, import("zod/v4/core").$strip>, "api">;
+            readonly subscriptions: {
+                readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                    projectId: import("zod").ZodString;
+                    subscriptionId: import("zod").ZodString;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    subscription: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        eventName: import("zod").ZodEnum<{
+                            "issue.created": "issue.created";
+                            "issue.ignored": "issue.ignored";
+                            "issue.reopened": "issue.reopened";
+                            "issue.resolved": "issue.resolved";
+                            "issue.updated": "issue.updated";
+                        }>;
+                        profile: import("zod").ZodEnum<{
+                            "webhook-compat-2026-11": "webhook-compat-2026-11";
+                        }>;
+                        active: import("zod").ZodBoolean;
+                        refreshBefore: import("zod").ZodString;
+                        endedReason: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            expired: "expired";
+                            revoked: "revoked";
+                            unsubscribed: "unsubscribed";
+                        }>>;
+                    }, import("zod/v4/core").$strip>;
+                    deliveries: import("zod").ZodArray<import("zod").ZodObject<{
+                        eventId: import("zod").ZodString;
+                        state: import("zod").ZodEnum<{
+                            delivered: "delivered";
+                            failed: "failed";
+                            pending: "pending";
+                            processing: "processing";
+                            suppressed: "suppressed";
+                            uncertain: "uncertain";
+                        }>;
+                        attempts: import("zod").ZodNumber;
+                        httpStatus: import("zod").ZodNullable<import("zod").ZodNumber>;
+                        deliveredAt: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>>;
+                }, import("zod/v4/core").$strip>, "api">;
+            };
+        };
         readonly fixes: {
             readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
                 issueId: import("zod").ZodString;
@@ -33538,8 +35953,8 @@ export declare const publicApiOperations: {
                     pull_requests_created: "pull_requests_created";
                 }>;
                 used: import("zod").ZodString;
-                included: import("zod").ZodString;
                 resetAt: import("zod").ZodString;
+                included: import("zod").ZodNullable<import("zod").ZodString>;
                 enforced: import("zod").ZodBoolean;
                 allowed: import("zod").ZodBoolean;
             }, import("zod/v4/core").$strip>>;
@@ -33624,7 +36039,7 @@ export declare const publicApiOperations: {
                     pull_request_reviews_completed: "pull_request_reviews_completed";
                     pull_requests_created: "pull_requests_created";
                 }>;
-                value: import("zod").ZodString;
+                value: import("zod").ZodNullable<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                 label: import("zod").ZodOptional<import("zod").ZodString>;
                 description: import("zod").ZodOptional<import("zod").ZodString>;
@@ -33712,7 +36127,7 @@ export declare const publicApiOperations: {
                         pull_request_reviews_completed: "pull_request_reviews_completed";
                         pull_requests_created: "pull_requests_created";
                     }>;
-                    value: import("zod").ZodString;
+                    value: import("zod").ZodNullable<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     label: import("zod").ZodOptional<import("zod").ZodString>;
                     description: import("zod").ZodOptional<import("zod").ZodString>;
@@ -33829,7 +36244,7 @@ export declare const publicApiOperations: {
                 usageDescription: import("zod").ZodOptional<import("zod").ZodString>;
                 grantedUsageDescription: import("zod").ZodOptional<import("zod").ZodString>;
                 meteredQuantity: import("zod").ZodString;
-                includedQuantity: import("zod").ZodString;
+                includedQuantity: import("zod").ZodNullable<import("zod").ZodString>;
                 overageQuantity: import("zod").ZodString;
                 unitPrice: import("zod").ZodString;
                 amount: import("zod").ZodString;
@@ -33845,7 +36260,7 @@ export declare const publicApiOperations: {
                 cycleStartsAt: import("zod").ZodOptional<import("zod").ZodString>;
                 occurredAtFrom: import("zod").ZodOptional<import("zod").ZodString>;
                 occurredAtBefore: import("zod").ZodOptional<import("zod").ZodString>;
-                bucketMinutes: import("zod").ZodPipe<import("zod").ZodCoercedNumber<unknown>, import("zod").ZodUnion<readonly [import("zod").ZodLiteral<15>, import("zod").ZodLiteral<30>, import("zod").ZodLiteral<60>, import("zod").ZodLiteral<1440>]>>;
+                bucketMinutes: import("zod").ZodPipe<import("zod").ZodCoercedNumber<unknown>, import("zod").ZodUnion<readonly [import("zod").ZodNumber, import("zod").ZodLiteral<1440>]>>;
                 bucketOriginStartsAt: import("zod").ZodOptional<import("zod").ZodString>;
                 organizationId: import("zod").ZodOptional<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
@@ -33873,6 +36288,7 @@ export declare const publicApiOperations: {
                     }>;
                     quantity: import("zod").ZodNullable<import("zod").ZodString>;
                     includedQuantity: import("zod").ZodNullable<import("zod").ZodString>;
+                    includedUnlimited: import("zod").ZodOptional<import("zod").ZodBoolean>;
                     grantedQuantity: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                     valueCents: import("zod").ZodNullable<import("zod").ZodString>;
                     chargeCents: import("zod").ZodNullable<import("zod").ZodString>;
@@ -33971,7 +36387,7 @@ export declare const publicApiOperations: {
                     usageDescription: import("zod").ZodOptional<import("zod").ZodString>;
                     grantedUsageDescription: import("zod").ZodOptional<import("zod").ZodString>;
                     meteredQuantity: import("zod").ZodString;
-                    includedQuantity: import("zod").ZodString;
+                    includedQuantity: import("zod").ZodNullable<import("zod").ZodString>;
                     overageQuantity: import("zod").ZodString;
                     unitPrice: import("zod").ZodString;
                     amount: import("zod").ZodString;
@@ -34089,8 +36505,8 @@ export declare const publicApiOperations: {
                 currency: import("zod").ZodString;
                 cycleCredits: import("zod").ZodNullable<import("zod").ZodString>;
                 targetCreditBalance: import("zod").ZodNullable<import("zod").ZodString>;
-                logsIncludedBytes: import("zod").ZodString;
-                aiTokensIncluded: import("zod").ZodString;
+                logsIncludedBytes: import("zod").ZodNullable<import("zod").ZodString>;
+                aiTokensIncluded: import("zod").ZodNullable<import("zod").ZodString>;
                 entitlements: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodObject<{
                     label: import("zod").ZodOptional<import("zod").ZodString>;
                     description: import("zod").ZodOptional<import("zod").ZodString>;
@@ -34130,7 +36546,7 @@ export declare const publicApiOperations: {
                         pull_request_reviews_completed: "pull_request_reviews_completed";
                         pull_requests_created: "pull_requests_created";
                     }>;
-                    value: import("zod").ZodString;
+                    value: import("zod").ZodNullable<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     label: import("zod").ZodOptional<import("zod").ZodString>;
                     description: import("zod").ZodOptional<import("zod").ZodString>;
@@ -34596,9 +37012,11 @@ export declare const publicApiOperations: {
                     integration: "integration";
                     log_source: "log_source";
                     mcp_connector: "mcp_connector";
+                    repository: "repository";
                     sandbox_cli: "sandbox_cli";
                 }>;
                 targetId: import("zod").ZodString;
+                reason: import("zod").ZodNullable<import("zod").ZodString>;
                 status: import("zod").ZodEnum<{
                     connected: "connected";
                     recommended: "recommended";
@@ -34608,6 +37026,21 @@ export declare const publicApiOperations: {
                     id: import("zod").ZodString;
                     name: import("zod").ZodString;
                 }, import("zod/v4/core").$strip>>;
+                provenance: import("zod").ZodObject<{
+                    signalSources: import("zod").ZodArray<import("zod").ZodEnum<{
+                        connection: "connection";
+                        logs: "logs";
+                        repo: "repo";
+                        slack: "slack";
+                        website: "website";
+                    }>>;
+                    repositories: import("zod").ZodArray<import("zod").ZodObject<{
+                        sourceType: import("zod").ZodLiteral<"repo">;
+                        sourceKey: import("zod").ZodString;
+                        firstSeenAt: import("zod").ZodString;
+                        lastSeenAt: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>>;
+                }, import("zod/v4/core").$strip>;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
     };
@@ -34841,6 +37274,7 @@ export declare const publicApiOperations: {
         }, import("zod/v4/core").$strip>, "api">;
         readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            includeArchived: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             repos: import("zod").ZodArray<import("zod").ZodObject<{
                 id: import("zod").ZodString;
@@ -34861,6 +37295,7 @@ export declare const publicApiOperations: {
                 fullName: import("zod").ZodString;
                 defaultBranch: import("zod").ZodNullable<import("zod").ZodString>;
                 isPrivate: import("zod").ZodBoolean;
+                isArchived: import("zod").ZodOptional<import("zod").ZodBoolean>;
                 linked: import("zod").ZodBoolean;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
@@ -34888,6 +37323,7 @@ export declare const publicApiOperations: {
                 fullName: import("zod").ZodString;
                 defaultBranch: import("zod").ZodNullable<import("zod").ZodString>;
                 isPrivate: import("zod").ZodBoolean;
+                isArchived: import("zod").ZodOptional<import("zod").ZodBoolean>;
                 linked: import("zod").ZodBoolean;
             }, import("zod/v4/core").$strip>>;
             results: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{

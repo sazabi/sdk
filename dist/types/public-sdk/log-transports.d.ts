@@ -59,7 +59,7 @@ export declare const forwardLogsExamples: {
 /**
  * Minimal credential provider shape needed by log transports.
  */
-export interface LogCredentialProvider {
+interface LogCredentialProvider {
     getToken(): string | Promise<string>;
     getProjectId?(): string | undefined | Promise<string | undefined>;
 }
@@ -77,7 +77,7 @@ export interface ForwardLogsParams extends ForwardLogsInput {
 /**
  * Runtime dependencies for custom log transports.
  */
-export interface LogTransportOptions {
+interface LogTransportOptions {
     raw: ContractRouterClient<PublicApiContract>;
     credentialProvider: LogCredentialProvider;
     fetch?: ClientFetch;
@@ -89,3 +89,4 @@ export interface LogTransportOptions {
 export declare const createLogTransports: (options: LogTransportOptions) => {
     forward: (input: ForwardLogsParams) => Promise<ForwardLogsOutput>;
 };
+export {};

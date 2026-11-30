@@ -1,5 +1,5 @@
 /**
- * The client-side half of the preview naming contract (ENG-7247; design
+ * The client-side half of the preview naming contract (design
  * doc's "Decision: One naming contract"): `(pr, service)` -> public host
  * `<svc>-pr<n>.preview.development.sazabi.dev`.
  *

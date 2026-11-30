@@ -55,7 +55,7 @@ export type LogSeverityLevel = (typeof LOG_SEVERITY_LEVELS)[number];
 /** Comparators a `severity` field takes: equality, membership, order and presence; never text matching. */
 export declare const SEVERITY_COMPARATORS: readonly ["eq", "neq", "in", "gt", "gte", "lt", "lte", "exists"];
 /** Every field kind a spec may name. */
-export declare const LOG_FIELD_KINDS: readonly ["service", "severity", "column", "attribute", "body", "message", "body_json"];
+export declare const LOG_FIELD_KINDS: readonly ["service", "severity", "column", "attribute", "body", "message", "body_json", "key"];
 export declare const logFieldRefSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     kind: z.ZodLiteral<"service">;
 }, z.core.$strict>, z.ZodObject<{
@@ -93,6 +93,9 @@ export declare const logFieldRefSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
 }, z.core.$strict>, z.ZodObject<{
     kind: z.ZodLiteral<"body_json">;
     path: z.ZodArray<z.ZodString>;
+}, z.core.$strict>, z.ZodObject<{
+    kind: z.ZodLiteral<"key">;
+    key: z.ZodString;
 }, z.core.$strict>], "kind">;
 export type LogFieldRef = z.infer<typeof logFieldRefSchema>;
 export declare const logPredicateTreeSchema: z.ZodType<PredicateTree<{
@@ -113,6 +116,9 @@ export declare const logPredicateTreeSchema: z.ZodType<PredicateTree<{
     kind: "body";
 } | {
     kind: "message";
+} | {
+    kind: "key";
+    key: string;
 }>, unknown, z.core.$ZodTypeInternals<PredicateTree<{
     kind: "body_json";
     path: string[];
@@ -131,6 +137,9 @@ export declare const logPredicateTreeSchema: z.ZodType<PredicateTree<{
     kind: "body";
 } | {
     kind: "message";
+} | {
+    kind: "key";
+    key: string;
 }>, unknown>>;
 export type LogPredicateTree = PredicateTree<LogFieldRef>;
 export declare const LOG_DURATION_AGGREGATES: readonly ["sum", "avg", "max", "p50", "p95", "p99"];
@@ -168,6 +177,9 @@ export declare const logMeasureV2Schema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }, unknown, z.core.$ZodTypeInternals<{
         kind: "body_json";
         path: string[];
@@ -186,6 +198,9 @@ export declare const logMeasureV2Schema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }, unknown>>;
 }, z.core.$strict>, z.ZodObject<{
     op: z.ZodLiteral<"numeric">;
@@ -207,6 +222,9 @@ export declare const logMeasureV2Schema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }, unknown, z.core.$ZodTypeInternals<{
         kind: "body_json";
         path: string[];
@@ -225,6 +243,9 @@ export declare const logMeasureV2Schema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }, unknown>>;
     parseAs: z.ZodLiteral<"float64">;
     aggregate: z.ZodEnum<{
@@ -261,6 +282,9 @@ export declare const logMeasureV2Schema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }, unknown, z.core.$ZodTypeInternals<{
         kind: "body_json";
         path: string[];
@@ -279,6 +303,9 @@ export declare const logMeasureV2Schema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }, unknown>>>>;
     order: z.ZodOptional<z.ZodEnum<{
         newest: "newest";
@@ -318,6 +345,9 @@ export declare const logMeasureV2Schema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }>, unknown, z.core.$ZodTypeInternals<PredicateTree<{
         kind: "body_json";
         path: string[];
@@ -336,6 +366,9 @@ export declare const logMeasureV2Schema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }>, unknown>>;
 }, z.core.$strict>], "op">;
 export type LogMeasureV2 = Measure<LogFieldRef> | {
@@ -425,6 +458,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }>, unknown, z.core.$ZodTypeInternals<PredicateTree<{
         kind: "body_json";
         path: string[];
@@ -443,6 +479,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
         kind: "body";
     } | {
         kind: "message";
+    } | {
+        kind: "key";
+        key: string;
     }>, unknown>>;
     dimensions: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
         kind: z.ZodLiteral<"service">;
@@ -481,6 +520,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
     }, z.core.$strict>, z.ZodObject<{
         kind: z.ZodLiteral<"body_json">;
         path: z.ZodArray<z.ZodString>;
+    }, z.core.$strict>, z.ZodObject<{
+        kind: z.ZodLiteral<"key">;
+        key: z.ZodString;
     }, z.core.$strict>], "kind">>;
     measure: z.ZodDiscriminatedUnion<[z.ZodObject<{
         op: z.ZodLiteral<"count">;
@@ -506,6 +548,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }, unknown, z.core.$ZodTypeInternals<{
             kind: "body_json";
             path: string[];
@@ -524,6 +569,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }, unknown>>;
     }, z.core.$strict>, z.ZodObject<{
         op: z.ZodLiteral<"numeric">;
@@ -545,6 +593,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }, unknown, z.core.$ZodTypeInternals<{
             kind: "body_json";
             path: string[];
@@ -563,6 +614,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }, unknown>>;
         parseAs: z.ZodLiteral<"float64">;
         aggregate: z.ZodEnum<{
@@ -599,6 +653,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }, unknown, z.core.$ZodTypeInternals<{
             kind: "body_json";
             path: string[];
@@ -617,6 +674,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }, unknown>>>>;
         order: z.ZodOptional<z.ZodEnum<{
             newest: "newest";
@@ -656,6 +716,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }>, unknown, z.core.$ZodTypeInternals<PredicateTree<{
             kind: "body_json";
             path: string[];
@@ -674,6 +737,9 @@ export declare const logQuerySpecV2Schema: z.ZodObject<{
             kind: "body";
         } | {
             kind: "message";
+        } | {
+            kind: "key";
+            key: string;
         }>, unknown>>;
     }, z.core.$strict>], "op">;
     bucket: z.ZodOptional<z.ZodEnum<{

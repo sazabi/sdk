@@ -30,7 +30,6 @@ export declare const BillingTransactionDirectionSchema: z.ZodEnum<{
     credit: "credit";
     debit: "debit";
 }>;
-export type BillingTransactionDirection = z.infer<typeof BillingTransactionDirectionSchema>;
 export declare const BillingTransactionReasonSchema: z.ZodEnum<{
     adjustment: "adjustment";
     auto_purchase: "auto_purchase";
@@ -41,7 +40,6 @@ export declare const BillingTransactionReasonSchema: z.ZodEnum<{
     plan_upgrade: "plan_upgrade";
     usage: "usage";
 }>;
-export type BillingTransactionReason = z.infer<typeof BillingTransactionReasonSchema>;
 export declare const BillingPendingDowngradeSchema: z.ZodObject<{
     billingSubscriptionChangeId: z.ZodString;
     effectiveAt: z.ZodString;
@@ -91,7 +89,7 @@ export declare const BillingResolvedEntitlementSchema: z.ZodUnion<readonly [z.Zo
         pull_request_reviews_completed: "pull_request_reviews_completed";
         pull_requests_created: "pull_requests_created";
     }>;
-    value: z.ZodString;
+    value: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     label: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
@@ -157,8 +155,8 @@ export declare const GetBillingSummaryOutputSchema: z.ZodObject<{
             pull_requests_created: "pull_requests_created";
         }>;
         used: z.ZodString;
-        included: z.ZodString;
         resetAt: z.ZodString;
+        included: z.ZodNullable<z.ZodString>;
         enforced: z.ZodBoolean;
         allowed: z.ZodBoolean;
     }, z.core.$strip>>;
@@ -243,7 +241,7 @@ export declare const GetBillingSummaryOutputSchema: z.ZodObject<{
             pull_request_reviews_completed: "pull_request_reviews_completed";
             pull_requests_created: "pull_requests_created";
         }>;
-        value: z.ZodString;
+        value: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>, z.ZodObject<{
         label: z.ZodOptional<z.ZodString>;
         description: z.ZodOptional<z.ZodString>;
@@ -331,7 +329,7 @@ export declare const GetBillingSummaryOutputSchema: z.ZodObject<{
                 pull_request_reviews_completed: "pull_request_reviews_completed";
                 pull_requests_created: "pull_requests_created";
             }>;
-            value: z.ZodString;
+            value: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
             label: z.ZodOptional<z.ZodString>;
             description: z.ZodOptional<z.ZodString>;
@@ -549,8 +547,8 @@ export declare const getBillingSummary: import("../orpc-contracts/index.js").Ope
             pull_requests_created: "pull_requests_created";
         }>;
         used: z.ZodString;
-        included: z.ZodString;
         resetAt: z.ZodString;
+        included: z.ZodNullable<z.ZodString>;
         enforced: z.ZodBoolean;
         allowed: z.ZodBoolean;
     }, z.core.$strip>>;
@@ -635,7 +633,7 @@ export declare const getBillingSummary: import("../orpc-contracts/index.js").Ope
             pull_request_reviews_completed: "pull_request_reviews_completed";
             pull_requests_created: "pull_requests_created";
         }>;
-        value: z.ZodString;
+        value: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>, z.ZodObject<{
         label: z.ZodOptional<z.ZodString>;
         description: z.ZodOptional<z.ZodString>;
@@ -723,7 +721,7 @@ export declare const getBillingSummary: import("../orpc-contracts/index.js").Ope
                 pull_request_reviews_completed: "pull_request_reviews_completed";
                 pull_requests_created: "pull_requests_created";
             }>;
-            value: z.ZodString;
+            value: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
             label: z.ZodOptional<z.ZodString>;
             description: z.ZodOptional<z.ZodString>;
@@ -900,8 +898,8 @@ export declare const BillingPlanSchema: z.ZodObject<{
     currency: z.ZodString;
     cycleCredits: z.ZodNullable<z.ZodString>;
     targetCreditBalance: z.ZodNullable<z.ZodString>;
-    logsIncludedBytes: z.ZodString;
-    aiTokensIncluded: z.ZodString;
+    logsIncludedBytes: z.ZodNullable<z.ZodString>;
+    aiTokensIncluded: z.ZodNullable<z.ZodString>;
     entitlements: z.ZodRecord<z.ZodString, z.ZodUnion<readonly [z.ZodObject<{
         label: z.ZodOptional<z.ZodString>;
         description: z.ZodOptional<z.ZodString>;
@@ -941,7 +939,7 @@ export declare const BillingPlanSchema: z.ZodObject<{
             pull_request_reviews_completed: "pull_request_reviews_completed";
             pull_requests_created: "pull_requests_created";
         }>;
-        value: z.ZodString;
+        value: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>, z.ZodObject<{
         label: z.ZodOptional<z.ZodString>;
         description: z.ZodOptional<z.ZodString>;
@@ -978,8 +976,8 @@ export declare const ListPlansOutputSchema: z.ZodObject<{
         currency: z.ZodString;
         cycleCredits: z.ZodNullable<z.ZodString>;
         targetCreditBalance: z.ZodNullable<z.ZodString>;
-        logsIncludedBytes: z.ZodString;
-        aiTokensIncluded: z.ZodString;
+        logsIncludedBytes: z.ZodNullable<z.ZodString>;
+        aiTokensIncluded: z.ZodNullable<z.ZodString>;
         entitlements: z.ZodRecord<z.ZodString, z.ZodUnion<readonly [z.ZodObject<{
             label: z.ZodOptional<z.ZodString>;
             description: z.ZodOptional<z.ZodString>;
@@ -1019,7 +1017,7 @@ export declare const ListPlansOutputSchema: z.ZodObject<{
                 pull_request_reviews_completed: "pull_request_reviews_completed";
                 pull_requests_created: "pull_requests_created";
             }>;
-            value: z.ZodString;
+            value: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
             label: z.ZodOptional<z.ZodString>;
             description: z.ZodOptional<z.ZodString>;
@@ -1415,8 +1413,8 @@ export declare const listPlans: import("../orpc-contracts/index.js").OperationDe
         currency: z.ZodString;
         cycleCredits: z.ZodNullable<z.ZodString>;
         targetCreditBalance: z.ZodNullable<z.ZodString>;
-        logsIncludedBytes: z.ZodString;
-        aiTokensIncluded: z.ZodString;
+        logsIncludedBytes: z.ZodNullable<z.ZodString>;
+        aiTokensIncluded: z.ZodNullable<z.ZodString>;
         entitlements: z.ZodRecord<z.ZodString, z.ZodUnion<readonly [z.ZodObject<{
             label: z.ZodOptional<z.ZodString>;
             description: z.ZodOptional<z.ZodString>;
@@ -1456,7 +1454,7 @@ export declare const listPlans: import("../orpc-contracts/index.js").OperationDe
                 pull_request_reviews_completed: "pull_request_reviews_completed";
                 pull_requests_created: "pull_requests_created";
             }>;
-            value: z.ZodString;
+            value: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
             label: z.ZodOptional<z.ZodString>;
             description: z.ZodOptional<z.ZodString>;
@@ -1723,7 +1721,7 @@ export declare const BillingUsageInvoiceLineItemSchema: z.ZodObject<{
     usageDescription: z.ZodOptional<z.ZodString>;
     grantedUsageDescription: z.ZodOptional<z.ZodString>;
     meteredQuantity: z.ZodString;
-    includedQuantity: z.ZodString;
+    includedQuantity: z.ZodNullable<z.ZodString>;
     overageQuantity: z.ZodString;
     unitPrice: z.ZodString;
     amount: z.ZodString;
@@ -1758,7 +1756,7 @@ export declare const BillingUsageInvoiceSchema: z.ZodObject<{
         usageDescription: z.ZodOptional<z.ZodString>;
         grantedUsageDescription: z.ZodOptional<z.ZodString>;
         meteredQuantity: z.ZodString;
-        includedQuantity: z.ZodString;
+        includedQuantity: z.ZodNullable<z.ZodString>;
         overageQuantity: z.ZodString;
         unitPrice: z.ZodString;
         amount: z.ZodString;
@@ -1806,7 +1804,7 @@ export declare const ListUsageInvoicesOutputSchema: z.ZodObject<{
             usageDescription: z.ZodOptional<z.ZodString>;
             grantedUsageDescription: z.ZodOptional<z.ZodString>;
             meteredQuantity: z.ZodString;
-            includedQuantity: z.ZodString;
+            includedQuantity: z.ZodNullable<z.ZodString>;
             overageQuantity: z.ZodString;
             unitPrice: z.ZodString;
             amount: z.ZodString;
@@ -1849,7 +1847,7 @@ export declare const listUsageInvoices: import("../orpc-contracts/index.js").Ope
             usageDescription: z.ZodOptional<z.ZodString>;
             grantedUsageDescription: z.ZodOptional<z.ZodString>;
             meteredQuantity: z.ZodString;
-            includedQuantity: z.ZodString;
+            includedQuantity: z.ZodNullable<z.ZodString>;
             overageQuantity: z.ZodString;
             unitPrice: z.ZodString;
             amount: z.ZodString;
@@ -2012,7 +2010,7 @@ export declare const GetAccruedUsageChargesOutputSchema: z.ZodObject<{
         usageDescription: z.ZodOptional<z.ZodString>;
         grantedUsageDescription: z.ZodOptional<z.ZodString>;
         meteredQuantity: z.ZodString;
-        includedQuantity: z.ZodString;
+        includedQuantity: z.ZodNullable<z.ZodString>;
         overageQuantity: z.ZodString;
         unitPrice: z.ZodString;
         amount: z.ZodString;
@@ -2065,7 +2063,7 @@ export declare const getAccruedUsageCharges: import("../orpc-contracts/index.js"
         usageDescription: z.ZodOptional<z.ZodString>;
         grantedUsageDescription: z.ZodOptional<z.ZodString>;
         meteredQuantity: z.ZodString;
-        includedQuantity: z.ZodString;
+        includedQuantity: z.ZodNullable<z.ZodString>;
         overageQuantity: z.ZodString;
         unitPrice: z.ZodString;
         amount: z.ZodString;
@@ -2090,14 +2088,14 @@ export declare const RatedUsageWindowInputSchema: z.ZodObject<{
     cycleStartsAt: z.ZodOptional<z.ZodString>;
     occurredAtFrom: z.ZodOptional<z.ZodString>;
     occurredAtBefore: z.ZodOptional<z.ZodString>;
-    bucketMinutes: z.ZodPipe<z.ZodCoercedNumber<unknown>, z.ZodUnion<readonly [z.ZodLiteral<15>, z.ZodLiteral<30>, z.ZodLiteral<60>, z.ZodLiteral<1440>]>>;
+    bucketMinutes: z.ZodPipe<z.ZodCoercedNumber<unknown>, z.ZodUnion<readonly [z.ZodNumber, z.ZodLiteral<1440>]>>;
     bucketOriginStartsAt: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export declare const GetRatedUsageInputSchema: z.ZodObject<{
     cycleStartsAt: z.ZodOptional<z.ZodString>;
     occurredAtFrom: z.ZodOptional<z.ZodString>;
     occurredAtBefore: z.ZodOptional<z.ZodString>;
-    bucketMinutes: z.ZodPipe<z.ZodCoercedNumber<unknown>, z.ZodUnion<readonly [z.ZodLiteral<15>, z.ZodLiteral<30>, z.ZodLiteral<60>, z.ZodLiteral<1440>]>>;
+    bucketMinutes: z.ZodPipe<z.ZodCoercedNumber<unknown>, z.ZodUnion<readonly [z.ZodNumber, z.ZodLiteral<1440>]>>;
     bucketOriginStartsAt: z.ZodOptional<z.ZodString>;
     organizationId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
@@ -2126,6 +2124,7 @@ export declare const GetRatedUsageOutputSchema: z.ZodObject<{
         }>;
         quantity: z.ZodNullable<z.ZodString>;
         includedQuantity: z.ZodNullable<z.ZodString>;
+        includedUnlimited: z.ZodOptional<z.ZodBoolean>;
         grantedQuantity: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         valueCents: z.ZodNullable<z.ZodString>;
         chargeCents: z.ZodNullable<z.ZodString>;
@@ -2162,7 +2161,7 @@ export declare const getRatedUsage: import("../orpc-contracts/index.js").Operati
     cycleStartsAt: z.ZodOptional<z.ZodString>;
     occurredAtFrom: z.ZodOptional<z.ZodString>;
     occurredAtBefore: z.ZodOptional<z.ZodString>;
-    bucketMinutes: z.ZodPipe<z.ZodCoercedNumber<unknown>, z.ZodUnion<readonly [z.ZodLiteral<15>, z.ZodLiteral<30>, z.ZodLiteral<60>, z.ZodLiteral<1440>]>>;
+    bucketMinutes: z.ZodPipe<z.ZodCoercedNumber<unknown>, z.ZodUnion<readonly [z.ZodNumber, z.ZodLiteral<1440>]>>;
     bucketOriginStartsAt: z.ZodOptional<z.ZodString>;
     organizationId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
@@ -2190,6 +2189,7 @@ export declare const getRatedUsage: import("../orpc-contracts/index.js").Operati
         }>;
         quantity: z.ZodNullable<z.ZodString>;
         includedQuantity: z.ZodNullable<z.ZodString>;
+        includedUnlimited: z.ZodOptional<z.ZodBoolean>;
         grantedQuantity: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         valueCents: z.ZodNullable<z.ZodString>;
         chargeCents: z.ZodNullable<z.ZodString>;
@@ -2474,8 +2474,8 @@ export declare const billingContract: {
                 pull_requests_created: "pull_requests_created";
             }>;
             used: z.ZodString;
-            included: z.ZodString;
             resetAt: z.ZodString;
+            included: z.ZodNullable<z.ZodString>;
             enforced: z.ZodBoolean;
             allowed: z.ZodBoolean;
         }, z.core.$strip>>;
@@ -2560,7 +2560,7 @@ export declare const billingContract: {
                 pull_request_reviews_completed: "pull_request_reviews_completed";
                 pull_requests_created: "pull_requests_created";
             }>;
-            value: z.ZodString;
+            value: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
             label: z.ZodOptional<z.ZodString>;
             description: z.ZodOptional<z.ZodString>;
@@ -2648,7 +2648,7 @@ export declare const billingContract: {
                     pull_request_reviews_completed: "pull_request_reviews_completed";
                     pull_requests_created: "pull_requests_created";
                 }>;
-                value: z.ZodString;
+                value: z.ZodNullable<z.ZodString>;
             }, z.core.$strip>, z.ZodObject<{
                 label: z.ZodOptional<z.ZodString>;
                 description: z.ZodOptional<z.ZodString>;
@@ -2765,7 +2765,7 @@ export declare const billingContract: {
             usageDescription: z.ZodOptional<z.ZodString>;
             grantedUsageDescription: z.ZodOptional<z.ZodString>;
             meteredQuantity: z.ZodString;
-            includedQuantity: z.ZodString;
+            includedQuantity: z.ZodNullable<z.ZodString>;
             overageQuantity: z.ZodString;
             unitPrice: z.ZodString;
             amount: z.ZodString;
@@ -2781,7 +2781,7 @@ export declare const billingContract: {
             cycleStartsAt: z.ZodOptional<z.ZodString>;
             occurredAtFrom: z.ZodOptional<z.ZodString>;
             occurredAtBefore: z.ZodOptional<z.ZodString>;
-            bucketMinutes: z.ZodPipe<z.ZodCoercedNumber<unknown>, z.ZodUnion<readonly [z.ZodLiteral<15>, z.ZodLiteral<30>, z.ZodLiteral<60>, z.ZodLiteral<1440>]>>;
+            bucketMinutes: z.ZodPipe<z.ZodCoercedNumber<unknown>, z.ZodUnion<readonly [z.ZodNumber, z.ZodLiteral<1440>]>>;
             bucketOriginStartsAt: z.ZodOptional<z.ZodString>;
             organizationId: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
@@ -2809,6 +2809,7 @@ export declare const billingContract: {
                 }>;
                 quantity: z.ZodNullable<z.ZodString>;
                 includedQuantity: z.ZodNullable<z.ZodString>;
+                includedUnlimited: z.ZodOptional<z.ZodBoolean>;
                 grantedQuantity: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 valueCents: z.ZodNullable<z.ZodString>;
                 chargeCents: z.ZodNullable<z.ZodString>;
@@ -2871,7 +2872,7 @@ export declare const billingContract: {
                 usageDescription: z.ZodOptional<z.ZodString>;
                 grantedUsageDescription: z.ZodOptional<z.ZodString>;
                 meteredQuantity: z.ZodString;
-                includedQuantity: z.ZodString;
+                includedQuantity: z.ZodNullable<z.ZodString>;
                 overageQuantity: z.ZodString;
                 unitPrice: z.ZodString;
                 amount: z.ZodString;
@@ -2989,8 +2990,8 @@ export declare const billingContract: {
             currency: z.ZodString;
             cycleCredits: z.ZodNullable<z.ZodString>;
             targetCreditBalance: z.ZodNullable<z.ZodString>;
-            logsIncludedBytes: z.ZodString;
-            aiTokensIncluded: z.ZodString;
+            logsIncludedBytes: z.ZodNullable<z.ZodString>;
+            aiTokensIncluded: z.ZodNullable<z.ZodString>;
             entitlements: z.ZodRecord<z.ZodString, z.ZodUnion<readonly [z.ZodObject<{
                 label: z.ZodOptional<z.ZodString>;
                 description: z.ZodOptional<z.ZodString>;
@@ -3030,7 +3031,7 @@ export declare const billingContract: {
                     pull_request_reviews_completed: "pull_request_reviews_completed";
                     pull_requests_created: "pull_requests_created";
                 }>;
-                value: z.ZodString;
+                value: z.ZodNullable<z.ZodString>;
             }, z.core.$strip>, z.ZodObject<{
                 label: z.ZodOptional<z.ZodString>;
                 description: z.ZodOptional<z.ZodString>;

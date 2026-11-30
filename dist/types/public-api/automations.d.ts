@@ -104,6 +104,17 @@ export declare const AutomationTriggerPayloadSchema: z.ZodUnknown;
  * the first call started instead of starting another.
  */
 export declare const AutomationRunIdempotencyKeySchema: z.ZodString;
+/**
+ * Name input, on every surface that names an automation: trimmed, then held
+ * to 1 to 200 characters, so edge spaces are never stored and a name of only
+ * spaces is refused.
+ */
+export declare const AutomationNameInputSchema: z.ZodString;
+/**
+ * Description input, on every surface that describes an automation: trimmed,
+ * then held to the cap stated in the schema text and in the validation error.
+ */
+export declare const AutomationDescriptionInputSchema: z.ZodString;
 export declare const AutomationSchema: z.ZodObject<{
     id: z.ZodString;
     configurationRevision: z.ZodNumber;

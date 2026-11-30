@@ -1,6 +1,6 @@
 import { z } from "zod";
 /**
- * Published vocabulary for why a run ended in `error` (ENG-5499).
+ * Published vocabulary for why a run ended in `error`.
  *
  * This list is the API-surface copy of durable-agent's `AGENT_ERROR_CLASSES`
  * (`services/durable-agent/src/lib/agent-run-failure.ts`), which is the
@@ -149,11 +149,11 @@ export declare const RunSchema: z.ZodObject<{
     completedAt: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 /**
- * Where a run listing resumes, newest first (ENG-1761): before a run's
+ * Where a run listing resumes, newest first: before a run's
  * `createdAt` at the stored microsecond precision and its id, written
  * `<createdAt>_<id>`. The separator is safe unquoted in a shell, because the
  * CLI prints `sazabi runs list --cursor <nextCursor>` for the next page. A
- * cursor issued before ENG-1761 is a plain datetime and resumes before that
+ * cursor issued by an older API is a plain datetime and resumes before that
  * time, with no id. Null when it is neither.
  */
 export declare const parseRunListCursor: (cursor: string) => {

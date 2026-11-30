@@ -1,6 +1,6 @@
 /**
  * Live registry of which services currently have an active preview variant
- * for a given preview id (ENG-7247, the client-side half of
+ * for a given preview id (the client-side half of
  * `docs/design/infrastructure/pr-preview-environments/design.md`'s
  * "Routing by per-variant hostname" decision).
  *
@@ -19,7 +19,7 @@
  * model per-environment, per-unit deployment state — nothing that lists the
  * ephemeral, per-`(PR, changed service)` Applications a preview variant
  * renders as. Building a new backend endpoint for this is out of scope for
- * this ticket (see ENG-7247): the interface below is the seam a real
+ * this ticket: the interface below is the seam a real
  * backend plugs into once PR 5 (the preview-variant chart and
  * ApplicationSet) exists and someone owns exposing its state. Until then,
  * `unresolvedPreviewVariantRegistry` is the shipped implementation — it

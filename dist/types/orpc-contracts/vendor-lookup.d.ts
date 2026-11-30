@@ -1,6 +1,6 @@
 /**
  * The vendor ids a background job may resolve to their tenant before it knows
- * the organization (ENG-9566, Ed's ruling 2026-10-11, §36 D3), each with the
+ * the organization (Ed's ruling 2026-10-11, §36 D3), each with the
  * output keys a lookup of that kind may answer. Tenant identifiers only:
  * which organization (and project, where one applies), and the id of the
  * record that matched, so the caller can continue under a tenant-scoped
@@ -16,12 +16,12 @@ export declare const VENDOR_LOOKUP_OUTPUT_KEYS: {
     readonly microsoft_teams_tenant: readonly ["organizationId", "connectionId"];
     /**
      * A Discord user's direct-message route to the organization and Discord
-     * bot connection their DMs run in (ENG-11419).
+     * bot connection their DMs run in.
      */
     readonly discord_direct_message_route: readonly ["organizationId", "connectionId"];
     /**
      * A Discord guild to the organization and Discord bot connection installed
-     * in it (ENG-8294).
+     * in it.
      */
     readonly discord_guild: readonly ["organizationId", "connectionId"];
     /** A GitHub App installation to its organization and connection. */
@@ -36,12 +36,18 @@ export declare const VENDOR_LOOKUP_OUTPUT_KEYS: {
     readonly code_index_push_target: readonly ["organizationId", "projectId", "repositoryId", "externalRepoId"];
     /**
      * A project id to its organization, for the public API's project scope
-     * step, which has only the id a signed-in person names (ENG-9452).
+     * step, which has only the id a signed-in person names.
      */
     readonly project_tenant: readonly ["organizationId", "projectId"];
     /**
+     * A run id to its organization and project, for the public API's internal
+     * support-ticket route, which has only the run id the durable-agent names;
+     * it then reads the run as that organization's system caller.
+     */
+    readonly run_tenant: readonly ["organizationId", "projectId"];
+    /**
      * A GitCafe repository to every organization whose live GitCafe
-     * integration links it to a live project (ENG-8294). A `repos` row is
+     * integration links it to a live project. A `repos` row is
      * shared, so one delivery can belong to several organizations; the caller
      * reads each one's target afterwards, organization-scoped.
      */

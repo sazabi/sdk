@@ -41,10 +41,6 @@ export declare const StatusReportStateSchema: z.ZodEnum<{
     resolved: "resolved";
     scheduled: "scheduled";
 }>;
-/** Incident states, in order; `resolved` closes an incident. */
-export declare const STATUS_REPORT_INCIDENT_STATES: readonly ["investigating", "identified", "monitoring", "resolved"];
-/** Maintenance states, in order; `completed` closes a maintenance. */
-export declare const STATUS_REPORT_MAINTENANCE_STATES: readonly ["scheduled", "in_progress", "completed"];
 export declare const StatusPageSurfaceImpactSchema: z.ZodEnum<{
     degraded_performance: "degraded_performance";
     major_outage: "major_outage";

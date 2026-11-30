@@ -46,7 +46,7 @@ export type LogQueryExecutionMeta = z.infer<typeof logQueryExecutionMetaSchema>;
  * - `unsupported_query`: this combination of fields and measure cannot be
  *   answered over this time range; simplify the query.
  */
-export declare const LOG_QUERY_ERROR_CODES: readonly ["invalid_query", "bucket_too_fine", "time_range_too_wide", "unsupported_query"];
+export declare const LOG_QUERY_ERROR_CODES: readonly ["invalid_query", "bucket_too_fine", "time_range_too_wide", "unsupported_query", "request_rule_missing", "field_unresolved"];
 export type LogQueryErrorCode = (typeof LOG_QUERY_ERROR_CODES)[number];
 /** The codes a valid query that still cannot run is rejected with. */
 export type LogQueryRejectionCode = Exclude<LogQueryErrorCode, "invalid_query">;
@@ -56,6 +56,8 @@ export declare const LOG_QUERY_ERROR_MESSAGES: Record<LogQueryErrorCode, string>
 export declare const logQueryRejectionSchema: z.ZodObject<{
     code: z.ZodEnum<{
         bucket_too_fine: "bucket_too_fine";
+        field_unresolved: "field_unresolved";
+        request_rule_missing: "request_rule_missing";
         time_range_too_wide: "time_range_too_wide";
         unsupported_query: "unsupported_query";
     }>;
@@ -67,6 +69,5 @@ export declare const logQuerySpecIssueSchema: z.ZodObject<{
     path: z.ZodArray<z.ZodUnion<readonly [z.ZodString, z.ZodNumber]>>;
     message: z.ZodString;
 }, z.core.$strict>;
-export type LogQuerySpecIssue = z.infer<typeof logQuerySpecIssueSchema>;
 /** The rejection for `code`, with its caller-facing message. */
 export declare const logQueryRejection: (code: LogQueryRejectionCode) => LogQueryRejection;

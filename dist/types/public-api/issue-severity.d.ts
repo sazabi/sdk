@@ -1,6 +1,6 @@
 export type IssueSeverityLevel = "low" | "medium" | "high" | "critical";
 /**
- * The one definition of each severity level (ENG-8286). Create inputs, the
+ * The one definition of each severity level. Create inputs, the
  * agent's trigger-issue tool, and CLI help all render it, so a level means the
  * same thing wherever it is chosen or filtered on.
  */

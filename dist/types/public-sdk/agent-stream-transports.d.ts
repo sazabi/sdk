@@ -9,7 +9,7 @@ export interface AgentStreamCredentialProvider {
 /**
  * Runtime dependencies for the agent event stream transports.
  */
-export interface AgentStreamTransportOptions {
+interface AgentStreamTransportOptions {
     credentialProvider: AgentStreamCredentialProvider;
     fetch?: ClientFetch;
     /** Public API base URL. Normalized to the `/v1` root, matching the oRPC link. */
@@ -22,8 +22,8 @@ export interface AgentStreamTransportOptions {
     clientSource?: string;
     /**
      * Version of the client surface making the request. Forwarded as the
-     * `x-sazabi-client-version` header for parity with the oRPC client
-     * (ENG-6768). Omit when the caller has no meaningful version.
+     * `x-sazabi-client-version` header for parity with the oRPC client.
+     * Omit when the caller has no meaningful version.
      */
     clientVersion?: string;
 }
@@ -81,3 +81,4 @@ export declare const createAgentStreamTransports: (options: AgentStreamTransport
     streamRun: (input: AgentRunStreamParams) => Promise<AgentEventStream>;
     streamThread: (input: AgentThreadStreamParams) => Promise<AgentEventStream>;
 };
+export {};

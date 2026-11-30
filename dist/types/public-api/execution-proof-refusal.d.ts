@@ -3,7 +3,7 @@
  * (`x-sazabi-query-execution`) is no longer valid: the sandbox command or MCP
  * call it was issued for has ended or expired, or it is forged or another
  * tenant's. Every such proof gets this one answer, so it says nothing about
- * which (ENG-9900). It is never NOT_FOUND, which a client reads as "not there
+ * which. It is never NOT_FOUND, which a client reads as "not there
  * yet" and polls. Kept out of the operation files so the CLI can import it
  * without loading their schemas.
  */

@@ -8,6 +8,7 @@ export type RecapVerdict = z.infer<typeof RecapVerdictSchema>;
 export declare const RecapTrafficSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     available: z.ZodLiteral<true>;
     baselineWeeks: z.ZodNumber;
+    requestBaselineWeeks: z.ZodOptional<z.ZodNumber>;
     services: z.ZodArray<z.ZodObject<{
         serviceName: z.ZodString;
         requests: z.ZodNumber;
@@ -34,6 +35,13 @@ export declare const RecapTrafficSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
         errors: z.ZodNumber;
         baselineCount: z.ZodNullable<z.ZodNumber>;
     }, z.core.$strip>>;
+    hours: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        hour: z.ZodString;
+        requests: z.ZodNumber;
+        errors: z.ZodNumber;
+        baselineRequests: z.ZodNullable<z.ZodNumber>;
+        baselineErrors: z.ZodNullable<z.ZodNumber>;
+    }, z.core.$strip>>>;
 }, z.core.$strip>, z.ZodObject<{
     available: z.ZodLiteral<false>;
     reason: z.ZodString;
@@ -98,10 +106,93 @@ export declare const RecapDeploySchema: z.ZodObject<{
     }, z.core.$strip>>;
 }, z.core.$strip>;
 export type RecapDeploy = z.infer<typeof RecapDeploySchema>;
+export declare const RecapServiceDeploysSummarySchema: z.ZodObject<{
+    service: z.ZodString;
+    environment: z.ZodNullable<z.ZodString>;
+    count: z.ZodNumber;
+    rollbacks: z.ZodNumber;
+    firstDeployedAt: z.ZodString;
+    flagged: z.ZodBoolean;
+    latest: z.ZodObject<{
+        service: z.ZodString;
+        environment: z.ZodNullable<z.ZodString>;
+        version: z.ZodString;
+        previousVersion: z.ZodNullable<z.ZodString>;
+        deployedAt: z.ZodString;
+        firstSeenAt: z.ZodNullable<z.ZodString>;
+        rolloutEndAt: z.ZodNullable<z.ZodString>;
+        rollback: z.ZodBoolean;
+        source: z.ZodEnum<{
+            both: "both";
+            logs: "logs";
+            recorded: "recorded";
+        }>;
+        commitSha: z.ZodNullable<z.ZodString>;
+        url: z.ZodNullable<z.ZodString>;
+        pullRequests: z.ZodArray<z.ZodObject<{
+            repository: z.ZodString;
+            number: z.ZodNumber;
+            title: z.ZodString;
+            url: z.ZodString;
+        }, z.core.$strip>>;
+        hourBefore: z.ZodNullable<z.ZodObject<{
+            requests: z.ZodNumber;
+            errorRate: z.ZodNullable<z.ZodNumber>;
+            p95Ms: z.ZodNullable<z.ZodNumber>;
+        }, z.core.$strip>>;
+        hourAfter: z.ZodNullable<z.ZodObject<{
+            requests: z.ZodNumber;
+            errorRate: z.ZodNullable<z.ZodNumber>;
+            p95Ms: z.ZodNullable<z.ZodNumber>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export type RecapServiceDeploysSummary = z.infer<typeof RecapServiceDeploysSummarySchema>;
 export declare const RecapDeploysSchema: z.ZodDiscriminatedUnion<[z.ZodObject<{
     available: z.ZodLiteral<true>;
     timeZone: z.ZodString;
     count: z.ZodNumber;
+    services: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        service: z.ZodString;
+        environment: z.ZodNullable<z.ZodString>;
+        count: z.ZodNumber;
+        rollbacks: z.ZodNumber;
+        firstDeployedAt: z.ZodString;
+        flagged: z.ZodBoolean;
+        latest: z.ZodObject<{
+            service: z.ZodString;
+            environment: z.ZodNullable<z.ZodString>;
+            version: z.ZodString;
+            previousVersion: z.ZodNullable<z.ZodString>;
+            deployedAt: z.ZodString;
+            firstSeenAt: z.ZodNullable<z.ZodString>;
+            rolloutEndAt: z.ZodNullable<z.ZodString>;
+            rollback: z.ZodBoolean;
+            source: z.ZodEnum<{
+                both: "both";
+                logs: "logs";
+                recorded: "recorded";
+            }>;
+            commitSha: z.ZodNullable<z.ZodString>;
+            url: z.ZodNullable<z.ZodString>;
+            pullRequests: z.ZodArray<z.ZodObject<{
+                repository: z.ZodString;
+                number: z.ZodNumber;
+                title: z.ZodString;
+                url: z.ZodString;
+            }, z.core.$strip>>;
+            hourBefore: z.ZodNullable<z.ZodObject<{
+                requests: z.ZodNumber;
+                errorRate: z.ZodNullable<z.ZodNumber>;
+                p95Ms: z.ZodNullable<z.ZodNumber>;
+            }, z.core.$strip>>;
+            hourAfter: z.ZodNullable<z.ZodObject<{
+                requests: z.ZodNumber;
+                errorRate: z.ZodNullable<z.ZodNumber>;
+                p95Ms: z.ZodNullable<z.ZodNumber>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+    }, z.core.$strip>>>;
     deploys: z.ZodArray<z.ZodObject<{
         service: z.ZodString;
         environment: z.ZodNullable<z.ZodString>;
@@ -213,6 +304,7 @@ export declare const RecapFactsSchema: z.ZodObject<{
     traffic: z.ZodDiscriminatedUnion<[z.ZodObject<{
         available: z.ZodLiteral<true>;
         baselineWeeks: z.ZodNumber;
+        requestBaselineWeeks: z.ZodOptional<z.ZodNumber>;
         services: z.ZodArray<z.ZodObject<{
             serviceName: z.ZodString;
             requests: z.ZodNumber;
@@ -239,6 +331,13 @@ export declare const RecapFactsSchema: z.ZodObject<{
             errors: z.ZodNumber;
             baselineCount: z.ZodNullable<z.ZodNumber>;
         }, z.core.$strip>>;
+        hours: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            hour: z.ZodString;
+            requests: z.ZodNumber;
+            errors: z.ZodNumber;
+            baselineRequests: z.ZodNullable<z.ZodNumber>;
+            baselineErrors: z.ZodNullable<z.ZodNumber>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>, z.ZodObject<{
         available: z.ZodLiteral<false>;
         reason: z.ZodString;
@@ -269,6 +368,47 @@ export declare const RecapFactsSchema: z.ZodObject<{
         available: z.ZodLiteral<true>;
         timeZone: z.ZodString;
         count: z.ZodNumber;
+        services: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            service: z.ZodString;
+            environment: z.ZodNullable<z.ZodString>;
+            count: z.ZodNumber;
+            rollbacks: z.ZodNumber;
+            firstDeployedAt: z.ZodString;
+            flagged: z.ZodBoolean;
+            latest: z.ZodObject<{
+                service: z.ZodString;
+                environment: z.ZodNullable<z.ZodString>;
+                version: z.ZodString;
+                previousVersion: z.ZodNullable<z.ZodString>;
+                deployedAt: z.ZodString;
+                firstSeenAt: z.ZodNullable<z.ZodString>;
+                rolloutEndAt: z.ZodNullable<z.ZodString>;
+                rollback: z.ZodBoolean;
+                source: z.ZodEnum<{
+                    both: "both";
+                    logs: "logs";
+                    recorded: "recorded";
+                }>;
+                commitSha: z.ZodNullable<z.ZodString>;
+                url: z.ZodNullable<z.ZodString>;
+                pullRequests: z.ZodArray<z.ZodObject<{
+                    repository: z.ZodString;
+                    number: z.ZodNumber;
+                    title: z.ZodString;
+                    url: z.ZodString;
+                }, z.core.$strip>>;
+                hourBefore: z.ZodNullable<z.ZodObject<{
+                    requests: z.ZodNumber;
+                    errorRate: z.ZodNullable<z.ZodNumber>;
+                    p95Ms: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>>;
+                hourAfter: z.ZodNullable<z.ZodObject<{
+                    requests: z.ZodNumber;
+                    errorRate: z.ZodNullable<z.ZodNumber>;
+                    p95Ms: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>>;
+            }, z.core.$strip>;
+        }, z.core.$strip>>>;
         deploys: z.ZodArray<z.ZodObject<{
             service: z.ZodString;
             environment: z.ZodNullable<z.ZodString>;
@@ -444,6 +584,7 @@ export declare const RecapSchema: z.ZodObject<{
         traffic: z.ZodDiscriminatedUnion<[z.ZodObject<{
             available: z.ZodLiteral<true>;
             baselineWeeks: z.ZodNumber;
+            requestBaselineWeeks: z.ZodOptional<z.ZodNumber>;
             services: z.ZodArray<z.ZodObject<{
                 serviceName: z.ZodString;
                 requests: z.ZodNumber;
@@ -470,6 +611,13 @@ export declare const RecapSchema: z.ZodObject<{
                 errors: z.ZodNumber;
                 baselineCount: z.ZodNullable<z.ZodNumber>;
             }, z.core.$strip>>;
+            hours: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                hour: z.ZodString;
+                requests: z.ZodNumber;
+                errors: z.ZodNumber;
+                baselineRequests: z.ZodNullable<z.ZodNumber>;
+                baselineErrors: z.ZodNullable<z.ZodNumber>;
+            }, z.core.$strip>>>;
         }, z.core.$strip>, z.ZodObject<{
             available: z.ZodLiteral<false>;
             reason: z.ZodString;
@@ -500,6 +648,47 @@ export declare const RecapSchema: z.ZodObject<{
             available: z.ZodLiteral<true>;
             timeZone: z.ZodString;
             count: z.ZodNumber;
+            services: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                service: z.ZodString;
+                environment: z.ZodNullable<z.ZodString>;
+                count: z.ZodNumber;
+                rollbacks: z.ZodNumber;
+                firstDeployedAt: z.ZodString;
+                flagged: z.ZodBoolean;
+                latest: z.ZodObject<{
+                    service: z.ZodString;
+                    environment: z.ZodNullable<z.ZodString>;
+                    version: z.ZodString;
+                    previousVersion: z.ZodNullable<z.ZodString>;
+                    deployedAt: z.ZodString;
+                    firstSeenAt: z.ZodNullable<z.ZodString>;
+                    rolloutEndAt: z.ZodNullable<z.ZodString>;
+                    rollback: z.ZodBoolean;
+                    source: z.ZodEnum<{
+                        both: "both";
+                        logs: "logs";
+                        recorded: "recorded";
+                    }>;
+                    commitSha: z.ZodNullable<z.ZodString>;
+                    url: z.ZodNullable<z.ZodString>;
+                    pullRequests: z.ZodArray<z.ZodObject<{
+                        repository: z.ZodString;
+                        number: z.ZodNumber;
+                        title: z.ZodString;
+                        url: z.ZodString;
+                    }, z.core.$strip>>;
+                    hourBefore: z.ZodNullable<z.ZodObject<{
+                        requests: z.ZodNumber;
+                        errorRate: z.ZodNullable<z.ZodNumber>;
+                        p95Ms: z.ZodNullable<z.ZodNumber>;
+                    }, z.core.$strip>>;
+                    hourAfter: z.ZodNullable<z.ZodObject<{
+                        requests: z.ZodNumber;
+                        errorRate: z.ZodNullable<z.ZodNumber>;
+                        p95Ms: z.ZodNullable<z.ZodNumber>;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>;
+            }, z.core.$strip>>>;
             deploys: z.ZodArray<z.ZodObject<{
                 service: z.ZodString;
                 environment: z.ZodNullable<z.ZodString>;
@@ -570,6 +759,7 @@ export declare const RecapSchema: z.ZodObject<{
     }, z.core.$strip>;
     reasons: z.ZodArray<z.ZodString>;
     text: z.ZodString;
+    mdx: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type Recap = z.infer<typeof RecapSchema>;
 export declare const ListRecapsInputSchema: z.ZodObject<{
@@ -604,6 +794,369 @@ export declare const GetRecapInputSchema: z.ZodObject<{
     date: z.ZodString;
 }, z.core.$strip>;
 export type GetRecapInput = z.infer<typeof GetRecapInputSchema>;
+/**
+ * A chart of a recap's document as a live query over the recap's day
+ * (docs/design/app/daily-recaps-v2, "Open live"): what a dashboard panel
+ * saved from the chart runs.
+ */
+export declare const RecapLiveChartSchema: z.ZodObject<{
+    artifact: z.ZodObject<{
+        version: z.ZodLiteral<2>;
+        type: z.ZodLiteral<"timeseries">;
+        query: z.ZodObject<{
+            version: z.ZodLiteral<2>;
+            predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                kind: "body_json";
+                path: string[];
+            } | {
+                kind: "service";
+            } | {
+                kind: "severity";
+            } | {
+                kind: "column";
+                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+            } | {
+                kind: "attribute";
+                source: "log" | "resource" | "scope";
+                key: string;
+            } | {
+                kind: "body";
+            } | {
+                kind: "message";
+            } | {
+                kind: "key";
+                key: string;
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                kind: "body_json";
+                path: string[];
+            } | {
+                kind: "service";
+            } | {
+                kind: "severity";
+            } | {
+                kind: "column";
+                name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+            } | {
+                kind: "attribute";
+                source: "log" | "resource" | "scope";
+                key: string;
+            } | {
+                kind: "body";
+            } | {
+                kind: "message";
+            } | {
+                kind: "key";
+                key: string;
+            }>, unknown>>;
+            dimensions: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+                kind: z.ZodLiteral<"service">;
+            }, z.core.$strict>, z.ZodObject<{
+                kind: z.ZodLiteral<"severity">;
+            }, z.core.$strict>, z.ZodObject<{
+                kind: z.ZodLiteral<"column">;
+                name: z.ZodEnum<{
+                    "deployment.environment": "deployment.environment";
+                    "event.name": "event.name";
+                    "http.request.body.size": "http.request.body.size";
+                    "http.request.method": "http.request.method";
+                    "http.response.body.size": "http.response.body.size";
+                    "http.response.status_code": "http.response.status_code";
+                    "http.route": "http.route";
+                    "k8s.pod.name": "k8s.pod.name";
+                    operation_kind: "operation_kind";
+                    "server.address": "server.address";
+                    severity_text: "severity_text";
+                    span_id: "span_id";
+                    trace_id: "trace_id";
+                    "url.path": "url.path";
+                }>;
+            }, z.core.$strict>, z.ZodObject<{
+                kind: z.ZodLiteral<"attribute">;
+                source: z.ZodEnum<{
+                    log: "log";
+                    resource: "resource";
+                    scope: "scope";
+                }>;
+                key: z.ZodString;
+            }, z.core.$strict>, z.ZodObject<{
+                kind: z.ZodLiteral<"body">;
+            }, z.core.$strict>, z.ZodObject<{
+                kind: z.ZodLiteral<"message">;
+            }, z.core.$strict>, z.ZodObject<{
+                kind: z.ZodLiteral<"body_json">;
+                path: z.ZodArray<z.ZodString>;
+            }, z.core.$strict>, z.ZodObject<{
+                kind: z.ZodLiteral<"key">;
+                key: z.ZodString;
+            }, z.core.$strict>], "kind">>;
+            measure: z.ZodDiscriminatedUnion<[z.ZodObject<{
+                op: z.ZodLiteral<"count">;
+            }, z.core.$strict>, z.ZodObject<{
+                op: z.ZodLiteral<"event_rate">;
+            }, z.core.$strict>, z.ZodObject<{
+                op: z.ZodLiteral<"distinct">;
+                field: z.ZodType<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }, unknown, z.core.$ZodTypeInternals<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }, unknown>>;
+            }, z.core.$strict>, z.ZodObject<{
+                op: z.ZodLiteral<"numeric">;
+                field: z.ZodType<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }, unknown, z.core.$ZodTypeInternals<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }, unknown>>;
+                parseAs: z.ZodLiteral<"float64">;
+                aggregate: z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    min: "min";
+                    p50: "p50";
+                    p95: "p95";
+                    p99: "p99";
+                    sum: "sum";
+                }>;
+                invalidValues: z.ZodEnum<{
+                    drop: "drop";
+                    error: "error";
+                }>;
+            }, z.core.$strict>, z.ZodObject<{
+                op: z.ZodLiteral<"recent_rows">;
+                limit: z.ZodType<number, unknown, z.core.$ZodTypeInternals<number, unknown>>;
+                fields: z.ZodOptional<z.ZodArray<z.ZodType<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }, unknown, z.core.$ZodTypeInternals<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }, unknown>>>>;
+                order: z.ZodOptional<z.ZodEnum<{
+                    newest: "newest";
+                    oldest: "oldest";
+                }>>;
+            }, z.core.$strict>, z.ZodObject<{
+                op: z.ZodLiteral<"request_count">;
+            }, z.core.$strict>, z.ZodObject<{
+                op: z.ZodLiteral<"error_count">;
+            }, z.core.$strict>, z.ZodObject<{
+                op: z.ZodLiteral<"duration">;
+                aggregate: z.ZodEnum<{
+                    avg: "avg";
+                    max: "max";
+                    p50: "p50";
+                    p95: "p95";
+                    p99: "p99";
+                    sum: "sum";
+                }>;
+            }, z.core.$strict>, z.ZodObject<{
+                op: z.ZodLiteral<"ratio">;
+                numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }>, unknown>>;
+            }, z.core.$strict>], "op">;
+            bucket: z.ZodOptional<z.ZodEnum<{
+                "10m": "10m";
+                "12h": "12h";
+                "15m": "15m";
+                "1d": "1d";
+                "1h": "1h";
+                "1m": "1m";
+                "1w": "1w";
+                "30m": "30m";
+                "5m": "5m";
+                "6h": "6h";
+            }>>;
+            output: z.ZodEnum<{
+                evidence: "evidence";
+                series: "series";
+                table: "table";
+            }>;
+            series: z.ZodOptional<z.ZodObject<{
+                limit: z.ZodNumber;
+                overflow: z.ZodEnum<{
+                    drop: "drop";
+                    other: "other";
+                }>;
+            }, z.core.$strict>>;
+            order: z.ZodOptional<z.ZodObject<{
+                by: z.ZodEnum<{
+                    dimension: "dimension";
+                    value: "value";
+                }>;
+                direction: z.ZodEnum<{
+                    asc: "asc";
+                    desc: "desc";
+                }>;
+            }, z.core.$strict>>;
+            times: z.ZodOptional<z.ZodBoolean>;
+        }, z.core.$strict>;
+        view: z.ZodObject<{
+            title: z.ZodString;
+        }, z.core.$strip>;
+    }, z.core.$strip>;
+    timeRange: z.ZodDiscriminatedUnion<[z.ZodObject<{
+        kind: z.ZodLiteral<"absolute">;
+        from: z.ZodISODateTime;
+        to: z.ZodISODateTime;
+    }, z.core.$strict>, z.ZodObject<{
+        kind: z.ZodLiteral<"relative">;
+        lookbackSeconds: z.ZodNumber;
+    }, z.core.$strict>], "kind">;
+}, z.core.$strip>;
+export type RecapLiveChart = z.infer<typeof RecapLiveChartSchema>;
 export declare const GetRecapOutputSchema: z.ZodObject<{
     recap: z.ZodObject<{
         id: z.ZodString;
@@ -693,6 +1246,7 @@ export declare const GetRecapOutputSchema: z.ZodObject<{
             traffic: z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 baselineWeeks: z.ZodNumber;
+                requestBaselineWeeks: z.ZodOptional<z.ZodNumber>;
                 services: z.ZodArray<z.ZodObject<{
                     serviceName: z.ZodString;
                     requests: z.ZodNumber;
@@ -719,6 +1273,13 @@ export declare const GetRecapOutputSchema: z.ZodObject<{
                     errors: z.ZodNumber;
                     baselineCount: z.ZodNullable<z.ZodNumber>;
                 }, z.core.$strip>>;
+                hours: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    hour: z.ZodString;
+                    requests: z.ZodNumber;
+                    errors: z.ZodNumber;
+                    baselineRequests: z.ZodNullable<z.ZodNumber>;
+                    baselineErrors: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>>>;
             }, z.core.$strip>, z.ZodObject<{
                 available: z.ZodLiteral<false>;
                 reason: z.ZodString;
@@ -749,6 +1310,47 @@ export declare const GetRecapOutputSchema: z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;
                 count: z.ZodNumber;
+                services: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    service: z.ZodString;
+                    environment: z.ZodNullable<z.ZodString>;
+                    count: z.ZodNumber;
+                    rollbacks: z.ZodNumber;
+                    firstDeployedAt: z.ZodString;
+                    flagged: z.ZodBoolean;
+                    latest: z.ZodObject<{
+                        service: z.ZodString;
+                        environment: z.ZodNullable<z.ZodString>;
+                        version: z.ZodString;
+                        previousVersion: z.ZodNullable<z.ZodString>;
+                        deployedAt: z.ZodString;
+                        firstSeenAt: z.ZodNullable<z.ZodString>;
+                        rolloutEndAt: z.ZodNullable<z.ZodString>;
+                        rollback: z.ZodBoolean;
+                        source: z.ZodEnum<{
+                            both: "both";
+                            logs: "logs";
+                            recorded: "recorded";
+                        }>;
+                        commitSha: z.ZodNullable<z.ZodString>;
+                        url: z.ZodNullable<z.ZodString>;
+                        pullRequests: z.ZodArray<z.ZodObject<{
+                            repository: z.ZodString;
+                            number: z.ZodNumber;
+                            title: z.ZodString;
+                            url: z.ZodString;
+                        }, z.core.$strip>>;
+                        hourBefore: z.ZodNullable<z.ZodObject<{
+                            requests: z.ZodNumber;
+                            errorRate: z.ZodNullable<z.ZodNumber>;
+                            p95Ms: z.ZodNullable<z.ZodNumber>;
+                        }, z.core.$strip>>;
+                        hourAfter: z.ZodNullable<z.ZodObject<{
+                            requests: z.ZodNumber;
+                            errorRate: z.ZodNullable<z.ZodNumber>;
+                            p95Ms: z.ZodNullable<z.ZodNumber>;
+                        }, z.core.$strip>>;
+                    }, z.core.$strip>;
+                }, z.core.$strip>>>;
                 deploys: z.ZodArray<z.ZodObject<{
                     service: z.ZodString;
                     environment: z.ZodNullable<z.ZodString>;
@@ -819,7 +1421,365 @@ export declare const GetRecapOutputSchema: z.ZodObject<{
         }, z.core.$strip>;
         reasons: z.ZodArray<z.ZodString>;
         text: z.ZodString;
+        mdx: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>;
+    liveCharts: z.ZodRecord<z.ZodString, z.ZodObject<{
+        artifact: z.ZodObject<{
+            version: z.ZodLiteral<2>;
+            type: z.ZodLiteral<"timeseries">;
+            query: z.ZodObject<{
+                version: z.ZodLiteral<2>;
+                predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }>, unknown>>;
+                dimensions: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+                    kind: z.ZodLiteral<"service">;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"severity">;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"column">;
+                    name: z.ZodEnum<{
+                        "deployment.environment": "deployment.environment";
+                        "event.name": "event.name";
+                        "http.request.body.size": "http.request.body.size";
+                        "http.request.method": "http.request.method";
+                        "http.response.body.size": "http.response.body.size";
+                        "http.response.status_code": "http.response.status_code";
+                        "http.route": "http.route";
+                        "k8s.pod.name": "k8s.pod.name";
+                        operation_kind: "operation_kind";
+                        "server.address": "server.address";
+                        severity_text: "severity_text";
+                        span_id: "span_id";
+                        trace_id: "trace_id";
+                        "url.path": "url.path";
+                    }>;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"attribute">;
+                    source: z.ZodEnum<{
+                        log: "log";
+                        resource: "resource";
+                        scope: "scope";
+                    }>;
+                    key: z.ZodString;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"body">;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"message">;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"body_json">;
+                    path: z.ZodArray<z.ZodString>;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"key">;
+                    key: z.ZodString;
+                }, z.core.$strict>], "kind">>;
+                measure: z.ZodDiscriminatedUnion<[z.ZodObject<{
+                    op: z.ZodLiteral<"count">;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"event_rate">;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"distinct">;
+                    field: z.ZodType<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown, z.core.$ZodTypeInternals<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown>>;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"numeric">;
+                    field: z.ZodType<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown, z.core.$ZodTypeInternals<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown>>;
+                    parseAs: z.ZodLiteral<"float64">;
+                    aggregate: z.ZodEnum<{
+                        avg: "avg";
+                        max: "max";
+                        min: "min";
+                        p50: "p50";
+                        p95: "p95";
+                        p99: "p99";
+                        sum: "sum";
+                    }>;
+                    invalidValues: z.ZodEnum<{
+                        drop: "drop";
+                        error: "error";
+                    }>;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"recent_rows">;
+                    limit: z.ZodType<number, unknown, z.core.$ZodTypeInternals<number, unknown>>;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodType<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown, z.core.$ZodTypeInternals<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown>>>>;
+                    order: z.ZodOptional<z.ZodEnum<{
+                        newest: "newest";
+                        oldest: "oldest";
+                    }>>;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"request_count">;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"error_count">;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"duration">;
+                    aggregate: z.ZodEnum<{
+                        avg: "avg";
+                        max: "max";
+                        p50: "p50";
+                        p95: "p95";
+                        p99: "p99";
+                        sum: "sum";
+                    }>;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"ratio">;
+                    numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }>, unknown>>;
+                }, z.core.$strict>], "op">;
+                bucket: z.ZodOptional<z.ZodEnum<{
+                    "10m": "10m";
+                    "12h": "12h";
+                    "15m": "15m";
+                    "1d": "1d";
+                    "1h": "1h";
+                    "1m": "1m";
+                    "1w": "1w";
+                    "30m": "30m";
+                    "5m": "5m";
+                    "6h": "6h";
+                }>>;
+                output: z.ZodEnum<{
+                    evidence: "evidence";
+                    series: "series";
+                    table: "table";
+                }>;
+                series: z.ZodOptional<z.ZodObject<{
+                    limit: z.ZodNumber;
+                    overflow: z.ZodEnum<{
+                        drop: "drop";
+                        other: "other";
+                    }>;
+                }, z.core.$strict>>;
+                order: z.ZodOptional<z.ZodObject<{
+                    by: z.ZodEnum<{
+                        dimension: "dimension";
+                        value: "value";
+                    }>;
+                    direction: z.ZodEnum<{
+                        asc: "asc";
+                        desc: "desc";
+                    }>;
+                }, z.core.$strict>>;
+                times: z.ZodOptional<z.ZodBoolean>;
+            }, z.core.$strict>;
+            view: z.ZodObject<{
+                title: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>;
+        timeRange: z.ZodDiscriminatedUnion<[z.ZodObject<{
+            kind: z.ZodLiteral<"absolute">;
+            from: z.ZodISODateTime;
+            to: z.ZodISODateTime;
+        }, z.core.$strict>, z.ZodObject<{
+            kind: z.ZodLiteral<"relative">;
+            lookbackSeconds: z.ZodNumber;
+        }, z.core.$strict>], "kind">;
+    }, z.core.$strip>>;
 }, z.core.$strip>;
 export type GetRecapOutput = z.infer<typeof GetRecapOutputSchema>;
 export declare const RecapPreviewSchema: z.ZodObject<{
@@ -907,6 +1867,7 @@ export declare const RecapPreviewSchema: z.ZodObject<{
         traffic: z.ZodDiscriminatedUnion<[z.ZodObject<{
             available: z.ZodLiteral<true>;
             baselineWeeks: z.ZodNumber;
+            requestBaselineWeeks: z.ZodOptional<z.ZodNumber>;
             services: z.ZodArray<z.ZodObject<{
                 serviceName: z.ZodString;
                 requests: z.ZodNumber;
@@ -933,6 +1894,13 @@ export declare const RecapPreviewSchema: z.ZodObject<{
                 errors: z.ZodNumber;
                 baselineCount: z.ZodNullable<z.ZodNumber>;
             }, z.core.$strip>>;
+            hours: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                hour: z.ZodString;
+                requests: z.ZodNumber;
+                errors: z.ZodNumber;
+                baselineRequests: z.ZodNullable<z.ZodNumber>;
+                baselineErrors: z.ZodNullable<z.ZodNumber>;
+            }, z.core.$strip>>>;
         }, z.core.$strip>, z.ZodObject<{
             available: z.ZodLiteral<false>;
             reason: z.ZodString;
@@ -963,6 +1931,47 @@ export declare const RecapPreviewSchema: z.ZodObject<{
             available: z.ZodLiteral<true>;
             timeZone: z.ZodString;
             count: z.ZodNumber;
+            services: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                service: z.ZodString;
+                environment: z.ZodNullable<z.ZodString>;
+                count: z.ZodNumber;
+                rollbacks: z.ZodNumber;
+                firstDeployedAt: z.ZodString;
+                flagged: z.ZodBoolean;
+                latest: z.ZodObject<{
+                    service: z.ZodString;
+                    environment: z.ZodNullable<z.ZodString>;
+                    version: z.ZodString;
+                    previousVersion: z.ZodNullable<z.ZodString>;
+                    deployedAt: z.ZodString;
+                    firstSeenAt: z.ZodNullable<z.ZodString>;
+                    rolloutEndAt: z.ZodNullable<z.ZodString>;
+                    rollback: z.ZodBoolean;
+                    source: z.ZodEnum<{
+                        both: "both";
+                        logs: "logs";
+                        recorded: "recorded";
+                    }>;
+                    commitSha: z.ZodNullable<z.ZodString>;
+                    url: z.ZodNullable<z.ZodString>;
+                    pullRequests: z.ZodArray<z.ZodObject<{
+                        repository: z.ZodString;
+                        number: z.ZodNumber;
+                        title: z.ZodString;
+                        url: z.ZodString;
+                    }, z.core.$strip>>;
+                    hourBefore: z.ZodNullable<z.ZodObject<{
+                        requests: z.ZodNumber;
+                        errorRate: z.ZodNullable<z.ZodNumber>;
+                        p95Ms: z.ZodNullable<z.ZodNumber>;
+                    }, z.core.$strip>>;
+                    hourAfter: z.ZodNullable<z.ZodObject<{
+                        requests: z.ZodNumber;
+                        errorRate: z.ZodNullable<z.ZodNumber>;
+                        p95Ms: z.ZodNullable<z.ZodNumber>;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>;
+            }, z.core.$strip>>>;
             deploys: z.ZodArray<z.ZodObject<{
                 service: z.ZodString;
                 environment: z.ZodNullable<z.ZodString>;
@@ -1033,6 +2042,7 @@ export declare const RecapPreviewSchema: z.ZodObject<{
     }, z.core.$strip>;
     reasons: z.ZodArray<z.ZodString>;
     text: z.ZodString;
+    mdx: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type RecapPreview = z.infer<typeof RecapPreviewSchema>;
 export declare const RenderRecapInputSchema: z.ZodObject<{
@@ -1126,6 +2136,7 @@ export declare const RenderRecapOutputSchema: z.ZodObject<{
             traffic: z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 baselineWeeks: z.ZodNumber;
+                requestBaselineWeeks: z.ZodOptional<z.ZodNumber>;
                 services: z.ZodArray<z.ZodObject<{
                     serviceName: z.ZodString;
                     requests: z.ZodNumber;
@@ -1152,6 +2163,13 @@ export declare const RenderRecapOutputSchema: z.ZodObject<{
                     errors: z.ZodNumber;
                     baselineCount: z.ZodNullable<z.ZodNumber>;
                 }, z.core.$strip>>;
+                hours: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    hour: z.ZodString;
+                    requests: z.ZodNumber;
+                    errors: z.ZodNumber;
+                    baselineRequests: z.ZodNullable<z.ZodNumber>;
+                    baselineErrors: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>>>;
             }, z.core.$strip>, z.ZodObject<{
                 available: z.ZodLiteral<false>;
                 reason: z.ZodString;
@@ -1182,6 +2200,47 @@ export declare const RenderRecapOutputSchema: z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;
                 count: z.ZodNumber;
+                services: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    service: z.ZodString;
+                    environment: z.ZodNullable<z.ZodString>;
+                    count: z.ZodNumber;
+                    rollbacks: z.ZodNumber;
+                    firstDeployedAt: z.ZodString;
+                    flagged: z.ZodBoolean;
+                    latest: z.ZodObject<{
+                        service: z.ZodString;
+                        environment: z.ZodNullable<z.ZodString>;
+                        version: z.ZodString;
+                        previousVersion: z.ZodNullable<z.ZodString>;
+                        deployedAt: z.ZodString;
+                        firstSeenAt: z.ZodNullable<z.ZodString>;
+                        rolloutEndAt: z.ZodNullable<z.ZodString>;
+                        rollback: z.ZodBoolean;
+                        source: z.ZodEnum<{
+                            both: "both";
+                            logs: "logs";
+                            recorded: "recorded";
+                        }>;
+                        commitSha: z.ZodNullable<z.ZodString>;
+                        url: z.ZodNullable<z.ZodString>;
+                        pullRequests: z.ZodArray<z.ZodObject<{
+                            repository: z.ZodString;
+                            number: z.ZodNumber;
+                            title: z.ZodString;
+                            url: z.ZodString;
+                        }, z.core.$strip>>;
+                        hourBefore: z.ZodNullable<z.ZodObject<{
+                            requests: z.ZodNumber;
+                            errorRate: z.ZodNullable<z.ZodNumber>;
+                            p95Ms: z.ZodNullable<z.ZodNumber>;
+                        }, z.core.$strip>>;
+                        hourAfter: z.ZodNullable<z.ZodObject<{
+                            requests: z.ZodNumber;
+                            errorRate: z.ZodNullable<z.ZodNumber>;
+                            p95Ms: z.ZodNullable<z.ZodNumber>;
+                        }, z.core.$strip>>;
+                    }, z.core.$strip>;
+                }, z.core.$strip>>>;
                 deploys: z.ZodArray<z.ZodObject<{
                     service: z.ZodString;
                     environment: z.ZodNullable<z.ZodString>;
@@ -1252,6 +2311,7 @@ export declare const RenderRecapOutputSchema: z.ZodObject<{
         }, z.core.$strip>;
         reasons: z.ZodArray<z.ZodString>;
         text: z.ZodString;
+        mdx: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type RenderRecapOutput = z.infer<typeof RenderRecapOutputSchema>;
@@ -1391,6 +2451,7 @@ export declare const getRecap: import("../orpc-contracts/index.js").OperationDef
             traffic: z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 baselineWeeks: z.ZodNumber;
+                requestBaselineWeeks: z.ZodOptional<z.ZodNumber>;
                 services: z.ZodArray<z.ZodObject<{
                     serviceName: z.ZodString;
                     requests: z.ZodNumber;
@@ -1417,6 +2478,13 @@ export declare const getRecap: import("../orpc-contracts/index.js").OperationDef
                     errors: z.ZodNumber;
                     baselineCount: z.ZodNullable<z.ZodNumber>;
                 }, z.core.$strip>>;
+                hours: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    hour: z.ZodString;
+                    requests: z.ZodNumber;
+                    errors: z.ZodNumber;
+                    baselineRequests: z.ZodNullable<z.ZodNumber>;
+                    baselineErrors: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>>>;
             }, z.core.$strip>, z.ZodObject<{
                 available: z.ZodLiteral<false>;
                 reason: z.ZodString;
@@ -1447,6 +2515,47 @@ export declare const getRecap: import("../orpc-contracts/index.js").OperationDef
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;
                 count: z.ZodNumber;
+                services: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    service: z.ZodString;
+                    environment: z.ZodNullable<z.ZodString>;
+                    count: z.ZodNumber;
+                    rollbacks: z.ZodNumber;
+                    firstDeployedAt: z.ZodString;
+                    flagged: z.ZodBoolean;
+                    latest: z.ZodObject<{
+                        service: z.ZodString;
+                        environment: z.ZodNullable<z.ZodString>;
+                        version: z.ZodString;
+                        previousVersion: z.ZodNullable<z.ZodString>;
+                        deployedAt: z.ZodString;
+                        firstSeenAt: z.ZodNullable<z.ZodString>;
+                        rolloutEndAt: z.ZodNullable<z.ZodString>;
+                        rollback: z.ZodBoolean;
+                        source: z.ZodEnum<{
+                            both: "both";
+                            logs: "logs";
+                            recorded: "recorded";
+                        }>;
+                        commitSha: z.ZodNullable<z.ZodString>;
+                        url: z.ZodNullable<z.ZodString>;
+                        pullRequests: z.ZodArray<z.ZodObject<{
+                            repository: z.ZodString;
+                            number: z.ZodNumber;
+                            title: z.ZodString;
+                            url: z.ZodString;
+                        }, z.core.$strip>>;
+                        hourBefore: z.ZodNullable<z.ZodObject<{
+                            requests: z.ZodNumber;
+                            errorRate: z.ZodNullable<z.ZodNumber>;
+                            p95Ms: z.ZodNullable<z.ZodNumber>;
+                        }, z.core.$strip>>;
+                        hourAfter: z.ZodNullable<z.ZodObject<{
+                            requests: z.ZodNumber;
+                            errorRate: z.ZodNullable<z.ZodNumber>;
+                            p95Ms: z.ZodNullable<z.ZodNumber>;
+                        }, z.core.$strip>>;
+                    }, z.core.$strip>;
+                }, z.core.$strip>>>;
                 deploys: z.ZodArray<z.ZodObject<{
                     service: z.ZodString;
                     environment: z.ZodNullable<z.ZodString>;
@@ -1517,7 +2626,365 @@ export declare const getRecap: import("../orpc-contracts/index.js").OperationDef
         }, z.core.$strip>;
         reasons: z.ZodArray<z.ZodString>;
         text: z.ZodString;
+        mdx: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>;
+    liveCharts: z.ZodRecord<z.ZodString, z.ZodObject<{
+        artifact: z.ZodObject<{
+            version: z.ZodLiteral<2>;
+            type: z.ZodLiteral<"timeseries">;
+            query: z.ZodObject<{
+                version: z.ZodLiteral<2>;
+                predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    kind: "body_json";
+                    path: string[];
+                } | {
+                    kind: "service";
+                } | {
+                    kind: "severity";
+                } | {
+                    kind: "column";
+                    name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                } | {
+                    kind: "attribute";
+                    source: "log" | "resource" | "scope";
+                    key: string;
+                } | {
+                    kind: "body";
+                } | {
+                    kind: "message";
+                } | {
+                    kind: "key";
+                    key: string;
+                }>, unknown>>;
+                dimensions: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
+                    kind: z.ZodLiteral<"service">;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"severity">;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"column">;
+                    name: z.ZodEnum<{
+                        "deployment.environment": "deployment.environment";
+                        "event.name": "event.name";
+                        "http.request.body.size": "http.request.body.size";
+                        "http.request.method": "http.request.method";
+                        "http.response.body.size": "http.response.body.size";
+                        "http.response.status_code": "http.response.status_code";
+                        "http.route": "http.route";
+                        "k8s.pod.name": "k8s.pod.name";
+                        operation_kind: "operation_kind";
+                        "server.address": "server.address";
+                        severity_text: "severity_text";
+                        span_id: "span_id";
+                        trace_id: "trace_id";
+                        "url.path": "url.path";
+                    }>;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"attribute">;
+                    source: z.ZodEnum<{
+                        log: "log";
+                        resource: "resource";
+                        scope: "scope";
+                    }>;
+                    key: z.ZodString;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"body">;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"message">;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"body_json">;
+                    path: z.ZodArray<z.ZodString>;
+                }, z.core.$strict>, z.ZodObject<{
+                    kind: z.ZodLiteral<"key">;
+                    key: z.ZodString;
+                }, z.core.$strict>], "kind">>;
+                measure: z.ZodDiscriminatedUnion<[z.ZodObject<{
+                    op: z.ZodLiteral<"count">;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"event_rate">;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"distinct">;
+                    field: z.ZodType<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown, z.core.$ZodTypeInternals<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown>>;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"numeric">;
+                    field: z.ZodType<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown, z.core.$ZodTypeInternals<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown>>;
+                    parseAs: z.ZodLiteral<"float64">;
+                    aggregate: z.ZodEnum<{
+                        avg: "avg";
+                        max: "max";
+                        min: "min";
+                        p50: "p50";
+                        p95: "p95";
+                        p99: "p99";
+                        sum: "sum";
+                    }>;
+                    invalidValues: z.ZodEnum<{
+                        drop: "drop";
+                        error: "error";
+                    }>;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"recent_rows">;
+                    limit: z.ZodType<number, unknown, z.core.$ZodTypeInternals<number, unknown>>;
+                    fields: z.ZodOptional<z.ZodArray<z.ZodType<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown, z.core.$ZodTypeInternals<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }, unknown>>>>;
+                    order: z.ZodOptional<z.ZodEnum<{
+                        newest: "newest";
+                        oldest: "oldest";
+                    }>>;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"request_count">;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"error_count">;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"duration">;
+                    aggregate: z.ZodEnum<{
+                        avg: "avg";
+                        max: "max";
+                        p50: "p50";
+                        p95: "p95";
+                        p99: "p99";
+                        sum: "sum";
+                    }>;
+                }, z.core.$strict>, z.ZodObject<{
+                    op: z.ZodLiteral<"ratio">;
+                    numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                        kind: "body_json";
+                        path: string[];
+                    } | {
+                        kind: "service";
+                    } | {
+                        kind: "severity";
+                    } | {
+                        kind: "column";
+                        name: "deployment.environment" | "event.name" | "http.request.body.size" | "http.request.method" | "http.response.body.size" | "http.response.status_code" | "http.route" | "k8s.pod.name" | "operation_kind" | "server.address" | "severity_text" | "span_id" | "trace_id" | "url.path";
+                    } | {
+                        kind: "attribute";
+                        source: "log" | "resource" | "scope";
+                        key: string;
+                    } | {
+                        kind: "body";
+                    } | {
+                        kind: "message";
+                    } | {
+                        kind: "key";
+                        key: string;
+                    }>, unknown>>;
+                }, z.core.$strict>], "op">;
+                bucket: z.ZodOptional<z.ZodEnum<{
+                    "10m": "10m";
+                    "12h": "12h";
+                    "15m": "15m";
+                    "1d": "1d";
+                    "1h": "1h";
+                    "1m": "1m";
+                    "1w": "1w";
+                    "30m": "30m";
+                    "5m": "5m";
+                    "6h": "6h";
+                }>>;
+                output: z.ZodEnum<{
+                    evidence: "evidence";
+                    series: "series";
+                    table: "table";
+                }>;
+                series: z.ZodOptional<z.ZodObject<{
+                    limit: z.ZodNumber;
+                    overflow: z.ZodEnum<{
+                        drop: "drop";
+                        other: "other";
+                    }>;
+                }, z.core.$strict>>;
+                order: z.ZodOptional<z.ZodObject<{
+                    by: z.ZodEnum<{
+                        dimension: "dimension";
+                        value: "value";
+                    }>;
+                    direction: z.ZodEnum<{
+                        asc: "asc";
+                        desc: "desc";
+                    }>;
+                }, z.core.$strict>>;
+                times: z.ZodOptional<z.ZodBoolean>;
+            }, z.core.$strict>;
+            view: z.ZodObject<{
+                title: z.ZodString;
+            }, z.core.$strip>;
+        }, z.core.$strip>;
+        timeRange: z.ZodDiscriminatedUnion<[z.ZodObject<{
+            kind: z.ZodLiteral<"absolute">;
+            from: z.ZodISODateTime;
+            to: z.ZodISODateTime;
+        }, z.core.$strict>, z.ZodObject<{
+            kind: z.ZodLiteral<"relative">;
+            lookbackSeconds: z.ZodNumber;
+        }, z.core.$strict>], "kind">;
+    }, z.core.$strip>>;
 }, z.core.$strip>, "api">;
 export declare const renderRecap: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;
@@ -1608,6 +3075,7 @@ export declare const renderRecap: import("../orpc-contracts/index.js").Operation
             traffic: z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 baselineWeeks: z.ZodNumber;
+                requestBaselineWeeks: z.ZodOptional<z.ZodNumber>;
                 services: z.ZodArray<z.ZodObject<{
                     serviceName: z.ZodString;
                     requests: z.ZodNumber;
@@ -1634,6 +3102,13 @@ export declare const renderRecap: import("../orpc-contracts/index.js").Operation
                     errors: z.ZodNumber;
                     baselineCount: z.ZodNullable<z.ZodNumber>;
                 }, z.core.$strip>>;
+                hours: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    hour: z.ZodString;
+                    requests: z.ZodNumber;
+                    errors: z.ZodNumber;
+                    baselineRequests: z.ZodNullable<z.ZodNumber>;
+                    baselineErrors: z.ZodNullable<z.ZodNumber>;
+                }, z.core.$strip>>>;
             }, z.core.$strip>, z.ZodObject<{
                 available: z.ZodLiteral<false>;
                 reason: z.ZodString;
@@ -1664,6 +3139,47 @@ export declare const renderRecap: import("../orpc-contracts/index.js").Operation
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;
                 count: z.ZodNumber;
+                services: z.ZodOptional<z.ZodArray<z.ZodObject<{
+                    service: z.ZodString;
+                    environment: z.ZodNullable<z.ZodString>;
+                    count: z.ZodNumber;
+                    rollbacks: z.ZodNumber;
+                    firstDeployedAt: z.ZodString;
+                    flagged: z.ZodBoolean;
+                    latest: z.ZodObject<{
+                        service: z.ZodString;
+                        environment: z.ZodNullable<z.ZodString>;
+                        version: z.ZodString;
+                        previousVersion: z.ZodNullable<z.ZodString>;
+                        deployedAt: z.ZodString;
+                        firstSeenAt: z.ZodNullable<z.ZodString>;
+                        rolloutEndAt: z.ZodNullable<z.ZodString>;
+                        rollback: z.ZodBoolean;
+                        source: z.ZodEnum<{
+                            both: "both";
+                            logs: "logs";
+                            recorded: "recorded";
+                        }>;
+                        commitSha: z.ZodNullable<z.ZodString>;
+                        url: z.ZodNullable<z.ZodString>;
+                        pullRequests: z.ZodArray<z.ZodObject<{
+                            repository: z.ZodString;
+                            number: z.ZodNumber;
+                            title: z.ZodString;
+                            url: z.ZodString;
+                        }, z.core.$strip>>;
+                        hourBefore: z.ZodNullable<z.ZodObject<{
+                            requests: z.ZodNumber;
+                            errorRate: z.ZodNullable<z.ZodNumber>;
+                            p95Ms: z.ZodNullable<z.ZodNumber>;
+                        }, z.core.$strip>>;
+                        hourAfter: z.ZodNullable<z.ZodObject<{
+                            requests: z.ZodNumber;
+                            errorRate: z.ZodNullable<z.ZodNumber>;
+                            p95Ms: z.ZodNullable<z.ZodNumber>;
+                        }, z.core.$strip>>;
+                    }, z.core.$strip>;
+                }, z.core.$strip>>>;
                 deploys: z.ZodArray<z.ZodObject<{
                     service: z.ZodString;
                     environment: z.ZodNullable<z.ZodString>;
@@ -1734,6 +3250,7 @@ export declare const renderRecap: import("../orpc-contracts/index.js").Operation
         }, z.core.$strip>;
         reasons: z.ZodArray<z.ZodString>;
         text: z.ZodString;
+        mdx: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 export declare const getProjectDailyRecapSettings: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{

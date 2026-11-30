@@ -48,6 +48,7 @@ export declare const SandboxCliConnectionSchema: z.ZodObject<{
             connecting: "connecting";
             needs_attention: "needs_attention";
             not_connected: "not_connected";
+            update_permissions: "update_permissions";
         }>;
         reasonCode: z.ZodNullable<z.ZodEnum<{
             configuration_invalid: "configuration_invalid";
@@ -120,6 +121,7 @@ export declare const ListSandboxCliConnectionsOutputSchema: z.ZodObject<{
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -193,6 +195,7 @@ export declare const listSandboxCliConnections: import("../orpc-contracts/index.
                 connecting: "connecting";
                 needs_attention: "needs_attention";
                 not_connected: "not_connected";
+                update_permissions: "update_permissions";
             }>;
             reasonCode: z.ZodNullable<z.ZodEnum<{
                 configuration_invalid: "configuration_invalid";
@@ -382,6 +385,7 @@ export declare const sandboxClisContract: {
                     connecting: "connecting";
                     needs_attention: "needs_attention";
                     not_connected: "not_connected";
+                    update_permissions: "update_permissions";
                 }>;
                 reasonCode: z.ZodNullable<z.ZodEnum<{
                     configuration_invalid: "configuration_invalid";

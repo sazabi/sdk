@@ -37,11 +37,13 @@ export declare const RepoSchema: z.ZodObject<{
     fullName: z.ZodString;
     defaultBranch: z.ZodNullable<z.ZodString>;
     isPrivate: z.ZodBoolean;
+    isArchived: z.ZodOptional<z.ZodBoolean>;
     linked: z.ZodBoolean;
 }, z.core.$strip>;
 export type Repo = z.infer<typeof RepoSchema>;
 export declare const ListReposInputSchema: z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;
+    includeArchived: z.ZodOptional<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
 }, z.core.$strip>;
 export type ListReposInput = z.infer<typeof ListReposInputSchema>;
 export declare const ListReposOutputSchema: z.ZodObject<{
@@ -64,6 +66,7 @@ export declare const ListReposOutputSchema: z.ZodObject<{
         fullName: z.ZodString;
         defaultBranch: z.ZodNullable<z.ZodString>;
         isPrivate: z.ZodBoolean;
+        isArchived: z.ZodOptional<z.ZodBoolean>;
         linked: z.ZodBoolean;
     }, z.core.$strip>>;
 }, z.core.$strip>;
@@ -109,6 +112,7 @@ export declare const AddReposOutputSchema: z.ZodObject<{
         fullName: z.ZodString;
         defaultBranch: z.ZodNullable<z.ZodString>;
         isPrivate: z.ZodBoolean;
+        isArchived: z.ZodOptional<z.ZodBoolean>;
         linked: z.ZodBoolean;
     }, z.core.$strip>>;
     results: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{
@@ -136,6 +140,7 @@ export declare const RemoveRepoOutputSchema: z.ZodVoid;
 export type RemoveRepoOutput = z.infer<typeof RemoveRepoOutputSchema>;
 export declare const listRepos: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;
+    includeArchived: z.ZodOptional<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
 }, z.core.$strip>, z.ZodObject<{
     repos: z.ZodArray<z.ZodObject<{
         id: z.ZodString;
@@ -156,6 +161,7 @@ export declare const listRepos: import("../orpc-contracts/index.js").OperationDe
         fullName: z.ZodString;
         defaultBranch: z.ZodNullable<z.ZodString>;
         isPrivate: z.ZodBoolean;
+        isArchived: z.ZodOptional<z.ZodBoolean>;
         linked: z.ZodBoolean;
     }, z.core.$strip>>;
 }, z.core.$strip>, "api">;
@@ -183,6 +189,7 @@ export declare const addRepos: import("../orpc-contracts/index.js").OperationDef
         fullName: z.ZodString;
         defaultBranch: z.ZodNullable<z.ZodString>;
         isPrivate: z.ZodBoolean;
+        isArchived: z.ZodOptional<z.ZodBoolean>;
         linked: z.ZodBoolean;
     }, z.core.$strip>>;
     results: z.ZodArray<z.ZodDiscriminatedUnion<[z.ZodObject<{

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { type RunResult } from "./runs.js";
 /**
  * Input schema for listing messages in a thread
  */
@@ -123,11 +124,190 @@ export declare const ListMessagesOutputSchema: z.ZodObject<{
  */
 export declare const AppendMessageInputSchema: z.ZodObject<{
     threadId: z.ZodString;
+    delivery: z.ZodOptional<z.ZodEnum<{
+        queue: "queue";
+        steer: "steer";
+    }>>;
     message: z.ZodString;
     wait: z.ZodDefault<z.ZodBoolean>;
     timeoutSeconds: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
     automationId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
+export declare const MessageDeliverySchema: z.ZodObject<{
+    mode: z.ZodEnum<{
+        queue: "queue";
+        started: "started";
+        steer: "steer";
+    }>;
+    state: z.ZodEnum<{
+        applied: "applied";
+        cancelled: "cancelled";
+        claimed: "claimed";
+        completed: "completed";
+        not_applied: "not_applied";
+        pending: "pending";
+        processing: "processing";
+        queued: "queued";
+    }>;
+    targetRunId: z.ZodOptional<z.ZodString>;
+    consumingRunId: z.ZodOptional<z.ZodString>;
+    reason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+}, z.core.$strip>;
+export declare const GetMessageInputSchema: z.ZodObject<{
+    messageId: z.ZodString;
+}, z.core.$strip>;
+/** New message results do not republish dormant physical-run failure names. */
+export declare const toMessageRunResult: (result: RunResult) => {
+    failureRetryable: boolean | null;
+    completed: boolean;
+    threadId: string;
+    runId: string;
+    messageId?: string | undefined;
+    status: "aborted" | "completed" | "error" | "processing" | "queued";
+    response: string | null;
+    failureClass: "billing_account_missing" | "billing_admission_unavailable" | "cancelled" | "credit_balance_depleted" | "credit_balance_missing" | "grpc_message_too_large" | "permission" | "policy" | "provider" | "provider_rejected" | "rate_limit" | "sandbox_concurrency" | "sandbox_failed" | "sandbox_missing" | "subscription_blocked" | "subscription_missing" | "timeout" | "tool_failed" | "unknown" | "workflow_died" | "workflow_start_failed" | null;
+};
+export declare const GetMessageOutputSchema: z.ZodObject<{
+    failureRetryable: z.ZodNullable<z.ZodBoolean>;
+    completed: z.ZodBoolean;
+    threadId: z.ZodString;
+    runId: z.ZodString;
+    status: z.ZodEnum<{
+        aborted: "aborted";
+        completed: "completed";
+        error: "error";
+        processing: "processing";
+        queued: "queued";
+    }>;
+    response: z.ZodNullable<z.ZodString>;
+    failureClass: z.ZodNullable<z.ZodEnum<{
+        billing_account_missing: "billing_account_missing";
+        billing_admission_unavailable: "billing_admission_unavailable";
+        cancelled: "cancelled";
+        credit_balance_depleted: "credit_balance_depleted";
+        credit_balance_missing: "credit_balance_missing";
+        grpc_message_too_large: "grpc_message_too_large";
+        permission: "permission";
+        policy: "policy";
+        provider: "provider";
+        provider_rejected: "provider_rejected";
+        rate_limit: "rate_limit";
+        sandbox_concurrency: "sandbox_concurrency";
+        sandbox_failed: "sandbox_failed";
+        sandbox_missing: "sandbox_missing";
+        subscription_blocked: "subscription_blocked";
+        subscription_missing: "subscription_missing";
+        timeout: "timeout";
+        tool_failed: "tool_failed";
+        unknown: "unknown";
+        workflow_died: "workflow_died";
+        workflow_start_failed: "workflow_start_failed";
+    }>>;
+    messageId: z.ZodString;
+    delivery: z.ZodObject<{
+        mode: z.ZodEnum<{
+            queue: "queue";
+            started: "started";
+            steer: "steer";
+        }>;
+        state: z.ZodEnum<{
+            applied: "applied";
+            cancelled: "cancelled";
+            claimed: "claimed";
+            completed: "completed";
+            not_applied: "not_applied";
+            pending: "pending";
+            processing: "processing";
+            queued: "queued";
+        }>;
+        targetRunId: z.ZodOptional<z.ZodString>;
+        consumingRunId: z.ZodOptional<z.ZodString>;
+        reason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+export declare const CancelMessageInputSchema: z.ZodObject<{
+    messageId: z.ZodString;
+    threadId: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+export declare const CancelMessageOutputSchema: z.ZodObject<{
+    outcome: z.ZodEnum<{
+        already_settled: "already_settled";
+        cancelled: "cancelled";
+        consumption_started: "consumption_started";
+    }>;
+    success: z.ZodBoolean;
+}, z.core.$strip>;
+export declare const getMessage: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+    messageId: z.ZodString;
+}, z.core.$strip>, z.ZodObject<{
+    failureRetryable: z.ZodNullable<z.ZodBoolean>;
+    completed: z.ZodBoolean;
+    threadId: z.ZodString;
+    runId: z.ZodString;
+    status: z.ZodEnum<{
+        aborted: "aborted";
+        completed: "completed";
+        error: "error";
+        processing: "processing";
+        queued: "queued";
+    }>;
+    response: z.ZodNullable<z.ZodString>;
+    failureClass: z.ZodNullable<z.ZodEnum<{
+        billing_account_missing: "billing_account_missing";
+        billing_admission_unavailable: "billing_admission_unavailable";
+        cancelled: "cancelled";
+        credit_balance_depleted: "credit_balance_depleted";
+        credit_balance_missing: "credit_balance_missing";
+        grpc_message_too_large: "grpc_message_too_large";
+        permission: "permission";
+        policy: "policy";
+        provider: "provider";
+        provider_rejected: "provider_rejected";
+        rate_limit: "rate_limit";
+        sandbox_concurrency: "sandbox_concurrency";
+        sandbox_failed: "sandbox_failed";
+        sandbox_missing: "sandbox_missing";
+        subscription_blocked: "subscription_blocked";
+        subscription_missing: "subscription_missing";
+        timeout: "timeout";
+        tool_failed: "tool_failed";
+        unknown: "unknown";
+        workflow_died: "workflow_died";
+        workflow_start_failed: "workflow_start_failed";
+    }>>;
+    messageId: z.ZodString;
+    delivery: z.ZodObject<{
+        mode: z.ZodEnum<{
+            queue: "queue";
+            started: "started";
+            steer: "steer";
+        }>;
+        state: z.ZodEnum<{
+            applied: "applied";
+            cancelled: "cancelled";
+            claimed: "claimed";
+            completed: "completed";
+            not_applied: "not_applied";
+            pending: "pending";
+            processing: "processing";
+            queued: "queued";
+        }>;
+        targetRunId: z.ZodOptional<z.ZodString>;
+        consumingRunId: z.ZodOptional<z.ZodString>;
+        reason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>;
+}, z.core.$strip>, "api">;
+export declare const cancelMessage: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+    messageId: z.ZodString;
+    threadId: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>, z.ZodObject<{
+    outcome: z.ZodEnum<{
+        already_settled: "already_settled";
+        cancelled: "cancelled";
+        consumption_started: "consumption_started";
+    }>;
+    success: z.ZodBoolean;
+}, z.core.$strip>, "api">;
 /**
  * Output schema for deferred message append responses.
  */
@@ -169,6 +349,26 @@ export declare const AppendMessageOutputSchema: z.ZodObject<{
         queued: "queued";
     }>;
     response: z.ZodNullable<z.ZodString>;
+    delivery: z.ZodOptional<z.ZodObject<{
+        mode: z.ZodEnum<{
+            queue: "queue";
+            started: "started";
+            steer: "steer";
+        }>;
+        state: z.ZodEnum<{
+            applied: "applied";
+            cancelled: "cancelled";
+            claimed: "claimed";
+            completed: "completed";
+            not_applied: "not_applied";
+            pending: "pending";
+            processing: "processing";
+            queued: "queued";
+        }>;
+        targetRunId: z.ZodOptional<z.ZodString>;
+        consumingRunId: z.ZodOptional<z.ZodString>;
+        reason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>>;
 }, z.core.$strip>;
 export type ListMessagesInput = z.infer<typeof ListMessagesInputSchema>;
 export type ListMessagesOutput = z.infer<typeof ListMessagesOutputSchema>;
@@ -294,6 +494,10 @@ export declare const listMessages: import("../orpc-contracts/index.js").Operatio
  */
 export declare const appendMessage: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     threadId: z.ZodString;
+    delivery: z.ZodOptional<z.ZodEnum<{
+        queue: "queue";
+        steer: "steer";
+    }>>;
     message: z.ZodString;
     wait: z.ZodDefault<z.ZodBoolean>;
     timeoutSeconds: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
@@ -336,4 +540,24 @@ export declare const appendMessage: import("../orpc-contracts/index.js").Operati
         queued: "queued";
     }>;
     response: z.ZodNullable<z.ZodString>;
+    delivery: z.ZodOptional<z.ZodObject<{
+        mode: z.ZodEnum<{
+            queue: "queue";
+            started: "started";
+            steer: "steer";
+        }>;
+        state: z.ZodEnum<{
+            applied: "applied";
+            cancelled: "cancelled";
+            claimed: "claimed";
+            completed: "completed";
+            not_applied: "not_applied";
+            pending: "pending";
+            processing: "processing";
+            queued: "queued";
+        }>;
+        targetRunId: z.ZodOptional<z.ZodString>;
+        consumingRunId: z.ZodOptional<z.ZodString>;
+        reason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>>;
 }, z.core.$strip>, "api">;

@@ -59,7 +59,7 @@ export type DetectionSignalGroup = keyof typeof DETECTION_SIGNAL_GROUPS;
  * project sets its availability; turning it off sets `planned` again.
  */
 export declare const DETECTION_SIGNAL_AVAILABILITY: readonly ["live", "planned"];
-export type DetectionSignalAvailability = (typeof DETECTION_SIGNAL_AVAILABILITY)[number];
+type DetectionSignalAvailability = (typeof DETECTION_SIGNAL_AVAILABILITY)[number];
 /**
  * Third-party dependency failures, each mapped onto the signal that detects
  * it (docs/design/app/seo-content-pages-v3).
@@ -129,7 +129,7 @@ export declare const DETECTION_SIGNALS: {
     };
     readonly volume_shift: {
         readonly label: "Volume shift";
-        readonly description: "An event's rate jumps or drops against its own baseline, aware of time of day and day of week.";
+        readonly description: "An event's rate jumps or drops far outside its normal pattern.";
         readonly example: "Password reset emails at 6x a normal Tuesday.";
         readonly group: "log_stream_behavior";
         readonly categories: readonly ["silent_failure", "outage"];
@@ -545,8 +545,8 @@ export declare const DETECTION_SIGNALS: {
     };
     readonly business_metric_drift: {
         readonly label: "Business metric drift";
-        readonly description: "Signups, applications, payments or messages are out of range for this hour.";
-        readonly example: "Applications down 35% versus the same hour last week.";
+        readonly description: "Signups, applications, payments or messages move far outside their usual range.";
+        readonly example: "Applications down 35% from their usual level.";
         readonly group: "data_integrity_and_business_outcomes";
         readonly categories: readonly ["business_flow_breakage"];
         readonly logSourceCategories: readonly ["cloud_platforms", "sdks", "observability_tools", "telemetry_pipelines"];
@@ -755,6 +755,7 @@ export declare const DETECTION_SIGNALS: {
         readonly availability: "planned";
     };
 };
-export type DetectionSignalKey = keyof typeof DETECTION_SIGNALS;
+type DetectionSignalKey = keyof typeof DETECTION_SIGNALS;
 /** The signals in catalog order. */
 export declare const DETECTION_SIGNAL_KEYS: [DetectionSignalKey, ...DetectionSignalKey[]];
+export {};
