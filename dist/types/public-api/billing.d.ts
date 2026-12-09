@@ -116,6 +116,10 @@ export declare const BillingResolvedEntitlementSchema: z.ZodUnion<readonly [z.Zo
 }, z.core.$strip>>]>;
 export declare const GetBillingSummaryInputSchema: z.ZodObject<{
     organizationId: z.ZodOptional<z.ZodString>;
+    view: z.ZodOptional<z.ZodEnum<{
+        full: "full";
+        summary: "summary";
+    }>>;
 }, z.core.$strip>;
 export type GetBillingSummaryInput = z.infer<typeof GetBillingSummaryInputSchema>;
 export declare const IncludedUsageExhaustionSchema: z.ZodObject<{
@@ -266,7 +270,7 @@ export declare const GetBillingSummaryOutputSchema: z.ZodObject<{
             effective: z.ZodLiteral<"next_cycle">;
         }, z.core.$strip>>;
     }, z.core.$strip>>]>>;
-    currentPlan: z.ZodNullable<z.ZodObject<{
+    currentPlan: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         slug: z.ZodString;
         name: z.ZodString;
         price: z.ZodNullable<z.ZodString>;
@@ -354,7 +358,7 @@ export declare const GetBillingSummaryOutputSchema: z.ZodObject<{
                 effective: z.ZodLiteral<"next_cycle">;
             }, z.core.$strip>>;
         }, z.core.$strip>>]>>;
-    }, z.core.$strip>>;
+    }, z.core.$strip>>>;
 }, z.core.$strip>;
 export type GetBillingSummaryOutput = z.infer<typeof GetBillingSummaryOutputSchema>;
 export declare const GetBillingUsageInputSchema: z.ZodObject<{
@@ -530,6 +534,10 @@ export declare const ListBillingTransactionsOutputSchema: z.ZodObject<{
 export type ListBillingTransactionsOutput = z.infer<typeof ListBillingTransactionsOutputSchema>;
 export declare const getBillingSummary: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     organizationId: z.ZodOptional<z.ZodString>;
+    view: z.ZodOptional<z.ZodEnum<{
+        full: "full";
+        summary: "summary";
+    }>>;
 }, z.core.$strip>, z.ZodObject<{
     usageAccess: z.ZodArray<z.ZodObject<{
         product: z.ZodEnum<{
@@ -658,7 +666,7 @@ export declare const getBillingSummary: import("../orpc-contracts/index.js").Ope
             effective: z.ZodLiteral<"next_cycle">;
         }, z.core.$strip>>;
     }, z.core.$strip>>]>>;
-    currentPlan: z.ZodNullable<z.ZodObject<{
+    currentPlan: z.ZodOptional<z.ZodNullable<z.ZodObject<{
         slug: z.ZodString;
         name: z.ZodString;
         price: z.ZodNullable<z.ZodString>;
@@ -746,7 +754,7 @@ export declare const getBillingSummary: import("../orpc-contracts/index.js").Ope
                 effective: z.ZodLiteral<"next_cycle">;
             }, z.core.$strip>>;
         }, z.core.$strip>>]>>;
-    }, z.core.$strip>>;
+    }, z.core.$strip>>>;
 }, z.core.$strip>, "api">;
 export declare const getBillingUsage: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     organizationId: z.ZodOptional<z.ZodString>;
@@ -2457,6 +2465,10 @@ export declare const deleteUsageBudget: import("../orpc-contracts/index.js").Ope
 export declare const billingContract: {
     readonly getSummary: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         organizationId: z.ZodOptional<z.ZodString>;
+        view: z.ZodOptional<z.ZodEnum<{
+            full: "full";
+            summary: "summary";
+        }>>;
     }, z.core.$strip>, z.ZodObject<{
         usageAccess: z.ZodArray<z.ZodObject<{
             product: z.ZodEnum<{
@@ -2585,7 +2597,7 @@ export declare const billingContract: {
                 effective: z.ZodLiteral<"next_cycle">;
             }, z.core.$strip>>;
         }, z.core.$strip>>]>>;
-        currentPlan: z.ZodNullable<z.ZodObject<{
+        currentPlan: z.ZodOptional<z.ZodNullable<z.ZodObject<{
             slug: z.ZodString;
             name: z.ZodString;
             price: z.ZodNullable<z.ZodString>;
@@ -2673,7 +2685,7 @@ export declare const billingContract: {
                     effective: z.ZodLiteral<"next_cycle">;
                 }, z.core.$strip>>;
             }, z.core.$strip>>]>>;
-        }, z.core.$strip>>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly getUsage: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         organizationId: z.ZodOptional<z.ZodString>;

@@ -29,6 +29,7 @@ export declare const McpConnectorSchema: z.ZodObject<{
             connected: "connected";
             connecting: "connecting";
             needs_attention: "needs_attention";
+            needs_credentials: "needs_credentials";
             not_connected: "not_connected";
             update_permissions: "update_permissions";
         }>;
@@ -156,6 +157,7 @@ export declare const ListMcpConnectorsOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -273,6 +275,7 @@ export declare const listMcpConnectors: import("../orpc-contracts/index.js").Ope
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -389,6 +392,7 @@ export declare const GetMcpConnectorOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -506,6 +510,7 @@ export declare const getMcpConnector: import("../orpc-contracts/index.js").Opera
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -622,6 +627,7 @@ export declare const GetMcpConnectorDetailsOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -746,6 +752,7 @@ export declare const getMcpConnectorDetails: import("../orpc-contracts/index.js"
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -975,6 +982,7 @@ export declare const CreateMcpConnectorOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1109,6 +1117,7 @@ export declare const createMcpConnector: import("../orpc-contracts/index.js").Op
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1242,6 +1251,7 @@ export declare const UpdateMcpConnectorOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1376,6 +1386,7 @@ export declare const updateMcpConnector: import("../orpc-contracts/index.js").Op
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1503,6 +1514,7 @@ export declare const SetMcpConnectorReadOnlyOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1621,6 +1633,7 @@ export declare const setMcpConnectorReadOnly: import("../orpc-contracts/index.js
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1774,6 +1787,7 @@ export declare const GetMcpOAuthInstallAttemptOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1897,6 +1911,7 @@ export declare const getMcpOAuthInstallAttempt: import("../orpc-contracts/index.
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -2013,6 +2028,7 @@ export declare const mcpConnectorsContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -2128,6 +2144,7 @@ export declare const mcpConnectorsContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -2243,6 +2260,7 @@ export declare const mcpConnectorsContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -2406,6 +2424,7 @@ export declare const mcpConnectorsContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -2538,6 +2557,7 @@ export declare const mcpConnectorsContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -2658,6 +2678,7 @@ export declare const mcpConnectorsContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -2793,6 +2814,7 @@ export declare const mcpConnectorsContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;

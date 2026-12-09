@@ -3,8 +3,8 @@ import { z } from "zod";
  * The forge provider ids on the wire, shared by every service contract.
  * Contracts may import only other contracts, so this mirrors
  * `FORGE_PROVIDER_IDS` in `@sazabi/forge-provider` instead of importing it;
- * `integration-tests/src/connections/forge-provider-contract.test.ts` fails
- * the build when the two lists drift.
+ * no automated test catches the two lists drifting, so keep them in sync by
+ * hand.
  */
 export declare const ForgeProviderSchema: z.ZodEnum<{
     bitbucket: "bitbucket";

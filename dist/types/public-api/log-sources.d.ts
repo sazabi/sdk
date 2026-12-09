@@ -23,11 +23,16 @@ export declare const LogSourceProviderInfoSchema: z.ZodObject<{
         manual: "manual";
         native: "native";
     }>>;
+    streamCardinality: z.ZodEnum<{
+        multi: "multi";
+        single: "single";
+    }>;
     metadataFields: z.ZodArray<z.ZodObject<{
         name: z.ZodString;
         type: z.ZodString;
         required: z.ZodBoolean;
         sensitive: z.ZodBoolean;
+        userSupplied: z.ZodBoolean;
         description: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>>;
     setupSkill: z.ZodNullable<z.ZodString>;
@@ -198,6 +203,7 @@ export declare const LogSourceSchema: z.ZodObject<{
             connected: "connected";
             connecting: "connecting";
             needs_attention: "needs_attention";
+            needs_credentials: "needs_credentials";
             not_connected: "not_connected";
             update_permissions: "update_permissions";
         }>;
@@ -343,6 +349,10 @@ export declare const LogSourceSchema: z.ZodObject<{
     }>;
     name: z.ZodString;
     streamCount: z.ZodNumber;
+    streamCardinality: z.ZodOptional<z.ZodEnum<{
+        multi: "multi";
+        single: "single";
+    }>>;
     createdAt: z.ZodString;
 }, z.core.$strip>;
 /**
@@ -362,6 +372,7 @@ export declare const LogSourceDetailSchema: z.ZodObject<{
             connected: "connected";
             connecting: "connecting";
             needs_attention: "needs_attention";
+            needs_credentials: "needs_credentials";
             not_connected: "not_connected";
             update_permissions: "update_permissions";
         }>;
@@ -507,6 +518,10 @@ export declare const LogSourceDetailSchema: z.ZodObject<{
     }>;
     name: z.ZodString;
     streamCount: z.ZodNumber;
+    streamCardinality: z.ZodOptional<z.ZodEnum<{
+        multi: "multi";
+        single: "single";
+    }>>;
     createdAt: z.ZodString;
     streams: z.ZodArray<z.ZodObject<{
         id: z.ZodString;
@@ -570,11 +585,16 @@ export declare const ListLogSourceProvidersOutputSchema: z.ZodObject<{
             manual: "manual";
             native: "native";
         }>>;
+        streamCardinality: z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>;
         metadataFields: z.ZodArray<z.ZodObject<{
             name: z.ZodString;
             type: z.ZodString;
             required: z.ZodBoolean;
             sensitive: z.ZodBoolean;
+            userSupplied: z.ZodBoolean;
             description: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>>;
         setupSkill: z.ZodNullable<z.ZodString>;
@@ -589,11 +609,16 @@ export declare const listLogSourceProviders: import("../orpc-contracts/index.js"
             manual: "manual";
             native: "native";
         }>>;
+        streamCardinality: z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>;
         metadataFields: z.ZodArray<z.ZodObject<{
             name: z.ZodString;
             type: z.ZodString;
             required: z.ZodBoolean;
             sensitive: z.ZodBoolean;
+            userSupplied: z.ZodBoolean;
             description: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>>;
         setupSkill: z.ZodNullable<z.ZodString>;
@@ -706,6 +731,7 @@ export declare const ListLogSourcesOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -851,6 +877,10 @@ export declare const ListLogSourcesOutputSchema: z.ZodObject<{
         }>;
         name: z.ZodString;
         streamCount: z.ZodNumber;
+        streamCardinality: z.ZodOptional<z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>>;
         createdAt: z.ZodString;
     }, z.core.$strip>>;
 }, z.core.$strip>;
@@ -962,6 +992,7 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1107,6 +1138,10 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
         }>;
         name: z.ZodString;
         streamCount: z.ZodNumber;
+        streamCardinality: z.ZodOptional<z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>>;
         createdAt: z.ZodString;
     }, z.core.$strip>>;
 }, z.core.$strip>, "api">;
@@ -1251,6 +1286,7 @@ export declare const CreateLogSourceOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1396,6 +1432,10 @@ export declare const CreateLogSourceOutputSchema: z.ZodObject<{
         }>;
         name: z.ZodString;
         streamCount: z.ZodNumber;
+        streamCardinality: z.ZodOptional<z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>>;
         createdAt: z.ZodString;
     }, z.core.$strip>;
     streamId: z.ZodOptional<z.ZodString>;
@@ -1567,6 +1607,7 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1712,6 +1753,10 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
         }>;
         name: z.ZodString;
         streamCount: z.ZodNumber;
+        streamCardinality: z.ZodOptional<z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>>;
         createdAt: z.ZodString;
     }, z.core.$strip>;
     streamId: z.ZodOptional<z.ZodString>;
@@ -1758,6 +1803,7 @@ export declare const GetLogSourceOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1903,6 +1949,10 @@ export declare const GetLogSourceOutputSchema: z.ZodObject<{
         }>;
         name: z.ZodString;
         streamCount: z.ZodNumber;
+        streamCardinality: z.ZodOptional<z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>>;
         createdAt: z.ZodString;
         streams: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
@@ -1976,6 +2026,7 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -2121,6 +2172,10 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
         }>;
         name: z.ZodString;
         streamCount: z.ZodNumber;
+        streamCardinality: z.ZodOptional<z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>>;
         createdAt: z.ZodString;
         streams: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
@@ -2176,10 +2231,30 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
         }, z.core.$strip>>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
+export declare const GetLogSourceDetailsInputSchema: z.ZodObject<{
+    logSourceId: z.ZodString;
+}, z.core.$strip>;
+export declare const GetLogSourceDetailsOutputSchema: z.ZodObject<{
+    values: z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        label: z.ZodString;
+        value: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
+export type GetLogSourceDetailsInput = z.infer<typeof GetLogSourceDetailsInputSchema>;
+export type GetLogSourceDetailsOutput = z.infer<typeof GetLogSourceDetailsOutputSchema>;
+export declare const getLogSourceDetails: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+    logSourceId: z.ZodString;
+}, z.core.$strip>, z.ZodObject<{
+    values: z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        label: z.ZodString;
+        value: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>, "api">;
 export declare const UpdateLogSourceInputSchema: z.ZodObject<{
     credentials: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     logSourceId: z.ZodString;
-    enabled: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strict>;
 export declare const UpdateLogSourceOutputSchema: z.ZodObject<{
     logSource: z.ZodObject<{
@@ -2195,6 +2270,7 @@ export declare const UpdateLogSourceOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -2340,6 +2416,10 @@ export declare const UpdateLogSourceOutputSchema: z.ZodObject<{
         }>;
         name: z.ZodString;
         streamCount: z.ZodNumber;
+        streamCardinality: z.ZodOptional<z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>>;
         createdAt: z.ZodString;
     }, z.core.$strip>;
 }, z.core.$strip>;
@@ -2348,7 +2428,6 @@ export type UpdateLogSourceOutput = z.infer<typeof UpdateLogSourceOutputSchema>;
 export declare const updateLogSource: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     credentials: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     logSourceId: z.ZodString;
-    enabled: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strict>, z.ZodObject<{
     logSource: z.ZodObject<{
         ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
@@ -2363,6 +2442,7 @@ export declare const updateLogSource: import("../orpc-contracts/index.js").Opera
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -2508,6 +2588,10 @@ export declare const updateLogSource: import("../orpc-contracts/index.js").Opera
         }>;
         name: z.ZodString;
         streamCount: z.ZodNumber;
+        streamCardinality: z.ZodOptional<z.ZodEnum<{
+            multi: "multi";
+            single: "single";
+        }>>;
         createdAt: z.ZodString;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
@@ -2535,11 +2619,16 @@ export declare const logSourcesContract: {
                 manual: "manual";
                 native: "native";
             }>>;
+            streamCardinality: z.ZodEnum<{
+                multi: "multi";
+                single: "single";
+            }>;
             metadataFields: z.ZodArray<z.ZodObject<{
                 name: z.ZodString;
                 type: z.ZodString;
                 required: z.ZodBoolean;
                 sensitive: z.ZodBoolean;
+                userSupplied: z.ZodBoolean;
                 description: z.ZodNullable<z.ZodString>;
             }, z.core.$strip>>;
             setupSkill: z.ZodNullable<z.ZodString>;
@@ -2651,6 +2740,7 @@ export declare const logSourcesContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -2796,6 +2886,10 @@ export declare const logSourcesContract: {
             }>;
             name: z.ZodString;
             streamCount: z.ZodNumber;
+            streamCardinality: z.ZodOptional<z.ZodEnum<{
+                multi: "multi";
+                single: "single";
+            }>>;
             createdAt: z.ZodString;
         }, z.core.$strip>>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
@@ -2939,6 +3033,7 @@ export declare const logSourcesContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -3084,6 +3179,10 @@ export declare const logSourcesContract: {
             }>;
             name: z.ZodString;
             streamCount: z.ZodNumber;
+            streamCardinality: z.ZodOptional<z.ZodEnum<{
+                multi: "multi";
+                single: "single";
+            }>>;
             createdAt: z.ZodString;
         }, z.core.$strip>;
         streamId: z.ZodOptional<z.ZodString>;
@@ -3129,6 +3228,7 @@ export declare const logSourcesContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -3274,6 +3374,10 @@ export declare const logSourcesContract: {
             }>;
             name: z.ZodString;
             streamCount: z.ZodNumber;
+            streamCardinality: z.ZodOptional<z.ZodEnum<{
+                multi: "multi";
+                single: "single";
+            }>>;
             createdAt: z.ZodString;
             streams: z.ZodArray<z.ZodObject<{
                 id: z.ZodString;
@@ -3329,10 +3433,18 @@ export declare const logSourcesContract: {
             }, z.core.$strip>>;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+    readonly details: import("@orpc/contract").ContractProcedure<z.ZodObject<{
+        logSourceId: z.ZodString;
+    }, z.core.$strip>, z.ZodObject<{
+        values: z.ZodArray<z.ZodObject<{
+            key: z.ZodString;
+            label: z.ZodString;
+            value: z.ZodString;
+        }, z.core.$strip>>;
+    }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly update: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         credentials: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
         logSourceId: z.ZodString;
-        enabled: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strict>, z.ZodObject<{
         logSource: z.ZodObject<{
             ingestionState: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
@@ -3347,6 +3459,7 @@ export declare const logSourcesContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;
@@ -3492,6 +3605,10 @@ export declare const logSourcesContract: {
             }>;
             name: z.ZodString;
             streamCount: z.ZodNumber;
+            streamCardinality: z.ZodOptional<z.ZodEnum<{
+                multi: "multi";
+                single: "single";
+            }>>;
             createdAt: z.ZodString;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;

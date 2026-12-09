@@ -760,6 +760,7 @@ export declare const RecapSchema: z.ZodObject<{
     reasons: z.ZodArray<z.ZodString>;
     text: z.ZodString;
     mdx: z.ZodNullable<z.ZodString>;
+    mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
 }, z.core.$strip>;
 export type Recap = z.infer<typeof RecapSchema>;
 export declare const ListRecapsInputSchema: z.ZodObject<{
@@ -1422,6 +1423,7 @@ export declare const GetRecapOutputSchema: z.ZodObject<{
         reasons: z.ZodArray<z.ZodString>;
         text: z.ZodString;
         mdx: z.ZodNullable<z.ZodString>;
+        mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
     }, z.core.$strip>;
     liveCharts: z.ZodRecord<z.ZodString, z.ZodObject<{
         artifact: z.ZodObject<{
@@ -2043,6 +2045,7 @@ export declare const RecapPreviewSchema: z.ZodObject<{
     reasons: z.ZodArray<z.ZodString>;
     text: z.ZodString;
     mdx: z.ZodNullable<z.ZodString>;
+    mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
 }, z.core.$strip>;
 export type RecapPreview = z.infer<typeof RecapPreviewSchema>;
 export declare const RenderRecapInputSchema: z.ZodObject<{
@@ -2312,6 +2315,7 @@ export declare const RenderRecapOutputSchema: z.ZodObject<{
         reasons: z.ZodArray<z.ZodString>;
         text: z.ZodString;
         mdx: z.ZodNullable<z.ZodString>;
+        mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type RenderRecapOutput = z.infer<typeof RenderRecapOutputSchema>;
@@ -2627,6 +2631,7 @@ export declare const getRecap: import("../orpc-contracts/index.js").OperationDef
         reasons: z.ZodArray<z.ZodString>;
         text: z.ZodString;
         mdx: z.ZodNullable<z.ZodString>;
+        mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
     }, z.core.$strip>;
     liveCharts: z.ZodRecord<z.ZodString, z.ZodObject<{
         artifact: z.ZodObject<{
@@ -3251,6 +3256,7 @@ export declare const renderRecap: import("../orpc-contracts/index.js").Operation
         reasons: z.ZodArray<z.ZodString>;
         text: z.ZodString;
         mdx: z.ZodNullable<z.ZodString>;
+        mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 export declare const getProjectDailyRecapSettings: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{

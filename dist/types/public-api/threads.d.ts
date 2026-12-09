@@ -66,16 +66,11 @@ export declare const MessageSchema: z.ZodObject<{
     }, z.core.$strip>, z.ZodObject<{
         type: z.ZodLiteral<"artifact">;
         name: z.ZodEnum<{
-            alert_card: "alert_card";
-            integration_required: "integration_required";
-            issue_card: "issue_card";
-            log_detail: "log_detail";
             mdx: "mdx";
-            table: "table";
-            timeseries: "timeseries";
         }>;
         data: z.ZodOptional<z.ZodAny>;
         toolCallId: z.ZodOptional<z.ZodString>;
+        ref: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, z.ZodObject<{
         type: z.ZodLiteral<"fork">;
         sourceThreadId: z.ZodString;
@@ -139,6 +134,26 @@ export declare const MessageSchema: z.ZodObject<{
     }>;
     createdAt: z.ZodString;
 }, z.core.$strip>;
+/**
+ * True for a stored content part of type `artifact`, whatever its name. An
+ * artifact reference's index counts these, so the reference to an MDX part
+ * stays the same when the public shape drops another artifact part before it.
+ */
+export declare const isStoredArtifactPart: (part: unknown) => boolean;
+/**
+ * The reference (`<messageId>:<index>`) the public API gives the artifact part
+ * with this tool call id, or undefined when the public message does not carry
+ * it. The index counts the message's stored artifact parts, from 0, in order:
+ * the same count `messages.list` reports as `ref` and `artifacts.datasets.*`
+ * resolves, so a caller that holds the raw content (the Slack relay) names the
+ * artifact the server will find.
+ */
+export declare const publicArtifactRef: ({ messageId, content, toolCallId, }: {
+    messageId: string;
+    /** The message's raw content parts. */
+    content: readonly unknown[];
+    toolCallId: string;
+}) => string | undefined;
 /**
  * Input schema for listing threads
  */
@@ -257,16 +272,11 @@ export declare const GetThreadOutputSchema: z.ZodObject<{
         }, z.core.$strip>, z.ZodObject<{
             type: z.ZodLiteral<"artifact">;
             name: z.ZodEnum<{
-                alert_card: "alert_card";
-                integration_required: "integration_required";
-                issue_card: "issue_card";
-                log_detail: "log_detail";
                 mdx: "mdx";
-                table: "table";
-                timeseries: "timeseries";
             }>;
             data: z.ZodOptional<z.ZodAny>;
             toolCallId: z.ZodOptional<z.ZodString>;
+            ref: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
             type: z.ZodLiteral<"fork">;
             sourceThreadId: z.ZodString;
@@ -590,16 +600,11 @@ export declare const getThread: import("../orpc-contracts/index.js").OperationDe
         }, z.core.$strip>, z.ZodObject<{
             type: z.ZodLiteral<"artifact">;
             name: z.ZodEnum<{
-                alert_card: "alert_card";
-                integration_required: "integration_required";
-                issue_card: "issue_card";
-                log_detail: "log_detail";
                 mdx: "mdx";
-                table: "table";
-                timeseries: "timeseries";
             }>;
             data: z.ZodOptional<z.ZodAny>;
             toolCallId: z.ZodOptional<z.ZodString>;
+            ref: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
             type: z.ZodLiteral<"fork">;
             sourceThreadId: z.ZodString;
@@ -1166,16 +1171,11 @@ export declare const threadsContract: {
             }, z.core.$strip>, z.ZodObject<{
                 type: z.ZodLiteral<"artifact">;
                 name: z.ZodEnum<{
-                    alert_card: "alert_card";
-                    integration_required: "integration_required";
-                    issue_card: "issue_card";
-                    log_detail: "log_detail";
                     mdx: "mdx";
-                    table: "table";
-                    timeseries: "timeseries";
                 }>;
                 data: z.ZodOptional<z.ZodAny>;
                 toolCallId: z.ZodOptional<z.ZodString>;
+                ref: z.ZodOptional<z.ZodString>;
             }, z.core.$strip>, z.ZodObject<{
                 type: z.ZodLiteral<"fork">;
                 sourceThreadId: z.ZodString;

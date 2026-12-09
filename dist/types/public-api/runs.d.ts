@@ -64,15 +64,6 @@ export declare const runFailureRetryabilitySets: {
     readonly undecided: Set<"ambient_denied" | "billing_account_missing" | "billing_admission_unavailable" | "cancelled" | "credit_balance_depleted" | "credit_balance_missing" | "grpc_message_too_large" | "permission" | "policy" | "provider" | "provider_rejected" | "rate_limit" | "sandbox_concurrency" | "sandbox_failed" | "sandbox_missing" | "subscription_blocked" | "subscription_missing" | "timeout" | "tool_failed" | "unknown" | "workflow_died" | "workflow_start_failed">;
 };
 /**
- * Whether an identical re-run is worth attempting for this failure class.
- *
- * Three-valued on purpose. Null means "no answer": the run did not fail, its
- * writer predates the classification, or the class is one of the deliberately
- * undecided ones above. Collapsing any of those into `false` would dress up an
- * absent signal as a decision not to retry.
- */
-export declare const isRetryableRunFailureClass: (failureClass: string | null | undefined) => boolean | null;
-/**
  * Projects a persisted run's failure columns into the published pair.
  *
  * Gated on the run's own status: the typed failure is defined only for an

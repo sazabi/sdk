@@ -109,7 +109,7 @@ export declare const publicApiContract: {
             updatedAt: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            organizationId: import("zod").ZodString;
+            organizationId: import("zod").ZodOptional<import("zod").ZodString>;
             projectId: import("zod").ZodString;
             issueId: import("zod").ZodOptional<import("zod").ZodString>;
             threadId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -1234,6 +1234,620 @@ export declare const publicApiContract: {
             artifactId: import("zod").ZodString;
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, import("zod").ZodVoid, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly datasets: {
+            readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodOptional<import("zod").ZodString>;
+                ref: import("zod").ZodString;
+                dataset: import("zod").ZodOptional<import("zod").ZodCoercedNumber<unknown>>;
+                rowOffset: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
+                rowLimit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
+                includeSource: import("zod").ZodDefault<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                ref: import("zod").ZodString;
+                kind: import("zod").ZodEnum<{
+                    mdx: "mdx";
+                }>;
+                title: import("zod").ZodNullable<import("zod").ZodString>;
+                displayMode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                    inline: "inline";
+                    page: "page";
+                }>>;
+                pageId: import("zod").ZodNullable<import("zod").ZodString>;
+                legacy: import("zod").ZodBoolean;
+                threadId: import("zod").ZodNullable<import("zod").ZodString>;
+                messageId: import("zod").ZodNullable<import("zod").ZodString>;
+                issueId: import("zod").ZodNullable<import("zod").ZodString>;
+                createdAt: import("zod").ZodString;
+                datasets: import("zod").ZodArray<import("zod").ZodObject<{
+                    id: import("zod").ZodNumber;
+                    component: import("zod").ZodEnum<{
+                        Chart: "Chart";
+                        FlameChart: "FlameChart";
+                        GraphChart: "GraphChart";
+                        Heatmap: "Heatmap";
+                        Metric: "Metric";
+                        PieChart: "PieChart";
+                        ServiceHealth: "ServiceHealth";
+                        Table: "Table";
+                        TreemapChart: "TreemapChart";
+                        WaterfallChart: "WaterfallChart";
+                    }>;
+                    part: import("zod").ZodOptional<import("zod").ZodEnum<{
+                        edges: "edges";
+                        nodes: "nodes";
+                        trend: "trend";
+                    }>>;
+                    title: import("zod").ZodNullable<import("zod").ZodString>;
+                    line: import("zod").ZodNullable<import("zod").ZodNumber>;
+                    encoding: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodArray<import("zod").ZodString>, import("zod").ZodBoolean]>>>;
+                    columns: import("zod").ZodArray<import("zod").ZodString>;
+                    rowCount: import("zod").ZodNumber;
+                    rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean, import("zod").ZodNull]>>>;
+                }, import("zod/v4/core").$strip>>;
+                rowsTruncated: import("zod").ZodBoolean;
+                nextRowOffset: import("zod").ZodNullable<import("zod").ZodNumber>;
+                source: import("zod").ZodOptional<import("zod").ZodString>;
+                legacyPayload: import("zod").ZodOptional<import("zod").ZodUnknown>;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+            readonly download: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodOptional<import("zod").ZodString>;
+                ref: import("zod").ZodString;
+                format: import("zod").ZodDefault<import("zod").ZodEnum<{
+                    csv: "csv";
+                    json: "json";
+                    mdx: "mdx";
+                }>>;
+                dataset: import("zod").ZodOptional<import("zod").ZodCoercedNumber<unknown>>;
+                raw: import("zod").ZodDefault<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                filename: import("zod").ZodString;
+                contentType: import("zod").ZodEnum<{
+                    "application/json; charset=utf-8": "application/json; charset=utf-8";
+                    "text/csv; charset=utf-8": "text/csv; charset=utf-8";
+                    "text/markdown; charset=utf-8": "text/markdown; charset=utf-8";
+                }>;
+                content: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
+    };
+    readonly connections: {
+        readonly attention: {
+            readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                organizationId: import("zod").ZodOptional<import("zod").ZodString>;
+                scope: import("zod").ZodDefault<import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                }>>;
+                projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                items: import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    resourceId: import("zod").ZodString;
+                    providerId: import("zod").ZodString;
+                    scope: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                    id: import("zod").ZodString;
+                    displayName: import("zod").ZodString;
+                    status: import("zod").ZodObject<{
+                        state: import("zod").ZodEnum<{
+                            connected: "connected";
+                            connecting: "connecting";
+                            needs_attention: "needs_attention";
+                            needs_credentials: "needs_credentials";
+                            not_connected: "not_connected";
+                            update_permissions: "update_permissions";
+                        }>;
+                        reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            configuration_invalid: "configuration_invalid";
+                            credentials_rejected: "credentials_rejected";
+                            discovery_failed: "discovery_failed";
+                            health_check_failed: "health_check_failed";
+                            permissions_missing: "permissions_missing";
+                            recovery_required: "recovery_required";
+                            stream_failed: "stream_failed";
+                        }>>;
+                        checkedAt: import("zod").ZodNullable<import("zod").ZodString>;
+                        verification: import("zod").ZodEnum<{
+                            unverified: "unverified";
+                            verified: "verified";
+                        }>;
+                    }, import("zod/v4/core").$strip>;
+                    remediationTarget: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            connected_account: "connected_account";
+                            integration: "integration";
+                            log_source: "log_source";
+                            mcp_connector: "mcp_connector";
+                            sandbox_cli: "sandbox_cli";
+                        }>;
+                        resourceId: import("zod").ZodString;
+                        providerId: import("zod").ZodString;
+                        scope: import("zod").ZodObject<{
+                            kind: import("zod").ZodEnum<{
+                                organization: "organization";
+                                project: "project";
+                                user: "user";
+                            }>;
+                            id: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                    }, import("zod/v4/core").$strip>;
+                    pendingFeatures: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                }, import("zod/v4/core").$strip>>;
+                total: import("zod").ZodNumber;
+                updates: import("zod").ZodDefault<import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    resourceId: import("zod").ZodString;
+                    providerId: import("zod").ZodString;
+                    scope: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                    id: import("zod").ZodString;
+                    displayName: import("zod").ZodString;
+                    status: import("zod").ZodObject<{
+                        state: import("zod").ZodEnum<{
+                            connected: "connected";
+                            connecting: "connecting";
+                            needs_attention: "needs_attention";
+                            needs_credentials: "needs_credentials";
+                            not_connected: "not_connected";
+                            update_permissions: "update_permissions";
+                        }>;
+                        reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            configuration_invalid: "configuration_invalid";
+                            credentials_rejected: "credentials_rejected";
+                            discovery_failed: "discovery_failed";
+                            health_check_failed: "health_check_failed";
+                            permissions_missing: "permissions_missing";
+                            recovery_required: "recovery_required";
+                            stream_failed: "stream_failed";
+                        }>>;
+                        checkedAt: import("zod").ZodNullable<import("zod").ZodString>;
+                        verification: import("zod").ZodEnum<{
+                            unverified: "unverified";
+                            verified: "verified";
+                        }>;
+                    }, import("zod/v4/core").$strip>;
+                    remediationTarget: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            connected_account: "connected_account";
+                            integration: "integration";
+                            log_source: "log_source";
+                            mcp_connector: "mcp_connector";
+                            sandbox_cli: "sandbox_cli";
+                        }>;
+                        resourceId: import("zod").ZodString;
+                        providerId: import("zod").ZodString;
+                        scope: import("zod").ZodObject<{
+                            kind: import("zod").ZodEnum<{
+                                organization: "organization";
+                                project: "project";
+                                user: "user";
+                            }>;
+                            id: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                    }, import("zod/v4/core").$strip>;
+                    pendingFeatures: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                }, import("zod/v4/core").$strip>>>;
+                coverage: import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    scope: import("zod").ZodNullable<import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>>;
+                    state: import("zod").ZodEnum<{
+                        complete: "complete";
+                        not_applicable: "not_applicable";
+                        unavailable: "unavailable";
+                    }>;
+                    canRetainPrevious: import("zod").ZodBoolean;
+                }, import("zod/v4/core").$strip>>;
+                evaluatedAt: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
+        readonly accountAttention: {
+            readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                items: import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    resourceId: import("zod").ZodString;
+                    providerId: import("zod").ZodString;
+                    scope: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                    id: import("zod").ZodString;
+                    displayName: import("zod").ZodString;
+                    status: import("zod").ZodObject<{
+                        state: import("zod").ZodEnum<{
+                            connected: "connected";
+                            connecting: "connecting";
+                            needs_attention: "needs_attention";
+                            needs_credentials: "needs_credentials";
+                            not_connected: "not_connected";
+                            update_permissions: "update_permissions";
+                        }>;
+                        reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            configuration_invalid: "configuration_invalid";
+                            credentials_rejected: "credentials_rejected";
+                            discovery_failed: "discovery_failed";
+                            health_check_failed: "health_check_failed";
+                            permissions_missing: "permissions_missing";
+                            recovery_required: "recovery_required";
+                            stream_failed: "stream_failed";
+                        }>>;
+                        checkedAt: import("zod").ZodNullable<import("zod").ZodString>;
+                        verification: import("zod").ZodEnum<{
+                            unverified: "unverified";
+                            verified: "verified";
+                        }>;
+                    }, import("zod/v4/core").$strip>;
+                    remediationTarget: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            connected_account: "connected_account";
+                            integration: "integration";
+                            log_source: "log_source";
+                            mcp_connector: "mcp_connector";
+                            sandbox_cli: "sandbox_cli";
+                        }>;
+                        resourceId: import("zod").ZodString;
+                        providerId: import("zod").ZodString;
+                        scope: import("zod").ZodObject<{
+                            kind: import("zod").ZodEnum<{
+                                organization: "organization";
+                                project: "project";
+                                user: "user";
+                            }>;
+                            id: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                    }, import("zod/v4/core").$strip>;
+                    pendingFeatures: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                }, import("zod/v4/core").$strip>>;
+                total: import("zod").ZodNumber;
+                updates: import("zod").ZodDefault<import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    resourceId: import("zod").ZodString;
+                    providerId: import("zod").ZodString;
+                    scope: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                    id: import("zod").ZodString;
+                    displayName: import("zod").ZodString;
+                    status: import("zod").ZodObject<{
+                        state: import("zod").ZodEnum<{
+                            connected: "connected";
+                            connecting: "connecting";
+                            needs_attention: "needs_attention";
+                            needs_credentials: "needs_credentials";
+                            not_connected: "not_connected";
+                            update_permissions: "update_permissions";
+                        }>;
+                        reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            configuration_invalid: "configuration_invalid";
+                            credentials_rejected: "credentials_rejected";
+                            discovery_failed: "discovery_failed";
+                            health_check_failed: "health_check_failed";
+                            permissions_missing: "permissions_missing";
+                            recovery_required: "recovery_required";
+                            stream_failed: "stream_failed";
+                        }>>;
+                        checkedAt: import("zod").ZodNullable<import("zod").ZodString>;
+                        verification: import("zod").ZodEnum<{
+                            unverified: "unverified";
+                            verified: "verified";
+                        }>;
+                    }, import("zod/v4/core").$strip>;
+                    remediationTarget: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            connected_account: "connected_account";
+                            integration: "integration";
+                            log_source: "log_source";
+                            mcp_connector: "mcp_connector";
+                            sandbox_cli: "sandbox_cli";
+                        }>;
+                        resourceId: import("zod").ZodString;
+                        providerId: import("zod").ZodString;
+                        scope: import("zod").ZodObject<{
+                            kind: import("zod").ZodEnum<{
+                                organization: "organization";
+                                project: "project";
+                                user: "user";
+                            }>;
+                            id: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                    }, import("zod/v4/core").$strip>;
+                    pendingFeatures: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                }, import("zod/v4/core").$strip>>>;
+                coverage: import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    scope: import("zod").ZodNullable<import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>>;
+                    state: import("zod").ZodEnum<{
+                        complete: "complete";
+                        not_applicable: "not_applicable";
+                        unavailable: "unavailable";
+                    }>;
+                    canRetainPrevious: import("zod").ZodBoolean;
+                }, import("zod/v4/core").$strip>>;
+                evaluatedAt: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
+    };
+    readonly profile: {
+        readonly update: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            name: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            user: import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                name: import("zod").ZodNullable<import("zod").ZodString>;
+                email: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+    };
+    readonly notificationPreferences: {
+        readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            preferences: import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                channel: import("zod").ZodString;
+                notificationType: import("zod").ZodNullable<import("zod").ZodEnum<{
+                    automation_finished: "automation_finished";
+                    automation_run_failed: "automation_run_failed";
+                    billing_auto_top_up_failed: "billing_auto_top_up_failed";
+                    billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+                    billing_budget_reached: "billing_budget_reached";
+                    billing_budget_threshold_reached: "billing_budget_threshold_reached";
+                    billing_credit_balance_depleted: "billing_credit_balance_depleted";
+                    billing_credit_balance_low: "billing_credit_balance_low";
+                    billing_invoice_paid: "billing_invoice_paid";
+                    billing_invoice_payment_failed: "billing_invoice_payment_failed";
+                    billing_negative_balance_collected: "billing_negative_balance_collected";
+                    billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
+                    billing_payment_method_changed: "billing_payment_method_changed";
+                    billing_payment_method_expiring: "billing_payment_method_expiring";
+                    billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
+                    billing_plan_downgrade_scheduled: "billing_plan_downgrade_scheduled";
+                    billing_plan_upgrade_applied: "billing_plan_upgrade_applied";
+                    billing_subscription_canceled: "billing_subscription_canceled";
+                    billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
+                    code_repo_connected: "code_repo_connected";
+                    code_repo_disconnected: "code_repo_disconnected";
+                    daily_recap: "daily_recap";
+                    github_connected: "github_connected";
+                    github_disconnected: "github_disconnected";
+                    integration_connected: "integration_connected";
+                    integration_disconnected: "integration_disconnected";
+                    issue_ignored: "issue_ignored";
+                    issue_ongoing: "issue_ongoing";
+                    issue_open_digest: "issue_open_digest";
+                    issue_rejected: "issue_rejected";
+                    issue_reopened: "issue_reopened";
+                    issue_resolved: "issue_resolved";
+                    issue_triggered: "issue_triggered";
+                    issue_updated: "issue_updated";
+                    log_source_connected: "log_source_connected";
+                    log_source_disconnected: "log_source_disconnected";
+                    mcp_connector_added: "mcp_connector_added";
+                    mcp_connector_removed: "mcp_connector_removed";
+                    member_invited: "member_invited";
+                    project_created: "project_created";
+                    project_deleted: "project_deleted";
+                    public_key_deactivated: "public_key_deactivated";
+                    sandbox_created: "sandbox_created";
+                    sandbox_deleted: "sandbox_deleted";
+                    secret_key_created: "secret_key_created";
+                    secret_key_deleted: "secret_key_deleted";
+                    security_alert: "security_alert";
+                    signal_created: "signal_created";
+                    user_removed: "user_removed";
+                }>>;
+                enabled: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>>;
+            defaults: import("zod").ZodRecord<import("zod").ZodEnum<{
+                better_stack: "better_stack";
+                discord_channel: "discord_channel";
+                email: "email";
+                in_app: "in_app";
+                incident_io: "incident_io";
+                pagerduty: "pagerduty";
+                rootly: "rootly";
+                slack: "slack";
+                slack_channel: "slack_channel";
+                sms: "sms";
+                teams_channel: "teams_channel";
+                webhook: "webhook";
+            }>, import("zod").ZodBoolean>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly update: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            organizationId: import("zod").ZodOptional<import("zod").ZodString>;
+            channel: import("zod").ZodEnum<{
+                better_stack: "better_stack";
+                discord_channel: "discord_channel";
+                email: "email";
+                in_app: "in_app";
+                incident_io: "incident_io";
+                pagerduty: "pagerduty";
+                rootly: "rootly";
+                slack: "slack";
+                slack_channel: "slack_channel";
+                sms: "sms";
+                teams_channel: "teams_channel";
+                webhook: "webhook";
+            }>;
+            notificationType: import("zod").ZodNullable<import("zod").ZodEnum<{
+                automation_finished: "automation_finished";
+                automation_run_failed: "automation_run_failed";
+                billing_auto_top_up_failed: "billing_auto_top_up_failed";
+                billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+                billing_budget_reached: "billing_budget_reached";
+                billing_budget_threshold_reached: "billing_budget_threshold_reached";
+                billing_credit_balance_depleted: "billing_credit_balance_depleted";
+                billing_credit_balance_low: "billing_credit_balance_low";
+                billing_invoice_paid: "billing_invoice_paid";
+                billing_invoice_payment_failed: "billing_invoice_payment_failed";
+                billing_negative_balance_collected: "billing_negative_balance_collected";
+                billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
+                billing_payment_method_changed: "billing_payment_method_changed";
+                billing_payment_method_expiring: "billing_payment_method_expiring";
+                billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
+                billing_plan_downgrade_scheduled: "billing_plan_downgrade_scheduled";
+                billing_plan_upgrade_applied: "billing_plan_upgrade_applied";
+                billing_subscription_canceled: "billing_subscription_canceled";
+                billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
+                code_repo_connected: "code_repo_connected";
+                code_repo_disconnected: "code_repo_disconnected";
+                daily_recap: "daily_recap";
+                github_connected: "github_connected";
+                github_disconnected: "github_disconnected";
+                integration_connected: "integration_connected";
+                integration_disconnected: "integration_disconnected";
+                issue_ignored: "issue_ignored";
+                issue_ongoing: "issue_ongoing";
+                issue_open_digest: "issue_open_digest";
+                issue_rejected: "issue_rejected";
+                issue_reopened: "issue_reopened";
+                issue_resolved: "issue_resolved";
+                issue_triggered: "issue_triggered";
+                issue_updated: "issue_updated";
+                log_source_connected: "log_source_connected";
+                log_source_disconnected: "log_source_disconnected";
+                mcp_connector_added: "mcp_connector_added";
+                mcp_connector_removed: "mcp_connector_removed";
+                member_invited: "member_invited";
+                project_created: "project_created";
+                project_deleted: "project_deleted";
+                public_key_deactivated: "public_key_deactivated";
+                sandbox_created: "sandbox_created";
+                sandbox_deleted: "sandbox_deleted";
+                secret_key_created: "secret_key_created";
+                secret_key_deleted: "secret_key_deleted";
+                security_alert: "security_alert";
+                signal_created: "signal_created";
+                user_removed: "user_removed";
+            }>>;
+            enabled: import("zod").ZodBoolean;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            id: import("zod").ZodString;
+            userId: import("zod").ZodString;
+            channel: import("zod").ZodString;
+            notificationType: import("zod").ZodNullable<import("zod").ZodEnum<{
+                automation_finished: "automation_finished";
+                automation_run_failed: "automation_run_failed";
+                billing_auto_top_up_failed: "billing_auto_top_up_failed";
+                billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+                billing_budget_reached: "billing_budget_reached";
+                billing_budget_threshold_reached: "billing_budget_threshold_reached";
+                billing_credit_balance_depleted: "billing_credit_balance_depleted";
+                billing_credit_balance_low: "billing_credit_balance_low";
+                billing_invoice_paid: "billing_invoice_paid";
+                billing_invoice_payment_failed: "billing_invoice_payment_failed";
+                billing_negative_balance_collected: "billing_negative_balance_collected";
+                billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
+                billing_payment_method_changed: "billing_payment_method_changed";
+                billing_payment_method_expiring: "billing_payment_method_expiring";
+                billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
+                billing_plan_downgrade_scheduled: "billing_plan_downgrade_scheduled";
+                billing_plan_upgrade_applied: "billing_plan_upgrade_applied";
+                billing_subscription_canceled: "billing_subscription_canceled";
+                billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
+                code_repo_connected: "code_repo_connected";
+                code_repo_disconnected: "code_repo_disconnected";
+                daily_recap: "daily_recap";
+                github_connected: "github_connected";
+                github_disconnected: "github_disconnected";
+                integration_connected: "integration_connected";
+                integration_disconnected: "integration_disconnected";
+                issue_ignored: "issue_ignored";
+                issue_ongoing: "issue_ongoing";
+                issue_open_digest: "issue_open_digest";
+                issue_rejected: "issue_rejected";
+                issue_reopened: "issue_reopened";
+                issue_resolved: "issue_resolved";
+                issue_triggered: "issue_triggered";
+                issue_updated: "issue_updated";
+                log_source_connected: "log_source_connected";
+                log_source_disconnected: "log_source_disconnected";
+                mcp_connector_added: "mcp_connector_added";
+                mcp_connector_removed: "mcp_connector_removed";
+                member_invited: "member_invited";
+                project_created: "project_created";
+                project_deleted: "project_deleted";
+                public_key_deactivated: "public_key_deactivated";
+                sandbox_created: "sandbox_created";
+                sandbox_deleted: "sandbox_deleted";
+                secret_key_created: "secret_key_created";
+                secret_key_deleted: "secret_key_deleted";
+                security_alert: "security_alert";
+                signal_created: "signal_created";
+                user_removed: "user_removed";
+            }>>;
+            enabled: import("zod").ZodBoolean;
+            createdAt: import("zod").ZodString;
+            updatedAt: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
     readonly automationTemplates: {
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
@@ -6928,11 +7542,16 @@ export declare const publicApiContract: {
                     manual: "manual";
                     native: "native";
                 }>>;
+                streamCardinality: import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>;
                 metadataFields: import("zod").ZodArray<import("zod").ZodObject<{
                     name: import("zod").ZodString;
                     type: import("zod").ZodString;
                     required: import("zod").ZodBoolean;
                     sensitive: import("zod").ZodBoolean;
+                    userSupplied: import("zod").ZodBoolean;
                     description: import("zod").ZodNullable<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>>;
                 setupSkill: import("zod").ZodNullable<import("zod").ZodString>;
@@ -7044,6 +7663,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -7189,6 +7809,10 @@ export declare const publicApiContract: {
                 }>;
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
+                streamCardinality: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
@@ -7332,6 +7956,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -7477,6 +8102,10 @@ export declare const publicApiContract: {
                 }>;
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
+                streamCardinality: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>;
             streamId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -7522,6 +8151,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -7667,6 +8297,10 @@ export declare const publicApiContract: {
                 }>;
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
+                streamCardinality: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>>;
                 createdAt: import("zod").ZodString;
                 streams: import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodString;
@@ -7722,6 +8356,15 @@ export declare const publicApiContract: {
                 }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly details: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            logSourceId: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            values: import("zod").ZodArray<import("zod").ZodObject<{
+                key: import("zod").ZodString;
+                label: import("zod").ZodString;
+                value: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly verify: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             logSourceId: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
@@ -7736,7 +8379,6 @@ export declare const publicApiContract: {
         readonly update: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             credentials: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>>;
             logSourceId: import("zod").ZodString;
-            enabled: import("zod").ZodOptional<import("zod").ZodBoolean>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             logSource: import("zod").ZodObject<{
                 ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
@@ -7751,6 +8393,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -7896,6 +8539,10 @@ export declare const publicApiContract: {
                 }>;
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
+                streamCardinality: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
@@ -7964,11 +8611,52 @@ export declare const publicApiContract: {
                 }, import("zod/v4/core").$strip>>>;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly options: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            logSourceId: import("zod").ZodString;
+            search: import("zod").ZodOptional<import("zod").ZodString>;
+            cursor: import("zod").ZodOptional<import("zod").ZodString>;
+            limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            schema: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>;
+            singleStreamExists: import("zod").ZodBoolean;
+            nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             logSourceId: import("zod").ZodString;
             config: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            signatureVerification: import("zod").ZodOptional<import("zod").ZodObject<{
+                scheme: import("zod").ZodString;
+                custom: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
+                    signatureHeader: import("zod").ZodString;
+                    algorithm: import("zod").ZodEnum<{
+                        sha1: "sha1";
+                        sha256: "sha256";
+                        sha512: "sha512";
+                    }>;
+                    encoding: import("zod").ZodEnum<{
+                        base64: "base64";
+                        hex: "hex";
+                    }>;
+                    prefix: import("zod").ZodOptional<import("zod").ZodString>;
+                    timestamp: import("zod").ZodOptional<import("zod").ZodObject<{
+                        header: import("zod").ZodString;
+                        unit: import("zod").ZodEnum<{
+                            ms: "ms";
+                            s: "s";
+                        }>;
+                        toleranceSeconds: import("zod").ZodNumber;
+                    }, import("zod/v4/core").$strict>>;
+                }, import("zod/v4/core").$strict>>>;
+                secret: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodObject<{
+                    generate: import("zod").ZodLiteral<true>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    value: import("zod").ZodString;
+                }, import("zod/v4/core").$strict>]>>;
+            }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             streamId: import("zod").ZodString;
+            publicKey: import("zod").ZodOptional<import("zod").ZodString>;
+            generatedSecret: import("zod").ZodOptional<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly createBatch: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             logSourceId: import("zod").ZodString;
@@ -8141,6 +8829,11 @@ export declare const publicApiContract: {
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             success: import("zod").ZodBoolean;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly retry: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            streamId: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            success: import("zod").ZodLiteral<true>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly reassign: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             streamId: import("zod").ZodString;
             targetLogSourceId: import("zod").ZodString;
@@ -8286,6 +8979,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -8454,6 +9148,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -8563,6 +9258,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -8764,6 +9460,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -8980,6 +9677,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -9129,6 +9827,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -9525,6 +10224,10 @@ export declare const publicApiContract: {
     readonly notificationChannels: {
         readonly getProject: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            view: import("zod").ZodOptional<import("zod").ZodEnum<{
+                full: "full";
+                summary: "summary";
+            }>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             channelCards: import("zod").ZodArray<import("zod").ZodObject<{
                 channel: import("zod").ZodEnum<{
@@ -9582,7 +10285,7 @@ export declare const publicApiContract: {
                     webhook_endpoints: "webhook_endpoints";
                 }>;
                 canCreateDestinations: import("zod").ZodBoolean;
-                supportedNotificationTypes: import("zod").ZodArray<import("zod").ZodEnum<{
+                supportedNotificationTypes: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
                     automation_finished: "automation_finished";
                     automation_run_failed: "automation_run_failed";
                     billing_auto_top_up_failed: "billing_auto_top_up_failed";
@@ -9632,7 +10335,7 @@ export declare const publicApiContract: {
                     security_alert: "security_alert";
                     signal_created: "signal_created";
                     user_removed: "user_removed";
-                }>>;
+                }>>>;
             }, import("zod/v4/core").$strip>>;
             channels: import("zod").ZodArray<import("zod").ZodObject<{
                 channel: import("zod").ZodEnum<{
@@ -10569,6 +11272,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -10684,6 +11388,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -10799,6 +11504,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -10938,6 +11644,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -11070,6 +11777,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -11190,6 +11898,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -11325,6 +12034,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -11507,6 +12217,7 @@ export declare const publicApiContract: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -13384,6 +14095,83 @@ export declare const publicApiContract: {
         readonly delete: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             projectId: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, import("zod").ZodVoid, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly members: {
+            readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                members: import("zod").ZodArray<import("zod").ZodObject<{
+                    id: import("zod").ZodString;
+                    userId: import("zod").ZodString;
+                    role: import("zod").ZodString;
+                    assignedByUserId: import("zod").ZodNullable<import("zod").ZodString>;
+                    createdAt: import("zod").ZodString;
+                    updatedAt: import("zod").ZodString;
+                    userName: import("zod").ZodNullable<import("zod").ZodString>;
+                    userEmail: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>>;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+            readonly add: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                userId: import("zod").ZodString;
+                role: import("zod").ZodDefault<import("zod").ZodEnum<{
+                    admin: "admin";
+                    member: "member";
+                    viewer: "viewer";
+                }>>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                id: import("zod").ZodOptional<import("zod").ZodString>;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+            readonly updateRole: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                userId: import("zod").ZodString;
+                role: import("zod").ZodEnum<{
+                    admin: "admin";
+                    member: "member";
+                    viewer: "viewer";
+                }>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                id: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+            readonly remove: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                userId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                success: import("zod").ZodLiteral<true>;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
+        readonly accessMode: {
+            readonly update: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                accessMode: import("zod").ZodEnum<{
+                    open: "open";
+                    restricted: "restricted";
+                }>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                accessMode: import("zod").ZodEnum<{
+                    open: "open";
+                    restricted: "restricted";
+                }>;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
+        readonly logRetention: {
+            readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                retentionDays: import("zod").ZodNumber;
+                effectiveRetentionDays: import("zod").ZodNumber;
+                planCapDays: import("zod").ZodNullable<import("zod").ZodNumber>;
+                pendingRetentionDays: import("zod").ZodNullable<import("zod").ZodNumber>;
+                pendingEffectiveAt: import("zod").ZodNullable<import("zod").ZodString>;
+                defaultRetentionDays: import("zod").ZodNumber;
+                source: import("zod").ZodLiteral<"default">;
+                policyVersion: import("zod").ZodString;
+                updatedAt: import("zod").ZodString;
+                updatedByUserId: import("zod").ZodNullable<import("zod").ZodString>;
+                supportedRetentionDays: import("zod").ZodArray<import("zod").ZodNumber>;
+            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        };
     };
     readonly recaps: {
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
@@ -13678,6 +14466,7 @@ export declare const publicApiContract: {
                 reasons: import("zod").ZodArray<import("zod").ZodString>;
                 text: import("zod").ZodString;
                 mdx: import("zod").ZodNullable<import("zod").ZodString>;
+                mdxEngine: import("zod").ZodNullable<import("zod").ZodLiteral<"mdx-runtime">>;
             }, import("zod/v4/core").$strip>;
             liveCharts: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodObject<{
                 artifact: import("zod").ZodObject<{
@@ -14302,6 +15091,7 @@ export declare const publicApiContract: {
                 reasons: import("zod").ZodArray<import("zod").ZodString>;
                 text: import("zod").ZodString;
                 mdx: import("zod").ZodNullable<import("zod").ZodString>;
+                mdxEngine: import("zod").ZodNullable<import("zod").ZodLiteral<"mdx-runtime">>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
@@ -14523,16 +15313,11 @@ export declare const publicApiContract: {
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     type: import("zod").ZodLiteral<"artifact">;
                     name: import("zod").ZodEnum<{
-                        alert_card: "alert_card";
-                        integration_required: "integration_required";
-                        issue_card: "issue_card";
-                        log_detail: "log_detail";
                         mdx: "mdx";
-                        table: "table";
-                        timeseries: "timeseries";
                     }>;
                     data: import("zod").ZodOptional<import("zod").ZodAny>;
                     toolCallId: import("zod").ZodOptional<import("zod").ZodString>;
+                    ref: import("zod").ZodOptional<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     type: import("zod").ZodLiteral<"fork">;
                     sourceThreadId: import("zod").ZodString;
@@ -14773,16 +15558,11 @@ export declare const publicApiContract: {
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     type: import("zod").ZodLiteral<"artifact">;
                     name: import("zod").ZodEnum<{
-                        alert_card: "alert_card";
-                        integration_required: "integration_required";
-                        issue_card: "issue_card";
-                        log_detail: "log_detail";
                         mdx: "mdx";
-                        table: "table";
-                        timeseries: "timeseries";
                     }>;
                     data: import("zod").ZodOptional<import("zod").ZodAny>;
                     toolCallId: import("zod").ZodOptional<import("zod").ZodString>;
+                    ref: import("zod").ZodOptional<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     type: import("zod").ZodLiteral<"fork">;
                     sourceThreadId: import("zod").ZodString;
@@ -15530,6 +16310,7 @@ export declare const publicApiContract: {
             }>>;
             componentId: import("zod").ZodOptional<import("zod").ZodString>;
             causedByPullRequestUrl: import("zod").ZodOptional<import("zod").ZodString>;
+            query: import("zod").ZodOptional<import("zod").ZodString>;
             name: import("zod").ZodOptional<import("zod").ZodString>;
             includeDeliveryMetadata: import("zod").ZodDefault<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
@@ -16501,6 +17282,7 @@ export declare const publicApiContract: {
                     note: import("zod").ZodNullable<import("zod").ZodString>;
                     metadata: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
                     mdxSource: import("zod").ZodNullable<import("zod").ZodString>;
+                    mdxEngine: import("zod").ZodNullable<import("zod").ZodLiteral<"mdx-runtime">>;
                     mdxDocument: import("zod").ZodNullable<import("zod").ZodObject<{
                         version: import("zod").ZodLiteral<1>;
                         root: import("zod").ZodType<import("../mdx-document/index.js").SazabiMdxRootNode, unknown, import("zod/v4/core").$ZodTypeInternals<import("../mdx-document/index.js").SazabiMdxRootNode, unknown>>;
@@ -16517,6 +17299,7 @@ export declare const publicApiContract: {
                             maxTextLength: import("zod").ZodNumber;
                         }, import("zod/v4/core").$strip>;
                     }, import("zod/v4/core").$strip>>;
+                    ref: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                     createdAt: import("zod").ZodString;
                 }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
@@ -16993,6 +17776,10 @@ export declare const publicApiContract: {
     readonly billing: {
         readonly getSummary: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;
+            view: import("zod").ZodOptional<import("zod").ZodEnum<{
+                full: "full";
+                summary: "summary";
+            }>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             usageAccess: import("zod").ZodArray<import("zod").ZodObject<{
                 product: import("zod").ZodEnum<{
@@ -17121,7 +17908,7 @@ export declare const publicApiContract: {
                     effective: import("zod").ZodLiteral<"next_cycle">;
                 }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>>]>>;
-            currentPlan: import("zod").ZodNullable<import("zod").ZodObject<{
+            currentPlan: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                 slug: import("zod").ZodString;
                 name: import("zod").ZodString;
                 price: import("zod").ZodNullable<import("zod").ZodString>;
@@ -17209,7 +17996,7 @@ export declare const publicApiContract: {
                         effective: import("zod").ZodLiteral<"next_cycle">;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>]>>;
-            }, import("zod/v4/core").$strip>>;
+            }, import("zod/v4/core").$strip>>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly getUsage: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -19052,7 +19839,7 @@ export declare const publicApiOperations: {
             updatedAt: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, "api">;
         readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            organizationId: import("zod").ZodString;
+            organizationId: import("zod").ZodOptional<import("zod").ZodString>;
             projectId: import("zod").ZodString;
             issueId: import("zod").ZodOptional<import("zod").ZodString>;
             threadId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -20177,6 +20964,620 @@ export declare const publicApiOperations: {
             artifactId: import("zod").ZodString;
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, import("zod").ZodVoid, "api">;
+        readonly datasets: {
+            readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodOptional<import("zod").ZodString>;
+                ref: import("zod").ZodString;
+                dataset: import("zod").ZodOptional<import("zod").ZodCoercedNumber<unknown>>;
+                rowOffset: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
+                rowLimit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
+                includeSource: import("zod").ZodDefault<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                ref: import("zod").ZodString;
+                kind: import("zod").ZodEnum<{
+                    mdx: "mdx";
+                }>;
+                title: import("zod").ZodNullable<import("zod").ZodString>;
+                displayMode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                    inline: "inline";
+                    page: "page";
+                }>>;
+                pageId: import("zod").ZodNullable<import("zod").ZodString>;
+                legacy: import("zod").ZodBoolean;
+                threadId: import("zod").ZodNullable<import("zod").ZodString>;
+                messageId: import("zod").ZodNullable<import("zod").ZodString>;
+                issueId: import("zod").ZodNullable<import("zod").ZodString>;
+                createdAt: import("zod").ZodString;
+                datasets: import("zod").ZodArray<import("zod").ZodObject<{
+                    id: import("zod").ZodNumber;
+                    component: import("zod").ZodEnum<{
+                        Chart: "Chart";
+                        FlameChart: "FlameChart";
+                        GraphChart: "GraphChart";
+                        Heatmap: "Heatmap";
+                        Metric: "Metric";
+                        PieChart: "PieChart";
+                        ServiceHealth: "ServiceHealth";
+                        Table: "Table";
+                        TreemapChart: "TreemapChart";
+                        WaterfallChart: "WaterfallChart";
+                    }>;
+                    part: import("zod").ZodOptional<import("zod").ZodEnum<{
+                        edges: "edges";
+                        nodes: "nodes";
+                        trend: "trend";
+                    }>>;
+                    title: import("zod").ZodNullable<import("zod").ZodString>;
+                    line: import("zod").ZodNullable<import("zod").ZodNumber>;
+                    encoding: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodArray<import("zod").ZodString>, import("zod").ZodBoolean]>>>;
+                    columns: import("zod").ZodArray<import("zod").ZodString>;
+                    rowCount: import("zod").ZodNumber;
+                    rows: import("zod").ZodArray<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean, import("zod").ZodNull]>>>;
+                }, import("zod/v4/core").$strip>>;
+                rowsTruncated: import("zod").ZodBoolean;
+                nextRowOffset: import("zod").ZodNullable<import("zod").ZodNumber>;
+                source: import("zod").ZodOptional<import("zod").ZodString>;
+                legacyPayload: import("zod").ZodOptional<import("zod").ZodUnknown>;
+            }, import("zod/v4/core").$strip>, "api">;
+            readonly download: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodOptional<import("zod").ZodString>;
+                ref: import("zod").ZodString;
+                format: import("zod").ZodDefault<import("zod").ZodEnum<{
+                    csv: "csv";
+                    json: "json";
+                    mdx: "mdx";
+                }>>;
+                dataset: import("zod").ZodOptional<import("zod").ZodCoercedNumber<unknown>>;
+                raw: import("zod").ZodDefault<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                filename: import("zod").ZodString;
+                contentType: import("zod").ZodEnum<{
+                    "application/json; charset=utf-8": "application/json; charset=utf-8";
+                    "text/csv; charset=utf-8": "text/csv; charset=utf-8";
+                    "text/markdown; charset=utf-8": "text/markdown; charset=utf-8";
+                }>;
+                content: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, "api">;
+        };
+    };
+    readonly connections: {
+        readonly attention: {
+            readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                organizationId: import("zod").ZodOptional<import("zod").ZodString>;
+                scope: import("zod").ZodDefault<import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                }>>;
+                projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                items: import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    resourceId: import("zod").ZodString;
+                    providerId: import("zod").ZodString;
+                    scope: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                    id: import("zod").ZodString;
+                    displayName: import("zod").ZodString;
+                    status: import("zod").ZodObject<{
+                        state: import("zod").ZodEnum<{
+                            connected: "connected";
+                            connecting: "connecting";
+                            needs_attention: "needs_attention";
+                            needs_credentials: "needs_credentials";
+                            not_connected: "not_connected";
+                            update_permissions: "update_permissions";
+                        }>;
+                        reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            configuration_invalid: "configuration_invalid";
+                            credentials_rejected: "credentials_rejected";
+                            discovery_failed: "discovery_failed";
+                            health_check_failed: "health_check_failed";
+                            permissions_missing: "permissions_missing";
+                            recovery_required: "recovery_required";
+                            stream_failed: "stream_failed";
+                        }>>;
+                        checkedAt: import("zod").ZodNullable<import("zod").ZodString>;
+                        verification: import("zod").ZodEnum<{
+                            unverified: "unverified";
+                            verified: "verified";
+                        }>;
+                    }, import("zod/v4/core").$strip>;
+                    remediationTarget: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            connected_account: "connected_account";
+                            integration: "integration";
+                            log_source: "log_source";
+                            mcp_connector: "mcp_connector";
+                            sandbox_cli: "sandbox_cli";
+                        }>;
+                        resourceId: import("zod").ZodString;
+                        providerId: import("zod").ZodString;
+                        scope: import("zod").ZodObject<{
+                            kind: import("zod").ZodEnum<{
+                                organization: "organization";
+                                project: "project";
+                                user: "user";
+                            }>;
+                            id: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                    }, import("zod/v4/core").$strip>;
+                    pendingFeatures: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                }, import("zod/v4/core").$strip>>;
+                total: import("zod").ZodNumber;
+                updates: import("zod").ZodDefault<import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    resourceId: import("zod").ZodString;
+                    providerId: import("zod").ZodString;
+                    scope: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                    id: import("zod").ZodString;
+                    displayName: import("zod").ZodString;
+                    status: import("zod").ZodObject<{
+                        state: import("zod").ZodEnum<{
+                            connected: "connected";
+                            connecting: "connecting";
+                            needs_attention: "needs_attention";
+                            needs_credentials: "needs_credentials";
+                            not_connected: "not_connected";
+                            update_permissions: "update_permissions";
+                        }>;
+                        reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            configuration_invalid: "configuration_invalid";
+                            credentials_rejected: "credentials_rejected";
+                            discovery_failed: "discovery_failed";
+                            health_check_failed: "health_check_failed";
+                            permissions_missing: "permissions_missing";
+                            recovery_required: "recovery_required";
+                            stream_failed: "stream_failed";
+                        }>>;
+                        checkedAt: import("zod").ZodNullable<import("zod").ZodString>;
+                        verification: import("zod").ZodEnum<{
+                            unverified: "unverified";
+                            verified: "verified";
+                        }>;
+                    }, import("zod/v4/core").$strip>;
+                    remediationTarget: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            connected_account: "connected_account";
+                            integration: "integration";
+                            log_source: "log_source";
+                            mcp_connector: "mcp_connector";
+                            sandbox_cli: "sandbox_cli";
+                        }>;
+                        resourceId: import("zod").ZodString;
+                        providerId: import("zod").ZodString;
+                        scope: import("zod").ZodObject<{
+                            kind: import("zod").ZodEnum<{
+                                organization: "organization";
+                                project: "project";
+                                user: "user";
+                            }>;
+                            id: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                    }, import("zod/v4/core").$strip>;
+                    pendingFeatures: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                }, import("zod/v4/core").$strip>>>;
+                coverage: import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    scope: import("zod").ZodNullable<import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>>;
+                    state: import("zod").ZodEnum<{
+                        complete: "complete";
+                        not_applicable: "not_applicable";
+                        unavailable: "unavailable";
+                    }>;
+                    canRetainPrevious: import("zod").ZodBoolean;
+                }, import("zod/v4/core").$strip>>;
+                evaluatedAt: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, "api">;
+        };
+        readonly accountAttention: {
+            readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                items: import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    resourceId: import("zod").ZodString;
+                    providerId: import("zod").ZodString;
+                    scope: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                    id: import("zod").ZodString;
+                    displayName: import("zod").ZodString;
+                    status: import("zod").ZodObject<{
+                        state: import("zod").ZodEnum<{
+                            connected: "connected";
+                            connecting: "connecting";
+                            needs_attention: "needs_attention";
+                            needs_credentials: "needs_credentials";
+                            not_connected: "not_connected";
+                            update_permissions: "update_permissions";
+                        }>;
+                        reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            configuration_invalid: "configuration_invalid";
+                            credentials_rejected: "credentials_rejected";
+                            discovery_failed: "discovery_failed";
+                            health_check_failed: "health_check_failed";
+                            permissions_missing: "permissions_missing";
+                            recovery_required: "recovery_required";
+                            stream_failed: "stream_failed";
+                        }>>;
+                        checkedAt: import("zod").ZodNullable<import("zod").ZodString>;
+                        verification: import("zod").ZodEnum<{
+                            unverified: "unverified";
+                            verified: "verified";
+                        }>;
+                    }, import("zod/v4/core").$strip>;
+                    remediationTarget: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            connected_account: "connected_account";
+                            integration: "integration";
+                            log_source: "log_source";
+                            mcp_connector: "mcp_connector";
+                            sandbox_cli: "sandbox_cli";
+                        }>;
+                        resourceId: import("zod").ZodString;
+                        providerId: import("zod").ZodString;
+                        scope: import("zod").ZodObject<{
+                            kind: import("zod").ZodEnum<{
+                                organization: "organization";
+                                project: "project";
+                                user: "user";
+                            }>;
+                            id: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                    }, import("zod/v4/core").$strip>;
+                    pendingFeatures: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                }, import("zod/v4/core").$strip>>;
+                total: import("zod").ZodNumber;
+                updates: import("zod").ZodDefault<import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    resourceId: import("zod").ZodString;
+                    providerId: import("zod").ZodString;
+                    scope: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>;
+                    id: import("zod").ZodString;
+                    displayName: import("zod").ZodString;
+                    status: import("zod").ZodObject<{
+                        state: import("zod").ZodEnum<{
+                            connected: "connected";
+                            connecting: "connecting";
+                            needs_attention: "needs_attention";
+                            needs_credentials: "needs_credentials";
+                            not_connected: "not_connected";
+                            update_permissions: "update_permissions";
+                        }>;
+                        reasonCode: import("zod").ZodNullable<import("zod").ZodEnum<{
+                            configuration_invalid: "configuration_invalid";
+                            credentials_rejected: "credentials_rejected";
+                            discovery_failed: "discovery_failed";
+                            health_check_failed: "health_check_failed";
+                            permissions_missing: "permissions_missing";
+                            recovery_required: "recovery_required";
+                            stream_failed: "stream_failed";
+                        }>>;
+                        checkedAt: import("zod").ZodNullable<import("zod").ZodString>;
+                        verification: import("zod").ZodEnum<{
+                            unverified: "unverified";
+                            verified: "verified";
+                        }>;
+                    }, import("zod/v4/core").$strip>;
+                    remediationTarget: import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            connected_account: "connected_account";
+                            integration: "integration";
+                            log_source: "log_source";
+                            mcp_connector: "mcp_connector";
+                            sandbox_cli: "sandbox_cli";
+                        }>;
+                        resourceId: import("zod").ZodString;
+                        providerId: import("zod").ZodString;
+                        scope: import("zod").ZodObject<{
+                            kind: import("zod").ZodEnum<{
+                                organization: "organization";
+                                project: "project";
+                                user: "user";
+                            }>;
+                            id: import("zod").ZodString;
+                        }, import("zod/v4/core").$strip>;
+                    }, import("zod/v4/core").$strip>;
+                    pendingFeatures: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodString>>;
+                }, import("zod/v4/core").$strip>>>;
+                coverage: import("zod").ZodArray<import("zod").ZodObject<{
+                    kind: import("zod").ZodEnum<{
+                        connected_account: "connected_account";
+                        integration: "integration";
+                        log_source: "log_source";
+                        mcp_connector: "mcp_connector";
+                        sandbox_cli: "sandbox_cli";
+                    }>;
+                    scope: import("zod").ZodNullable<import("zod").ZodObject<{
+                        kind: import("zod").ZodEnum<{
+                            organization: "organization";
+                            project: "project";
+                            user: "user";
+                        }>;
+                        id: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>>;
+                    state: import("zod").ZodEnum<{
+                        complete: "complete";
+                        not_applicable: "not_applicable";
+                        unavailable: "unavailable";
+                    }>;
+                    canRetainPrevious: import("zod").ZodBoolean;
+                }, import("zod/v4/core").$strip>>;
+                evaluatedAt: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, "api">;
+        };
+    };
+    readonly profile: {
+        readonly update: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            name: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            user: import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                name: import("zod").ZodNullable<import("zod").ZodString>;
+                email: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>;
+        }, import("zod/v4/core").$strip>, "api">;
+    };
+    readonly notificationPreferences: {
+        readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            preferences: import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                channel: import("zod").ZodString;
+                notificationType: import("zod").ZodNullable<import("zod").ZodEnum<{
+                    automation_finished: "automation_finished";
+                    automation_run_failed: "automation_run_failed";
+                    billing_auto_top_up_failed: "billing_auto_top_up_failed";
+                    billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+                    billing_budget_reached: "billing_budget_reached";
+                    billing_budget_threshold_reached: "billing_budget_threshold_reached";
+                    billing_credit_balance_depleted: "billing_credit_balance_depleted";
+                    billing_credit_balance_low: "billing_credit_balance_low";
+                    billing_invoice_paid: "billing_invoice_paid";
+                    billing_invoice_payment_failed: "billing_invoice_payment_failed";
+                    billing_negative_balance_collected: "billing_negative_balance_collected";
+                    billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
+                    billing_payment_method_changed: "billing_payment_method_changed";
+                    billing_payment_method_expiring: "billing_payment_method_expiring";
+                    billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
+                    billing_plan_downgrade_scheduled: "billing_plan_downgrade_scheduled";
+                    billing_plan_upgrade_applied: "billing_plan_upgrade_applied";
+                    billing_subscription_canceled: "billing_subscription_canceled";
+                    billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
+                    code_repo_connected: "code_repo_connected";
+                    code_repo_disconnected: "code_repo_disconnected";
+                    daily_recap: "daily_recap";
+                    github_connected: "github_connected";
+                    github_disconnected: "github_disconnected";
+                    integration_connected: "integration_connected";
+                    integration_disconnected: "integration_disconnected";
+                    issue_ignored: "issue_ignored";
+                    issue_ongoing: "issue_ongoing";
+                    issue_open_digest: "issue_open_digest";
+                    issue_rejected: "issue_rejected";
+                    issue_reopened: "issue_reopened";
+                    issue_resolved: "issue_resolved";
+                    issue_triggered: "issue_triggered";
+                    issue_updated: "issue_updated";
+                    log_source_connected: "log_source_connected";
+                    log_source_disconnected: "log_source_disconnected";
+                    mcp_connector_added: "mcp_connector_added";
+                    mcp_connector_removed: "mcp_connector_removed";
+                    member_invited: "member_invited";
+                    project_created: "project_created";
+                    project_deleted: "project_deleted";
+                    public_key_deactivated: "public_key_deactivated";
+                    sandbox_created: "sandbox_created";
+                    sandbox_deleted: "sandbox_deleted";
+                    secret_key_created: "secret_key_created";
+                    secret_key_deleted: "secret_key_deleted";
+                    security_alert: "security_alert";
+                    signal_created: "signal_created";
+                    user_removed: "user_removed";
+                }>>;
+                enabled: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>>;
+            defaults: import("zod").ZodRecord<import("zod").ZodEnum<{
+                better_stack: "better_stack";
+                discord_channel: "discord_channel";
+                email: "email";
+                in_app: "in_app";
+                incident_io: "incident_io";
+                pagerduty: "pagerduty";
+                rootly: "rootly";
+                slack: "slack";
+                slack_channel: "slack_channel";
+                sms: "sms";
+                teams_channel: "teams_channel";
+                webhook: "webhook";
+            }>, import("zod").ZodBoolean>;
+        }, import("zod/v4/core").$strip>, "api">;
+        readonly update: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            organizationId: import("zod").ZodOptional<import("zod").ZodString>;
+            channel: import("zod").ZodEnum<{
+                better_stack: "better_stack";
+                discord_channel: "discord_channel";
+                email: "email";
+                in_app: "in_app";
+                incident_io: "incident_io";
+                pagerduty: "pagerduty";
+                rootly: "rootly";
+                slack: "slack";
+                slack_channel: "slack_channel";
+                sms: "sms";
+                teams_channel: "teams_channel";
+                webhook: "webhook";
+            }>;
+            notificationType: import("zod").ZodNullable<import("zod").ZodEnum<{
+                automation_finished: "automation_finished";
+                automation_run_failed: "automation_run_failed";
+                billing_auto_top_up_failed: "billing_auto_top_up_failed";
+                billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+                billing_budget_reached: "billing_budget_reached";
+                billing_budget_threshold_reached: "billing_budget_threshold_reached";
+                billing_credit_balance_depleted: "billing_credit_balance_depleted";
+                billing_credit_balance_low: "billing_credit_balance_low";
+                billing_invoice_paid: "billing_invoice_paid";
+                billing_invoice_payment_failed: "billing_invoice_payment_failed";
+                billing_negative_balance_collected: "billing_negative_balance_collected";
+                billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
+                billing_payment_method_changed: "billing_payment_method_changed";
+                billing_payment_method_expiring: "billing_payment_method_expiring";
+                billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
+                billing_plan_downgrade_scheduled: "billing_plan_downgrade_scheduled";
+                billing_plan_upgrade_applied: "billing_plan_upgrade_applied";
+                billing_subscription_canceled: "billing_subscription_canceled";
+                billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
+                code_repo_connected: "code_repo_connected";
+                code_repo_disconnected: "code_repo_disconnected";
+                daily_recap: "daily_recap";
+                github_connected: "github_connected";
+                github_disconnected: "github_disconnected";
+                integration_connected: "integration_connected";
+                integration_disconnected: "integration_disconnected";
+                issue_ignored: "issue_ignored";
+                issue_ongoing: "issue_ongoing";
+                issue_open_digest: "issue_open_digest";
+                issue_rejected: "issue_rejected";
+                issue_reopened: "issue_reopened";
+                issue_resolved: "issue_resolved";
+                issue_triggered: "issue_triggered";
+                issue_updated: "issue_updated";
+                log_source_connected: "log_source_connected";
+                log_source_disconnected: "log_source_disconnected";
+                mcp_connector_added: "mcp_connector_added";
+                mcp_connector_removed: "mcp_connector_removed";
+                member_invited: "member_invited";
+                project_created: "project_created";
+                project_deleted: "project_deleted";
+                public_key_deactivated: "public_key_deactivated";
+                sandbox_created: "sandbox_created";
+                sandbox_deleted: "sandbox_deleted";
+                secret_key_created: "secret_key_created";
+                secret_key_deleted: "secret_key_deleted";
+                security_alert: "security_alert";
+                signal_created: "signal_created";
+                user_removed: "user_removed";
+            }>>;
+            enabled: import("zod").ZodBoolean;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            id: import("zod").ZodString;
+            userId: import("zod").ZodString;
+            channel: import("zod").ZodString;
+            notificationType: import("zod").ZodNullable<import("zod").ZodEnum<{
+                automation_finished: "automation_finished";
+                automation_run_failed: "automation_run_failed";
+                billing_auto_top_up_failed: "billing_auto_top_up_failed";
+                billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+                billing_budget_reached: "billing_budget_reached";
+                billing_budget_threshold_reached: "billing_budget_threshold_reached";
+                billing_credit_balance_depleted: "billing_credit_balance_depleted";
+                billing_credit_balance_low: "billing_credit_balance_low";
+                billing_invoice_paid: "billing_invoice_paid";
+                billing_invoice_payment_failed: "billing_invoice_payment_failed";
+                billing_negative_balance_collected: "billing_negative_balance_collected";
+                billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
+                billing_payment_method_changed: "billing_payment_method_changed";
+                billing_payment_method_expiring: "billing_payment_method_expiring";
+                billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
+                billing_plan_downgrade_scheduled: "billing_plan_downgrade_scheduled";
+                billing_plan_upgrade_applied: "billing_plan_upgrade_applied";
+                billing_subscription_canceled: "billing_subscription_canceled";
+                billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
+                code_repo_connected: "code_repo_connected";
+                code_repo_disconnected: "code_repo_disconnected";
+                daily_recap: "daily_recap";
+                github_connected: "github_connected";
+                github_disconnected: "github_disconnected";
+                integration_connected: "integration_connected";
+                integration_disconnected: "integration_disconnected";
+                issue_ignored: "issue_ignored";
+                issue_ongoing: "issue_ongoing";
+                issue_open_digest: "issue_open_digest";
+                issue_rejected: "issue_rejected";
+                issue_reopened: "issue_reopened";
+                issue_resolved: "issue_resolved";
+                issue_triggered: "issue_triggered";
+                issue_updated: "issue_updated";
+                log_source_connected: "log_source_connected";
+                log_source_disconnected: "log_source_disconnected";
+                mcp_connector_added: "mcp_connector_added";
+                mcp_connector_removed: "mcp_connector_removed";
+                member_invited: "member_invited";
+                project_created: "project_created";
+                project_deleted: "project_deleted";
+                public_key_deactivated: "public_key_deactivated";
+                sandbox_created: "sandbox_created";
+                sandbox_deleted: "sandbox_deleted";
+                secret_key_created: "secret_key_created";
+                secret_key_deleted: "secret_key_deleted";
+                security_alert: "security_alert";
+                signal_created: "signal_created";
+                user_removed: "user_removed";
+            }>>;
+            enabled: import("zod").ZodBoolean;
+            createdAt: import("zod").ZodString;
+            updatedAt: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, "api">;
     };
     readonly automationTemplates: {
         readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
@@ -25871,11 +27272,16 @@ export declare const publicApiOperations: {
                     manual: "manual";
                     native: "native";
                 }>>;
+                streamCardinality: import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>;
                 metadataFields: import("zod").ZodArray<import("zod").ZodObject<{
                     name: import("zod").ZodString;
                     type: import("zod").ZodString;
                     required: import("zod").ZodBoolean;
                     sensitive: import("zod").ZodBoolean;
+                    userSupplied: import("zod").ZodBoolean;
                     description: import("zod").ZodNullable<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>>;
                 setupSkill: import("zod").ZodNullable<import("zod").ZodString>;
@@ -25987,6 +27393,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -26132,6 +27539,10 @@ export declare const publicApiOperations: {
                 }>;
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
+                streamCardinality: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
@@ -26275,6 +27686,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -26420,6 +27832,10 @@ export declare const publicApiOperations: {
                 }>;
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
+                streamCardinality: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>;
             streamId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -26465,6 +27881,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -26610,6 +28027,10 @@ export declare const publicApiOperations: {
                 }>;
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
+                streamCardinality: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>>;
                 createdAt: import("zod").ZodString;
                 streams: import("zod").ZodArray<import("zod").ZodObject<{
                     id: import("zod").ZodString;
@@ -26665,6 +28086,15 @@ export declare const publicApiOperations: {
                 }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, "api">;
+        readonly details: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            logSourceId: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            values: import("zod").ZodArray<import("zod").ZodObject<{
+                key: import("zod").ZodString;
+                label: import("zod").ZodString;
+                value: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>>;
+        }, import("zod/v4/core").$strip>, "api">;
         readonly verify: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             logSourceId: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
@@ -26679,7 +28109,6 @@ export declare const publicApiOperations: {
         readonly update: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             credentials: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodString>>;
             logSourceId: import("zod").ZodString;
-            enabled: import("zod").ZodOptional<import("zod").ZodBoolean>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             logSource: import("zod").ZodObject<{
                 ingestionState: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodEnum<{
@@ -26694,6 +28123,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -26839,6 +28269,10 @@ export declare const publicApiOperations: {
                 }>;
                 name: import("zod").ZodString;
                 streamCount: import("zod").ZodNumber;
+                streamCardinality: import("zod").ZodOptional<import("zod").ZodEnum<{
+                    multi: "multi";
+                    single: "single";
+                }>>;
                 createdAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, "api">;
@@ -26907,11 +28341,52 @@ export declare const publicApiOperations: {
                 }, import("zod/v4/core").$strip>>>;
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
+        readonly options: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            logSourceId: import("zod").ZodString;
+            search: import("zod").ZodOptional<import("zod").ZodString>;
+            cursor: import("zod").ZodOptional<import("zod").ZodString>;
+            limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            schema: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>;
+            singleStreamExists: import("zod").ZodBoolean;
+            nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, "api">;
         readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             logSourceId: import("zod").ZodString;
             config: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            signatureVerification: import("zod").ZodOptional<import("zod").ZodObject<{
+                scheme: import("zod").ZodString;
+                custom: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
+                    signatureHeader: import("zod").ZodString;
+                    algorithm: import("zod").ZodEnum<{
+                        sha1: "sha1";
+                        sha256: "sha256";
+                        sha512: "sha512";
+                    }>;
+                    encoding: import("zod").ZodEnum<{
+                        base64: "base64";
+                        hex: "hex";
+                    }>;
+                    prefix: import("zod").ZodOptional<import("zod").ZodString>;
+                    timestamp: import("zod").ZodOptional<import("zod").ZodObject<{
+                        header: import("zod").ZodString;
+                        unit: import("zod").ZodEnum<{
+                            ms: "ms";
+                            s: "s";
+                        }>;
+                        toleranceSeconds: import("zod").ZodNumber;
+                    }, import("zod/v4/core").$strict>>;
+                }, import("zod/v4/core").$strict>>>;
+                secret: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodObject<{
+                    generate: import("zod").ZodLiteral<true>;
+                }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+                    value: import("zod").ZodString;
+                }, import("zod/v4/core").$strict>]>>;
+            }, import("zod/v4/core").$strict>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             streamId: import("zod").ZodString;
+            publicKey: import("zod").ZodOptional<import("zod").ZodString>;
+            generatedSecret: import("zod").ZodOptional<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly createBatch: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             logSourceId: import("zod").ZodString;
@@ -27084,6 +28559,11 @@ export declare const publicApiOperations: {
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             success: import("zod").ZodBoolean;
         }, import("zod/v4/core").$strip>, "api">;
+        readonly retry: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            streamId: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            success: import("zod").ZodLiteral<true>;
+        }, import("zod/v4/core").$strip>, "api">;
         readonly reassign: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             streamId: import("zod").ZodString;
             targetLogSourceId: import("zod").ZodString;
@@ -27229,6 +28709,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -27397,6 +28878,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -27506,6 +28988,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -27707,6 +29190,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -27923,6 +29407,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -28072,6 +29557,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -28468,6 +29954,10 @@ export declare const publicApiOperations: {
     readonly notificationChannels: {
         readonly getProject: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            view: import("zod").ZodOptional<import("zod").ZodEnum<{
+                full: "full";
+                summary: "summary";
+            }>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             channelCards: import("zod").ZodArray<import("zod").ZodObject<{
                 channel: import("zod").ZodEnum<{
@@ -28525,7 +30015,7 @@ export declare const publicApiOperations: {
                     webhook_endpoints: "webhook_endpoints";
                 }>;
                 canCreateDestinations: import("zod").ZodBoolean;
-                supportedNotificationTypes: import("zod").ZodArray<import("zod").ZodEnum<{
+                supportedNotificationTypes: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodEnum<{
                     automation_finished: "automation_finished";
                     automation_run_failed: "automation_run_failed";
                     billing_auto_top_up_failed: "billing_auto_top_up_failed";
@@ -28575,7 +30065,7 @@ export declare const publicApiOperations: {
                     security_alert: "security_alert";
                     signal_created: "signal_created";
                     user_removed: "user_removed";
-                }>>;
+                }>>>;
             }, import("zod/v4/core").$strip>>;
             channels: import("zod").ZodArray<import("zod").ZodObject<{
                 channel: import("zod").ZodEnum<{
@@ -29512,6 +31002,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -29627,6 +31118,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -29742,6 +31234,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -29881,6 +31374,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -30013,6 +31507,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -30133,6 +31628,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -30268,6 +31764,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -30450,6 +31947,7 @@ export declare const publicApiOperations: {
                         connected: "connected";
                         connecting: "connecting";
                         needs_attention: "needs_attention";
+                        needs_credentials: "needs_credentials";
                         not_connected: "not_connected";
                         update_permissions: "update_permissions";
                     }>;
@@ -32327,6 +33825,83 @@ export declare const publicApiOperations: {
         readonly delete: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             projectId: import("zod").ZodString;
         }, import("zod/v4/core").$strip>, import("zod").ZodVoid, "api">;
+        readonly members: {
+            readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                members: import("zod").ZodArray<import("zod").ZodObject<{
+                    id: import("zod").ZodString;
+                    userId: import("zod").ZodString;
+                    role: import("zod").ZodString;
+                    assignedByUserId: import("zod").ZodNullable<import("zod").ZodString>;
+                    createdAt: import("zod").ZodString;
+                    updatedAt: import("zod").ZodString;
+                    userName: import("zod").ZodNullable<import("zod").ZodString>;
+                    userEmail: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>>;
+            }, import("zod/v4/core").$strip>, "api">;
+            readonly add: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                userId: import("zod").ZodString;
+                role: import("zod").ZodDefault<import("zod").ZodEnum<{
+                    admin: "admin";
+                    member: "member";
+                    viewer: "viewer";
+                }>>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                id: import("zod").ZodOptional<import("zod").ZodString>;
+            }, import("zod/v4/core").$strip>, "api">;
+            readonly updateRole: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                userId: import("zod").ZodString;
+                role: import("zod").ZodEnum<{
+                    admin: "admin";
+                    member: "member";
+                    viewer: "viewer";
+                }>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                id: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, "api">;
+            readonly remove: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                userId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                success: import("zod").ZodLiteral<true>;
+            }, import("zod/v4/core").$strip>, "api">;
+        };
+        readonly accessMode: {
+            readonly update: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                accessMode: import("zod").ZodEnum<{
+                    open: "open";
+                    restricted: "restricted";
+                }>;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                accessMode: import("zod").ZodEnum<{
+                    open: "open";
+                    restricted: "restricted";
+                }>;
+            }, import("zod/v4/core").$strip>, "api">;
+        };
+        readonly logRetention: {
+            readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                retentionDays: import("zod").ZodNumber;
+                effectiveRetentionDays: import("zod").ZodNumber;
+                planCapDays: import("zod").ZodNullable<import("zod").ZodNumber>;
+                pendingRetentionDays: import("zod").ZodNullable<import("zod").ZodNumber>;
+                pendingEffectiveAt: import("zod").ZodNullable<import("zod").ZodString>;
+                defaultRetentionDays: import("zod").ZodNumber;
+                source: import("zod").ZodLiteral<"default">;
+                policyVersion: import("zod").ZodString;
+                updatedAt: import("zod").ZodString;
+                updatedByUserId: import("zod").ZodNullable<import("zod").ZodString>;
+                supportedRetentionDays: import("zod").ZodArray<import("zod").ZodNumber>;
+            }, import("zod/v4/core").$strip>, "api">;
+        };
     };
     readonly recaps: {
         readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
@@ -32621,6 +34196,7 @@ export declare const publicApiOperations: {
                 reasons: import("zod").ZodArray<import("zod").ZodString>;
                 text: import("zod").ZodString;
                 mdx: import("zod").ZodNullable<import("zod").ZodString>;
+                mdxEngine: import("zod").ZodNullable<import("zod").ZodLiteral<"mdx-runtime">>;
             }, import("zod/v4/core").$strip>;
             liveCharts: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodObject<{
                 artifact: import("zod").ZodObject<{
@@ -33245,6 +34821,7 @@ export declare const publicApiOperations: {
                 reasons: import("zod").ZodArray<import("zod").ZodString>;
                 text: import("zod").ZodString;
                 mdx: import("zod").ZodNullable<import("zod").ZodString>;
+                mdxEngine: import("zod").ZodNullable<import("zod").ZodLiteral<"mdx-runtime">>;
             }, import("zod/v4/core").$strip>;
         }, import("zod/v4/core").$strip>, "api">;
     };
@@ -33466,16 +35043,11 @@ export declare const publicApiOperations: {
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     type: import("zod").ZodLiteral<"artifact">;
                     name: import("zod").ZodEnum<{
-                        alert_card: "alert_card";
-                        integration_required: "integration_required";
-                        issue_card: "issue_card";
-                        log_detail: "log_detail";
                         mdx: "mdx";
-                        table: "table";
-                        timeseries: "timeseries";
                     }>;
                     data: import("zod").ZodOptional<import("zod").ZodAny>;
                     toolCallId: import("zod").ZodOptional<import("zod").ZodString>;
+                    ref: import("zod").ZodOptional<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     type: import("zod").ZodLiteral<"fork">;
                     sourceThreadId: import("zod").ZodString;
@@ -33716,16 +35288,11 @@ export declare const publicApiOperations: {
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     type: import("zod").ZodLiteral<"artifact">;
                     name: import("zod").ZodEnum<{
-                        alert_card: "alert_card";
-                        integration_required: "integration_required";
-                        issue_card: "issue_card";
-                        log_detail: "log_detail";
                         mdx: "mdx";
-                        table: "table";
-                        timeseries: "timeseries";
                     }>;
                     data: import("zod").ZodOptional<import("zod").ZodAny>;
                     toolCallId: import("zod").ZodOptional<import("zod").ZodString>;
+                    ref: import("zod").ZodOptional<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     type: import("zod").ZodLiteral<"fork">;
                     sourceThreadId: import("zod").ZodString;
@@ -34425,6 +35992,7 @@ export declare const publicApiOperations: {
             }>>;
             componentId: import("zod").ZodOptional<import("zod").ZodString>;
             causedByPullRequestUrl: import("zod").ZodOptional<import("zod").ZodString>;
+            query: import("zod").ZodOptional<import("zod").ZodString>;
             name: import("zod").ZodOptional<import("zod").ZodString>;
             includeDeliveryMetadata: import("zod").ZodDefault<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
@@ -35396,6 +36964,7 @@ export declare const publicApiOperations: {
                     note: import("zod").ZodNullable<import("zod").ZodString>;
                     metadata: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
                     mdxSource: import("zod").ZodNullable<import("zod").ZodString>;
+                    mdxEngine: import("zod").ZodNullable<import("zod").ZodLiteral<"mdx-runtime">>;
                     mdxDocument: import("zod").ZodNullable<import("zod").ZodObject<{
                         version: import("zod").ZodLiteral<1>;
                         root: import("zod").ZodType<import("../mdx-document/index.js").SazabiMdxRootNode, unknown, import("zod/v4/core").$ZodTypeInternals<import("../mdx-document/index.js").SazabiMdxRootNode, unknown>>;
@@ -35412,6 +36981,7 @@ export declare const publicApiOperations: {
                             maxTextLength: import("zod").ZodNumber;
                         }, import("zod/v4/core").$strip>;
                     }, import("zod/v4/core").$strip>>;
+                    ref: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
                     createdAt: import("zod").ZodString;
                 }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>, "api">;
@@ -35936,6 +37506,10 @@ export declare const publicApiOperations: {
     readonly billing: {
         readonly getSummary: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;
+            view: import("zod").ZodOptional<import("zod").ZodEnum<{
+                full: "full";
+                summary: "summary";
+            }>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             usageAccess: import("zod").ZodArray<import("zod").ZodObject<{
                 product: import("zod").ZodEnum<{
@@ -36064,7 +37638,7 @@ export declare const publicApiOperations: {
                     effective: import("zod").ZodLiteral<"next_cycle">;
                 }, import("zod/v4/core").$strip>>;
             }, import("zod/v4/core").$strip>>]>>;
-            currentPlan: import("zod").ZodNullable<import("zod").ZodObject<{
+            currentPlan: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
                 slug: import("zod").ZodString;
                 name: import("zod").ZodString;
                 price: import("zod").ZodNullable<import("zod").ZodString>;
@@ -36152,7 +37726,7 @@ export declare const publicApiOperations: {
                         effective: import("zod").ZodLiteral<"next_cycle">;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>>]>>;
-            }, import("zod/v4/core").$strip>>;
+            }, import("zod/v4/core").$strip>>>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly getUsage: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             organizationId: import("zod").ZodOptional<import("zod").ZodString>;

@@ -72,7 +72,7 @@ export declare const NotificationChannelCardSchema: z.ZodObject<{
         webhook_endpoints: "webhook_endpoints";
     }>;
     canCreateDestinations: z.ZodBoolean;
-    supportedNotificationTypes: z.ZodArray<z.ZodEnum<{
+    supportedNotificationTypes: z.ZodOptional<z.ZodArray<z.ZodEnum<{
         automation_finished: "automation_finished";
         automation_run_failed: "automation_run_failed";
         billing_auto_top_up_failed: "billing_auto_top_up_failed";
@@ -122,7 +122,7 @@ export declare const NotificationChannelCardSchema: z.ZodObject<{
         security_alert: "security_alert";
         signal_created: "signal_created";
         user_removed: "user_removed";
-    }>>;
+    }>>>;
 }, z.core.$strip>;
 export declare const ProjectNotificationChannelPreferenceSchema: z.ZodObject<{
     channel: z.ZodEnum<{
@@ -205,6 +205,10 @@ export declare const ProjectNotificationTypePreferenceSchema: z.ZodObject<{
 }, z.core.$strip>;
 export declare const GetProjectNotificationChannelsInputSchema: z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;
+    view: z.ZodOptional<z.ZodEnum<{
+        full: "full";
+        summary: "summary";
+    }>>;
 }, z.core.$strip>;
 export declare const GetProjectNotificationChannelsOutputSchema: z.ZodObject<{
     channelCards: z.ZodArray<z.ZodObject<{
@@ -263,7 +267,7 @@ export declare const GetProjectNotificationChannelsOutputSchema: z.ZodObject<{
             webhook_endpoints: "webhook_endpoints";
         }>;
         canCreateDestinations: z.ZodBoolean;
-        supportedNotificationTypes: z.ZodArray<z.ZodEnum<{
+        supportedNotificationTypes: z.ZodOptional<z.ZodArray<z.ZodEnum<{
             automation_finished: "automation_finished";
             automation_run_failed: "automation_run_failed";
             billing_auto_top_up_failed: "billing_auto_top_up_failed";
@@ -313,7 +317,7 @@ export declare const GetProjectNotificationChannelsOutputSchema: z.ZodObject<{
             security_alert: "security_alert";
             signal_created: "signal_created";
             user_removed: "user_removed";
-        }>>;
+        }>>>;
     }, z.core.$strip>>;
     channels: z.ZodArray<z.ZodObject<{
         channel: z.ZodEnum<{
@@ -406,6 +410,10 @@ export type GetProjectNotificationChannelsInput = z.infer<typeof GetProjectNotif
 export type GetProjectNotificationChannelsOutput = z.infer<typeof GetProjectNotificationChannelsOutputSchema>;
 export declare const getProjectNotificationChannels: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;
+    view: z.ZodOptional<z.ZodEnum<{
+        full: "full";
+        summary: "summary";
+    }>>;
 }, z.core.$strip>, z.ZodObject<{
     channelCards: z.ZodArray<z.ZodObject<{
         channel: z.ZodEnum<{
@@ -463,7 +471,7 @@ export declare const getProjectNotificationChannels: import("../orpc-contracts/i
             webhook_endpoints: "webhook_endpoints";
         }>;
         canCreateDestinations: z.ZodBoolean;
-        supportedNotificationTypes: z.ZodArray<z.ZodEnum<{
+        supportedNotificationTypes: z.ZodOptional<z.ZodArray<z.ZodEnum<{
             automation_finished: "automation_finished";
             automation_run_failed: "automation_run_failed";
             billing_auto_top_up_failed: "billing_auto_top_up_failed";
@@ -513,7 +521,7 @@ export declare const getProjectNotificationChannels: import("../orpc-contracts/i
             security_alert: "security_alert";
             signal_created: "signal_created";
             user_removed: "user_removed";
-        }>>;
+        }>>>;
     }, z.core.$strip>>;
     channels: z.ZodArray<z.ZodObject<{
         channel: z.ZodEnum<{
@@ -604,6 +612,10 @@ export declare const getProjectNotificationChannels: import("../orpc-contracts/i
 export declare const notificationChannelsContract: {
     getProject: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         projectId: z.ZodOptional<z.ZodString>;
+        view: z.ZodOptional<z.ZodEnum<{
+            full: "full";
+            summary: "summary";
+        }>>;
     }, z.core.$strip>, z.ZodObject<{
         channelCards: z.ZodArray<z.ZodObject<{
             channel: z.ZodEnum<{
@@ -661,7 +673,7 @@ export declare const notificationChannelsContract: {
                 webhook_endpoints: "webhook_endpoints";
             }>;
             canCreateDestinations: z.ZodBoolean;
-            supportedNotificationTypes: z.ZodArray<z.ZodEnum<{
+            supportedNotificationTypes: z.ZodOptional<z.ZodArray<z.ZodEnum<{
                 automation_finished: "automation_finished";
                 automation_run_failed: "automation_run_failed";
                 billing_auto_top_up_failed: "billing_auto_top_up_failed";
@@ -711,7 +723,7 @@ export declare const notificationChannelsContract: {
                 security_alert: "security_alert";
                 signal_created: "signal_created";
                 user_removed: "user_removed";
-            }>>;
+            }>>>;
         }, z.core.$strip>>;
         channels: z.ZodArray<z.ZodObject<{
             channel: z.ZodEnum<{

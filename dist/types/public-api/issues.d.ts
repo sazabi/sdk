@@ -444,6 +444,7 @@ export declare const IssueEventSchema: z.ZodObject<{
     note: z.ZodNullable<z.ZodString>;
     metadata: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     mdxSource: z.ZodNullable<z.ZodString>;
+    mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
     mdxDocument: z.ZodNullable<z.ZodObject<{
         version: z.ZodLiteral<1>;
         root: z.ZodType<import("../mdx-document/index.js").SazabiMdxRootNode, unknown, z.core.$ZodTypeInternals<import("../mdx-document/index.js").SazabiMdxRootNode, unknown>>;
@@ -460,6 +461,7 @@ export declare const IssueEventSchema: z.ZodObject<{
             maxTextLength: z.ZodNumber;
         }, z.core.$strip>;
     }, z.core.$strip>>;
+    ref: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     createdAt: z.ZodString;
 }, z.core.$strip>;
 export type IssueEvent = z.infer<typeof IssueEventSchema>;
@@ -489,6 +491,7 @@ export declare const ListIssueHistoryOutputSchema: z.ZodObject<{
         note: z.ZodNullable<z.ZodString>;
         metadata: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
         mdxSource: z.ZodNullable<z.ZodString>;
+        mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
         mdxDocument: z.ZodNullable<z.ZodObject<{
             version: z.ZodLiteral<1>;
             root: z.ZodType<import("../mdx-document/index.js").SazabiMdxRootNode, unknown, z.core.$ZodTypeInternals<import("../mdx-document/index.js").SazabiMdxRootNode, unknown>>;
@@ -505,6 +508,7 @@ export declare const ListIssueHistoryOutputSchema: z.ZodObject<{
                 maxTextLength: z.ZodNumber;
             }, z.core.$strip>;
         }, z.core.$strip>>;
+        ref: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         createdAt: z.ZodString;
     }, z.core.$strip>>;
 }, z.core.$strip>;
@@ -817,6 +821,7 @@ export declare const SearchIssuesInputSchema: z.ZodObject<{
     }>>;
     componentId: z.ZodOptional<z.ZodString>;
     causedByPullRequestUrl: z.ZodOptional<z.ZodString>;
+    query: z.ZodOptional<z.ZodString>;
     name: z.ZodOptional<z.ZodString>;
     includeDeliveryMetadata: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
 }, z.core.$strip>;
@@ -2166,6 +2171,7 @@ export declare const searchIssues: import("../orpc-contracts/index.js").Operatio
     }>>;
     componentId: z.ZodOptional<z.ZodString>;
     causedByPullRequestUrl: z.ZodOptional<z.ZodString>;
+    query: z.ZodOptional<z.ZodString>;
     name: z.ZodOptional<z.ZodString>;
     includeDeliveryMetadata: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
 }, z.core.$strip>, z.ZodObject<{
@@ -2490,6 +2496,7 @@ export declare const listIssueHistory: import("../orpc-contracts/index.js").Oper
         note: z.ZodNullable<z.ZodString>;
         metadata: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
         mdxSource: z.ZodNullable<z.ZodString>;
+        mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
         mdxDocument: z.ZodNullable<z.ZodObject<{
             version: z.ZodLiteral<1>;
             root: z.ZodType<import("../mdx-document/index.js").SazabiMdxRootNode, unknown, z.core.$ZodTypeInternals<import("../mdx-document/index.js").SazabiMdxRootNode, unknown>>;
@@ -2506,6 +2513,7 @@ export declare const listIssueHistory: import("../orpc-contracts/index.js").Oper
                 maxTextLength: z.ZodNumber;
             }, z.core.$strip>;
         }, z.core.$strip>>;
+        ref: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         createdAt: z.ZodString;
     }, z.core.$strip>>;
 }, z.core.$strip>, "api">;
@@ -3437,6 +3445,7 @@ export declare const issuesContract: {
         }>>;
         componentId: z.ZodOptional<z.ZodString>;
         causedByPullRequestUrl: z.ZodOptional<z.ZodString>;
+        query: z.ZodOptional<z.ZodString>;
         name: z.ZodOptional<z.ZodString>;
         includeDeliveryMetadata: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
     }, z.core.$strip>, z.ZodObject<{
@@ -4377,6 +4386,7 @@ export declare const issuesContract: {
                 note: z.ZodNullable<z.ZodString>;
                 metadata: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
                 mdxSource: z.ZodNullable<z.ZodString>;
+                mdxEngine: z.ZodNullable<z.ZodLiteral<"mdx-runtime">>;
                 mdxDocument: z.ZodNullable<z.ZodObject<{
                     version: z.ZodLiteral<1>;
                     root: z.ZodType<import("../mdx-document/index.js").SazabiMdxRootNode, unknown, z.core.$ZodTypeInternals<import("../mdx-document/index.js").SazabiMdxRootNode, unknown>>;
@@ -4393,6 +4403,7 @@ export declare const issuesContract: {
                         maxTextLength: z.ZodNumber;
                     }, z.core.$strip>;
                 }, z.core.$strip>>;
+                ref: z.ZodOptional<z.ZodNullable<z.ZodString>>;
                 createdAt: z.ZodString;
             }, z.core.$strip>>;
         }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;

@@ -261,6 +261,22 @@ export interface OperationDefinition<InputSchema extends AnySchema, OutputSchema
     published?: false;
     /** Caller-facing safety hints; authorization remains in the owner. */
     mcpSafety?: Partial<OperationMcpSafety>;
+    /**
+     * True when every call needs the user's explicit confirmation before it
+     * runs. The hosted MCP server asks through MCP elicitation and refuses a
+     * client that cannot be asked. `defineOperation` sets it on every
+     * `Billing`-tagged operation that is not read-only, so a new billing write
+     * is covered without opting in; any other operation opts in with
+     * `requiresConfirmation: true`, and a billing write that moves no money
+     * opts out with `false`.
+     */
+    requiresConfirmation?: boolean;
+    /**
+     * Operation-specific words the confirmation prompt and its refusal add to
+     * the generic ones. `defineOperation` gives billing writes a note that
+     * they move money and where the dashboard makes the same change.
+     */
+    confirmationNote?: string;
     examples?: readonly OperationExample<InferSchemaInput<InputSchema>, InferSchemaOutput<OutputSchema>>[];
     contract: ContractProcedure<InputSchema, OutputSchema, Record<never, never>, OperationContractMetadata<TBackend>>;
 }

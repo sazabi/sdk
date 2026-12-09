@@ -195,6 +195,7 @@ export declare const IntegrationConnectionSchema: z.ZodObject<{
             connected: "connected";
             connecting: "connecting";
             needs_attention: "needs_attention";
+            needs_credentials: "needs_credentials";
             not_connected: "not_connected";
             update_permissions: "update_permissions";
         }>;
@@ -447,6 +448,7 @@ export declare const ListIntegrationConnectionsOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -583,6 +585,7 @@ export declare const listIntegrationConnections: import("../orpc-contracts/index
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -783,6 +786,7 @@ export declare const GetIntegrationConnectionOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -894,6 +898,7 @@ export declare const getIntegrationConnection: import("../orpc-contracts/index.j
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1032,6 +1037,7 @@ export declare const CreateIntegrationConnectionOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1171,6 +1177,7 @@ export declare const createIntegrationConnection: import("../orpc-contracts/inde
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1370,6 +1377,7 @@ export declare const GetIntegrationConnectAttemptOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1490,6 +1498,7 @@ export declare const getIntegrationConnectAttempt: import("../orpc-contracts/ind
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1617,6 +1626,7 @@ export declare const UpdateIntegrationConnectionCredentialsOutputSchema: z.ZodOb
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1730,6 +1740,7 @@ export declare const updateIntegrationConnectionCredentials: import("../orpc-con
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -1884,7 +1895,6 @@ export declare const getMicrosoftTeamsAdminConsent: import("../orpc-contracts/in
     grantedAt: z.ZodNullable<z.ZodString>;
     consentUrl: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, "api">;
-export declare const SLACK_MENTION_RULE_MAX_TARGETS = 21;
 export declare const SlackConfigurationSchema: z.ZodObject<{
     connectionId: z.ZodString;
     defaultProjectId: z.ZodNullable<z.ZodString>;

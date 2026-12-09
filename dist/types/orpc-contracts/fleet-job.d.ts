@@ -275,6 +275,13 @@ export declare const FLEET_JOB_OUTPUT_KEYS: {
      */
     readonly aged_slack_delivery_claims: readonly ["counts", "pending", "failed", "uncertain", "samples", "id", "status", "deliveryKey", "threadId", "messageId", "runId", "createdAt", "requestStartedAt"];
     /**
+     * The email/webhook delivery claims monitor's read: outbound email and
+     * webhook sends still pending (no delivery verdict recorded) older than a
+     * cutoff, counted by channel with a bounded sample of ids. Never message
+     * or payload content. Read-only.
+     */
+    readonly aged_email_webhook_delivery_claims: readonly ["counts", "email", "webhook", "samples", "id", "channel", "threadId", "messageId", "runId", "createdAt"];
+    /**
      * The message location services/temporal-consumer's Slack thinking-status
      * and Linear answer-stream refreshes read by the message id their workflow
      * names, before they know the tenant: only the message's

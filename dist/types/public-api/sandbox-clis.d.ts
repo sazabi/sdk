@@ -47,6 +47,7 @@ export declare const SandboxCliConnectionSchema: z.ZodObject<{
             connected: "connected";
             connecting: "connecting";
             needs_attention: "needs_attention";
+            needs_credentials: "needs_credentials";
             not_connected: "not_connected";
             update_permissions: "update_permissions";
         }>;
@@ -120,6 +121,7 @@ export declare const ListSandboxCliConnectionsOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -194,6 +196,7 @@ export declare const listSandboxCliConnections: import("../orpc-contracts/index.
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -384,6 +387,7 @@ export declare const sandboxClisContract: {
                     connected: "connected";
                     connecting: "connecting";
                     needs_attention: "needs_attention";
+                    needs_credentials: "needs_credentials";
                     not_connected: "not_connected";
                     update_permissions: "update_permissions";
                 }>;

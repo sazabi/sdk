@@ -44,16 +44,11 @@ export declare const ListMessagesOutputSchema: z.ZodObject<{
         }, z.core.$strip>, z.ZodObject<{
             type: z.ZodLiteral<"artifact">;
             name: z.ZodEnum<{
-                alert_card: "alert_card";
-                integration_required: "integration_required";
-                issue_card: "issue_card";
-                log_detail: "log_detail";
                 mdx: "mdx";
-                table: "table";
-                timeseries: "timeseries";
             }>;
             data: z.ZodOptional<z.ZodAny>;
             toolCallId: z.ZodOptional<z.ZodString>;
+            ref: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
             type: z.ZodLiteral<"fork">;
             sourceThreadId: z.ZodString;
@@ -414,16 +409,11 @@ export declare const listMessages: import("../orpc-contracts/index.js").Operatio
         }, z.core.$strip>, z.ZodObject<{
             type: z.ZodLiteral<"artifact">;
             name: z.ZodEnum<{
-                alert_card: "alert_card";
-                integration_required: "integration_required";
-                issue_card: "issue_card";
-                log_detail: "log_detail";
                 mdx: "mdx";
-                table: "table";
-                timeseries: "timeseries";
             }>;
             data: z.ZodOptional<z.ZodAny>;
             toolCallId: z.ZodOptional<z.ZodString>;
+            ref: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
             type: z.ZodLiteral<"fork">;
             sourceThreadId: z.ZodString;

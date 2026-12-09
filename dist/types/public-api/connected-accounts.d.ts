@@ -92,6 +92,7 @@ export declare const ConnectedAccountSchema: z.ZodObject<{
             connected: "connected";
             connecting: "connecting";
             needs_attention: "needs_attention";
+            needs_credentials: "needs_credentials";
             not_connected: "not_connected";
             update_permissions: "update_permissions";
         }>;
@@ -159,6 +160,7 @@ export declare const ListConnectedAccountsOutputSchema: z.ZodObject<{
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;
@@ -232,6 +234,7 @@ export declare const listConnectedAccounts: import("../orpc-contracts/index.js")
                 connected: "connected";
                 connecting: "connecting";
                 needs_attention: "needs_attention";
+                needs_credentials: "needs_credentials";
                 not_connected: "not_connected";
                 update_permissions: "update_permissions";
             }>;

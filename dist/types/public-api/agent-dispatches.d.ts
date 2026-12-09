@@ -131,7 +131,7 @@ export declare const AgentDispatchSchema: z.ZodObject<{
 }, z.core.$strip>;
 export type AgentDispatch = z.infer<typeof AgentDispatchSchema>;
 export declare const ListAgentDispatchesInputSchema: z.ZodObject<{
-    organizationId: z.ZodString;
+    organizationId: z.ZodOptional<z.ZodString>;
     projectId: z.ZodString;
     issueId: z.ZodOptional<z.ZodString>;
     threadId: z.ZodOptional<z.ZodString>;
@@ -404,7 +404,7 @@ export declare const createAgentDispatch: import("../orpc-contracts/index.js").O
     updatedAt: z.ZodString;
 }, z.core.$strip>, "api">;
 export declare const listAgentDispatches: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
-    organizationId: z.ZodString;
+    organizationId: z.ZodOptional<z.ZodString>;
     projectId: z.ZodString;
     issueId: z.ZodOptional<z.ZodString>;
     threadId: z.ZodOptional<z.ZodString>;

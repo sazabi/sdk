@@ -20,17 +20,9 @@ export type ArtifactName = (typeof ARTIFACT_NAMES)[keyof typeof ARTIFACT_NAMES];
  * All artifact name values. Single source of truth for the read-side name
  * enums/sets so they cannot drift from `ARTIFACT_NAMES`.
  */
-export declare const ARTIFACT_NAME_VALUES: ("alert_card" | "code_diff" | "custom" | "github_entity" | "integration_required" | "issue_card" | "log_detail" | "mdx" | "secret_input" | "table" | "timeseries")[];
-/**
- * Artifact names a NEW artifact write may use. End state: only `mdx`.
- *
- * Every entry except `mdx` is pending migration — remove it as its producing
- * tool is deleted or refactored to emit an `mdx` descriptor (see
- * docs/design/agent/mdx-artifact-contract). `code_diff`, `alert_card`,
- * `issue_card`, `secret_input`, `custom`, and `github_entity` are intentionally
- * absent: they have no live producer and are read-legacy only.
- */
-export declare const WRITEABLE_ARTIFACT_NAMES: Set<ArtifactName>;
+export declare const ARTIFACT_NAME_VALUES: "mdx"[];
+/** Artifact names a new artifact write may use: only `mdx`. */
+export declare const WRITEABLE_ARTIFACT_NAMES: Set<"mdx">;
 /**
  * Identity of historical issue-body messages. New issue threads carry only an
  * IssueCardRef; reports live on issue events. Readers retain this predicate to
@@ -51,5 +43,5 @@ export { areaChartArtifactFileSchema, areaChartDataSchema, chartSeriesSchema, CH
 export { normalizeArtifactsRelativePath } from "./normalize-artifacts-relative-path.js";
 export { SANDBOX_ARTIFACTS_PATH } from "./paths.js";
 export { type ProjectStoreMediaKind, type ResolvedProjectStoreMediaPath, resolveProjectStoreMediaPath, } from "./resolve-project-store-media-path.js";
-export { tableViewSchema, tableColumnLinkSchema, tableFormulaSchema, tableRowKindSchema, isSafeTableLinkHref, type TableView, type TableColumnLink, type TableFormula, } from "./table-view.js";
-export { tableDatasetSchema, type TableDataset, type TableDatasetExpression, type TableDatasetFilter, } from "./table-dataset.js";
+export { tableColumnLinkSchema, tableFormulaSchema, tableRowKindSchema, isSafeTableLinkHref, type TableView, type TableColumnLink, type TableFormula, } from "./table-view.js";
+export { type TableDataset, type TableDatasetExpression, type TableDatasetFilter, } from "./table-dataset.js";
