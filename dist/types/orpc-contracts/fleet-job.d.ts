@@ -63,34 +63,6 @@ export declare const FLEET_JOB_OUTPUT_KEYS: {
      */
     readonly issue_born_ignored_duplicates: readonly ["duplicates", "issueId", "organizationId", "projectId", "createdAt", "duplicateOfIssueId", "canonicalClosedAtCreation"];
     /**
-     * The stale automation run sweep: runs authorized but never started, and
-     * runs whose workflow never recorded completion, before a cutoff, marked
-     * timed_out. Answers the ids it marked.
-     */
-    readonly automation_run_timeouts: readonly ["authorizedNotStartedRunIds", "runningWorkflowRunIds"];
-    /**
-     * The due cron automation scan (Ed's Q2 ruling): one keyset page of the
-     * enabled customer cron automations whose schedule fired in the look-back
-     * window, for services/durable-agent's every-minute scheduler. Read-only.
-     */
-    readonly due_cron_automations: readonly ["dueAutomations", "nextCursor"];
-    /**
-     * services/durable-agent's lookup of the run a terminal activity closes
-     * when its replay-fixed input carries only the run's id and key (the
-     * coordinator's ruling of 2026-11-07 under Dan Young's §34-B ruling): the
-     * live run, a deleted project's included, with its tenant, key,
-     * billability and status, so the closing write can name its project.
-     * Read-only.
-     */
-    readonly automation_run_completion: readonly ["run"];
-    /**
-     * services/durable-agent's load of an automation by id for a run whose
-     * replay-fixed workflow input names no tenant (Dan Young's §34-B ruling,
-     * 2026-11-07): the live automation row, whatever its project's state.
-     * Read-only.
-     */
-    readonly automation_by_id: readonly ["automation"];
-    /**
      * The pending issue-rejection adjustment sweep (Ed's ruling i):
      * every billing cycle with a pending rejection adjustment, reconciled one
      * cycle at a time. Answers only its counts.
@@ -396,7 +368,7 @@ export declare const FLEET_JOB_OUTPUT_KEYS: {
     readonly plane_teardown_target: readonly ["result", "reason", "projectsRevoked"];
     /**
      * The daily security scan's scan
-     * (docs/design/agent/ongoing-security-scans): one bounded page of
+     * (https://github.com/sazabi/design-docs/tree/main/agent/ongoing-security-scans): one bounded page of
      * organizations eligible for automatic scans, each repository an eligible
      * project links with the facts of its latest scans (kinds, statuses,
      * commits, scanner generation, failure codes, times), and the cursor to the
@@ -405,7 +377,7 @@ export declare const FLEET_JOB_OUTPUT_KEYS: {
     readonly security_scan_due_targets: readonly ["targets", "organizationId", "projectId", "repositoryId", "active", "lastScan", "kind", "status", "commitSha", "failureCode", "finishedAt", "baseCommitSha", "lastFullScan", "scannerGeneration", "lastFailureCode", "nextCursor"];
     /**
      * The daily security scan drip's scan
-     * (docs/design/agent/ongoing-security-scans): one bounded page of
+     * (https://github.com/sazabi/design-docs/tree/main/agent/ongoing-security-scans): one bounded page of
      * organizations with filing on and unfiled confirmed findings, each with
      * the files (project, repository, path) of the finding groups the drip
      * would consider first, and the cursor to the next page. Read-only; the

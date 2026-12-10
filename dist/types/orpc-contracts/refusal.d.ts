@@ -119,7 +119,7 @@ type RefusalAnswering = {
 };
 /**
  * The closed set of answers a domain owner gives instead of a result
- * (docs/design/infrastructure/domain-owning-services, "One refusal
+ * (https://github.com/sazabi/design-docs/tree/main/infrastructure/domain-owning-services, "One refusal
  * vocabulary"). Each front door maps a refusal through one table:
  * {@link REFUSAL_TRPC_CODES} for the dashboard API,
  * {@link REFUSAL_PUBLIC_API_ERRORS} for the public API, and

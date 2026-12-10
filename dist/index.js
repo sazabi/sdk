@@ -922,325 +922,6 @@ var public_api_client_contract_gen_default = {
       }
     }
   },
-  automations: {
-    list: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automations.list",
-          backend: "api",
-          pagination: "cursor",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: true,
-            destructiveHint: false,
-            idempotentHint: true,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "GET",
-          path: "/automations",
-          tags: ["Automations"],
-          operationId: "automations.list",
-          summary: "List automations",
-          description: "List scheduled automations in a project, with run health and recent run stats."
-        }
-      }
-    },
-    get: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automations.get",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: true,
-            destructiveHint: false,
-            idempotentHint: true,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "GET",
-          path: "/automations/{automationId}",
-          tags: ["Automations"],
-          operationId: "automations.get",
-          summary: "Get an automation",
-          description: "Get a single automation by ID."
-        }
-      }
-    },
-    create: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automations.create",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: false,
-            destructiveHint: true,
-            idempotentHint: false,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "POST",
-          path: "/automations",
-          tags: ["Automations"],
-          operationId: "automations.create",
-          summary: "Create an automation",
-          description: "Create an automation: a project script run on a cron schedule or by its webhook (see scripts.create).",
-          successStatus: 201
-        }
-      }
-    },
-    update: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automations.update",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: false,
-            destructiveHint: true,
-            idempotentHint: false,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "PATCH",
-          path: "/automations/{automationId}",
-          tags: ["Automations"],
-          operationId: "automations.update",
-          summary: "Update an automation",
-          description: "Update an automation's name, description, or schedule. Does not change which script it runs."
-        }
-      }
-    },
-    enable: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automations.enable",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: false,
-            destructiveHint: true,
-            idempotentHint: false,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "POST",
-          path: "/automations/{automationId}/enable",
-          tags: ["Automations"],
-          operationId: "automations.enable",
-          summary: "Enable an automation",
-          description: "Enable an automation so it runs on its schedule."
-        }
-      }
-    },
-    run: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automations.run",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: false,
-            destructiveHint: true,
-            idempotentHint: false,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "POST",
-          path: "/automations/{automationId}/run",
-          tags: ["Automations"],
-          operationId: "automations.run",
-          summary: "Run an automation",
-          description: "Start a manual run of a customer automation using its current saved configuration, optionally carrying a JSON payload to its script. Requires an organization administrator with project settings permission; ordinary secret keys cannot start manual runs."
-        }
-      }
-    },
-    disable: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automations.disable",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: false,
-            destructiveHint: true,
-            idempotentHint: false,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "POST",
-          path: "/automations/{automationId}/disable",
-          tags: ["Automations"],
-          operationId: "automations.disable",
-          summary: "Disable an automation",
-          description: "Disable an automation so it stops running on its schedule."
-        }
-      }
-    },
-    delete: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automations.delete",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: false,
-            destructiveHint: true,
-            idempotentHint: true,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "DELETE",
-          path: "/automations/{automationId}",
-          tags: ["Automations"],
-          operationId: "automations.delete",
-          description: "Soft-delete a custom automation.",
-          successStatus: 204
-        }
-      }
-    },
-    webhook: {
-      rotateSecret: {
-        "~orpc": {
-          errorMap: {},
-          meta: {
-            operationId: "automations.webhook.rotateSecret",
-            backend: "api",
-            pagination: "none",
-            async: "sync",
-            examples: [],
-            mcpSafety: {
-              readOnlyHint: false,
-              destructiveHint: true,
-              idempotentHint: false,
-              openWorldHint: false
-            }
-          },
-          route: {
-            method: "POST",
-            path: "/automations/{automationId}/webhook/rotate-secret",
-            tags: ["Automations"],
-            operationId: "automations.webhook.rotateSecret",
-            summary: "Rotate an automation's webhook secret",
-            description: "Issue a new signing secret for a webhook automation's hook. The hook URL does not change, and the previous secret keeps verifying deliveries for 24 hours."
-          }
-        }
-      }
-    },
-    runs: {
-      list: {
-        "~orpc": {
-          errorMap: {},
-          meta: {
-            operationId: "automations.runs.list",
-            backend: "api",
-            pagination: "cursor",
-            async: "sync",
-            examples: [],
-            mcpSafety: {
-              readOnlyHint: true,
-              destructiveHint: false,
-              idempotentHint: true,
-              openWorldHint: false
-            }
-          },
-          route: {
-            method: "GET",
-            path: "/automations/{automationId}/runs",
-            tags: ["Automations"],
-            operationId: "automations.runs.list",
-            summary: "List automation runs",
-            description: "List runs for an automation, most recent first."
-          }
-        }
-      },
-      get: {
-        "~orpc": {
-          errorMap: {},
-          meta: {
-            operationId: "automations.runs.get",
-            backend: "api",
-            pagination: "none",
-            async: "sync",
-            examples: [],
-            mcpSafety: {
-              readOnlyHint: true,
-              destructiveHint: false,
-              idempotentHint: true,
-              openWorldHint: false
-            }
-          },
-          route: {
-            method: "GET",
-            path: "/automations/{automationId}/runs/{runId}",
-            tags: ["Automations"],
-            operationId: "automations.runs.get",
-            summary: "Get an automation run",
-            description: "Get a single automation run by ID."
-          }
-        }
-      },
-      logs: {
-        "~orpc": {
-          errorMap: {},
-          meta: {
-            operationId: "automations.runs.logs",
-            backend: "api",
-            pagination: "none",
-            async: "sync",
-            examples: [],
-            mcpSafety: {
-              readOnlyHint: true,
-              destructiveHint: false,
-              idempotentHint: true,
-              openWorldHint: false
-            }
-          },
-          route: {
-            method: "GET",
-            path: "/automations/{automationId}/runs/{runId}/logs",
-            tags: ["Automations"],
-            operationId: "automations.runs.logs",
-            summary: "Get automation run logs",
-            description: "Get the captured stdout/stderr for a single automation run, reading the full output from durable storage when the inline preview was truncated."
-          }
-        }
-      }
-    }
-  },
   artifacts: {
     list: {
       "~orpc": {
@@ -1564,87 +1245,6 @@ var public_api_client_contract_gen_default = {
           operationId: "notificationPreferences.update",
           summary: "Set one of your notification preferences",
           description: "Turn one of your account-wide notification preferences on or off, for one notification type or for every type on a channel. User credentials only."
-        }
-      }
-    }
-  },
-  automationTemplates: {
-    list: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automationTemplates.list",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: true,
-            destructiveHint: false,
-            idempotentHint: true,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "GET",
-          path: "/automation-templates",
-          tags: ["Automations"],
-          operationId: "automationTemplates.list",
-          summary: "List automation templates",
-          description: "List the published Sazabi automation template catalog. Metadata only; template content (script bodies and prompts) is not exposed."
-        }
-      }
-    },
-    install: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automationTemplates.install",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: false,
-            destructiveHint: true,
-            idempotentHint: false,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "POST",
-          path: "/automation-templates/{templateId}/install",
-          tags: ["Automations"],
-          operationId: "automationTemplates.install",
-          summary: "Install an automation template",
-          description: "Create an independent customer-owned automation from the selected published template version. Later catalog updates and retirement do not change the copy. Required project dependencies must be connected first.",
-          successStatus: 201
-        }
-      }
-    },
-    readiness: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "automationTemplates.readiness",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: true,
-            destructiveHint: false,
-            idempotentHint: true,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "GET",
-          path: "/automation-templates/{templateId}/readiness",
-          tags: ["Automations"],
-          operationId: "automationTemplates.readiness",
-          summary: "Check automation template prerequisites",
-          description: "Check required dependencies in the destination project for the selected template version. Requires installation permission. Advisory only: installation rechecks readiness and ordinary creation policy."
         }
       }
     }
@@ -11838,6 +11438,60 @@ export const errorCount = errors.results?.kind === "table"
       }
     }
   },
+  sensors: {
+    list: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "sensors.list",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "GET",
+          path: "/sensors",
+          tags: ["Sensors"],
+          operationId: "sensors.list",
+          summary: "List sensors",
+          description: "List the sensors that watch a project's logs, with each one's name, description and status."
+        }
+      }
+    },
+    get: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "sensors.get",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "GET",
+          path: "/sensors/{sensorId}",
+          tags: ["Sensors"],
+          operationId: "sensors.get",
+          summary: "Get a sensor",
+          description: "Get one of a project's sensors by id."
+        }
+      }
+    }
+  },
   signals: {
     list: {
       "~orpc": {
@@ -11861,7 +11515,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Signals"],
           operationId: "signals.list",
           summary: "List signals",
-          description: "List a project's signals, newest first, filtered by type or creation time."
+          description: "List a project's signals, newest first, filtered by type, sensor or creation time."
         }
       }
     },
@@ -12432,29 +12086,6 @@ var createClient = (options) => {
         download: async (input) => raw.artifacts.datasets.download(await resolveProjectScopedInput(options.credentialProvider, input))
       }
     },
-    automations: {
-      run: async (input) => raw.automations.run(await resolveProjectScopedInput(options.credentialProvider, input)),
-      list: async (input = {}) => raw.automations.list(await resolveProjectScopedInput(options.credentialProvider, input)),
-      get: async (input) => raw.automations.get(await resolveProjectScopedInput(options.credentialProvider, input)),
-      create: async (input) => raw.automations.create(await resolveProjectScopedInput(options.credentialProvider, input)),
-      update: async (input) => raw.automations.update(await resolveProjectScopedInput(options.credentialProvider, input)),
-      enable: async (input) => raw.automations.enable(await resolveProjectScopedInput(options.credentialProvider, input)),
-      disable: async (input) => raw.automations.disable(await resolveProjectScopedInput(options.credentialProvider, input)),
-      delete: async (input) => raw.automations.delete(await resolveProjectScopedInput(options.credentialProvider, input)),
-      webhook: {
-        rotateSecret: async (input) => raw.automations.webhook.rotateSecret(await resolveProjectScopedInput(options.credentialProvider, input))
-      },
-      runs: {
-        list: async (input) => raw.automations.runs.list(await resolveProjectScopedInput(options.credentialProvider, input)),
-        get: async (input) => raw.automations.runs.get(await resolveProjectScopedInput(options.credentialProvider, input)),
-        logs: async (input) => raw.automations.runs.logs(await resolveProjectScopedInput(options.credentialProvider, input))
-      }
-    },
-    automationTemplates: {
-      list: () => raw.automationTemplates.list({}),
-      readiness: async (input) => raw.automationTemplates.readiness(await resolveProjectScopedInput(options.credentialProvider, input)),
-      install: async (input) => raw.automationTemplates.install(await resolveProjectScopedInput(options.credentialProvider, input))
-    },
     dashboards: {
       list: async (input = {}) => raw.dashboards.list(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.list")),
       get: async (input) => raw.dashboards.get(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.get")),
@@ -12930,6 +12561,10 @@ var createClient = (options) => {
       create: async (input) => raw.deploys.create(await resolveProjectScopedInput(options.credentialProvider, input)),
       list: async (input = {}) => raw.deploys.list(await resolveProjectScopedInput(options.credentialProvider, input))
     },
+    sensors: {
+      list: async (input = {}) => raw.sensors.list(await resolveProjectScopedInput(options.credentialProvider, input)),
+      get: async (input) => raw.sensors.get(await resolveProjectScopedInput(options.credentialProvider, input))
+    },
     signals: {
       list: async (input = {}) => raw.signals.list(await resolveProjectScopedInput(options.credentialProvider, input)),
       get: async (input) => raw.signals.get(await resolveProjectScopedInput(options.credentialProvider, input))
@@ -13121,8 +12756,7 @@ var resolveAppendMessageInput = (input) => {
     message: input.message,
     ...input.delivery ? { delivery: input.delivery } : {},
     wait: input.wait ?? true,
-    timeoutSeconds: input.timeoutSeconds ?? 20,
-    ...input.automationId !== undefined ? { automationId: input.automationId } : {}
+    timeoutSeconds: input.timeoutSeconds ?? 20
   };
 };
 var toApiErrorPayload = (value) => {

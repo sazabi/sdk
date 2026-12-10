@@ -633,542 +633,6 @@ export declare const publicApiContract: {
             name: import("zod").ZodString;
         }, import("zod/v4/core").$strip>;
     }, import("zod/v4/core").$strip>], "credentialType">, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-    readonly automations: {
-        readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            search: import("zod").ZodOptional<import("zod").ZodString>;
-            status: import("zod").ZodOptional<import("zod").ZodEnum<{
-                active: "active";
-                paused: "paused";
-            }>>;
-            health: import("zod").ZodOptional<import("zod").ZodEnum<{
-                failing: "failing";
-                healthy: "healthy";
-                never_run: "never_run";
-            }>>;
-            sort: import("zod").ZodDefault<import("zod").ZodEnum<{
-                failures: "failures";
-                last_run: "last_run";
-                name: "name";
-                runs: "runs";
-            }>>;
-            limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            cursor: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automations: import("zod").ZodArray<import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-            }, import("zod/v4/core").$strip>>;
-            nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            name: import("zod").ZodString;
-            description: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
-            scriptId: import("zod").ZodOptional<import("zod").ZodString>;
-            script: import("zod").ZodOptional<import("zod").ZodString>;
-            trigger: import("zod").ZodOptional<import("zod").ZodEnum<{
-                schedule: "schedule";
-                webhook: "webhook";
-            }>>;
-            cronExpression: import("zod").ZodOptional<import("zod").ZodString>;
-            timezone: import("zod").ZodOptional<import("zod").ZodString>;
-            timeoutSeconds: import("zod").ZodOptional<import("zod").ZodCoercedNumber<unknown>>;
-            enabled: import("zod").ZodOptional<import("zod").ZodBoolean>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-            webhookSecret: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly update: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            expectedRevision: import("zod").ZodCoercedNumber<unknown>;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            name: import("zod").ZodOptional<import("zod").ZodString>;
-            description: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
-            cronExpression: import("zod").ZodOptional<import("zod").ZodString>;
-            timezone: import("zod").ZodOptional<import("zod").ZodString>;
-            timeoutSeconds: import("zod").ZodOptional<import("zod").ZodCoercedNumber<unknown>>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly enable: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            expectedRevision: import("zod").ZodCoercedNumber<unknown>;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly run: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            automationId: import("zod").ZodUUID;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            payload: import("zod").ZodOptional<import("zod").ZodUnknown>;
-            idempotencyKey: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            workflowId: import("zod").ZodString;
-            automationRunId: import("zod").ZodString;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly disable: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            expectedRevision: import("zod").ZodCoercedNumber<unknown>;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly delete: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            expectedRevision: import("zod").ZodCoercedNumber<unknown>;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodVoid, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly webhook: {
-            readonly rotateSecret: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-                automationId: import("zod").ZodString;
-                projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-                webhook: import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>;
-                secret: import("zod").ZodString;
-            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        };
-        readonly runs: {
-            readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-                automationId: import("zod").ZodString;
-                projectId: import("zod").ZodOptional<import("zod").ZodString>;
-                status: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodEnum<{
-                    cancelled: "cancelled";
-                    failed: "failed";
-                    running: "running";
-                    succeeded: "succeeded";
-                    timed_out: "timed_out";
-                }>, import("zod").ZodArray<import("zod").ZodEnum<{
-                    cancelled: "cancelled";
-                    failed: "failed";
-                    running: "running";
-                    succeeded: "succeeded";
-                    timed_out: "timed_out";
-                }>>]>>;
-                cursor: import("zod").ZodOptional<import("zod").ZodString>;
-                limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-                runs: import("zod").ZodArray<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    scheduledAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    dueAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
-                recordedHistoryStartsAt: import("zod").ZodString;
-            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-            readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-                automationId: import("zod").ZodString;
-                runId: import("zod").ZodString;
-                projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-                run: import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    scheduledAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    dueAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
-                    automationId: import("zod").ZodString;
-                }, import("zod/v4/core").$strip>;
-            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-            readonly logs: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-                automationId: import("zod").ZodString;
-                runId: import("zod").ZodString;
-                projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-                logs: import("zod").ZodObject<{
-                    stdout: import("zod").ZodString;
-                    stderr: import("zod").ZodString;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    status: import("zod").ZodEnum<{
-                        failed: "failed";
-                        queued: "queued";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    truncated: import("zod").ZodBoolean;
-                    startedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>;
-            }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        };
-    };
     readonly artifacts: {
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -1847,74 +1311,6 @@ export declare const publicApiContract: {
             enabled: import("zod").ZodBoolean;
             createdAt: import("zod").ZodString;
             updatedAt: import("zod").ZodString;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-    };
-    readonly automationTemplates: {
-        readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            templates: import("zod").ZodArray<import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                templateGroup: import("zod").ZodString;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                name: import("zod").ZodString;
-                description: import("zod").ZodString;
-                prerequisites: import("zod").ZodArray<import("zod").ZodObject<{
-                    anyOf: import("zod").ZodArray<import("zod").ZodObject<{
-                        kind: import("zod").ZodEnum<{
-                            integration: "integration";
-                            log_source: "log_source";
-                            mcp_connector: "mcp_connector";
-                            repository: "repository";
-                            sandbox_cli: "sandbox_cli";
-                        }>;
-                        key: import("zod").ZodNullable<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strip>>;
-                }, import("zod/v4/core").$strip>>;
-                inputSchema: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodObject<{
-                    type: import("zod").ZodEnum<{
-                        boolean: "boolean";
-                        number: "number";
-                        string: "string";
-                    }>;
-                    required: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    default: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                defaultCron: import("zod").ZodNullable<import("zod").ZodString>;
-                version: import("zod").ZodNumber;
-                publishedAt: import("zod").ZodString;
-            }, import("zod/v4/core").$strip>>;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly install: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            templateId: import("zod").ZodString;
-            expectedVersion: import("zod").ZodNumber;
-            name: import("zod").ZodString;
-            inputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-            enabled: import("zod").ZodBoolean;
-        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            configurationRevision: import("zod").ZodNumber;
-        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-        readonly readiness: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            templateId: import("zod").ZodString;
-            expectedVersion: import("zod").ZodCoercedNumber<unknown>;
-        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-            templateVersion: import("zod").ZodNumber;
-            ready: import("zod").ZodBoolean;
-            unmet: import("zod").ZodArray<import("zod").ZodObject<{
-                anyOf: import("zod").ZodArray<import("zod").ZodObject<{
-                    kind: import("zod").ZodEnum<{
-                        integration: "integration";
-                        log_source: "log_source";
-                        mcp_connector: "mcp_connector";
-                        repository: "repository";
-                        sandbox_cli: "sandbox_cli";
-                    }>;
-                    key: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
     readonly statusPages: {
@@ -8619,6 +8015,7 @@ export declare const publicApiContract: {
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             schema: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>;
             singleStreamExists: import("zod").ZodBoolean;
+            example: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly create: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
@@ -8656,6 +8053,29 @@ export declare const publicApiContract: {
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             streamId: import("zod").ZodString;
             publicKey: import("zod").ZodOptional<import("zod").ZodString>;
+            endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodEnum<{
+                    endpoint: "endpoint";
+                    listener: "listener";
+                    logs: "logs";
+                    metrics: "metrics";
+                    traces: "traces";
+                }>;
+                kind: import("zod").ZodEnum<{
+                    hostPort: "hostPort";
+                    url: "url";
+                }>;
+                label: import("zod").ZodOptional<import("zod").ZodString>;
+                url: import("zod").ZodOptional<import("zod").ZodString>;
+                host: import("zod").ZodOptional<import("zod").ZodString>;
+                port: import("zod").ZodOptional<import("zod").ZodNumber>;
+                description: import("zod").ZodOptional<import("zod").ZodString>;
+                extraCredential: import("zod").ZodOptional<import("zod").ZodObject<{
+                    label: import("zod").ZodString;
+                    value: import("zod").ZodString;
+                    description: import("zod").ZodOptional<import("zod").ZodString>;
+                }, import("zod/v4/core").$strip>>;
+            }, import("zod/v4/core").$strip>>>;
             generatedSecret: import("zod").ZodOptional<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly createBatch: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
@@ -14336,20 +13756,6 @@ export declare const publicApiContract: {
                             message: import("zod").ZodString;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
-                    automations: import("zod").ZodObject<{
-                        runs: import("zod").ZodNumber;
-                        failedCount: import("zod").ZodNumber;
-                        failed: import("zod").ZodArray<import("zod").ZodObject<{
-                            id: import("zod").ZodString;
-                            automationId: import("zod").ZodString;
-                            automationName: import("zod").ZodString;
-                            status: import("zod").ZodEnum<{
-                                failed: "failed";
-                                timed_out: "timed_out";
-                            }>;
-                            startedAt: import("zod").ZodString;
-                        }, import("zod/v4/core").$strip>>;
-                    }, import("zod/v4/core").$strip>;
                     deploys: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<true>;
                         timeZone: import("zod").ZodString;
@@ -14961,20 +14367,6 @@ export declare const publicApiContract: {
                             message: import("zod").ZodString;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
-                    automations: import("zod").ZodObject<{
-                        runs: import("zod").ZodNumber;
-                        failedCount: import("zod").ZodNumber;
-                        failed: import("zod").ZodArray<import("zod").ZodObject<{
-                            id: import("zod").ZodString;
-                            automationId: import("zod").ZodString;
-                            automationName: import("zod").ZodString;
-                            status: import("zod").ZodEnum<{
-                                failed: "failed";
-                                timed_out: "timed_out";
-                            }>;
-                            startedAt: import("zod").ZodString;
-                        }, import("zod/v4/core").$strip>>;
-                    }, import("zod/v4/core").$strip>;
                     deploys: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<true>;
                         timeZone: import("zod").ZodString;
@@ -15392,7 +14784,6 @@ export declare const publicApiContract: {
             message: import("zod").ZodString;
             wait: import("zod").ZodDefault<import("zod").ZodBoolean>;
             timeoutSeconds: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            automationId: import("zod").ZodOptional<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             failureClass: import("zod").ZodNullable<import("zod").ZodEnum<{
                 ambient_denied: "ambient_denied";
@@ -15650,7 +15041,6 @@ export declare const publicApiContract: {
             message: import("zod").ZodString;
             wait: import("zod").ZodDefault<import("zod").ZodBoolean>;
             timeoutSeconds: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            automationId: import("zod").ZodOptional<import("zod").ZodString>;
             kind: import("zod").ZodOptional<import("zod").ZodEnum<{
                 support: "support";
             }>>;
@@ -18888,6 +18278,37 @@ export declare const publicApiContract: {
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
+    readonly sensors: {
+        readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            projectId: import("zod").ZodOptional<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            sensors: import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                name: import("zod").ZodString;
+                description: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodEnum<{
+                    firing: "firing";
+                    ok: "ok";
+                    stopped: "stopped";
+                }>;
+            }, import("zod/v4/core").$strip>>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            sensorId: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            sensor: import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                name: import("zod").ZodString;
+                description: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodEnum<{
+                    firing: "firing";
+                    ok: "ok";
+                    stopped: "stopped";
+                }>;
+            }, import("zod/v4/core").$strip>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+    };
     readonly signals: {
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -18895,6 +18316,7 @@ export declare const publicApiContract: {
                 new_error: "new_error";
                 sensor: "sensor";
             }>>;
+            sensorId: import("zod").ZodOptional<import("zod").ZodString>;
             createdAfter: import("zod").ZodOptional<import("zod").ZodString>;
             createdBefore: import("zod").ZodOptional<import("zod").ZodString>;
             limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
@@ -20363,542 +19785,6 @@ export declare const publicApiOperations: {
             name: import("zod").ZodString;
         }, import("zod/v4/core").$strip>;
     }, import("zod/v4/core").$strip>], "credentialType">, "api">;
-    readonly automations: {
-        readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            search: import("zod").ZodOptional<import("zod").ZodString>;
-            status: import("zod").ZodOptional<import("zod").ZodEnum<{
-                active: "active";
-                paused: "paused";
-            }>>;
-            health: import("zod").ZodOptional<import("zod").ZodEnum<{
-                failing: "failing";
-                healthy: "healthy";
-                never_run: "never_run";
-            }>>;
-            sort: import("zod").ZodDefault<import("zod").ZodEnum<{
-                failures: "failures";
-                last_run: "last_run";
-                name: "name";
-                runs: "runs";
-            }>>;
-            limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            cursor: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automations: import("zod").ZodArray<import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-            }, import("zod/v4/core").$strip>>;
-            nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            name: import("zod").ZodString;
-            description: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
-            scriptId: import("zod").ZodOptional<import("zod").ZodString>;
-            script: import("zod").ZodOptional<import("zod").ZodString>;
-            trigger: import("zod").ZodOptional<import("zod").ZodEnum<{
-                schedule: "schedule";
-                webhook: "webhook";
-            }>>;
-            cronExpression: import("zod").ZodOptional<import("zod").ZodString>;
-            timezone: import("zod").ZodOptional<import("zod").ZodString>;
-            timeoutSeconds: import("zod").ZodOptional<import("zod").ZodCoercedNumber<unknown>>;
-            enabled: import("zod").ZodOptional<import("zod").ZodBoolean>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-            webhookSecret: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly update: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            expectedRevision: import("zod").ZodCoercedNumber<unknown>;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            name: import("zod").ZodOptional<import("zod").ZodString>;
-            description: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
-            cronExpression: import("zod").ZodOptional<import("zod").ZodString>;
-            timezone: import("zod").ZodOptional<import("zod").ZodString>;
-            timeoutSeconds: import("zod").ZodOptional<import("zod").ZodCoercedNumber<unknown>>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly enable: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            expectedRevision: import("zod").ZodCoercedNumber<unknown>;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly run: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            automationId: import("zod").ZodUUID;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            payload: import("zod").ZodOptional<import("zod").ZodUnknown>;
-            idempotencyKey: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            workflowId: import("zod").ZodString;
-            automationRunId: import("zod").ZodString;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly disable: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            expectedRevision: import("zod").ZodCoercedNumber<unknown>;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            automation: import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                configurationRevision: import("zod").ZodNumber;
-                templateProvenance: import("zod").ZodNullable<import("zod").ZodObject<{
-                    templateId: import("zod").ZodString;
-                    templateVersion: import("zod").ZodNumber;
-                    resolvedInputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                projectId: import("zod").ZodString;
-                name: import("zod").ZodString;
-                description: import("zod").ZodNullable<import("zod").ZodString>;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                trigger: import("zod").ZodEnum<{
-                    schedule: "schedule";
-                    webhook: "webhook";
-                }>;
-                webhook: import("zod").ZodNullable<import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                scriptId: import("zod").ZodNullable<import("zod").ZodString>;
-                scriptName: import("zod").ZodNullable<import("zod").ZodString>;
-                enabled: import("zod").ZodBoolean;
-                cronExpression: import("zod").ZodNullable<import("zod").ZodString>;
-                timezone: import("zod").ZodString;
-                timeoutSeconds: import("zod").ZodNullable<import("zod").ZodNumber>;
-                health: import("zod").ZodEnum<{
-                    failing: "failing";
-                    healthy: "healthy";
-                    never_run: "never_run";
-                }>;
-                lastRun: import("zod").ZodNullable<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>>;
-                successRate: import("zod").ZodNullable<import("zod").ZodNumber>;
-                runCount: import("zod").ZodNumber;
-                failedRunCount: import("zod").ZodNumber;
-                createdAt: import("zod").ZodString;
-                updatedAt: import("zod").ZodString;
-                recordedHistoryStartsAt: import("zod").ZodString;
-                scriptIdentifier: import("zod").ZodNullable<import("zod").ZodString>;
-                canToggle: import("zod").ZodBoolean;
-            }, import("zod/v4/core").$strip>;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly delete: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            expectedRevision: import("zod").ZodCoercedNumber<unknown>;
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-        }, import("zod/v4/core").$strip>, import("zod").ZodVoid, "api">;
-        readonly webhook: {
-            readonly rotateSecret: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-                automationId: import("zod").ZodString;
-                projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-                webhook: import("zod").ZodObject<{
-                    hookId: import("zod").ZodString;
-                    url: import("zod").ZodNullable<import("zod").ZodString>;
-                    lastDeliveryAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    secretRotatedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>;
-                secret: import("zod").ZodString;
-            }, import("zod/v4/core").$strip>, "api">;
-        };
-        readonly runs: {
-            readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-                automationId: import("zod").ZodString;
-                projectId: import("zod").ZodOptional<import("zod").ZodString>;
-                status: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodEnum<{
-                    cancelled: "cancelled";
-                    failed: "failed";
-                    running: "running";
-                    succeeded: "succeeded";
-                    timed_out: "timed_out";
-                }>, import("zod").ZodArray<import("zod").ZodEnum<{
-                    cancelled: "cancelled";
-                    failed: "failed";
-                    running: "running";
-                    succeeded: "succeeded";
-                    timed_out: "timed_out";
-                }>>]>>;
-                cursor: import("zod").ZodOptional<import("zod").ZodString>;
-                limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-                runs: import("zod").ZodArray<import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    scheduledAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    dueAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-                nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
-                recordedHistoryStartsAt: import("zod").ZodString;
-            }, import("zod/v4/core").$strip>, "api">;
-            readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-                automationId: import("zod").ZodString;
-                runId: import("zod").ZodString;
-                projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-                run: import("zod").ZodObject<{
-                    id: import("zod").ZodString;
-                    automationRunKey: import("zod").ZodString;
-                    status: import("zod").ZodEnum<{
-                        cancelled: "cancelled";
-                        failed: "failed";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: import("zod").ZodString;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    scheduledAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    dueAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    errorMessage: import("zod").ZodNullable<import("zod").ZodString>;
-                    automationId: import("zod").ZodString;
-                }, import("zod/v4/core").$strip>;
-            }, import("zod/v4/core").$strip>, "api">;
-            readonly logs: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-                automationId: import("zod").ZodString;
-                runId: import("zod").ZodString;
-                projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-                logs: import("zod").ZodObject<{
-                    stdout: import("zod").ZodString;
-                    stderr: import("zod").ZodString;
-                    exitCode: import("zod").ZodNullable<import("zod").ZodNumber>;
-                    status: import("zod").ZodEnum<{
-                        failed: "failed";
-                        queued: "queued";
-                        running: "running";
-                        succeeded: "succeeded";
-                        timed_out: "timed_out";
-                    }>;
-                    truncated: import("zod").ZodBoolean;
-                    startedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    completedAt: import("zod").ZodNullable<import("zod").ZodString>;
-                    durationMs: import("zod").ZodNullable<import("zod").ZodNumber>;
-                }, import("zod/v4/core").$strip>;
-            }, import("zod/v4/core").$strip>, "api">;
-        };
-    };
     readonly artifacts: {
         readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -21577,74 +20463,6 @@ export declare const publicApiOperations: {
             enabled: import("zod").ZodBoolean;
             createdAt: import("zod").ZodString;
             updatedAt: import("zod").ZodString;
-        }, import("zod/v4/core").$strip>, "api">;
-    };
-    readonly automationTemplates: {
-        readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{}, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            templates: import("zod").ZodArray<import("zod").ZodObject<{
-                id: import("zod").ZodString;
-                templateGroup: import("zod").ZodString;
-                kind: import("zod").ZodEnum<{
-                    script: "script";
-                }>;
-                name: import("zod").ZodString;
-                description: import("zod").ZodString;
-                prerequisites: import("zod").ZodArray<import("zod").ZodObject<{
-                    anyOf: import("zod").ZodArray<import("zod").ZodObject<{
-                        kind: import("zod").ZodEnum<{
-                            integration: "integration";
-                            log_source: "log_source";
-                            mcp_connector: "mcp_connector";
-                            repository: "repository";
-                            sandbox_cli: "sandbox_cli";
-                        }>;
-                        key: import("zod").ZodNullable<import("zod").ZodString>;
-                    }, import("zod/v4/core").$strip>>;
-                }, import("zod/v4/core").$strip>>;
-                inputSchema: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodObject<{
-                    type: import("zod").ZodEnum<{
-                        boolean: "boolean";
-                        number: "number";
-                        string: "string";
-                    }>;
-                    required: import("zod").ZodOptional<import("zod").ZodBoolean>;
-                    default: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-                }, import("zod/v4/core").$strip>>;
-                defaultCron: import("zod").ZodNullable<import("zod").ZodString>;
-                version: import("zod").ZodNumber;
-                publishedAt: import("zod").ZodString;
-            }, import("zod/v4/core").$strip>>;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly install: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            templateId: import("zod").ZodString;
-            expectedVersion: import("zod").ZodNumber;
-            name: import("zod").ZodString;
-            inputs: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnion<readonly [import("zod").ZodString, import("zod").ZodNumber, import("zod").ZodBoolean]>>;
-            enabled: import("zod").ZodBoolean;
-        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-            automationId: import("zod").ZodString;
-            configurationRevision: import("zod").ZodNumber;
-        }, import("zod/v4/core").$strip>, "api">;
-        readonly readiness: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
-            templateId: import("zod").ZodString;
-            expectedVersion: import("zod").ZodCoercedNumber<unknown>;
-        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
-            templateVersion: import("zod").ZodNumber;
-            ready: import("zod").ZodBoolean;
-            unmet: import("zod").ZodArray<import("zod").ZodObject<{
-                anyOf: import("zod").ZodArray<import("zod").ZodObject<{
-                    kind: import("zod").ZodEnum<{
-                        integration: "integration";
-                        log_source: "log_source";
-                        mcp_connector: "mcp_connector";
-                        repository: "repository";
-                        sandbox_cli: "sandbox_cli";
-                    }>;
-                    key: import("zod").ZodNullable<import("zod").ZodString>;
-                }, import("zod/v4/core").$strip>>;
-            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
     };
     readonly statusPages: {
@@ -28349,6 +27167,7 @@ export declare const publicApiOperations: {
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             schema: import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>;
             singleStreamExists: import("zod").ZodBoolean;
+            example: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly create: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
@@ -28386,6 +27205,29 @@ export declare const publicApiOperations: {
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             streamId: import("zod").ZodString;
             publicKey: import("zod").ZodOptional<import("zod").ZodString>;
+            endpointCards: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodEnum<{
+                    endpoint: "endpoint";
+                    listener: "listener";
+                    logs: "logs";
+                    metrics: "metrics";
+                    traces: "traces";
+                }>;
+                kind: import("zod").ZodEnum<{
+                    hostPort: "hostPort";
+                    url: "url";
+                }>;
+                label: import("zod").ZodOptional<import("zod").ZodString>;
+                url: import("zod").ZodOptional<import("zod").ZodString>;
+                host: import("zod").ZodOptional<import("zod").ZodString>;
+                port: import("zod").ZodOptional<import("zod").ZodNumber>;
+                description: import("zod").ZodOptional<import("zod").ZodString>;
+                extraCredential: import("zod").ZodOptional<import("zod").ZodObject<{
+                    label: import("zod").ZodString;
+                    value: import("zod").ZodString;
+                    description: import("zod").ZodOptional<import("zod").ZodString>;
+                }, import("zod/v4/core").$strip>>;
+            }, import("zod/v4/core").$strip>>>;
             generatedSecret: import("zod").ZodOptional<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly createBatch: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
@@ -34066,20 +32908,6 @@ export declare const publicApiOperations: {
                             message: import("zod").ZodString;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
-                    automations: import("zod").ZodObject<{
-                        runs: import("zod").ZodNumber;
-                        failedCount: import("zod").ZodNumber;
-                        failed: import("zod").ZodArray<import("zod").ZodObject<{
-                            id: import("zod").ZodString;
-                            automationId: import("zod").ZodString;
-                            automationName: import("zod").ZodString;
-                            status: import("zod").ZodEnum<{
-                                failed: "failed";
-                                timed_out: "timed_out";
-                            }>;
-                            startedAt: import("zod").ZodString;
-                        }, import("zod/v4/core").$strip>>;
-                    }, import("zod/v4/core").$strip>;
                     deploys: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<true>;
                         timeZone: import("zod").ZodString;
@@ -34691,20 +33519,6 @@ export declare const publicApiOperations: {
                             message: import("zod").ZodString;
                         }, import("zod/v4/core").$strip>>;
                     }, import("zod/v4/core").$strip>>;
-                    automations: import("zod").ZodObject<{
-                        runs: import("zod").ZodNumber;
-                        failedCount: import("zod").ZodNumber;
-                        failed: import("zod").ZodArray<import("zod").ZodObject<{
-                            id: import("zod").ZodString;
-                            automationId: import("zod").ZodString;
-                            automationName: import("zod").ZodString;
-                            status: import("zod").ZodEnum<{
-                                failed: "failed";
-                                timed_out: "timed_out";
-                            }>;
-                            startedAt: import("zod").ZodString;
-                        }, import("zod/v4/core").$strip>>;
-                    }, import("zod/v4/core").$strip>;
                     deploys: import("zod").ZodOptional<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                         available: import("zod").ZodLiteral<true>;
                         timeZone: import("zod").ZodString;
@@ -35122,7 +33936,6 @@ export declare const publicApiOperations: {
             message: import("zod").ZodString;
             wait: import("zod").ZodDefault<import("zod").ZodBoolean>;
             timeoutSeconds: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            automationId: import("zod").ZodOptional<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
             failureClass: import("zod").ZodNullable<import("zod").ZodEnum<{
                 ambient_denied: "ambient_denied";
@@ -35380,7 +34193,6 @@ export declare const publicApiOperations: {
             message: import("zod").ZodString;
             wait: import("zod").ZodDefault<import("zod").ZodBoolean>;
             timeoutSeconds: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
-            automationId: import("zod").ZodOptional<import("zod").ZodString>;
             kind: import("zod").ZodOptional<import("zod").ZodEnum<{
                 support: "support";
             }>>;
@@ -38618,6 +37430,37 @@ export declare const publicApiOperations: {
             }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
     };
+    readonly sensors: {
+        readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            projectId: import("zod").ZodOptional<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            sensors: import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                name: import("zod").ZodString;
+                description: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodEnum<{
+                    firing: "firing";
+                    ok: "ok";
+                    stopped: "stopped";
+                }>;
+            }, import("zod/v4/core").$strip>>;
+        }, import("zod/v4/core").$strip>, "api">;
+        readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            sensorId: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            sensor: import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                name: import("zod").ZodString;
+                description: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodEnum<{
+                    firing: "firing";
+                    ok: "ok";
+                    stopped: "stopped";
+                }>;
+            }, import("zod/v4/core").$strip>;
+        }, import("zod/v4/core").$strip>, "api">;
+    };
     readonly signals: {
         readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -38625,6 +37468,7 @@ export declare const publicApiOperations: {
                 new_error: "new_error";
                 sensor: "sensor";
             }>>;
+            sensorId: import("zod").ZodOptional<import("zod").ZodString>;
             createdAfter: import("zod").ZodOptional<import("zod").ZodString>;
             createdBefore: import("zod").ZodOptional<import("zod").ZodString>;
             limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;

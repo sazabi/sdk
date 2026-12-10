@@ -2,7 +2,7 @@ import { z } from "zod";
 /**
  * The Detection Catalog's four issue groups (`issues.types`) and its 18 issue
  * types (`issues.categories`), each under the group it belongs to
- * (docs/design/app/issue-types-v2). Rules route on groups; categories are
+ * (https://github.com/sazabi/design-docs/tree/main/app/issue-types-v2). Rules route on groups; categories are
  * labels only. The prompt, CLI help and dashboard render this one table, as
  * they render `ISSUE_SEVERITY_RUBRIC`.
  */

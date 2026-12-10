@@ -134,6 +134,7 @@ export declare const GetLogStreamOptionsInputSchema: z.ZodObject<{
 export declare const GetLogStreamOptionsOutputSchema: z.ZodObject<{
     schema: z.ZodRecord<z.ZodString, z.ZodUnknown>;
     singleStreamExists: z.ZodBoolean;
+    example: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     nextCursor: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type GetLogStreamOptionsInput = z.infer<typeof GetLogStreamOptionsInputSchema>;
@@ -146,6 +147,7 @@ export declare const getLogStreamOptions: import("../orpc-contracts/index.js").O
 }, z.core.$strip>, z.ZodObject<{
     schema: z.ZodRecord<z.ZodString, z.ZodUnknown>;
     singleStreamExists: z.ZodBoolean;
+    example: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     nextCursor: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, "api">;
 export declare const CreateLogStreamInputSchema: z.ZodObject<{
@@ -184,6 +186,29 @@ export declare const CreateLogStreamInputSchema: z.ZodObject<{
 export declare const CreateLogStreamOutputSchema: z.ZodObject<{
     streamId: z.ZodString;
     publicKey: z.ZodOptional<z.ZodString>;
+    endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodEnum<{
+            endpoint: "endpoint";
+            listener: "listener";
+            logs: "logs";
+            metrics: "metrics";
+            traces: "traces";
+        }>;
+        kind: z.ZodEnum<{
+            hostPort: "hostPort";
+            url: "url";
+        }>;
+        label: z.ZodOptional<z.ZodString>;
+        url: z.ZodOptional<z.ZodString>;
+        host: z.ZodOptional<z.ZodString>;
+        port: z.ZodOptional<z.ZodNumber>;
+        description: z.ZodOptional<z.ZodString>;
+        extraCredential: z.ZodOptional<z.ZodObject<{
+            label: z.ZodString;
+            value: z.ZodString;
+            description: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>>;
     generatedSecret: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type CreateLogStreamInput = z.infer<typeof CreateLogStreamInputSchema>;
@@ -223,6 +248,29 @@ export declare const createLogStream: import("../orpc-contracts/index.js").Opera
 }, z.core.$strict>, z.ZodObject<{
     streamId: z.ZodString;
     publicKey: z.ZodOptional<z.ZodString>;
+    endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        id: z.ZodEnum<{
+            endpoint: "endpoint";
+            listener: "listener";
+            logs: "logs";
+            metrics: "metrics";
+            traces: "traces";
+        }>;
+        kind: z.ZodEnum<{
+            hostPort: "hostPort";
+            url: "url";
+        }>;
+        label: z.ZodOptional<z.ZodString>;
+        url: z.ZodOptional<z.ZodString>;
+        host: z.ZodOptional<z.ZodString>;
+        port: z.ZodOptional<z.ZodNumber>;
+        description: z.ZodOptional<z.ZodString>;
+        extraCredential: z.ZodOptional<z.ZodObject<{
+            label: z.ZodString;
+            value: z.ZodString;
+            description: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>>;
     generatedSecret: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>, "api">;
 export declare const CreateLogStreamsRequestItemSchema: z.ZodObject<{
@@ -885,6 +933,7 @@ export declare const logStreamsContract: {
     }, z.core.$strip>, z.ZodObject<{
         schema: z.ZodRecord<z.ZodString, z.ZodUnknown>;
         singleStreamExists: z.ZodBoolean;
+        example: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
         nextCursor: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly create: import("@orpc/contract").ContractProcedure<z.ZodObject<{
@@ -922,6 +971,29 @@ export declare const logStreamsContract: {
     }, z.core.$strict>, z.ZodObject<{
         streamId: z.ZodString;
         publicKey: z.ZodOptional<z.ZodString>;
+        endpointCards: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            id: z.ZodEnum<{
+                endpoint: "endpoint";
+                listener: "listener";
+                logs: "logs";
+                metrics: "metrics";
+                traces: "traces";
+            }>;
+            kind: z.ZodEnum<{
+                hostPort: "hostPort";
+                url: "url";
+            }>;
+            label: z.ZodOptional<z.ZodString>;
+            url: z.ZodOptional<z.ZodString>;
+            host: z.ZodOptional<z.ZodString>;
+            port: z.ZodOptional<z.ZodNumber>;
+            description: z.ZodOptional<z.ZodString>;
+            extraCredential: z.ZodOptional<z.ZodObject<{
+                label: z.ZodString;
+                value: z.ZodString;
+                description: z.ZodOptional<z.ZodString>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
         generatedSecret: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly createBatch: import("@orpc/contract").ContractProcedure<z.ZodObject<{

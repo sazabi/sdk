@@ -20,7 +20,7 @@ export declare const SHARE_LINK_KINDS: {
         readonly idKey: "id";
     };
     /**
-     * A published status page (docs/design/app/public-status-pages), as
+     * A published status page (https://github.com/sazabi/design-docs/tree/main/app/public-status-pages), as
      * public-api's anonymous `statusPages.public.*` reads answer it: the slug of
      * a published, unsuspended, live `status_pages` row is the link, and hiding,
      * suspending, deleting or renaming the page revokes it. The handler reads

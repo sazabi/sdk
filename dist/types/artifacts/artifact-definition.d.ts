@@ -1,7 +1,7 @@
 import { type LogQuerySpecV2 } from "../log-query/index.js";
 import { z } from "zod";
 /**
- * Version-2 artifact definitions (docs/design/app/mdx-dashboards). A v2
+ * Version-2 artifact definitions (https://github.com/sazabi/design-docs/tree/main/app/mdx-dashboards). A v2
  * envelope carries exactly one of static `data` or a live Log Query Spec v2
  * `query`; typed presentation lives in `view`. Version-1 chart envelopes stay
  * readable beside it. Browser-safe: chat, dashboard, terminal, and image

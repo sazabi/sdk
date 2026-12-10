@@ -29,7 +29,7 @@ export interface OperationExample<InputValue, OutputValue> {
 }
 /**
  * The access rule of a domain owner's operation, as data
- * (docs/design/infrastructure/domain-owning-services): a record the
+ * (https://github.com/sazabi/design-docs/tree/main/infrastructure/domain-owning-services): a record the
  * operation acts on; for an operation that reads no tenant data, any
  * authenticated caller; for a user's own data, that user; for what the
  * caller's own identity names, the caller; for a Sazabi operator's
@@ -196,8 +196,7 @@ export interface ShareLinkAccess {
 }
 /**
  * A partner key's caller acting on an organization or project that belongs
- * to its superorganization (bylaws/identity-and-auth.yaml §6.a,
- * §6.b, §7.c): only a forwarded `partner` principal on the `public_api`
+ * to its superorganization: only a forwarded `partner` principal on the `public_api`
  * surface reaches the handler, and every other principal is refused. `partner`
  * names what the request path targets: an `organization`, or a `project`
  * inside one. The input must name `organizationId`, and `projectId` too for a

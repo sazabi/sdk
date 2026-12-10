@@ -101,7 +101,7 @@ export declare const offersBack: (id: TaskKey) => boolean;
  * The commitment steps: flow entries whose completion cannot be undone.
  * Billing chooses the plan, and the project gate provisions the project and
  * its regional resources and fixes the region. Onboarding Back never lands
- * on one or on any entry before it (`bylaws/design.yaml` §4.f.ii),
+ * on one or on any entry before it,
  * so the project gate offers no Back and the first card after it cannot
  * back into it. Both walks read this through `adjacentFlowEntry` (the web
  * through its screen adapter), so neither renders a Back the other would

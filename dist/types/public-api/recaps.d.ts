@@ -350,20 +350,6 @@ export declare const RecapFactsSchema: z.ZodObject<{
             message: z.ZodString;
         }, z.core.$strip>>;
     }, z.core.$strip>>;
-    automations: z.ZodObject<{
-        runs: z.ZodNumber;
-        failedCount: z.ZodNumber;
-        failed: z.ZodArray<z.ZodObject<{
-            id: z.ZodString;
-            automationId: z.ZodString;
-            automationName: z.ZodString;
-            status: z.ZodEnum<{
-                failed: "failed";
-                timed_out: "timed_out";
-            }>;
-            startedAt: z.ZodString;
-        }, z.core.$strip>>;
-    }, z.core.$strip>;
     deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
         available: z.ZodLiteral<true>;
         timeZone: z.ZodString;
@@ -630,20 +616,6 @@ export declare const RecapSchema: z.ZodObject<{
                 message: z.ZodString;
             }, z.core.$strip>>;
         }, z.core.$strip>>;
-        automations: z.ZodObject<{
-            runs: z.ZodNumber;
-            failedCount: z.ZodNumber;
-            failed: z.ZodArray<z.ZodObject<{
-                id: z.ZodString;
-                automationId: z.ZodString;
-                automationName: z.ZodString;
-                status: z.ZodEnum<{
-                    failed: "failed";
-                    timed_out: "timed_out";
-                }>;
-                startedAt: z.ZodString;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
         deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
             available: z.ZodLiteral<true>;
             timeZone: z.ZodString;
@@ -797,7 +769,7 @@ export declare const GetRecapInputSchema: z.ZodObject<{
 export type GetRecapInput = z.infer<typeof GetRecapInputSchema>;
 /**
  * A chart of a recap's document as a live query over the recap's day
- * (docs/design/app/daily-recaps-v2, "Open live"): what a dashboard panel
+ * (https://github.com/sazabi/design-docs/tree/main/app/daily-recaps-v2, "Open live"): what a dashboard panel
  * saved from the chart runs.
  */
 export declare const RecapLiveChartSchema: z.ZodObject<{
@@ -1293,20 +1265,6 @@ export declare const GetRecapOutputSchema: z.ZodObject<{
                     message: z.ZodString;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
-            automations: z.ZodObject<{
-                runs: z.ZodNumber;
-                failedCount: z.ZodNumber;
-                failed: z.ZodArray<z.ZodObject<{
-                    id: z.ZodString;
-                    automationId: z.ZodString;
-                    automationName: z.ZodString;
-                    status: z.ZodEnum<{
-                        failed: "failed";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: z.ZodString;
-                }, z.core.$strip>>;
-            }, z.core.$strip>;
             deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;
@@ -1915,20 +1873,6 @@ export declare const RecapPreviewSchema: z.ZodObject<{
                 message: z.ZodString;
             }, z.core.$strip>>;
         }, z.core.$strip>>;
-        automations: z.ZodObject<{
-            runs: z.ZodNumber;
-            failedCount: z.ZodNumber;
-            failed: z.ZodArray<z.ZodObject<{
-                id: z.ZodString;
-                automationId: z.ZodString;
-                automationName: z.ZodString;
-                status: z.ZodEnum<{
-                    failed: "failed";
-                    timed_out: "timed_out";
-                }>;
-                startedAt: z.ZodString;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
         deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
             available: z.ZodLiteral<true>;
             timeZone: z.ZodString;
@@ -2185,20 +2129,6 @@ export declare const RenderRecapOutputSchema: z.ZodObject<{
                     message: z.ZodString;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
-            automations: z.ZodObject<{
-                runs: z.ZodNumber;
-                failedCount: z.ZodNumber;
-                failed: z.ZodArray<z.ZodObject<{
-                    id: z.ZodString;
-                    automationId: z.ZodString;
-                    automationName: z.ZodString;
-                    status: z.ZodEnum<{
-                        failed: "failed";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: z.ZodString;
-                }, z.core.$strip>>;
-            }, z.core.$strip>;
             deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;
@@ -2501,20 +2431,6 @@ export declare const getRecap: import("../orpc-contracts/index.js").OperationDef
                     message: z.ZodString;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
-            automations: z.ZodObject<{
-                runs: z.ZodNumber;
-                failedCount: z.ZodNumber;
-                failed: z.ZodArray<z.ZodObject<{
-                    id: z.ZodString;
-                    automationId: z.ZodString;
-                    automationName: z.ZodString;
-                    status: z.ZodEnum<{
-                        failed: "failed";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: z.ZodString;
-                }, z.core.$strip>>;
-            }, z.core.$strip>;
             deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;
@@ -3126,20 +3042,6 @@ export declare const renderRecap: import("../orpc-contracts/index.js").Operation
                     message: z.ZodString;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
-            automations: z.ZodObject<{
-                runs: z.ZodNumber;
-                failedCount: z.ZodNumber;
-                failed: z.ZodArray<z.ZodObject<{
-                    id: z.ZodString;
-                    automationId: z.ZodString;
-                    automationName: z.ZodString;
-                    status: z.ZodEnum<{
-                        failed: "failed";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: z.ZodString;
-                }, z.core.$strip>>;
-            }, z.core.$strip>;
             deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;

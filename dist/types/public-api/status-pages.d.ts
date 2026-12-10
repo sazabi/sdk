@@ -1,5 +1,5 @@
 /**
- * Public status pages (docs/design/app/public-status-pages). A project's
+ * Public status pages (https://github.com/sazabi/design-docs/tree/main/app/public-status-pages). A project's
  * customer-facing page at `<slug>.sazabi.page`: sections and surfaces (the
  * public rows its readers see), and incident and maintenance reports whose
  * published updates are the only thing that changes a surface's status.

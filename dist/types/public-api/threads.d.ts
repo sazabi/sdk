@@ -351,7 +351,6 @@ export declare const CreateThreadInputSchema: z.ZodObject<{
     message: z.ZodString;
     wait: z.ZodDefault<z.ZodBoolean>;
     timeoutSeconds: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-    automationId: z.ZodOptional<z.ZodString>;
     kind: z.ZodOptional<z.ZodEnum<{
         support: "support";
     }>>;
@@ -701,7 +700,6 @@ export declare const createThread: import("../orpc-contracts/index.js").Operatio
     message: z.ZodString;
     wait: z.ZodDefault<z.ZodBoolean>;
     timeoutSeconds: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-    automationId: z.ZodOptional<z.ZodString>;
     kind: z.ZodOptional<z.ZodEnum<{
         support: "support";
     }>>;
@@ -1263,7 +1261,6 @@ export declare const threadsContract: {
         message: z.ZodString;
         wait: z.ZodDefault<z.ZodBoolean>;
         timeoutSeconds: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-        automationId: z.ZodOptional<z.ZodString>;
         kind: z.ZodOptional<z.ZodEnum<{
             support: "support";
         }>>;

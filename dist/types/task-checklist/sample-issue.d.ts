@@ -53,7 +53,7 @@ export type SampleIssueStatus = "open" | "resolved";
  * / How to fix it, which no real issue card ever renders; the four sections
  * are folded into the paragraph below.
  *
- * `name` says "test issue" (bylaws/copy.yaml: never "sample issue") and is
+ * `name` says "test issue" (never "sample issue") and is
  * how the onboarding step finds the seeded row, so changing it orphans every
  * seed already in a project. `description` is the card paragraph;
  * `contentMdx` is the issue body the seeded row stores — the same paragraph

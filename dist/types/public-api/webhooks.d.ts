@@ -731,20 +731,6 @@ export declare const WebhookDailyRecapSchema: z.ZodObject<{
                 message: z.ZodString;
             }, z.core.$strip>>;
         }, z.core.$strip>>;
-        automations: z.ZodObject<{
-            runs: z.ZodNumber;
-            failedCount: z.ZodNumber;
-            failed: z.ZodArray<z.ZodObject<{
-                id: z.ZodString;
-                automationId: z.ZodString;
-                automationName: z.ZodString;
-                status: z.ZodEnum<{
-                    failed: "failed";
-                    timed_out: "timed_out";
-                }>;
-                startedAt: z.ZodString;
-            }, z.core.$strip>>;
-        }, z.core.$strip>;
         deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
             available: z.ZodLiteral<true>;
             timeZone: z.ZodString;
@@ -1090,20 +1076,6 @@ export declare const DailyRecapWebhookEnvelopeSchema: z.ZodObject<{
                     message: z.ZodString;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
-            automations: z.ZodObject<{
-                runs: z.ZodNumber;
-                failedCount: z.ZodNumber;
-                failed: z.ZodArray<z.ZodObject<{
-                    id: z.ZodString;
-                    automationId: z.ZodString;
-                    automationName: z.ZodString;
-                    status: z.ZodEnum<{
-                        failed: "failed";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: z.ZodString;
-                }, z.core.$strip>>;
-            }, z.core.$strip>;
             deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;
@@ -1737,20 +1709,6 @@ export declare const WebhookEnvelopeSchema: z.ZodUnion<readonly [z.ZodObject<{
                     message: z.ZodString;
                 }, z.core.$strip>>;
             }, z.core.$strip>>;
-            automations: z.ZodObject<{
-                runs: z.ZodNumber;
-                failedCount: z.ZodNumber;
-                failed: z.ZodArray<z.ZodObject<{
-                    id: z.ZodString;
-                    automationId: z.ZodString;
-                    automationName: z.ZodString;
-                    status: z.ZodEnum<{
-                        failed: "failed";
-                        timed_out: "timed_out";
-                    }>;
-                    startedAt: z.ZodString;
-                }, z.core.$strip>>;
-            }, z.core.$strip>;
             deploys: z.ZodOptional<z.ZodDiscriminatedUnion<[z.ZodObject<{
                 available: z.ZodLiteral<true>;
                 timeZone: z.ZodString;

@@ -204,6 +204,7 @@ export declare const ListSignalsInputSchema: z.ZodObject<{
         new_error: "new_error";
         sensor: "sensor";
     }>>;
+    sensorId: z.ZodOptional<z.ZodString>;
     createdAfter: z.ZodOptional<z.ZodString>;
     createdBefore: z.ZodOptional<z.ZodString>;
     limit: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
@@ -428,6 +429,7 @@ export declare const listSignals: import("../orpc-contracts/index.js").Operation
         new_error: "new_error";
         sensor: "sensor";
     }>>;
+    sensorId: z.ZodOptional<z.ZodString>;
     createdAfter: z.ZodOptional<z.ZodString>;
     createdBefore: z.ZodOptional<z.ZodString>;
     limit: z.ZodDefault<z.ZodCoercedNumber<unknown>>;

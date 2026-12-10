@@ -249,7 +249,7 @@ export type OnboardingFlowEntryId = OnboardingFlowEntry["id"];
  *
  * A backward walk never lands on a commitment step
  * ({@link COMMITMENT_FLOW_ENTRIES}: billing and the project gate) or on any
- * entry before one (`bylaws/design.yaml` §4.f.ii): Back from the
+ * entry before one: Back from the
  * first card after the gate, and from the gate itself, is refused. Forward
  * moves still land on the gate.
  *

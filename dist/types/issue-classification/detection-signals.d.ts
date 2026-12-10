@@ -1,7 +1,7 @@
 import type { IssueCategory } from "./issue-types.js";
 /**
  * The Sazabi Detection Catalog's 10 signal groups, in catalog order
- * (docs/design/app/seo-content-pages-v2).
+ * (https://github.com/sazabi/design-docs/tree/main/app/seo-content-pages-v2).
  */
 export declare const DETECTION_SIGNAL_GROUPS: {
     readonly log_stream_behavior: {
@@ -48,7 +48,7 @@ export declare const DETECTION_SIGNAL_GROUPS: {
 export type DetectionSignalGroup = keyof typeof DETECTION_SIGNAL_GROUPS;
 /**
  * Whether a signal is available to customers
- * (docs/design/app/seo-content-pages-v4):
+ * (https://github.com/sazabi/design-docs/tree/main/app/seo-content-pages-v4):
  *
  * - `live`: the customer sets nothing up. Detection is on by default, or the
  *   Sazabi agent sets up and maintains a sensor for it in each project
@@ -62,7 +62,7 @@ export declare const DETECTION_SIGNAL_AVAILABILITY: readonly ["live", "planned"]
 type DetectionSignalAvailability = (typeof DETECTION_SIGNAL_AVAILABILITY)[number];
 /**
  * Third-party dependency failures, each mapped onto the signal that detects
- * it (docs/design/app/seo-content-pages-v3).
+ * it (https://github.com/sazabi/design-docs/tree/main/app/seo-content-pages-v3).
  */
 export declare const DEPENDENCY_FAILURES: readonly ["rate-limits", "quota-exhausted", "outages", "webhook-failures"];
 export type DependencyFailure = (typeof DEPENDENCY_FAILURES)[number];
@@ -84,7 +84,7 @@ export type DetectionSignal = {
     logSourceCategories: readonly string[];
     availability: DetectionSignalAvailability;
     /**
-     * Produced by sensors (docs/design/infrastructure/sensors): a built-in
+     * Produced by sensors (https://github.com/sazabi/design-docs/tree/main/infrastructure/sensors): a built-in
      * sensor or one the Sazabi agent writes for the project. Pages that claim
      * it stay hidden in an environment until the public sensors docs page is
      * published there (seo-content-pages-v4).

@@ -1,7 +1,7 @@
 import { type IssueCategory, type IssueType } from "./issue-types.js";
 /**
  * How every human-facing surface shows an issue's fields
- * (docs/design/app/issue-field-display): Severity, Type, Status and
+ * (https://github.com/sazabi/design-docs/tree/main/app/issue-field-display): Severity, Type, Status and
  * Component, in that order, with display casing. Machine payloads (webhook,
  * public API, MCP, OTel, incident-tool routing keys) keep the raw values.
  */

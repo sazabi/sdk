@@ -126,7 +126,6 @@ export declare const AppendMessageInputSchema: z.ZodObject<{
     message: z.ZodString;
     wait: z.ZodDefault<z.ZodBoolean>;
     timeoutSeconds: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-    automationId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export declare const MessageDeliverySchema: z.ZodObject<{
     mode: z.ZodEnum<{
@@ -491,7 +490,6 @@ export declare const appendMessage: import("../orpc-contracts/index.js").Operati
     message: z.ZodString;
     wait: z.ZodDefault<z.ZodBoolean>;
     timeoutSeconds: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
-    automationId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     failureClass: z.ZodNullable<z.ZodEnum<{
         ambient_denied: "ambient_denied";
