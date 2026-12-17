@@ -316,6 +316,7 @@ export declare const GetProjectDetailsOutputSchema: z.ZodObject<{
             "us-west-1": "us-west-1";
             "us-west-2": "us-west-2";
         }>;
+        componentLifecycleLocked: z.ZodBoolean;
     }, z.core.$strip>;
 }, z.core.$strip>;
 /**
@@ -368,6 +369,7 @@ export declare const getProject: import("../orpc-contracts/index.js").OperationD
             "us-west-1": "us-west-1";
             "us-west-2": "us-west-2";
         }>;
+        componentLifecycleLocked: z.ZodBoolean;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 /**
@@ -412,11 +414,12 @@ export declare const createProject: import("../orpc-contracts/index.js").Operati
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 /**
- * Input schema for updating (renaming) one project.
+ * Input schema for updating one project.
  */
 export declare const UpdateProjectInputSchema: z.ZodObject<{
     projectId: z.ZodString;
     name: z.ZodOptional<z.ZodString>;
+    componentLifecycleLocked: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>;
 /**
  * Output schema for updating one project.
@@ -440,17 +443,13 @@ export declare const UpdateProjectOutputSchema: z.ZodObject<{
             "us-west-1": "us-west-1";
             "us-west-2": "us-west-2";
         }>;
+        componentLifecycleLocked: z.ZodBoolean;
     }, z.core.$strip>;
 }, z.core.$strip>;
-/**
- * Contract-first projects.update operation.
- *
- * Rename-only: dashboard-only fields (code review settings, git commit
- * author, etc.) are intentionally out of scope for the public API.
- */
 export declare const updateProject: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     projectId: z.ZodString;
     name: z.ZodOptional<z.ZodString>;
+    componentLifecycleLocked: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>, z.ZodObject<{
     project: z.ZodObject<{
         id: z.ZodString;
@@ -470,6 +469,7 @@ export declare const updateProject: import("../orpc-contracts/index.js").Operati
             "us-west-1": "us-west-1";
             "us-west-2": "us-west-2";
         }>;
+        componentLifecycleLocked: z.ZodBoolean;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 /**
@@ -637,6 +637,7 @@ export declare const projectsContract: {
                 "us-west-1": "us-west-1";
                 "us-west-2": "us-west-2";
             }>;
+            componentLifecycleLocked: z.ZodBoolean;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly create: import("@orpc/contract").ContractProcedure<z.ZodObject<{
@@ -680,6 +681,7 @@ export declare const projectsContract: {
     readonly update: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         projectId: z.ZodString;
         name: z.ZodOptional<z.ZodString>;
+        componentLifecycleLocked: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>, z.ZodObject<{
         project: z.ZodObject<{
             id: z.ZodString;
@@ -699,6 +701,7 @@ export declare const projectsContract: {
                 "us-west-1": "us-west-1";
                 "us-west-2": "us-west-2";
             }>;
+            componentLifecycleLocked: z.ZodBoolean;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly delete: import("@orpc/contract").ContractProcedure<z.ZodObject<{

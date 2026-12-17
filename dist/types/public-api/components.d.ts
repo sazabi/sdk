@@ -36,6 +36,99 @@ export declare const ComponentSchema: z.ZodObject<{
     inactiveAt: z.ZodNullable<z.ZodString>;
     inactiveReason: z.ZodNullable<z.ZodString>;
     legacyStateUnknown: z.ZodBoolean;
+    code: z.ZodObject<{
+        status: z.ZodEnum<{
+            found: "found";
+            none: "none";
+            unknown: "unknown";
+        }>;
+        repositories: z.ZodArray<z.ZodObject<{
+            provider: z.ZodEnum<{
+                bitbucket: "bitbucket";
+                gitcafe: "gitcafe";
+                github: "github";
+            }>;
+            fullName: z.ZodString;
+            path: z.ZodString;
+            revision: z.ZodNullable<z.ZodString>;
+            recordedBy: z.ZodEnum<{
+                agent: "agent";
+                system: "system";
+                user: "user";
+            }>;
+            recordedAt: z.ZodString;
+        }, z.core.$strip>>;
+    }, z.core.$strip>;
+    notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        notificationType: z.ZodLiteral<"issue_triggered">;
+        state: z.ZodEnum<{
+            covered: "covered";
+            none: "none";
+            partial: "partial";
+        }>;
+        routes: z.ZodArray<z.ZodObject<{
+            ruleId: z.ZodString;
+            scope: z.ZodEnum<{
+                component: "component";
+                project: "project";
+                team: "team";
+            }>;
+            destination: z.ZodObject<{
+                id: z.ZodString;
+                channel: z.ZodEnum<{
+                    better_stack: "better_stack";
+                    discord_channel: "discord_channel";
+                    incident_io: "incident_io";
+                    pagerduty: "pagerduty";
+                    rootly: "rootly";
+                    slack_channel: "slack_channel";
+                    teams_channel: "teams_channel";
+                    webhook: "webhook";
+                }>;
+                destinationKey: z.ZodString;
+                displayName: z.ZodString;
+            }, z.core.$strip>;
+            severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                critical: "critical";
+                high: "high";
+                low: "low";
+                medium: "medium";
+            }>>>;
+            types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                correctness: "correctness";
+                efficiency: "efficiency";
+                reliability: "reliability";
+                security: "security";
+            }>>>;
+            deliverable: z.ZodBoolean;
+            undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                channel_not_projected: "channel_not_projected";
+                channel_unavailable: "channel_unavailable";
+                destination_disabled: "destination_disabled";
+                slack_app_not_in_channel: "slack_app_not_in_channel";
+            }>>;
+            vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                critical: "critical";
+                high: "high";
+                low: "low";
+                medium: "medium";
+            }>>;
+        }, z.core.$strip>>;
+        uncovered: z.ZodArray<z.ZodObject<{
+            severity: z.ZodEnum<{
+                critical: "critical";
+                high: "high";
+                low: "low";
+                medium: "medium";
+            }>;
+            type: z.ZodEnum<{
+                correctness: "correctness";
+                efficiency: "efficiency";
+                reliability: "reliability";
+                security: "security";
+            }>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>>;
 }, z.core.$strip>;
 export type Component = z.infer<typeof ComponentSchema>;
 export declare const ListComponentsInputSchema: z.ZodObject<{
@@ -44,9 +137,12 @@ export declare const ListComponentsInputSchema: z.ZodObject<{
     cursor: z.ZodOptional<z.ZodString>;
     includeDeleted: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
     compact: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
+    includeStatus: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
+    windowStart: z.ZodOptional<z.ZodString>;
+    windowEnd: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
 export type ListComponentsInput = z.infer<typeof ListComponentsInputSchema>;
-/** A listed component; only the summary fields are present in compact mode. */
+/** A listed component; compact mode includes the registry summary and any requested status. */
 export declare const ComponentListItemSchema: z.ZodObject<{
     id: z.ZodNonOptional<z.ZodOptional<z.ZodString>>;
     projectId: z.ZodOptional<z.ZodString>;
@@ -84,6 +180,100 @@ export declare const ComponentListItemSchema: z.ZodObject<{
     inactiveAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     inactiveReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     legacyStateUnknown: z.ZodOptional<z.ZodBoolean>;
+    code: z.ZodOptional<z.ZodObject<{
+        status: z.ZodEnum<{
+            found: "found";
+            none: "none";
+            unknown: "unknown";
+        }>;
+        repositories: z.ZodArray<z.ZodObject<{
+            provider: z.ZodEnum<{
+                bitbucket: "bitbucket";
+                gitcafe: "gitcafe";
+                github: "github";
+            }>;
+            fullName: z.ZodString;
+            path: z.ZodString;
+            revision: z.ZodNullable<z.ZodString>;
+            recordedBy: z.ZodEnum<{
+                agent: "agent";
+                system: "system";
+                user: "user";
+            }>;
+            recordedAt: z.ZodString;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+    notificationCoverage: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodObject<{
+        notificationType: z.ZodLiteral<"issue_triggered">;
+        state: z.ZodEnum<{
+            covered: "covered";
+            none: "none";
+            partial: "partial";
+        }>;
+        routes: z.ZodArray<z.ZodObject<{
+            ruleId: z.ZodString;
+            scope: z.ZodEnum<{
+                component: "component";
+                project: "project";
+                team: "team";
+            }>;
+            destination: z.ZodObject<{
+                id: z.ZodString;
+                channel: z.ZodEnum<{
+                    better_stack: "better_stack";
+                    discord_channel: "discord_channel";
+                    incident_io: "incident_io";
+                    pagerduty: "pagerduty";
+                    rootly: "rootly";
+                    slack_channel: "slack_channel";
+                    teams_channel: "teams_channel";
+                    webhook: "webhook";
+                }>;
+                destinationKey: z.ZodString;
+                displayName: z.ZodString;
+            }, z.core.$strip>;
+            severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                critical: "critical";
+                high: "high";
+                low: "low";
+                medium: "medium";
+            }>>>;
+            types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                correctness: "correctness";
+                efficiency: "efficiency";
+                reliability: "reliability";
+                security: "security";
+            }>>>;
+            deliverable: z.ZodBoolean;
+            undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                channel_not_projected: "channel_not_projected";
+                channel_unavailable: "channel_unavailable";
+                destination_disabled: "destination_disabled";
+                slack_app_not_in_channel: "slack_app_not_in_channel";
+            }>>;
+            vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                critical: "critical";
+                high: "high";
+                low: "low";
+                medium: "medium";
+            }>>;
+        }, z.core.$strip>>;
+        uncovered: z.ZodArray<z.ZodObject<{
+            severity: z.ZodEnum<{
+                critical: "critical";
+                high: "high";
+                low: "low";
+                medium: "medium";
+            }>;
+            type: z.ZodEnum<{
+                correctness: "correctness";
+                efficiency: "efficiency";
+                reliability: "reliability";
+                security: "security";
+            }>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>>>;
+    operationalPercent: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
 }, z.core.$strip>;
 export type ComponentListItem = z.infer<typeof ComponentListItemSchema>;
 export declare const ListComponentsOutputSchema: z.ZodObject<{
@@ -124,7 +314,117 @@ export declare const ListComponentsOutputSchema: z.ZodObject<{
         inactiveAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         inactiveReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         legacyStateUnknown: z.ZodOptional<z.ZodBoolean>;
+        code: z.ZodOptional<z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+        notificationCoverage: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>>;
+        operationalPercent: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>;
+    summary: z.ZodOptional<z.ZodObject<{
+        overallStatus: z.ZodEnum<{
+            degraded: "degraded";
+            operational: "operational";
+            outage: "outage";
+        }>;
+        counts: z.ZodObject<{
+            operational: z.ZodNumber;
+            degraded: z.ZodNumber;
+            outage: z.ZodNumber;
+        }, z.core.$strip>;
+        total: z.ZodNumber;
+        windowStart: z.ZodString;
+        windowEnd: z.ZodString;
+    }, z.core.$strip>>;
+    truncated: z.ZodOptional<z.ZodLiteral<true>>;
     nextCursor: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
 export type ListComponentsOutput = z.infer<typeof ListComponentsOutputSchema>;
@@ -170,6 +470,100 @@ export declare const GetComponentOutputSchema: z.ZodObject<{
         inactiveAt: z.ZodNullable<z.ZodString>;
         inactiveReason: z.ZodNullable<z.ZodString>;
         legacyStateUnknown: z.ZodBoolean;
+        code: z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        operationalPercent: z.ZodNullable<z.ZodNumber>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type GetComponentOutput = z.infer<typeof GetComponentOutputSchema>;
@@ -223,6 +617,99 @@ export declare const RegisterComponentOutputSchema: z.ZodObject<{
         inactiveAt: z.ZodNullable<z.ZodString>;
         inactiveReason: z.ZodNullable<z.ZodString>;
         legacyStateUnknown: z.ZodBoolean;
+        code: z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type RegisterComponentOutput = z.infer<typeof RegisterComponentOutputSchema>;
@@ -271,6 +758,99 @@ export declare const RenameComponentOutputSchema: z.ZodObject<{
         inactiveAt: z.ZodNullable<z.ZodString>;
         inactiveReason: z.ZodNullable<z.ZodString>;
         legacyStateUnknown: z.ZodBoolean;
+        code: z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type RenameComponentOutput = z.infer<typeof RenameComponentOutputSchema>;
@@ -317,6 +897,99 @@ export declare const UpdateComponentOutputSchema: z.ZodObject<{
         inactiveAt: z.ZodNullable<z.ZodString>;
         inactiveReason: z.ZodNullable<z.ZodString>;
         legacyStateUnknown: z.ZodBoolean;
+        code: z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 export type UpdateComponentOutput = z.infer<typeof UpdateComponentOutputSchema>;
@@ -463,6 +1136,9 @@ export declare const listComponents: import("../orpc-contracts/index.js").Operat
     cursor: z.ZodOptional<z.ZodString>;
     includeDeleted: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
     compact: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
+    includeStatus: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
+    windowStart: z.ZodOptional<z.ZodString>;
+    windowEnd: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     components: z.ZodArray<z.ZodObject<{
         id: z.ZodNonOptional<z.ZodOptional<z.ZodString>>;
@@ -501,7 +1177,117 @@ export declare const listComponents: import("../orpc-contracts/index.js").Operat
         inactiveAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         inactiveReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         legacyStateUnknown: z.ZodOptional<z.ZodBoolean>;
+        code: z.ZodOptional<z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+        notificationCoverage: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>>;
+        operationalPercent: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>;
+    summary: z.ZodOptional<z.ZodObject<{
+        overallStatus: z.ZodEnum<{
+            degraded: "degraded";
+            operational: "operational";
+            outage: "outage";
+        }>;
+        counts: z.ZodObject<{
+            operational: z.ZodNumber;
+            degraded: z.ZodNumber;
+            outage: z.ZodNumber;
+        }, z.core.$strip>;
+        total: z.ZodNumber;
+        windowStart: z.ZodString;
+        windowEnd: z.ZodString;
+    }, z.core.$strip>>;
+    truncated: z.ZodOptional<z.ZodLiteral<true>>;
     nextCursor: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, "api">;
 export declare const getComponent: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
@@ -544,6 +1330,100 @@ export declare const getComponent: import("../orpc-contracts/index.js").Operatio
         inactiveAt: z.ZodNullable<z.ZodString>;
         inactiveReason: z.ZodNullable<z.ZodString>;
         legacyStateUnknown: z.ZodBoolean;
+        code: z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
+        operationalPercent: z.ZodNullable<z.ZodNumber>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 export declare const registerComponent: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
@@ -594,6 +1474,99 @@ export declare const registerComponent: import("../orpc-contracts/index.js").Ope
         inactiveAt: z.ZodNullable<z.ZodString>;
         inactiveReason: z.ZodNullable<z.ZodString>;
         legacyStateUnknown: z.ZodBoolean;
+        code: z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 export declare const deregisterComponent: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
@@ -709,6 +1682,99 @@ export declare const renameComponent: import("../orpc-contracts/index.js").Opera
         inactiveAt: z.ZodNullable<z.ZodString>;
         inactiveReason: z.ZodNullable<z.ZodString>;
         legacyStateUnknown: z.ZodBoolean;
+        code: z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 export declare const updateComponent: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
@@ -752,6 +1818,99 @@ export declare const updateComponent: import("../orpc-contracts/index.js").Opera
         inactiveAt: z.ZodNullable<z.ZodString>;
         inactiveReason: z.ZodNullable<z.ZodString>;
         legacyStateUnknown: z.ZodBoolean;
+        code: z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>;
+        notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+            notificationType: z.ZodLiteral<"issue_triggered">;
+            state: z.ZodEnum<{
+                covered: "covered";
+                none: "none";
+                partial: "partial";
+            }>;
+            routes: z.ZodArray<z.ZodObject<{
+                ruleId: z.ZodString;
+                scope: z.ZodEnum<{
+                    component: "component";
+                    project: "project";
+                    team: "team";
+                }>;
+                destination: z.ZodObject<{
+                    id: z.ZodString;
+                    channel: z.ZodEnum<{
+                        better_stack: "better_stack";
+                        discord_channel: "discord_channel";
+                        incident_io: "incident_io";
+                        pagerduty: "pagerduty";
+                        rootly: "rootly";
+                        slack_channel: "slack_channel";
+                        teams_channel: "teams_channel";
+                        webhook: "webhook";
+                    }>;
+                    destinationKey: z.ZodString;
+                    displayName: z.ZodString;
+                }, z.core.$strip>;
+                severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>>;
+                types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>>>;
+                deliverable: z.ZodBoolean;
+                undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                    channel_not_projected: "channel_not_projected";
+                    channel_unavailable: "channel_unavailable";
+                    destination_disabled: "destination_disabled";
+                    slack_app_not_in_channel: "slack_app_not_in_channel";
+                }>>;
+                vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>>;
+            }, z.core.$strip>>;
+            uncovered: z.ZodArray<z.ZodObject<{
+                severity: z.ZodEnum<{
+                    critical: "critical";
+                    high: "high";
+                    low: "low";
+                    medium: "medium";
+                }>;
+                type: z.ZodEnum<{
+                    correctness: "correctness";
+                    efficiency: "efficiency";
+                    reliability: "reliability";
+                    security: "security";
+                }>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
 export declare const AssignComponentTeamInputSchema: z.ZodObject<{
@@ -1491,6 +2650,109 @@ export declare const getStatusTimeline: import("../orpc-contracts/index.js").Ope
         resolvedAt: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>>;
 }, z.core.$strip>, "api">;
+declare const PutComponentRepositoriesInputSchema: z.ZodObject<{
+    projectId: z.ZodOptional<z.ZodString>;
+    components: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+        componentId: z.ZodString;
+        repositories: z.ZodArray<z.ZodObject<{
+            repository: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+            revision: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+    }, z.core.$strict>, z.ZodObject<{
+        componentId: z.ZodString;
+        noCode: z.ZodLiteral<true>;
+    }, z.core.$strict>]>>;
+}, z.core.$strip>;
+export type PutComponentRepositoriesInput = z.infer<typeof PutComponentRepositoriesInputSchema>;
+declare const PutComponentRepositoriesOutputSchema: z.ZodObject<{
+    results: z.ZodArray<z.ZodObject<{
+        componentId: z.ZodString;
+        status: z.ZodEnum<{
+            component_inactive: "component_inactive";
+            component_not_found: "component_not_found";
+            recorded: "recorded";
+            recorded_by_user: "recorded_by_user";
+            repository_not_linked: "repository_not_linked";
+        }>;
+        recordedComponentId: z.ZodNullable<z.ZodString>;
+        unresolvedRepositories: z.ZodArray<z.ZodString>;
+        code: z.ZodNullable<z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
+export type PutComponentRepositoriesOutput = z.infer<typeof PutComponentRepositoriesOutputSchema>;
+export declare const putComponentRepositories: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+    projectId: z.ZodOptional<z.ZodString>;
+    components: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+        componentId: z.ZodString;
+        repositories: z.ZodArray<z.ZodObject<{
+            repository: z.ZodString;
+            path: z.ZodOptional<z.ZodString>;
+            revision: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>>;
+    }, z.core.$strict>, z.ZodObject<{
+        componentId: z.ZodString;
+        noCode: z.ZodLiteral<true>;
+    }, z.core.$strict>]>>;
+}, z.core.$strip>, z.ZodObject<{
+    results: z.ZodArray<z.ZodObject<{
+        componentId: z.ZodString;
+        status: z.ZodEnum<{
+            component_inactive: "component_inactive";
+            component_not_found: "component_not_found";
+            recorded: "recorded";
+            recorded_by_user: "recorded_by_user";
+            repository_not_linked: "repository_not_linked";
+        }>;
+        recordedComponentId: z.ZodNullable<z.ZodString>;
+        unresolvedRepositories: z.ZodArray<z.ZodString>;
+        code: z.ZodNullable<z.ZodObject<{
+            status: z.ZodEnum<{
+                found: "found";
+                none: "none";
+                unknown: "unknown";
+            }>;
+            repositories: z.ZodArray<z.ZodObject<{
+                provider: z.ZodEnum<{
+                    bitbucket: "bitbucket";
+                    gitcafe: "gitcafe";
+                    github: "github";
+                }>;
+                fullName: z.ZodString;
+                path: z.ZodString;
+                revision: z.ZodNullable<z.ZodString>;
+                recordedBy: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                recordedAt: z.ZodString;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>, "api">;
 export declare const componentsContract: {
     readonly list: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         projectId: z.ZodOptional<z.ZodString>;
@@ -1498,6 +2760,9 @@ export declare const componentsContract: {
         cursor: z.ZodOptional<z.ZodString>;
         includeDeleted: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
         compact: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
+        includeStatus: z.ZodDefault<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
+        windowStart: z.ZodOptional<z.ZodString>;
+        windowEnd: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, z.ZodObject<{
         components: z.ZodArray<z.ZodObject<{
             id: z.ZodNonOptional<z.ZodOptional<z.ZodString>>;
@@ -1536,7 +2801,117 @@ export declare const componentsContract: {
             inactiveAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             inactiveReason: z.ZodOptional<z.ZodNullable<z.ZodString>>;
             legacyStateUnknown: z.ZodOptional<z.ZodBoolean>;
+            code: z.ZodOptional<z.ZodObject<{
+                status: z.ZodEnum<{
+                    found: "found";
+                    none: "none";
+                    unknown: "unknown";
+                }>;
+                repositories: z.ZodArray<z.ZodObject<{
+                    provider: z.ZodEnum<{
+                        bitbucket: "bitbucket";
+                        gitcafe: "gitcafe";
+                        github: "github";
+                    }>;
+                    fullName: z.ZodString;
+                    path: z.ZodString;
+                    revision: z.ZodNullable<z.ZodString>;
+                    recordedBy: z.ZodEnum<{
+                        agent: "agent";
+                        system: "system";
+                        user: "user";
+                    }>;
+                    recordedAt: z.ZodString;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>;
+            notificationCoverage: z.ZodOptional<z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                notificationType: z.ZodLiteral<"issue_triggered">;
+                state: z.ZodEnum<{
+                    covered: "covered";
+                    none: "none";
+                    partial: "partial";
+                }>;
+                routes: z.ZodArray<z.ZodObject<{
+                    ruleId: z.ZodString;
+                    scope: z.ZodEnum<{
+                        component: "component";
+                        project: "project";
+                        team: "team";
+                    }>;
+                    destination: z.ZodObject<{
+                        id: z.ZodString;
+                        channel: z.ZodEnum<{
+                            better_stack: "better_stack";
+                            discord_channel: "discord_channel";
+                            incident_io: "incident_io";
+                            pagerduty: "pagerduty";
+                            rootly: "rootly";
+                            slack_channel: "slack_channel";
+                            teams_channel: "teams_channel";
+                            webhook: "webhook";
+                        }>;
+                        destinationKey: z.ZodString;
+                        displayName: z.ZodString;
+                    }, z.core.$strip>;
+                    severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>>;
+                    types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>>>;
+                    deliverable: z.ZodBoolean;
+                    undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                        channel_not_projected: "channel_not_projected";
+                        channel_unavailable: "channel_unavailable";
+                        destination_disabled: "destination_disabled";
+                        slack_app_not_in_channel: "slack_app_not_in_channel";
+                    }>>;
+                    vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>;
+                }, z.core.$strip>>;
+                uncovered: z.ZodArray<z.ZodObject<{
+                    severity: z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>;
+                    type: z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>>;
+            operationalPercent: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         }, z.core.$strip>>;
+        summary: z.ZodOptional<z.ZodObject<{
+            overallStatus: z.ZodEnum<{
+                degraded: "degraded";
+                operational: "operational";
+                outage: "outage";
+            }>;
+            counts: z.ZodObject<{
+                operational: z.ZodNumber;
+                degraded: z.ZodNumber;
+                outage: z.ZodNumber;
+            }, z.core.$strip>;
+            total: z.ZodNumber;
+            windowStart: z.ZodString;
+            windowEnd: z.ZodString;
+        }, z.core.$strip>>;
+        truncated: z.ZodOptional<z.ZodLiteral<true>>;
         nextCursor: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly get: import("@orpc/contract").ContractProcedure<z.ZodObject<{
@@ -1579,6 +2954,100 @@ export declare const componentsContract: {
             inactiveAt: z.ZodNullable<z.ZodString>;
             inactiveReason: z.ZodNullable<z.ZodString>;
             legacyStateUnknown: z.ZodBoolean;
+            code: z.ZodObject<{
+                status: z.ZodEnum<{
+                    found: "found";
+                    none: "none";
+                    unknown: "unknown";
+                }>;
+                repositories: z.ZodArray<z.ZodObject<{
+                    provider: z.ZodEnum<{
+                        bitbucket: "bitbucket";
+                        gitcafe: "gitcafe";
+                        github: "github";
+                    }>;
+                    fullName: z.ZodString;
+                    path: z.ZodString;
+                    revision: z.ZodNullable<z.ZodString>;
+                    recordedBy: z.ZodEnum<{
+                        agent: "agent";
+                        system: "system";
+                        user: "user";
+                    }>;
+                    recordedAt: z.ZodString;
+                }, z.core.$strip>>;
+            }, z.core.$strip>;
+            notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                notificationType: z.ZodLiteral<"issue_triggered">;
+                state: z.ZodEnum<{
+                    covered: "covered";
+                    none: "none";
+                    partial: "partial";
+                }>;
+                routes: z.ZodArray<z.ZodObject<{
+                    ruleId: z.ZodString;
+                    scope: z.ZodEnum<{
+                        component: "component";
+                        project: "project";
+                        team: "team";
+                    }>;
+                    destination: z.ZodObject<{
+                        id: z.ZodString;
+                        channel: z.ZodEnum<{
+                            better_stack: "better_stack";
+                            discord_channel: "discord_channel";
+                            incident_io: "incident_io";
+                            pagerduty: "pagerduty";
+                            rootly: "rootly";
+                            slack_channel: "slack_channel";
+                            teams_channel: "teams_channel";
+                            webhook: "webhook";
+                        }>;
+                        destinationKey: z.ZodString;
+                        displayName: z.ZodString;
+                    }, z.core.$strip>;
+                    severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>>;
+                    types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>>>;
+                    deliverable: z.ZodBoolean;
+                    undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                        channel_not_projected: "channel_not_projected";
+                        channel_unavailable: "channel_unavailable";
+                        destination_disabled: "destination_disabled";
+                        slack_app_not_in_channel: "slack_app_not_in_channel";
+                    }>>;
+                    vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>;
+                }, z.core.$strip>>;
+                uncovered: z.ZodArray<z.ZodObject<{
+                    severity: z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>;
+                    type: z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
+            operationalPercent: z.ZodNullable<z.ZodNumber>;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly register: import("@orpc/contract").ContractProcedure<z.ZodObject<{
@@ -1629,6 +3098,99 @@ export declare const componentsContract: {
             inactiveAt: z.ZodNullable<z.ZodString>;
             inactiveReason: z.ZodNullable<z.ZodString>;
             legacyStateUnknown: z.ZodBoolean;
+            code: z.ZodObject<{
+                status: z.ZodEnum<{
+                    found: "found";
+                    none: "none";
+                    unknown: "unknown";
+                }>;
+                repositories: z.ZodArray<z.ZodObject<{
+                    provider: z.ZodEnum<{
+                        bitbucket: "bitbucket";
+                        gitcafe: "gitcafe";
+                        github: "github";
+                    }>;
+                    fullName: z.ZodString;
+                    path: z.ZodString;
+                    revision: z.ZodNullable<z.ZodString>;
+                    recordedBy: z.ZodEnum<{
+                        agent: "agent";
+                        system: "system";
+                        user: "user";
+                    }>;
+                    recordedAt: z.ZodString;
+                }, z.core.$strip>>;
+            }, z.core.$strip>;
+            notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                notificationType: z.ZodLiteral<"issue_triggered">;
+                state: z.ZodEnum<{
+                    covered: "covered";
+                    none: "none";
+                    partial: "partial";
+                }>;
+                routes: z.ZodArray<z.ZodObject<{
+                    ruleId: z.ZodString;
+                    scope: z.ZodEnum<{
+                        component: "component";
+                        project: "project";
+                        team: "team";
+                    }>;
+                    destination: z.ZodObject<{
+                        id: z.ZodString;
+                        channel: z.ZodEnum<{
+                            better_stack: "better_stack";
+                            discord_channel: "discord_channel";
+                            incident_io: "incident_io";
+                            pagerduty: "pagerduty";
+                            rootly: "rootly";
+                            slack_channel: "slack_channel";
+                            teams_channel: "teams_channel";
+                            webhook: "webhook";
+                        }>;
+                        destinationKey: z.ZodString;
+                        displayName: z.ZodString;
+                    }, z.core.$strip>;
+                    severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>>;
+                    types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>>>;
+                    deliverable: z.ZodBoolean;
+                    undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                        channel_not_projected: "channel_not_projected";
+                        channel_unavailable: "channel_unavailable";
+                        destination_disabled: "destination_disabled";
+                        slack_app_not_in_channel: "slack_app_not_in_channel";
+                    }>>;
+                    vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>;
+                }, z.core.$strip>>;
+                uncovered: z.ZodArray<z.ZodObject<{
+                    severity: z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>;
+                    type: z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly deregister: import("@orpc/contract").ContractProcedure<z.ZodObject<{
@@ -1744,6 +3306,99 @@ export declare const componentsContract: {
             inactiveAt: z.ZodNullable<z.ZodString>;
             inactiveReason: z.ZodNullable<z.ZodString>;
             legacyStateUnknown: z.ZodBoolean;
+            code: z.ZodObject<{
+                status: z.ZodEnum<{
+                    found: "found";
+                    none: "none";
+                    unknown: "unknown";
+                }>;
+                repositories: z.ZodArray<z.ZodObject<{
+                    provider: z.ZodEnum<{
+                        bitbucket: "bitbucket";
+                        gitcafe: "gitcafe";
+                        github: "github";
+                    }>;
+                    fullName: z.ZodString;
+                    path: z.ZodString;
+                    revision: z.ZodNullable<z.ZodString>;
+                    recordedBy: z.ZodEnum<{
+                        agent: "agent";
+                        system: "system";
+                        user: "user";
+                    }>;
+                    recordedAt: z.ZodString;
+                }, z.core.$strip>>;
+            }, z.core.$strip>;
+            notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                notificationType: z.ZodLiteral<"issue_triggered">;
+                state: z.ZodEnum<{
+                    covered: "covered";
+                    none: "none";
+                    partial: "partial";
+                }>;
+                routes: z.ZodArray<z.ZodObject<{
+                    ruleId: z.ZodString;
+                    scope: z.ZodEnum<{
+                        component: "component";
+                        project: "project";
+                        team: "team";
+                    }>;
+                    destination: z.ZodObject<{
+                        id: z.ZodString;
+                        channel: z.ZodEnum<{
+                            better_stack: "better_stack";
+                            discord_channel: "discord_channel";
+                            incident_io: "incident_io";
+                            pagerduty: "pagerduty";
+                            rootly: "rootly";
+                            slack_channel: "slack_channel";
+                            teams_channel: "teams_channel";
+                            webhook: "webhook";
+                        }>;
+                        destinationKey: z.ZodString;
+                        displayName: z.ZodString;
+                    }, z.core.$strip>;
+                    severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>>;
+                    types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>>>;
+                    deliverable: z.ZodBoolean;
+                    undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                        channel_not_projected: "channel_not_projected";
+                        channel_unavailable: "channel_unavailable";
+                        destination_disabled: "destination_disabled";
+                        slack_app_not_in_channel: "slack_app_not_in_channel";
+                    }>>;
+                    vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>;
+                }, z.core.$strip>>;
+                uncovered: z.ZodArray<z.ZodObject<{
+                    severity: z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>;
+                    type: z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly update: import("@orpc/contract").ContractProcedure<z.ZodObject<{
@@ -1787,6 +3442,99 @@ export declare const componentsContract: {
             inactiveAt: z.ZodNullable<z.ZodString>;
             inactiveReason: z.ZodNullable<z.ZodString>;
             legacyStateUnknown: z.ZodBoolean;
+            code: z.ZodObject<{
+                status: z.ZodEnum<{
+                    found: "found";
+                    none: "none";
+                    unknown: "unknown";
+                }>;
+                repositories: z.ZodArray<z.ZodObject<{
+                    provider: z.ZodEnum<{
+                        bitbucket: "bitbucket";
+                        gitcafe: "gitcafe";
+                        github: "github";
+                    }>;
+                    fullName: z.ZodString;
+                    path: z.ZodString;
+                    revision: z.ZodNullable<z.ZodString>;
+                    recordedBy: z.ZodEnum<{
+                        agent: "agent";
+                        system: "system";
+                        user: "user";
+                    }>;
+                    recordedAt: z.ZodString;
+                }, z.core.$strip>>;
+            }, z.core.$strip>;
+            notificationCoverage: z.ZodOptional<z.ZodNullable<z.ZodObject<{
+                notificationType: z.ZodLiteral<"issue_triggered">;
+                state: z.ZodEnum<{
+                    covered: "covered";
+                    none: "none";
+                    partial: "partial";
+                }>;
+                routes: z.ZodArray<z.ZodObject<{
+                    ruleId: z.ZodString;
+                    scope: z.ZodEnum<{
+                        component: "component";
+                        project: "project";
+                        team: "team";
+                    }>;
+                    destination: z.ZodObject<{
+                        id: z.ZodString;
+                        channel: z.ZodEnum<{
+                            better_stack: "better_stack";
+                            discord_channel: "discord_channel";
+                            incident_io: "incident_io";
+                            pagerduty: "pagerduty";
+                            rootly: "rootly";
+                            slack_channel: "slack_channel";
+                            teams_channel: "teams_channel";
+                            webhook: "webhook";
+                        }>;
+                        destinationKey: z.ZodString;
+                        displayName: z.ZodString;
+                    }, z.core.$strip>;
+                    severities: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>>;
+                    types: z.ZodNullable<z.ZodArray<z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>>>;
+                    deliverable: z.ZodBoolean;
+                    undeliverableReason: z.ZodNullable<z.ZodEnum<{
+                        channel_not_projected: "channel_not_projected";
+                        channel_unavailable: "channel_unavailable";
+                        destination_disabled: "destination_disabled";
+                        slack_app_not_in_channel: "slack_app_not_in_channel";
+                    }>>;
+                    vendorSkipsSeverities: z.ZodArray<z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>>;
+                }, z.core.$strip>>;
+                uncovered: z.ZodArray<z.ZodObject<{
+                    severity: z.ZodEnum<{
+                        critical: "critical";
+                        high: "high";
+                        low: "low";
+                        medium: "medium";
+                    }>;
+                    type: z.ZodEnum<{
+                        correctness: "correctness";
+                        efficiency: "efficiency";
+                        reliability: "reliability";
+                        security: "security";
+                    }>;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>>;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly assignTeam: import("@orpc/contract").ContractProcedure<z.ZodObject<{
@@ -1796,6 +3544,58 @@ export declare const componentsContract: {
         componentId: z.ZodString;
         teamId: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+    readonly repositories: {
+        readonly put: import("@orpc/contract").ContractProcedure<z.ZodObject<{
+            projectId: z.ZodOptional<z.ZodString>;
+            components: z.ZodArray<z.ZodUnion<readonly [z.ZodObject<{
+                componentId: z.ZodString;
+                repositories: z.ZodArray<z.ZodObject<{
+                    repository: z.ZodString;
+                    path: z.ZodOptional<z.ZodString>;
+                    revision: z.ZodOptional<z.ZodString>;
+                }, z.core.$strip>>;
+            }, z.core.$strict>, z.ZodObject<{
+                componentId: z.ZodString;
+                noCode: z.ZodLiteral<true>;
+            }, z.core.$strict>]>>;
+        }, z.core.$strip>, z.ZodObject<{
+            results: z.ZodArray<z.ZodObject<{
+                componentId: z.ZodString;
+                status: z.ZodEnum<{
+                    component_inactive: "component_inactive";
+                    component_not_found: "component_not_found";
+                    recorded: "recorded";
+                    recorded_by_user: "recorded_by_user";
+                    repository_not_linked: "repository_not_linked";
+                }>;
+                recordedComponentId: z.ZodNullable<z.ZodString>;
+                unresolvedRepositories: z.ZodArray<z.ZodString>;
+                code: z.ZodNullable<z.ZodObject<{
+                    status: z.ZodEnum<{
+                        found: "found";
+                        none: "none";
+                        unknown: "unknown";
+                    }>;
+                    repositories: z.ZodArray<z.ZodObject<{
+                        provider: z.ZodEnum<{
+                            bitbucket: "bitbucket";
+                            gitcafe: "gitcafe";
+                            github: "github";
+                        }>;
+                        fullName: z.ZodString;
+                        path: z.ZodString;
+                        revision: z.ZodNullable<z.ZodString>;
+                        recordedBy: z.ZodEnum<{
+                            agent: "agent";
+                            system: "system";
+                            user: "user";
+                        }>;
+                        recordedAt: z.ZodString;
+                    }, z.core.$strip>>;
+                }, z.core.$strip>>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+    };
     readonly reactivationPreview: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         componentId: z.ZodString;
         deregistrationOperationId: z.ZodOptional<z.ZodString>;
@@ -2028,3 +3828,4 @@ export declare const componentsContract: {
         }, z.core.$strip>>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
 };
+export {};

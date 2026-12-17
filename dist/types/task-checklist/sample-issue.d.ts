@@ -4,9 +4,9 @@
  * The `trigger_sample_issue` card shows the user an issue before their own
  * telemetry has produced one, and resolving it is how the card is completed.
  * The content of that issue used to live in three places with three different
- * shapes: the dashboard hardcoded a name and a description
- * (`apps/dashboard/src/features/onboarding/sample-issue.tsx`), the CLI
- * hardcoded a four-section walkthrough (`buildSampleIssueExhibit`), and this
+ * shapes: the dashboard's onboarding screen (since deleted, as setup runs in
+ * the CLI) hardcoded a name and a description, the CLI hardcoded a
+ * four-section walkthrough (`buildSampleIssueExhibit`), and this
  * package described the card in copy that matched neither. This module is the
  * canonical one; neither surface keeps a copy.
  *
@@ -34,9 +34,7 @@
  *
  * The **label** deliberately is not defined here. "Resolve your first issue"
  * is the card's registry label in `onboarding-tasks.ts`, because it is the
- * same string the checklist row renders; {@link SAMPLE_ISSUE_LABEL} reads it
- * back from there so the heading on each screen and the checklist row on each
- * surface cannot drift apart.
+ * same string the checklist row renders.
  */
 /** The card this exhibit belongs to. The id is wire state and never changes. */
 export declare const SAMPLE_ISSUE_CARD_ID: "trigger_sample_issue";
@@ -67,10 +65,6 @@ export declare const SAMPLE_ISSUE: {
     readonly description: "Checkout errors jumped from 0.2% to 4.8% right after a deploy, and the failures cluster on payment-provider timeouts at confirmation. That deploy changed the retry policy, so retries now stack on slow responses and exhaust the provider's rate limit. Roll it back to restore normal error rates, then reintroduce it with capped retries and a call-time budget.";
     readonly contentMdx: string;
 };
-/** The section label above the description, on both surfaces. */
-export declare const SAMPLE_ISSUE_DESCRIPTION_LABEL = "Description";
-/** Why the exhibit's other issue actions are disabled, on both surfaces. */
-export declare const SAMPLE_ISSUE_DISABLED_ACTION_REASON = "Disabled for the test issue.";
 /**
  * The sentence above the card on both screens. It says what an issue is for,
  * then names the action that completes the step, because resolving is what
@@ -78,20 +72,3 @@ export declare const SAMPLE_ISSUE_DISABLED_ACTION_REASON = "Disabled for the tes
  * for a way forward.
  */
 export declare const SAMPLE_ISSUE_INTRO = "Sazabi opens an issue when something breaks, with details on what happened and how to fix it. Resolve this one to continue.";
-/**
- * How long ago the exhibit "happened". Recent enough to read as an incident
- * caught this hour, far enough back that it is not pretending to be live.
- */
-export declare const SAMPLE_ISSUE_AGE_MS: number;
-/**
- * The relative timestamp the card's footer renders, computed from the same
- * age constant. It is always "45m ago" because the age is measured back from
- * render time, which is exactly why it can never go stale.
- */
-export declare const sampleIssueAgeLabel: () => string;
-/**
- * The one label for this step: the checklist row on both surfaces and the
- * screen heading on both. Read back from the card so there is exactly one
- * string to change.
- */
-export declare const SAMPLE_ISSUE_LABEL: string;

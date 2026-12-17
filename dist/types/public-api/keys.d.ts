@@ -45,6 +45,7 @@ export declare const ListPublicKeysOutputSchema: z.ZodObject<{
         projectId: z.ZodString;
         dataSourceConnectionId: z.ZodNullable<z.ZodString>;
         deactivatedAt: z.ZodNullable<z.ZodString>;
+        publicKeyValue: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>>;
     nextCursor: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>;
@@ -82,6 +83,19 @@ export declare const GetPublicKeyOutputSchema: z.ZodObject<{
         projectId: z.ZodString;
         dataSourceConnectionId: z.ZodNullable<z.ZodString>;
         deactivatedAt: z.ZodNullable<z.ZodString>;
+        publicKeyValue: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>;
+}, z.core.$strip>;
+declare const WritePublicKeyOutputSchema: z.ZodObject<{
+    publicKey: z.ZodObject<{
+        id: z.ZodString;
+        name: z.ZodString;
+        expiresAt: z.ZodNullable<z.ZodString>;
+        lastUsedAt: z.ZodNullable<z.ZodString>;
+        createdAt: z.ZodString;
+        projectId: z.ZodString;
+        dataSourceConnectionId: z.ZodNullable<z.ZodString>;
+        deactivatedAt: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>;
 /**
@@ -99,8 +113,7 @@ export declare const GetSecretKeyOutputSchema: z.ZodObject<{
 }, z.core.$strip>;
 /**
  * Output schema for public key creation.
- * Includes the plaintext key value (only returned once).
- * Still used by the log-forwarding ensure operation.
+ * Includes the plaintext public key for the log-forwarding ensure operation.
  */
 export declare const CreatePublicKeyOutputSchema: z.ZodObject<{
     publicKey: z.ZodObject<{
@@ -253,6 +266,7 @@ export declare const listPublicKeys: import("../orpc-contracts/index.js").Operat
         projectId: z.ZodString;
         dataSourceConnectionId: z.ZodNullable<z.ZodString>;
         deactivatedAt: z.ZodNullable<z.ZodString>;
+        publicKeyValue: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>>;
     nextCursor: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, "api">;
@@ -272,8 +286,27 @@ export declare const getPublicKey: import("../orpc-contracts/index.js").Operatio
         projectId: z.ZodString;
         dataSourceConnectionId: z.ZodNullable<z.ZodString>;
         deactivatedAt: z.ZodNullable<z.ZodString>;
+        publicKeyValue: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>;
 }, z.core.$strip>, "api">;
+declare const ProjectKeyStatsInputSchema: z.ZodObject<{
+    projectId: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>;
+/** Last-hour intake by public key ID. */
+export declare const ProjectKeyStatsOutputSchema: z.ZodRecord<z.ZodString, z.ZodObject<{
+    lastIngestedAt: z.ZodNullable<z.ZodString>;
+    totalBytesLastHour: z.ZodNumber;
+    logCountLastHour: z.ZodNumber;
+    bytesPerHour: z.ZodNumber;
+}, z.core.$strip>>;
+export declare const getProjectKeyStats: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+    projectId: z.ZodOptional<z.ZodString>;
+}, z.core.$strip>, z.ZodRecord<z.ZodString, z.ZodObject<{
+    lastIngestedAt: z.ZodNullable<z.ZodString>;
+    totalBytesLastHour: z.ZodNumber;
+    logCountLastHour: z.ZodNumber;
+    bytesPerHour: z.ZodNumber;
+}, z.core.$strip>>, "api">;
 /**
  * Contract-first publicKeys.ensureLogForwarding operation.
  */
@@ -454,6 +487,7 @@ export declare const publicKeysContract: {
             projectId: z.ZodString;
             dataSourceConnectionId: z.ZodNullable<z.ZodString>;
             deactivatedAt: z.ZodNullable<z.ZodString>;
+            publicKeyValue: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>>;
         nextCursor: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
@@ -470,8 +504,17 @@ export declare const publicKeysContract: {
             projectId: z.ZodString;
             dataSourceConnectionId: z.ZodNullable<z.ZodString>;
             deactivatedAt: z.ZodNullable<z.ZodString>;
+            publicKeyValue: z.ZodNullable<z.ZodString>;
         }, z.core.$strip>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+    readonly volumeStats: import("@orpc/contract").ContractProcedure<z.ZodObject<{
+        projectId: z.ZodOptional<z.ZodString>;
+    }, z.core.$strip>, z.ZodRecord<z.ZodString, z.ZodObject<{
+        lastIngestedAt: z.ZodNullable<z.ZodString>;
+        totalBytesLastHour: z.ZodNumber;
+        logCountLastHour: z.ZodNumber;
+        bytesPerHour: z.ZodNumber;
+    }, z.core.$strip>>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly ensureLogForwarding: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         projectId: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, z.ZodObject<{
@@ -625,6 +668,9 @@ export type ListSecretKeysInput = z.infer<typeof ListSecretKeysInputSchema>;
 export type GetKeyInput = z.infer<typeof GetKeyInputSchema>;
 export type GetSecretKeyInput = z.infer<typeof GetSecretKeyInputSchema>;
 export type GetPublicKeyOutput = z.infer<typeof GetPublicKeyOutputSchema>;
+export type ProjectKeyStatsInput = z.infer<typeof ProjectKeyStatsInputSchema>;
+export type ProjectKeyStatsOutput = z.infer<typeof ProjectKeyStatsOutputSchema>;
+export type UpdatePublicKeyOutput = z.infer<typeof WritePublicKeyOutputSchema>;
 export type GetSecretKeyOutput = z.infer<typeof GetSecretKeyOutputSchema>;
 export type EnsureLogForwardingPublicKeyInput = z.infer<typeof EnsureLogForwardingPublicKeyInputSchema>;
 export type CreateSecretKeyInput = z.infer<typeof CreateSecretKeyInputSchema>;
@@ -636,3 +682,4 @@ export type DeactivatePublicKeyInput = z.infer<typeof DeactivatePublicKeyInputSc
 export type DeactivatePublicKeyOutput = z.infer<typeof DeactivatePublicKeyOutputSchema>;
 export type DeleteSecretKeyInput = z.infer<typeof DeleteSecretKeyInputSchema>;
 export type DeleteKeyOutput = z.infer<typeof DeleteKeyOutputSchema>;
+export {};

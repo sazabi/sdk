@@ -116,31 +116,6 @@ export interface OtlpLogsRequest {
     resourceLogs?: OtlpResourceLog[];
 }
 /**
- * Span kind values.
- *
- * Indicates the relationship between the span and its parent/children.
- */
-export declare const OtlpSpanKind: {
-    readonly SPAN_KIND_UNSPECIFIED: 0;
-    readonly SPAN_KIND_INTERNAL: 1;
-    readonly SPAN_KIND_SERVER: 2;
-    readonly SPAN_KIND_CLIENT: 3;
-    readonly SPAN_KIND_PRODUCER: 4;
-    readonly SPAN_KIND_CONSUMER: 5;
-};
-/** Type for OtlpSpanKind values */
-export type OtlpSpanKindValue = (typeof OtlpSpanKind)[keyof typeof OtlpSpanKind];
-/**
- * Span status code values.
- */
-export declare const OtlpStatusCode: {
-    readonly STATUS_CODE_UNSET: 0;
-    readonly STATUS_CODE_OK: 1;
-    readonly STATUS_CODE_ERROR: 2;
-};
-/** Type for OtlpStatusCode values */
-export type OtlpStatusCodeValue = (typeof OtlpStatusCode)[keyof typeof OtlpStatusCode];
-/**
  * OTLP span status structure.
  *
  * Represents the status of a span (OK, ERROR, or UNSET).
@@ -149,7 +124,7 @@ export interface OtlpSpanStatus {
     /** Human-readable message describing the status. */
     message?: string;
     /** Status code (UNSET, OK, or ERROR). */
-    code?: OtlpStatusCodeValue | number;
+    code?: number;
 }
 /**
  * OTLP span event structure.
@@ -204,7 +179,7 @@ export interface OtlpSpan {
     /** Human-readable name of the span (e.g., operation name). */
     name?: string;
     /** Span kind (INTERNAL, SERVER, CLIENT, PRODUCER, CONSUMER). */
-    kind?: OtlpSpanKindValue | number;
+    kind?: number;
     /** Start timestamp (nanoseconds since epoch). */
     startTimeUnixNano?: string | number;
     /** End timestamp (nanoseconds since epoch). */
@@ -255,8 +230,8 @@ export interface OtlpTracesRequest {
 /**
  * Maps span kind number to human-readable string.
  */
-export declare const spanKindToString: (kind?: OtlpSpanKindValue | number) => string;
+export declare const spanKindToString: (kind?: number) => string;
 /**
  * Maps status code number to human-readable string.
  */
-export declare const statusCodeToString: (code?: OtlpStatusCodeValue | number) => string;
+export declare const statusCodeToString: (code?: number) => string;

@@ -18,16 +18,16 @@ export declare const SetNotificationPreferenceInputSchema: z.ZodObject<{
     notificationType: z.ZodNullable<z.ZodEnum<{
         automation_finished: "automation_finished";
         automation_run_failed: "automation_run_failed";
-        billing_auto_top_up_failed: "billing_auto_top_up_failed";
         billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+        billing_budget_half_reached: "billing_budget_half_reached";
         billing_budget_reached: "billing_budget_reached";
         billing_budget_threshold_reached: "billing_budget_threshold_reached";
         billing_credit_balance_depleted: "billing_credit_balance_depleted";
         billing_credit_balance_low: "billing_credit_balance_low";
+        billing_intake_paused: "billing_intake_paused";
+        billing_intake_resumed: "billing_intake_resumed";
         billing_invoice_paid: "billing_invoice_paid";
         billing_invoice_payment_failed: "billing_invoice_payment_failed";
-        billing_negative_balance_collected: "billing_negative_balance_collected";
-        billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
         billing_payment_method_changed: "billing_payment_method_changed";
         billing_payment_method_expiring: "billing_payment_method_expiring";
         billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
@@ -37,11 +37,13 @@ export declare const SetNotificationPreferenceInputSchema: z.ZodObject<{
         billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
         code_repo_connected: "code_repo_connected";
         code_repo_disconnected: "code_repo_disconnected";
+        connected_account_needs_reconnect: "connected_account_needs_reconnect";
         daily_recap: "daily_recap";
         github_connected: "github_connected";
         github_disconnected: "github_disconnected";
         integration_connected: "integration_connected";
         integration_disconnected: "integration_disconnected";
+        integration_needs_reconnect: "integration_needs_reconnect";
         issue_ignored: "issue_ignored";
         issue_ongoing: "issue_ongoing";
         issue_open_digest: "issue_open_digest";
@@ -53,6 +55,7 @@ export declare const SetNotificationPreferenceInputSchema: z.ZodObject<{
         log_source_connected: "log_source_connected";
         log_source_disconnected: "log_source_disconnected";
         mcp_connector_added: "mcp_connector_added";
+        mcp_connector_needs_reconnect: "mcp_connector_needs_reconnect";
         mcp_connector_removed: "mcp_connector_removed";
         member_invited: "member_invited";
         project_created: "project_created";
@@ -84,16 +87,16 @@ export declare const notificationPreferencesList: import("../orpc-contracts/inde
         notificationType: z.ZodNullable<z.ZodEnum<{
             automation_finished: "automation_finished";
             automation_run_failed: "automation_run_failed";
-            billing_auto_top_up_failed: "billing_auto_top_up_failed";
             billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+            billing_budget_half_reached: "billing_budget_half_reached";
             billing_budget_reached: "billing_budget_reached";
             billing_budget_threshold_reached: "billing_budget_threshold_reached";
             billing_credit_balance_depleted: "billing_credit_balance_depleted";
             billing_credit_balance_low: "billing_credit_balance_low";
+            billing_intake_paused: "billing_intake_paused";
+            billing_intake_resumed: "billing_intake_resumed";
             billing_invoice_paid: "billing_invoice_paid";
             billing_invoice_payment_failed: "billing_invoice_payment_failed";
-            billing_negative_balance_collected: "billing_negative_balance_collected";
-            billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
             billing_payment_method_changed: "billing_payment_method_changed";
             billing_payment_method_expiring: "billing_payment_method_expiring";
             billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
@@ -103,11 +106,13 @@ export declare const notificationPreferencesList: import("../orpc-contracts/inde
             billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
             code_repo_connected: "code_repo_connected";
             code_repo_disconnected: "code_repo_disconnected";
+            connected_account_needs_reconnect: "connected_account_needs_reconnect";
             daily_recap: "daily_recap";
             github_connected: "github_connected";
             github_disconnected: "github_disconnected";
             integration_connected: "integration_connected";
             integration_disconnected: "integration_disconnected";
+            integration_needs_reconnect: "integration_needs_reconnect";
             issue_ignored: "issue_ignored";
             issue_ongoing: "issue_ongoing";
             issue_open_digest: "issue_open_digest";
@@ -119,6 +124,7 @@ export declare const notificationPreferencesList: import("../orpc-contracts/inde
             log_source_connected: "log_source_connected";
             log_source_disconnected: "log_source_disconnected";
             mcp_connector_added: "mcp_connector_added";
+            mcp_connector_needs_reconnect: "mcp_connector_needs_reconnect";
             mcp_connector_removed: "mcp_connector_removed";
             member_invited: "member_invited";
             project_created: "project_created";
@@ -168,16 +174,16 @@ export declare const notificationPreferencesSet: import("../orpc-contracts/index
     notificationType: z.ZodNullable<z.ZodEnum<{
         automation_finished: "automation_finished";
         automation_run_failed: "automation_run_failed";
-        billing_auto_top_up_failed: "billing_auto_top_up_failed";
         billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+        billing_budget_half_reached: "billing_budget_half_reached";
         billing_budget_reached: "billing_budget_reached";
         billing_budget_threshold_reached: "billing_budget_threshold_reached";
         billing_credit_balance_depleted: "billing_credit_balance_depleted";
         billing_credit_balance_low: "billing_credit_balance_low";
+        billing_intake_paused: "billing_intake_paused";
+        billing_intake_resumed: "billing_intake_resumed";
         billing_invoice_paid: "billing_invoice_paid";
         billing_invoice_payment_failed: "billing_invoice_payment_failed";
-        billing_negative_balance_collected: "billing_negative_balance_collected";
-        billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
         billing_payment_method_changed: "billing_payment_method_changed";
         billing_payment_method_expiring: "billing_payment_method_expiring";
         billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
@@ -187,11 +193,13 @@ export declare const notificationPreferencesSet: import("../orpc-contracts/index
         billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
         code_repo_connected: "code_repo_connected";
         code_repo_disconnected: "code_repo_disconnected";
+        connected_account_needs_reconnect: "connected_account_needs_reconnect";
         daily_recap: "daily_recap";
         github_connected: "github_connected";
         github_disconnected: "github_disconnected";
         integration_connected: "integration_connected";
         integration_disconnected: "integration_disconnected";
+        integration_needs_reconnect: "integration_needs_reconnect";
         issue_ignored: "issue_ignored";
         issue_ongoing: "issue_ongoing";
         issue_open_digest: "issue_open_digest";
@@ -203,6 +211,7 @@ export declare const notificationPreferencesSet: import("../orpc-contracts/index
         log_source_connected: "log_source_connected";
         log_source_disconnected: "log_source_disconnected";
         mcp_connector_added: "mcp_connector_added";
+        mcp_connector_needs_reconnect: "mcp_connector_needs_reconnect";
         mcp_connector_removed: "mcp_connector_removed";
         member_invited: "member_invited";
         project_created: "project_created";
@@ -224,16 +233,16 @@ export declare const notificationPreferencesSet: import("../orpc-contracts/index
     notificationType: z.ZodNullable<z.ZodEnum<{
         automation_finished: "automation_finished";
         automation_run_failed: "automation_run_failed";
-        billing_auto_top_up_failed: "billing_auto_top_up_failed";
         billing_auto_top_up_settings_changed: "billing_auto_top_up_settings_changed";
+        billing_budget_half_reached: "billing_budget_half_reached";
         billing_budget_reached: "billing_budget_reached";
         billing_budget_threshold_reached: "billing_budget_threshold_reached";
         billing_credit_balance_depleted: "billing_credit_balance_depleted";
         billing_credit_balance_low: "billing_credit_balance_low";
+        billing_intake_paused: "billing_intake_paused";
+        billing_intake_resumed: "billing_intake_resumed";
         billing_invoice_paid: "billing_invoice_paid";
         billing_invoice_payment_failed: "billing_invoice_payment_failed";
-        billing_negative_balance_collected: "billing_negative_balance_collected";
-        billing_negative_balance_collection_failed: "billing_negative_balance_collection_failed";
         billing_payment_method_changed: "billing_payment_method_changed";
         billing_payment_method_expiring: "billing_payment_method_expiring";
         billing_plan_downgrade_applied: "billing_plan_downgrade_applied";
@@ -243,11 +252,13 @@ export declare const notificationPreferencesSet: import("../orpc-contracts/index
         billing_subscription_cancellation_scheduled: "billing_subscription_cancellation_scheduled";
         code_repo_connected: "code_repo_connected";
         code_repo_disconnected: "code_repo_disconnected";
+        connected_account_needs_reconnect: "connected_account_needs_reconnect";
         daily_recap: "daily_recap";
         github_connected: "github_connected";
         github_disconnected: "github_disconnected";
         integration_connected: "integration_connected";
         integration_disconnected: "integration_disconnected";
+        integration_needs_reconnect: "integration_needs_reconnect";
         issue_ignored: "issue_ignored";
         issue_ongoing: "issue_ongoing";
         issue_open_digest: "issue_open_digest";
@@ -259,6 +270,7 @@ export declare const notificationPreferencesSet: import("../orpc-contracts/index
         log_source_connected: "log_source_connected";
         log_source_disconnected: "log_source_disconnected";
         mcp_connector_added: "mcp_connector_added";
+        mcp_connector_needs_reconnect: "mcp_connector_needs_reconnect";
         mcp_connector_removed: "mcp_connector_removed";
         member_invited: "member_invited";
         project_created: "project_created";

@@ -521,7 +521,7 @@ var createLogTransports = (options) => {
   const regionCache = new Map;
   return {
     forward: async (input) => {
-      const region = await resolveIntakeRegion(options, regionCache, input.projectId ?? await options.credentialProvider.getProjectId?.(), input.region, "logs.forward");
+      const region = await resolveIntakeRegion(options, regionCache, input.projectId ?? await options.credentialProvider.getProjectId?.(), input.region);
       const url = buildIntakeUrl({
         region,
         intakeBaseUrl: options.intakeBaseUrl,
@@ -616,12 +616,12 @@ var buildInternalForwardingHeaders = (forwarding) => {
     ...forwarding.source ? { [SAZABI_INTERNAL_LOG_FORWARDING_SOURCE_HEADER]: forwarding.source } : {}
   };
 };
-var resolveIntakeRegion = async (options, regionCache, projectId, explicitRegion, operationId) => {
+var resolveIntakeRegion = async (options, regionCache, projectId, explicitRegion) => {
   if (explicitRegion) {
     return explicitRegion;
   }
   if (!projectId) {
-    throw createMissingContextError(operationId, "Project ID is required", [
+    throw createMissingContextError("logs.forward", "Project ID is required", [
       "projectId"
     ]);
   }
@@ -641,7 +641,9 @@ var resolveProjectRegion = async (options, regionCache, projectId) => {
     throw error;
   }
 };
-var forwardWithRetry = async (fetchImpl, url, payload, extraHeaders = {}, maxRetries = 3, timeoutMs = 1e4) => {
+var forwardWithRetry = async (fetchImpl, url, payload, extraHeaders = {}) => {
+  const maxRetries = 3;
+  const timeoutMs = 1e4;
   let lastError;
   for (let attempt = 0;attempt <= maxRetries; attempt += 1) {
     const controller = new AbortController;
@@ -708,6 +710,62 @@ var createMissingContextError = (operationId, message, missingContext) => {
 };
 // src/public-api-client-contract.gen.json
 var public_api_client_contract_gen_default = {
+  intake: {
+    get: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "intake.get",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "GET",
+          path: "/intake/overview",
+          tags: ["Intake"],
+          operationId: "intake.get",
+          summary: "Read project intake volume",
+          description: "Get project intake volume by source type, including traffic outside configured streams. Defaults to the last 24 hours, with a maximum lookback of 90 days. The hourly rate uses the final hour of the window or the full window when shorter."
+        }
+      }
+    }
+  },
+  accountMetrics: {
+    get: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "accountMetrics.get",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "GET",
+          path: "/account-metrics",
+          tags: ["Account Metrics"],
+          operationId: "accountMetrics.get",
+          summary: "Query account metrics",
+          description: "Read an organization's intake and activity metrics over a bounded window. Count metrics are current snapshots timestamped when observed; their from/to window does not select historical state. Issue resolution and open counts use the latest resolution, so reopening an issue can change earlier buckets."
+        }
+      }
+    }
+  },
   agentDispatches: {
     create: {
       "~orpc": {
@@ -2556,6 +2614,34 @@ export const errorCount = errors.results?.kind === "table"
         }
       }
     },
+    instanceVolumeStats: {
+      get: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "logSources.instanceVolumeStats.get",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "GET",
+            path: "/log-sources/instance-volume-stats",
+            tags: ["Log Sources"],
+            operationId: "logSources.instanceVolumeStats.get",
+            summary: "Get log source intake rates",
+            description: "Get accepted bytes, bytes per hour, and last receipt for each log source in a project's last hour. Optionally filter by provider."
+          }
+        }
+      }
+    },
     create: {
       "~orpc": {
         errorMap: {},
@@ -2738,7 +2824,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Log Streams"],
           operationId: "logStreams.list",
           summary: "List log streams",
-          description: "List the log streams that belong to a log source."
+          description: "List the log streams that belong to a log source, or every log stream in the project when no log source is named."
         }
       }
     },
@@ -2790,7 +2876,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Log Streams"],
           operationId: "logStreams.create",
           summary: "Create a log stream",
-          description: "Create a log stream. On a native log source, send a `config` its `GET /log-streams/options` schema accepts: Sazabi checks it against the same options, refuses one the source already streams, and starts provisioning; poll the log stream to track it. On a manual log source, send no `config`: Sazabi mints another keyed endpoint, active at once, and returns its key once.",
+          description: "Create a log stream. On a native log source, send a `config` its `GET /log-streams/options` schema accepts: Sazabi checks it against the same options, refuses one the source already streams, and starts provisioning; poll the log stream to track it. On a manual log source, send no `config`: Sazabi mints another keyed endpoint, active at once, and returns the endpoint and its public key.",
           successStatus: 201
         }
       }
@@ -2844,6 +2930,90 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Log Streams"],
           operationId: "logStreams.volumeStats",
           description: "Get bytes, log count, intake rate, and last-received time for each log stream in a log source over a bounded window."
+        }
+      }
+    },
+    ingestionTimeseries: {
+      get: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "logStreams.ingestionTimeseries.get",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/log-streams/ingestion-timeseries",
+            tags: ["Log Streams"],
+            operationId: "logStreams.ingestionTimeseries.get",
+            summary: "Get a log source's hourly activity",
+            description: "Get hourly log counts for a log source across its intake keys."
+          }
+        }
+      }
+    },
+    signatureOutcomes: {
+      get: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "logStreams.signatureOutcomes.get",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "GET",
+            path: "/log-streams/{streamId}/signature-outcomes",
+            tags: ["Log Streams"],
+            operationId: "logStreams.signatureOutcomes.get",
+            summary: "Get recent log stream signature checks",
+            description: "Get verified deliveries and rejection counts by reason in the last 15 minutes. Requires webhook signature verification on the project."
+          }
+        }
+      }
+    },
+    refresh: {
+      update: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "logStreams.refresh.update",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: false,
+              idempotentHint: false,
+              openWorldHint: true
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/log-streams/refresh-batch",
+            tags: ["Log Streams"],
+            operationId: "logStreams.refresh.update",
+            summary: "Refresh log streams",
+            description: "Request a vendor health check for active streams of one log source and get an outcome for each stream. Vendor checks run in the background."
+          }
         }
       }
     },
@@ -4757,7 +4927,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["MCP Connectors"],
           operationId: "mcpConnectors.create",
           summary: "Create an MCP connector",
-          description: "Create a preset MCP connector with header-based, AWS SigV4, or no authentication. The server URL and transport default to the preset's; a server URL given must match the selected provider's supported endpoints. Connects immediately and returns the connector with its discovered tool snapshot.",
+          description: "Create a preset or custom MCP connector with headers, AWS SigV4, or no authentication. A preset URL must match the provider's supported endpoints. A custom definition requires a public HTTPS URL and is checked before saving unless skipTest is set.",
           successStatus: 201
         }
       }
@@ -4784,7 +4954,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["MCP Connectors"],
           operationId: "mcpConnectors.update",
           summary: "Update an MCP connector",
-          description: "Replace credentials on an existing preset MCP connector and retry discovery while preserving its identity and tool policy. Supply providerId to reject a connector from a different provider before any credentials are used. Omit credentials to retry discovery with saved credentials. OAuth connectors use the OAuth reconnect operation."
+          description: "Update a custom MCP definition or replace credentials on an existing non-OAuth connector. Without changes, retry discovery using saved credentials. OAuth credentials are replaced through the browser reconnect flow."
         }
       }
     },
@@ -4863,7 +5033,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["MCP Connectors"],
           operationId: "mcpConnectors.beginOAuthInstall",
           summary: "Begin an MCP connector OAuth install",
-          description: "Begin an OAuth browser flow to install or reconnect a preset MCP connector. Open the authorization URL in the user's browser, then poll getMcpOAuthInstallAttempt with the returned connectionId and requestId to check this attempt's completion.",
+          description: "Begin an OAuth browser flow to install or reconnect a preset or custom MCP connector. Open the authorization URL in the user's browser, then poll getMcpOAuthInstallAttempt with the returned connectionId and requestId to check this attempt's completion.",
           successStatus: 201
         }
       }
@@ -5079,6 +5249,34 @@ export const errorCount = errors.results?.kind === "table"
           operationId: "sandboxInitScript.delete",
           summary: "Delete sandbox init script",
           description: "Delete the custom sandbox initialization script from a project."
+        }
+      }
+    }
+  },
+  sandboxCliSetupContext: {
+    get: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "sandboxCliSetupContext.get",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "GET",
+          path: "/sandbox-clis/{cliType}/setup-context",
+          tags: ["Sandbox CLIs"],
+          operationId: "sandboxCliSetupContext.get",
+          summary: "Get a CLI's setup values",
+          description: "The environment's and project's values a sandbox CLI's setup needs. For Tailscale, the OpenID Connect issuer URL and the project's subject to enter in the trust credential; null for every other CLI."
         }
       }
     }
@@ -6634,6 +6832,7 @@ export const errorCount = errors.results?.kind === "table"
                     id: "22222222-2222-4222-8222-222222222222",
                     projectId: "11111111-1111-4111-8111-111111111111",
                     name: "CLI forwarder",
+                    publicKeyValue: null,
                     dataSourceConnectionId: null,
                     deactivatedAt: null,
                     expiresAt: null,
@@ -6658,7 +6857,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Public Keys"],
           operationId: "publicKeys.list",
           summary: "List public keys",
-          description: "List public keys within one project."
+          description: "List public keys and their plaintext values within one project."
         }
       }
     },
@@ -6682,6 +6881,7 @@ export const errorCount = errors.results?.kind === "table"
                   id: "22222222-2222-4222-8222-222222222222",
                   projectId: "11111111-1111-4111-8111-111111111111",
                   name: "CLI forwarder",
+                  publicKeyValue: null,
                   dataSourceConnectionId: null,
                   deactivatedAt: null,
                   expiresAt: null,
@@ -6704,7 +6904,33 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Public Keys"],
           operationId: "publicKeys.get",
           summary: "Get a public key",
-          description: "Get one public key within one project."
+          description: "Get one public key and its plaintext value within one project."
+        }
+      }
+    },
+    volumeStats: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "publicKeys.volumeStats",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "GET",
+          path: "/public-keys/volume-stats",
+          tags: ["Public Keys"],
+          operationId: "publicKeys.volumeStats",
+          summary: "Get public key intake statistics",
+          description: "Get the last hour's bytes, event count, and intake rate by public key ID, along with each key's last received time."
         }
       }
     },
@@ -8226,7 +8452,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Projects"],
           operationId: "projects.update",
           summary: "Update a project",
-          description: "Update (rename) one project by ID. User credentials require the `settings:write` organization permission (admin or owner role)."
+          description: "Change a project's name or component lifecycle lock by ID. Send at least one of name or componentLifecycleLocked. Requires `settings:write` access to the project."
         }
       }
     },
@@ -9549,7 +9775,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Issues"],
           operationId: "issues.list",
           summary: "List issues",
-          description: "List issues in a project, optionally filtered by status and severity."
+          description: "List issues in a project newest first, optionally filtered by status, severity, type, category, component, or suspected-cause pull request. Takes no search text: to find issues by text, use issues.search."
         }
       }
     },
@@ -9575,7 +9801,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Issues"],
           operationId: "issues.search",
           summary: "Search issues",
-          description: "Search issues in a project by ranked text over name and description, status, and severity."
+          description: "Search issues in a project by text, best match first: ranked word and meaning search over name, description and reports, within the same filters as issues.list."
         }
       }
     },
@@ -9601,7 +9827,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Issues"],
           operationId: "issues.get",
           summary: "Get an issue",
-          description: "Get a single issue by ID."
+          description: "Get a single issue by ID with its full content: the original report, the newest updates posted after it (attached and investigation reports included) with a cursor for older ones, and the investigation threads recorded on it."
         }
       }
     },
@@ -11676,7 +11902,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Components"],
           operationId: "components.list",
           summary: "List components",
-          description: "List status page components in a project."
+          description: "List components in a project. Request status to get a project-wide summary and up to 1,000 components in one response, with each component's status at the end of the window and its operational percentage over the window. The status window can be at most 7 days long and defaults to the 7 days ending now."
         }
       }
     },
@@ -11702,7 +11928,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Components"],
           operationId: "components.get",
           summary: "Get a component",
-          description: "Get a single component by ID."
+          description: "Get a component by ID, including its operational percentage over the last seven days."
         }
       }
     },
@@ -11833,6 +12059,34 @@ export const errorCount = errors.results?.kind === "table"
           operationId: "components.assignTeam",
           summary: "Assign a component to a team",
           description: "Assign a component to an owning team, reassign it, or unassign it. A component is owned by at most one team."
+        }
+      }
+    },
+    repositories: {
+      put: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "components.repositories.put",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "PUT",
+            path: "/components/repositories",
+            tags: ["Components"],
+            operationId: "components.repositories.put",
+            summary: "Record where components' code lives",
+            description: "Replace each named component's repository links (a repository the project links and a directory in it), or mark a component as having no code of its own. Components the call does not name are unchanged, and a merged component's links are written to the component it merged into. Each component is written on its own: one naming an unlinked repository, or missing or inactive, is reported and the rest are still written. A secret key records as an agent, and a person with settings:write records as themselves; an agent's write that would drop what a person recorded writes nothing and is reported as recorded_by_user."
+          }
         }
       }
     },
@@ -12207,6 +12461,7 @@ var createClient = (options) => {
     publicKeys: {
       list: async (input = {}) => raw.publicKeys.list(await resolveProjectScopedInput(options.credentialProvider, input)),
       get: async (input) => raw.publicKeys.get(await resolveProjectScopedInput(options.credentialProvider, input)),
+      volumeStats: async (input = {}) => raw.publicKeys.volumeStats(await resolveProjectScopedInput(options.credentialProvider, input)),
       ensureLogForwarding: async (input = {}) => raw.publicKeys.ensureLogForwarding(await resolveProjectScopedInput(options.credentialProvider, input)),
       update: async (input) => raw.publicKeys.update(await resolveProjectScopedInput(options.credentialProvider, input)),
       deactivate: async (input) => {
@@ -12298,6 +12553,9 @@ var createClient = (options) => {
     },
     logSources: {
       listProviders: async () => raw.logSources.listProviders({}),
+      instanceVolumeStats: {
+        get: async (input) => raw.logSources.instanceVolumeStats.get(input)
+      },
       list: async (input = {}) => raw.logSources.list(await resolveProjectScopedInput(options.credentialProvider, input)),
       get: async (input) => raw.logSources.get(input),
       details: async (input) => raw.logSources.details(input),
@@ -12307,7 +12565,16 @@ var createClient = (options) => {
       verify: async (input) => raw.logSources.verify(input)
     },
     logStreams: {
-      list: async (input) => raw.logStreams.list(input),
+      list: async (input = {}) => raw.logStreams.list(input.logSourceId === undefined ? await resolveProjectScopedInput(options.credentialProvider, input) : input),
+      refresh: {
+        update: async (input) => raw.logStreams.refresh.update(input)
+      },
+      signatureOutcomes: {
+        get: async (input) => raw.logStreams.signatureOutcomes.get(input)
+      },
+      ingestionTimeseries: {
+        get: async (input) => raw.logStreams.ingestionTimeseries.get(input)
+      },
       options: async (input) => raw.logStreams.options(input),
       get: async (input) => raw.logStreams.get(input),
       create: async (input) => raw.logStreams.create(input),
@@ -12395,6 +12662,9 @@ var createClient = (options) => {
       get: async (input = {}) => raw.sandboxInitScript.get(await resolveProjectScopedInput(options.credentialProvider, input)),
       upsert: async (input) => raw.sandboxInitScript.upsert(await resolveProjectScopedInput(options.credentialProvider, input)),
       delete: async (input = {}) => raw.sandboxInitScript.delete(await resolveProjectScopedInput(options.credentialProvider, input))
+    },
+    sandboxCliSetupContext: {
+      get: async (input) => raw.sandboxCliSetupContext.get(await resolveProjectScopedInput(options.credentialProvider, input))
     },
     sandboxClis: {
       delete: async (input) => raw.sandboxClis.deleteCli(await resolveProjectScopedInput(options.credentialProvider, input)),
@@ -12488,6 +12758,9 @@ var createClient = (options) => {
       rename: async (input) => raw.components.rename(input),
       update: async (input) => raw.components.update(input),
       assignTeam: async (input) => raw.components.assignTeam(input),
+      repositories: {
+        put: async (input) => raw.components.repositories.put(await resolveProjectScopedInput(options.credentialProvider, input))
+      },
       reactivationPreview: async (input) => raw.components.reactivationPreview(input),
       reactivate: async (input) => raw.components.reactivate(input),
       mergePreview: async (input) => raw.components.mergePreview(await resolveProjectScopedInput(options.credentialProvider, input)),
@@ -12560,6 +12833,9 @@ var createClient = (options) => {
     deploys: {
       create: async (input) => raw.deploys.create(await resolveProjectScopedInput(options.credentialProvider, input)),
       list: async (input = {}) => raw.deploys.list(await resolveProjectScopedInput(options.credentialProvider, input))
+    },
+    accountMetrics: {
+      get: async (input) => raw.accountMetrics.get(await resolveOrganizationScopedInput(options.credentialProvider, input))
     },
     sensors: {
       list: async (input = {}) => raw.sensors.list(await resolveProjectScopedInput(options.credentialProvider, input)),

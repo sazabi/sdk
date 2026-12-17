@@ -65,8 +65,10 @@ export declare const WebhookDeliverySchema: z.ZodObject<{
         authorized: "authorized";
         delivered: "delivered";
         failed: "failed";
+        skipped: "skipped";
         suppressed: "suppressed";
     }>>;
+    skipReason: z.ZodOptional<z.ZodLiteral<"endpoint_inactive">>;
     attempts: z.ZodNumber;
     error: z.ZodNullable<z.ZodString>;
     httpStatusCode: z.ZodNullable<z.ZodNumber>;
@@ -2046,8 +2048,10 @@ export declare const webhooksListDeliveries: import("../orpc-contracts/index.js"
             authorized: "authorized";
             delivered: "delivered";
             failed: "failed";
+            skipped: "skipped";
             suppressed: "suppressed";
         }>>;
+        skipReason: z.ZodOptional<z.ZodLiteral<"endpoint_inactive">>;
         attempts: z.ZodNumber;
         error: z.ZodNullable<z.ZodString>;
         httpStatusCode: z.ZodNullable<z.ZodNumber>;

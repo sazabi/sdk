@@ -36,10 +36,10 @@
  */
 import { type OnboardingFlowEntry } from "./onboarding-tasks.js";
 import { type TaskApplicabilityRule } from "./rules.js";
-export { CONNECT_LOG_SOURCES_CARD, ONBOARDING_CARD_BY_ID, ONBOARDING_FLOW, ONBOARDING_TASKS, type OnboardingFlowEntry, type OnboardingTaskKey, } from "./onboarding-tasks.js";
-export { SAMPLE_ISSUE, SAMPLE_ISSUE_AGE_MS, SAMPLE_ISSUE_CARD_ID, SAMPLE_ISSUE_DESCRIPTION_LABEL, SAMPLE_ISSUE_DISABLED_ACTION_REASON, SAMPLE_ISSUE_INTRO, SAMPLE_ISSUE_LABEL, sampleIssueAgeLabel, type SampleIssueStatus, } from "./sample-issue.js";
+export { ONBOARDING_CARD_BY_ID, ONBOARDING_FLOW, ONBOARDING_TASKS, type OnboardingFlowEntry, type OnboardingTaskKey, } from "./onboarding-tasks.js";
+export { SAMPLE_ISSUE, SAMPLE_ISSUE_CARD_ID, SAMPLE_ISSUE_INTRO, type SampleIssueStatus, } from "./sample-issue.js";
 export { SETUP_TASKS, type SetupTaskKey } from "./setup-tasks.js";
-export { applicabilityFor, CARDS_WITHOUT_BACK, COMMITMENT_FLOW_ENTRIES, dependenciesFor, isCommitmentFlowEntry, isSkippable, isTaskSkippedInLedger, offersBack, type OrgTaskSkipLedger, SKIPPABLE_TASKS, TASK_APPLICABILITY, TASK_APPLICABILITY_RULES, TASK_DEPENDENCIES, type TaskApplicabilityRule, TASKS_WITH_SKIP_LEDGER, } from "./rules.js";
+export { applicabilityFor, CARDS_WITHOUT_BACK, COMMITMENT_FLOW_ENTRIES, dependenciesFor, isSkippable, isTaskSkippedInLedger, type OrgTaskSkipLedger, SKIPPABLE_TASKS, TASK_APPLICABILITY, TASK_APPLICABILITY_RULES, TASK_DEPENDENCIES, type TaskApplicabilityRule, TASKS_WITH_SKIP_LEDGER, } from "./rules.js";
 export declare const TASK_KEYS: readonly ["set_up_billing", "connect_github_account", "install_github_app", "configure_code_search", "install_slack_app", "configure_slack_alerts", "join_slack_connect_channel", "trigger_sample_issue", "invite_team", "connect_log_sources", "add_mcp_connectors", "install_cli", "customize_sandbox", "send_message", "explore_integrations", "visit_status_page", "configure_auto_top_up"];
 export type TaskKey = (typeof TASK_KEYS)[number];
 /** Task keys written to org_task_completions. */
@@ -222,10 +222,8 @@ export type FlowDirection = -1 | 1;
 export type OnboardingFlowEntryId = OnboardingFlowEntry["id"];
 /**
  * The first eligible flow entry adjacent to `from` in `direction`, or `null`
- * at the tour's edge — the CLI port of the web's
- * `deriveAdjacentViewableScreen`
- * (`apps/dashboard/src/features/onboarding/onboarding-flow.ts`), the
- * cli-onboarding-back-navigation design's adjacency decision. Pure, like
+ * at the tour's edge: the cli-onboarding-back-navigation design's adjacency
+ * decision, which the web's retired onboarding walk shared. Pure, like
  * {@link nextCard}: same state in, same entry out.
  *
  * The walk covers `ONBOARDING_FLOW` — cards AND the create-project gate —

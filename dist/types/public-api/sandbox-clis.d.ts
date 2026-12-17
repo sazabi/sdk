@@ -98,6 +98,11 @@ export declare const SandboxCliConnectionSchema: z.ZodObject<{
     }, z.core.$strip>>;
     id: z.ZodString;
     cliType: z.ZodString;
+    source: z.ZodEnum<{
+        custom: "custom";
+        preset: "preset";
+    }>;
+    definitionDigest: z.ZodOptional<z.ZodString>;
     credentialSource: z.ZodEnum<{
         bitbucket_integration: "bitbucket_integration";
         coding_agent_integration: "coding_agent_integration";
@@ -172,6 +177,11 @@ export declare const ListSandboxCliConnectionsOutputSchema: z.ZodObject<{
         }, z.core.$strip>>;
         id: z.ZodString;
         cliType: z.ZodString;
+        source: z.ZodEnum<{
+            custom: "custom";
+            preset: "preset";
+        }>;
+        definitionDigest: z.ZodOptional<z.ZodString>;
         credentialSource: z.ZodEnum<{
             bitbucket_integration: "bitbucket_integration";
             coding_agent_integration: "coding_agent_integration";
@@ -247,6 +257,11 @@ export declare const listSandboxCliConnections: import("../orpc-contracts/index.
         }, z.core.$strip>>;
         id: z.ZodString;
         cliType: z.ZodString;
+        source: z.ZodEnum<{
+            custom: "custom";
+            preset: "preset";
+        }>;
+        definitionDigest: z.ZodOptional<z.ZodString>;
         credentialSource: z.ZodEnum<{
             bitbucket_integration: "bitbucket_integration";
             coding_agent_integration: "coding_agent_integration";
@@ -270,15 +285,53 @@ export declare const SandboxCliEnvVarSchema: z.ZodObject<{
     key: z.ZodString;
     value: z.ZodString;
 }, z.core.$strip>;
-export declare const UpsertSandboxCliInputSchema: z.ZodObject<{
+export declare const CustomSandboxCliDefinitionSchema: z.ZodObject<{
+    name: z.ZodString;
+    installScript: z.ZodString;
+    executableNames: z.ZodArray<z.ZodString>;
+    testCommand: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+}, z.core.$strip>;
+export declare const UpsertSandboxCliInputSchema: z.ZodUnion<readonly [z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;
-    cliType: z.ZodString;
     environmentVariables: z.ZodArray<z.ZodObject<{
         key: z.ZodString;
         value: z.ZodString;
     }, z.core.$strip>>;
     skipTest: z.ZodOptional<z.ZodBoolean>;
-}, z.core.$strip>;
+    cliType: z.ZodString;
+    custom: z.ZodOptional<z.ZodNever>;
+    requireExisting: z.ZodOptional<z.ZodNever>;
+}, z.core.$strip>, z.ZodObject<{
+    projectId: z.ZodOptional<z.ZodString>;
+    environmentVariables: z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        value: z.ZodString;
+    }, z.core.$strip>>;
+    skipTest: z.ZodOptional<z.ZodBoolean>;
+    cliType: z.ZodOptional<z.ZodNever>;
+    custom: z.ZodObject<{
+        name: z.ZodString;
+        installScript: z.ZodString;
+        executableNames: z.ZodArray<z.ZodString>;
+        testCommand: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>;
+    requireExisting: z.ZodOptional<z.ZodLiteral<false>>;
+}, z.core.$strip>, z.ZodObject<{
+    projectId: z.ZodOptional<z.ZodString>;
+    skipTest: z.ZodOptional<z.ZodBoolean>;
+    cliType: z.ZodOptional<z.ZodNever>;
+    custom: z.ZodObject<{
+        name: z.ZodString;
+        installScript: z.ZodOptional<z.ZodString>;
+        executableNames: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        testCommand: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>;
+    requireExisting: z.ZodLiteral<true>;
+    environmentVariables: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        value: z.ZodString;
+    }, z.core.$strip>>>;
+}, z.core.$strip>]>;
 /**
  * Response intentionally excludes all env var values — only the resulting key
  * names are echoed back so callers can confirm what was stored.
@@ -296,15 +349,47 @@ export declare const UpsertSandboxCliOutputSchema: z.ZodObject<{
 }, z.core.$strip>;
 export type UpsertSandboxCliInput = z.infer<typeof UpsertSandboxCliInputSchema>;
 export type UpsertSandboxCliOutput = z.infer<typeof UpsertSandboxCliOutputSchema>;
-export declare const upsertSandboxCli: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+export declare const upsertSandboxCli: import("../orpc-contracts/index.js").OperationDefinition<z.ZodUnion<readonly [z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;
-    cliType: z.ZodString;
     environmentVariables: z.ZodArray<z.ZodObject<{
         key: z.ZodString;
         value: z.ZodString;
     }, z.core.$strip>>;
     skipTest: z.ZodOptional<z.ZodBoolean>;
+    cliType: z.ZodString;
+    custom: z.ZodOptional<z.ZodNever>;
+    requireExisting: z.ZodOptional<z.ZodNever>;
 }, z.core.$strip>, z.ZodObject<{
+    projectId: z.ZodOptional<z.ZodString>;
+    environmentVariables: z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        value: z.ZodString;
+    }, z.core.$strip>>;
+    skipTest: z.ZodOptional<z.ZodBoolean>;
+    cliType: z.ZodOptional<z.ZodNever>;
+    custom: z.ZodObject<{
+        name: z.ZodString;
+        installScript: z.ZodString;
+        executableNames: z.ZodArray<z.ZodString>;
+        testCommand: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>;
+    requireExisting: z.ZodOptional<z.ZodLiteral<false>>;
+}, z.core.$strip>, z.ZodObject<{
+    projectId: z.ZodOptional<z.ZodString>;
+    skipTest: z.ZodOptional<z.ZodBoolean>;
+    cliType: z.ZodOptional<z.ZodNever>;
+    custom: z.ZodObject<{
+        name: z.ZodString;
+        installScript: z.ZodOptional<z.ZodString>;
+        executableNames: z.ZodOptional<z.ZodArray<z.ZodString>>;
+        testCommand: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+    }, z.core.$strip>;
+    requireExisting: z.ZodLiteral<true>;
+    environmentVariables: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        key: z.ZodString;
+        value: z.ZodString;
+    }, z.core.$strip>>>;
+}, z.core.$strip>]>, z.ZodObject<{
     projectId: z.ZodString;
     id: z.ZodString;
     cliType: z.ZodString;
@@ -438,6 +523,11 @@ export declare const sandboxClisContract: {
             }, z.core.$strip>>;
             id: z.ZodString;
             cliType: z.ZodString;
+            source: z.ZodEnum<{
+                custom: "custom";
+                preset: "preset";
+            }>;
+            definitionDigest: z.ZodOptional<z.ZodString>;
             credentialSource: z.ZodEnum<{
                 bitbucket_integration: "bitbucket_integration";
                 coding_agent_integration: "coding_agent_integration";
@@ -477,15 +567,47 @@ export declare const sandboxClisContract: {
         stdout: z.ZodString;
         stderr: z.ZodString;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
-    readonly upsertCli: import("@orpc/contract").ContractProcedure<z.ZodObject<{
+    readonly upsertCli: import("@orpc/contract").ContractProcedure<z.ZodUnion<readonly [z.ZodObject<{
         projectId: z.ZodOptional<z.ZodString>;
-        cliType: z.ZodString;
         environmentVariables: z.ZodArray<z.ZodObject<{
             key: z.ZodString;
             value: z.ZodString;
         }, z.core.$strip>>;
         skipTest: z.ZodOptional<z.ZodBoolean>;
+        cliType: z.ZodString;
+        custom: z.ZodOptional<z.ZodNever>;
+        requireExisting: z.ZodOptional<z.ZodNever>;
     }, z.core.$strip>, z.ZodObject<{
+        projectId: z.ZodOptional<z.ZodString>;
+        environmentVariables: z.ZodArray<z.ZodObject<{
+            key: z.ZodString;
+            value: z.ZodString;
+        }, z.core.$strip>>;
+        skipTest: z.ZodOptional<z.ZodBoolean>;
+        cliType: z.ZodOptional<z.ZodNever>;
+        custom: z.ZodObject<{
+            name: z.ZodString;
+            installScript: z.ZodString;
+            executableNames: z.ZodArray<z.ZodString>;
+            testCommand: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>;
+        requireExisting: z.ZodOptional<z.ZodLiteral<false>>;
+    }, z.core.$strip>, z.ZodObject<{
+        projectId: z.ZodOptional<z.ZodString>;
+        skipTest: z.ZodOptional<z.ZodBoolean>;
+        cliType: z.ZodOptional<z.ZodNever>;
+        custom: z.ZodObject<{
+            name: z.ZodString;
+            installScript: z.ZodOptional<z.ZodString>;
+            executableNames: z.ZodOptional<z.ZodArray<z.ZodString>>;
+            testCommand: z.ZodOptional<z.ZodNullable<z.ZodString>>;
+        }, z.core.$strip>;
+        requireExisting: z.ZodLiteral<true>;
+        environmentVariables: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            key: z.ZodString;
+            value: z.ZodString;
+        }, z.core.$strip>>>;
+    }, z.core.$strip>]>, z.ZodObject<{
         projectId: z.ZodString;
         id: z.ZodString;
         cliType: z.ZodString;
@@ -497,6 +619,20 @@ export declare const sandboxClisContract: {
         }>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
 };
+/**
+ * The values a sandbox CLI's setup needs that belong to this environment and
+ * project. Only Tailscale has any: the trust credential it is given names
+ * Sazabi's issuer and the project's subject.
+ */
+export declare const getSandboxCliSetupContext: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+    projectId: z.ZodOptional<z.ZodString>;
+    cliType: z.ZodString;
+}, z.core.$strip>, z.ZodObject<{
+    tailscale: z.ZodNullable<z.ZodObject<{
+        issuerUrl: z.ZodString;
+        subject: z.ZodString;
+    }, z.core.$strip>>;
+}, z.core.$strip>, "api">;
 /** Check only the currently stored revision; saving tests its own draft. */
 export declare const verifySandboxCli: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;

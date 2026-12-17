@@ -966,7 +966,11 @@ export declare const CreateMcpConnectorInputSchema: z.ZodObject<{
         sessionToken: z.ZodOptional<z.ZodString>;
         region: z.ZodString;
     }, z.core.$strip>>;
-    providerId: z.ZodString;
+    providerId: z.ZodOptional<z.ZodString>;
+    custom: z.ZodOptional<z.ZodObject<{
+        name: z.ZodString;
+    }, z.core.$strip>>;
+    skipTest: z.ZodOptional<z.ZodBoolean>;
     readOnly: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>;
 export declare const CreateMcpConnectorOutputSchema: z.ZodObject<{
@@ -1102,7 +1106,11 @@ export declare const createMcpConnector: import("../orpc-contracts/index.js").Op
         sessionToken: z.ZodOptional<z.ZodString>;
         region: z.ZodString;
     }, z.core.$strip>>;
-    providerId: z.ZodString;
+    providerId: z.ZodOptional<z.ZodString>;
+    custom: z.ZodOptional<z.ZodObject<{
+        name: z.ZodString;
+    }, z.core.$strip>>;
+    skipTest: z.ZodOptional<z.ZodBoolean>;
     readOnly: z.ZodOptional<z.ZodBoolean>;
 }, z.core.$strip>, z.ZodObject<{
     connector: z.ZodObject<{
@@ -1219,6 +1227,10 @@ export declare const createMcpConnector: import("../orpc-contracts/index.js").Op
 }, z.core.$strip>, "api">;
 export declare const UpdateMcpConnectorInputSchema: z.ZodObject<{
     connectionId: z.ZodString;
+    custom: z.ZodOptional<z.ZodObject<{
+        name: z.ZodString;
+    }, z.core.$strip>>;
+    skipTest: z.ZodOptional<z.ZodBoolean>;
     providerId: z.ZodOptional<z.ZodString>;
     projectId: z.ZodOptional<z.ZodString>;
     serverUrl: z.ZodOptional<z.ZodString>;
@@ -1355,6 +1367,10 @@ export type UpdateMcpConnectorInput = z.infer<typeof UpdateMcpConnectorInputSche
 export type UpdateMcpConnectorOutput = z.infer<typeof UpdateMcpConnectorOutputSchema>;
 export declare const updateMcpConnector: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     connectionId: z.ZodString;
+    custom: z.ZodOptional<z.ZodObject<{
+        name: z.ZodString;
+    }, z.core.$strip>>;
+    skipTest: z.ZodOptional<z.ZodBoolean>;
     providerId: z.ZodOptional<z.ZodString>;
     projectId: z.ZodOptional<z.ZodString>;
     serverUrl: z.ZodOptional<z.ZodString>;
@@ -1736,7 +1752,11 @@ export declare const setMcpConnectorReadOnly: import("../orpc-contracts/index.js
 export declare const BeginMcpOAuthInstallInputSchema: z.ZodObject<{
     targetConnectionId: z.ZodOptional<z.ZodString>;
     projectId: z.ZodOptional<z.ZodString>;
-    providerId: z.ZodString;
+    providerId: z.ZodOptional<z.ZodString>;
+    custom: z.ZodOptional<z.ZodObject<{
+        name: z.ZodString;
+        transport: z.ZodOptional<z.ZodLiteral<"streamable-http">>;
+    }, z.core.$strip>>;
     requestedScopes: z.ZodOptional<z.ZodArray<z.ZodString>>;
     serverUrl: z.ZodOptional<z.ZodString>;
     readOnly: z.ZodOptional<z.ZodBoolean>;
@@ -1753,7 +1773,11 @@ export type BeginMcpOAuthInstallOutput = z.infer<typeof BeginMcpOAuthInstallOutp
 export declare const beginMcpOAuthInstall: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     targetConnectionId: z.ZodOptional<z.ZodString>;
     projectId: z.ZodOptional<z.ZodString>;
-    providerId: z.ZodString;
+    providerId: z.ZodOptional<z.ZodString>;
+    custom: z.ZodOptional<z.ZodObject<{
+        name: z.ZodString;
+        transport: z.ZodOptional<z.ZodLiteral<"streamable-http">>;
+    }, z.core.$strip>>;
     requestedScopes: z.ZodOptional<z.ZodArray<z.ZodString>>;
     serverUrl: z.ZodOptional<z.ZodString>;
     readOnly: z.ZodOptional<z.ZodBoolean>;
@@ -2409,7 +2433,11 @@ export declare const mcpConnectorsContract: {
             sessionToken: z.ZodOptional<z.ZodString>;
             region: z.ZodString;
         }, z.core.$strip>>;
-        providerId: z.ZodString;
+        providerId: z.ZodOptional<z.ZodString>;
+        custom: z.ZodOptional<z.ZodObject<{
+            name: z.ZodString;
+        }, z.core.$strip>>;
+        skipTest: z.ZodOptional<z.ZodBoolean>;
         readOnly: z.ZodOptional<z.ZodBoolean>;
     }, z.core.$strip>, z.ZodObject<{
         connector: z.ZodObject<{
@@ -2526,6 +2554,10 @@ export declare const mcpConnectorsContract: {
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly update: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         connectionId: z.ZodString;
+        custom: z.ZodOptional<z.ZodObject<{
+            name: z.ZodString;
+        }, z.core.$strip>>;
+        skipTest: z.ZodOptional<z.ZodBoolean>;
         providerId: z.ZodOptional<z.ZodString>;
         projectId: z.ZodOptional<z.ZodString>;
         serverUrl: z.ZodOptional<z.ZodString>;
@@ -2781,7 +2813,11 @@ export declare const mcpConnectorsContract: {
     readonly beginOAuthInstall: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         targetConnectionId: z.ZodOptional<z.ZodString>;
         projectId: z.ZodOptional<z.ZodString>;
-        providerId: z.ZodString;
+        providerId: z.ZodOptional<z.ZodString>;
+        custom: z.ZodOptional<z.ZodObject<{
+            name: z.ZodString;
+            transport: z.ZodOptional<z.ZodLiteral<"streamable-http">>;
+        }, z.core.$strip>>;
         requestedScopes: z.ZodOptional<z.ZodArray<z.ZodString>>;
         serverUrl: z.ZodOptional<z.ZodString>;
         readOnly: z.ZodOptional<z.ZodBoolean>;

@@ -142,7 +142,50 @@ export declare const IncludedUsageExhaustionSchema: z.ZodObject<{
     resetAt: z.ZodString;
 }, z.core.$strip>;
 export type IncludedUsageExhaustion = z.infer<typeof IncludedUsageExhaustionSchema>;
+declare const BillingCollectionSchema: z.ZodObject<{
+    status: z.ZodEnum<{
+        current: "current";
+        delinquent: "delinquent";
+        payment_retrying: "payment_retrying";
+    }>;
+    outstandingAmount: z.ZodNullable<z.ZodString>;
+    currency: z.ZodNullable<z.ZodString>;
+    unpaidInvoices: z.ZodArray<z.ZodObject<{
+        billingInvoiceId: z.ZodString;
+        kind: z.ZodEnum<{
+            plan_fee: "plan_fee";
+            usage: "usage";
+        }>;
+        amount: z.ZodString;
+        currency: z.ZodString;
+        dueSince: z.ZodString;
+        delinquent: z.ZodBoolean;
+        hostedInvoiceUrl: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
+export type BillingCollection = z.infer<typeof BillingCollectionSchema>;
 export declare const GetBillingSummaryOutputSchema: z.ZodObject<{
+    collection: z.ZodNullable<z.ZodObject<{
+        status: z.ZodEnum<{
+            current: "current";
+            delinquent: "delinquent";
+            payment_retrying: "payment_retrying";
+        }>;
+        outstandingAmount: z.ZodNullable<z.ZodString>;
+        currency: z.ZodNullable<z.ZodString>;
+        unpaidInvoices: z.ZodArray<z.ZodObject<{
+            billingInvoiceId: z.ZodString;
+            kind: z.ZodEnum<{
+                plan_fee: "plan_fee";
+                usage: "usage";
+            }>;
+            amount: z.ZodString;
+            currency: z.ZodString;
+            dueSince: z.ZodString;
+            delinquent: z.ZodBoolean;
+            hostedInvoiceUrl: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
     usageAccess: z.ZodArray<z.ZodObject<{
         product: z.ZodEnum<{
             ai_tokens: "ai_tokens";
@@ -539,6 +582,27 @@ export declare const getBillingSummary: import("../orpc-contracts/index.js").Ope
         summary: "summary";
     }>>;
 }, z.core.$strip>, z.ZodObject<{
+    collection: z.ZodNullable<z.ZodObject<{
+        status: z.ZodEnum<{
+            current: "current";
+            delinquent: "delinquent";
+            payment_retrying: "payment_retrying";
+        }>;
+        outstandingAmount: z.ZodNullable<z.ZodString>;
+        currency: z.ZodNullable<z.ZodString>;
+        unpaidInvoices: z.ZodArray<z.ZodObject<{
+            billingInvoiceId: z.ZodString;
+            kind: z.ZodEnum<{
+                plan_fee: "plan_fee";
+                usage: "usage";
+            }>;
+            amount: z.ZodString;
+            currency: z.ZodString;
+            dueSince: z.ZodString;
+            delinquent: z.ZodBoolean;
+            hostedInvoiceUrl: z.ZodNullable<z.ZodString>;
+        }, z.core.$strip>>;
+    }, z.core.$strip>>;
     usageAccess: z.ZodArray<z.ZodObject<{
         product: z.ZodEnum<{
             ai_tokens: "ai_tokens";
@@ -2470,6 +2534,27 @@ export declare const billingContract: {
             summary: "summary";
         }>>;
     }, z.core.$strip>, z.ZodObject<{
+        collection: z.ZodNullable<z.ZodObject<{
+            status: z.ZodEnum<{
+                current: "current";
+                delinquent: "delinquent";
+                payment_retrying: "payment_retrying";
+            }>;
+            outstandingAmount: z.ZodNullable<z.ZodString>;
+            currency: z.ZodNullable<z.ZodString>;
+            unpaidInvoices: z.ZodArray<z.ZodObject<{
+                billingInvoiceId: z.ZodString;
+                kind: z.ZodEnum<{
+                    plan_fee: "plan_fee";
+                    usage: "usage";
+                }>;
+                amount: z.ZodString;
+                currency: z.ZodString;
+                dueSince: z.ZodString;
+                delinquent: z.ZodBoolean;
+                hostedInvoiceUrl: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>>;
         usageAccess: z.ZodArray<z.ZodObject<{
             product: z.ZodEnum<{
                 ai_tokens: "ai_tokens";
@@ -3383,3 +3468,4 @@ export declare const billingContract: {
         budgetId: z.ZodString;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
 };
+export {};

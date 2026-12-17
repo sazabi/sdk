@@ -304,8 +304,8 @@ export declare const FLEET_JOB_OUTPUT_KEYS: {
     /**
      * The read-isolation exclusion list (BYOC foundation "Every
      * reader and loop has an explicit rule"): every project whose ClickHouse
-     * target is not shared, for billing parity, the drift check and the
-     * empty-log-source reaper to leave out. Read-only.
+     * target is not shared, for billing parity and the drift check to leave
+     * out. Read-only.
      */
     readonly projects_on_non_shared_clickhouse_targets: readonly ["projects", "organizationId", "projectId"];
     /**

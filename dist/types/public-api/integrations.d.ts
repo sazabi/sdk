@@ -5,7 +5,7 @@ import { z } from "zod";
  * isomorphic contract package does not pull in the server-only integrations
  * package (which imports Node crypto and database access).
  */
-export declare const INTEGRATION_PROVIDER_VALUES: readonly ["slack", "github", "linear", "pagerduty", "victorops", "rootly", "better_stack", "incident_io", "webhook", "teams", "discord", "discord_bot", "bitbucket", "jira", "gitcafe", "cursor", "devin", "capy", "warp", "replicas", "claude", "codex", "hoplite", "tembo"];
+export declare const INTEGRATION_PROVIDER_VALUES: readonly ["slack", "github", "linear", "pagerduty", "rootly", "better_stack", "incident_io", "webhook", "teams", "discord", "discord_bot", "bitbucket", "jira", "gitcafe", "cursor", "devin", "capy", "warp", "replicas", "claude", "codex", "hoplite", "tembo"];
 export declare const IntegrationProviderEnum: z.ZodEnum<{
     better_stack: "better_stack";
     bitbucket: "bitbucket";
@@ -28,7 +28,6 @@ export declare const IntegrationProviderEnum: z.ZodEnum<{
     slack: "slack";
     teams: "teams";
     tembo: "tembo";
-    victorops: "victorops";
     warp: "warp";
     webhook: "webhook";
 }>;
@@ -157,7 +156,6 @@ export declare const IntegrationProviderSchema: z.ZodObject<{
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>;
@@ -267,7 +265,6 @@ export declare const IntegrationConnectionSchema: z.ZodObject<{
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>;
@@ -327,7 +324,6 @@ export declare const ListIntegrationProvidersOutputSchema: z.ZodObject<{
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -383,7 +379,6 @@ export declare const listIntegrationProviders: import("../orpc-contracts/index.j
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -436,7 +431,6 @@ export declare const ListIntegrationConnectionsInputSchema: z.ZodObject<{
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>>;
@@ -520,7 +514,6 @@ export declare const ListIntegrationConnectionsOutputSchema: z.ZodObject<{
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -574,7 +567,6 @@ export declare const listIntegrationConnections: import("../orpc-contracts/index
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>>;
@@ -657,7 +649,6 @@ export declare const listIntegrationConnections: import("../orpc-contracts/index
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -858,7 +849,6 @@ export declare const GetIntegrationConnectionOutputSchema: z.ZodObject<{
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -970,7 +960,6 @@ export declare const getIntegrationConnection: import("../orpc-contracts/index.j
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -1023,7 +1012,6 @@ export declare const CreateIntegrationConnectionInputSchema: z.ZodObject<{
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>;
@@ -1109,7 +1097,6 @@ export declare const CreateIntegrationConnectionOutputSchema: z.ZodObject<{
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -1164,7 +1151,6 @@ export declare const createIntegrationConnection: import("../orpc-contracts/inde
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>;
@@ -1249,7 +1235,6 @@ export declare const createIntegrationConnection: import("../orpc-contracts/inde
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -1301,7 +1286,6 @@ export declare const BeginIntegrationConnectInputSchema: z.ZodObject<{
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>;
@@ -1339,7 +1323,6 @@ export declare const beginIntegrationConnect: import("../orpc-contracts/index.js
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>;
@@ -1449,7 +1432,6 @@ export declare const GetIntegrationConnectAttemptOutputSchema: z.ZodObject<{
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -1570,7 +1552,6 @@ export declare const getIntegrationConnectAttempt: import("../orpc-contracts/ind
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -1698,7 +1679,6 @@ export declare const UpdateIntegrationConnectionCredentialsOutputSchema: z.ZodOb
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -1812,7 +1792,6 @@ export declare const updateIntegrationConnectionCredentials: import("../orpc-con
             slack: "slack";
             teams: "teams";
             tembo: "tembo";
-            victorops: "victorops";
             warp: "warp";
             webhook: "webhook";
         }>;
@@ -2508,7 +2487,6 @@ export declare const GetActiveCLIAttemptInputSchema: z.ZodObject<{
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>;
@@ -2543,7 +2521,6 @@ export declare const getActiveCLIAttempt: import("../orpc-contracts/index.js").O
         slack: "slack";
         teams: "teams";
         tembo: "tembo";
-        victorops: "victorops";
         warp: "warp";
         webhook: "webhook";
     }>;

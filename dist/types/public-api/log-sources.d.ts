@@ -2,7 +2,7 @@ import { z } from "zod";
 /**
  * Supported log source provider values derived from canonical catalog specs.
  */
-export declare const LOG_SOURCE_PROVIDER_VALUES: readonly ["vercel", "cloudflare", "railway", "render", "fly_io", "netlify", "northflank", "supabase", "digital_ocean", "inngest", "trigger_dev", "temporal", "mastra", "neon", "langchain", "daytona", "e2b", "cloudwatch", "cloudtrail", "convex", "datadog", "sentry", "sentry_platform", "openrouter", "posthog", "posthog_sdk", "gcp", "otel", "otel_metrics", "fluent_bit", "osquery", "vector", "grafana_alloy", "otel_collector", "cloudflare_workers", "elastic_cloud", "porter", "respan", "plain", "prometheus", "webhook_events", "github_webhooks", "stripe_webhooks", "shopify_webhooks", "linear_webhooks", "cve_now", "claude_code", "codex", "sazabi_browser_sdk", "oh_my_pi", "unkey", "evlog", "otel_traces", "sazabi_react_native_sdk", "devin_cli", "auditd", "github_copilot", "gemini_cli", "factory_droid", "cursor", "openhands", "palo_alto", "claude_agent_sdk", "doppler", "tailscale", "jamf_pro", "jenkins", "okta", "auth0", "aws_api_gateway", "zscaler", "vault", "workos", "aws_waf", "sentinelone", "aws_guardduty", "github_audit_log", "aws_vpc_flow_logs", "openclaw", "hermes_agent", "new_relic", "new_relic_browser", "signoz", "buildkite", "modal", "warpbuild", "runs_on", "github_actions"];
+export declare const LOG_SOURCE_PROVIDER_VALUES: readonly ["vercel", "cloudflare", "railway", "render", "fly_io", "netlify", "northflank", "supabase", "digital_ocean", "inngest", "trigger_dev", "temporal", "mastra", "neon", "langchain", "daytona", "e2b", "cloudwatch", "cloudtrail", "convex", "datadog", "sentry", "sentry_platform", "openrouter", "posthog", "posthog_sdk", "gcp", "otel", "otel_metrics", "fluent_bit", "osquery", "vector", "grafana_alloy", "otel_collector", "cloudflare_workers", "elastic_cloud", "porter", "respan", "plain", "prometheus", "webhook_events", "github_webhooks", "stripe_webhooks", "shopify_webhooks", "linear_webhooks", "cve_now", "claude_code", "codex", "sazabi_browser_sdk", "oh_my_pi", "unkey", "evlog", "otel_traces", "sazabi_react_native_sdk", "devin_cli", "auditd", "github_copilot", "gemini_cli", "factory_droid", "cursor", "openhands", "palo_alto", "claude_agent_sdk", "doppler", "tailscale", "jamf_pro", "jenkins", "okta", "auth0", "aws_api_gateway", "zscaler", "vault", "workos", "aws_waf", "sentinelone", "aws_guardduty", "github_audit_log", "aws_vpc_flow_logs", "openclaw", "hermes_agent", "new_relic", "new_relic_browser", "signoz", "buildkite", "modal", "warpbuild", "runs_on", "github_actions", "firebase_crashlytics"];
 /**
  * Log source setup modes. `native` log sources hold vendor credentials that
  * Sazabi uses to provision delivery; `manual` log sources mint a keyed
@@ -280,6 +280,7 @@ export declare const LogSourceSchema: z.ZodObject<{
         elastic_cloud: "elastic_cloud";
         evlog: "evlog";
         factory_droid: "factory_droid";
+        firebase_crashlytics: "firebase_crashlytics";
         fluent_bit: "fluent_bit";
         fly_io: "fly_io";
         gcp: "gcp";
@@ -449,6 +450,7 @@ export declare const LogSourceDetailSchema: z.ZodObject<{
         elastic_cloud: "elastic_cloud";
         evlog: "evlog";
         factory_droid: "factory_droid";
+        firebase_crashlytics: "firebase_crashlytics";
         fluent_bit: "fluent_bit";
         fly_io: "fly_io";
         gcp: "gcp";
@@ -523,6 +525,7 @@ export declare const LogSourceDetailSchema: z.ZodObject<{
         single: "single";
     }>>;
     createdAt: z.ZodString;
+    projectId: z.ZodOptional<z.ZodUUID>;
     streams: z.ZodArray<z.ZodObject<{
         id: z.ZodString;
         logSourceId: z.ZodString;
@@ -653,6 +656,7 @@ export declare const ListLogSourcesInputSchema: z.ZodObject<{
         elastic_cloud: "elastic_cloud";
         evlog: "evlog";
         factory_droid: "factory_droid";
+        firebase_crashlytics: "firebase_crashlytics";
         fluent_bit: "fluent_bit";
         fly_io: "fly_io";
         gcp: "gcp";
@@ -808,6 +812,7 @@ export declare const ListLogSourcesOutputSchema: z.ZodObject<{
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -915,6 +920,7 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
         elastic_cloud: "elastic_cloud";
         evlog: "evlog";
         factory_droid: "factory_droid";
+        firebase_crashlytics: "firebase_crashlytics";
         fluent_bit: "fluent_bit";
         fly_io: "fly_io";
         gcp: "gcp";
@@ -1069,6 +1075,7 @@ export declare const listLogSources: import("../orpc-contracts/index.js").Operat
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -1174,6 +1181,7 @@ export declare const CreateLogSourceInputSchema: z.ZodObject<{
         elastic_cloud: "elastic_cloud";
         evlog: "evlog";
         factory_droid: "factory_droid";
+        firebase_crashlytics: "firebase_crashlytics";
         fluent_bit: "fluent_bit";
         fly_io: "fly_io";
         gcp: "gcp";
@@ -1363,6 +1371,7 @@ export declare const CreateLogSourceOutputSchema: z.ZodObject<{
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -1496,6 +1505,7 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
         elastic_cloud: "elastic_cloud";
         evlog: "evlog";
         factory_droid: "factory_droid";
+        firebase_crashlytics: "firebase_crashlytics";
         fluent_bit: "fluent_bit";
         fly_io: "fly_io";
         gcp: "gcp";
@@ -1684,6 +1694,7 @@ export declare const createLogSource: import("../orpc-contracts/index.js").Opera
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -1880,6 +1891,7 @@ export declare const GetLogSourceOutputSchema: z.ZodObject<{
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -1954,6 +1966,7 @@ export declare const GetLogSourceOutputSchema: z.ZodObject<{
             single: "single";
         }>>;
         createdAt: z.ZodString;
+        projectId: z.ZodOptional<z.ZodUUID>;
         streams: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             logSourceId: z.ZodString;
@@ -2103,6 +2116,7 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -2177,6 +2191,7 @@ export declare const getLogSource: import("../orpc-contracts/index.js").Operatio
             single: "single";
         }>>;
         createdAt: z.ZodString;
+        projectId: z.ZodOptional<z.ZodUUID>;
         streams: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             logSourceId: z.ZodString;
@@ -2347,6 +2362,7 @@ export declare const UpdateLogSourceOutputSchema: z.ZodObject<{
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -2519,6 +2535,7 @@ export declare const updateLogSource: import("../orpc-contracts/index.js").Opera
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -2610,7 +2627,313 @@ export declare const deleteLogSource: import("../orpc-contracts/index.js").Opera
     success: z.ZodBoolean;
     teardownError: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, "api">;
+export declare const GetLogSourceInstanceVolumeStatsInputSchema: z.ZodObject<{
+    provider: z.ZodOptional<z.ZodEnum<{
+        auditd: "auditd";
+        auth0: "auth0";
+        aws_api_gateway: "aws_api_gateway";
+        aws_guardduty: "aws_guardduty";
+        aws_vpc_flow_logs: "aws_vpc_flow_logs";
+        aws_waf: "aws_waf";
+        buildkite: "buildkite";
+        claude_agent_sdk: "claude_agent_sdk";
+        claude_code: "claude_code";
+        cloudflare: "cloudflare";
+        cloudflare_workers: "cloudflare_workers";
+        cloudtrail: "cloudtrail";
+        cloudwatch: "cloudwatch";
+        codex: "codex";
+        convex: "convex";
+        cursor: "cursor";
+        cve_now: "cve_now";
+        datadog: "datadog";
+        daytona: "daytona";
+        devin_cli: "devin_cli";
+        digital_ocean: "digital_ocean";
+        doppler: "doppler";
+        e2b: "e2b";
+        elastic_cloud: "elastic_cloud";
+        evlog: "evlog";
+        factory_droid: "factory_droid";
+        firebase_crashlytics: "firebase_crashlytics";
+        fluent_bit: "fluent_bit";
+        fly_io: "fly_io";
+        gcp: "gcp";
+        gemini_cli: "gemini_cli";
+        github_actions: "github_actions";
+        github_audit_log: "github_audit_log";
+        github_copilot: "github_copilot";
+        github_webhooks: "github_webhooks";
+        grafana_alloy: "grafana_alloy";
+        hermes_agent: "hermes_agent";
+        inngest: "inngest";
+        jamf_pro: "jamf_pro";
+        jenkins: "jenkins";
+        langchain: "langchain";
+        linear_webhooks: "linear_webhooks";
+        mastra: "mastra";
+        modal: "modal";
+        neon: "neon";
+        netlify: "netlify";
+        new_relic: "new_relic";
+        new_relic_browser: "new_relic_browser";
+        northflank: "northflank";
+        oh_my_pi: "oh_my_pi";
+        okta: "okta";
+        openclaw: "openclaw";
+        openhands: "openhands";
+        openrouter: "openrouter";
+        osquery: "osquery";
+        otel: "otel";
+        otel_collector: "otel_collector";
+        otel_metrics: "otel_metrics";
+        otel_traces: "otel_traces";
+        palo_alto: "palo_alto";
+        plain: "plain";
+        porter: "porter";
+        posthog: "posthog";
+        posthog_sdk: "posthog_sdk";
+        prometheus: "prometheus";
+        railway: "railway";
+        render: "render";
+        respan: "respan";
+        runs_on: "runs_on";
+        sazabi_browser_sdk: "sazabi_browser_sdk";
+        sazabi_react_native_sdk: "sazabi_react_native_sdk";
+        sentinelone: "sentinelone";
+        sentry: "sentry";
+        sentry_platform: "sentry_platform";
+        shopify_webhooks: "shopify_webhooks";
+        signoz: "signoz";
+        stripe_webhooks: "stripe_webhooks";
+        supabase: "supabase";
+        tailscale: "tailscale";
+        temporal: "temporal";
+        trigger_dev: "trigger_dev";
+        unkey: "unkey";
+        vault: "vault";
+        vector: "vector";
+        vercel: "vercel";
+        warpbuild: "warpbuild";
+        webhook_events: "webhook_events";
+        workos: "workos";
+        zscaler: "zscaler";
+    }>>;
+    projectId: z.ZodUUID;
+}, z.core.$strip>;
+export declare const GetLogSourceInstanceVolumeStatsOutputSchema: z.ZodObject<{
+    stats: z.ZodArray<z.ZodObject<{
+        instanceId: z.ZodUUID;
+        totalBytes: z.ZodNumber;
+        bytesPerHour: z.ZodNumber;
+        lastIngestedAt: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
+export declare const getLogSourceInstanceVolumeStats: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+    provider: z.ZodOptional<z.ZodEnum<{
+        auditd: "auditd";
+        auth0: "auth0";
+        aws_api_gateway: "aws_api_gateway";
+        aws_guardduty: "aws_guardduty";
+        aws_vpc_flow_logs: "aws_vpc_flow_logs";
+        aws_waf: "aws_waf";
+        buildkite: "buildkite";
+        claude_agent_sdk: "claude_agent_sdk";
+        claude_code: "claude_code";
+        cloudflare: "cloudflare";
+        cloudflare_workers: "cloudflare_workers";
+        cloudtrail: "cloudtrail";
+        cloudwatch: "cloudwatch";
+        codex: "codex";
+        convex: "convex";
+        cursor: "cursor";
+        cve_now: "cve_now";
+        datadog: "datadog";
+        daytona: "daytona";
+        devin_cli: "devin_cli";
+        digital_ocean: "digital_ocean";
+        doppler: "doppler";
+        e2b: "e2b";
+        elastic_cloud: "elastic_cloud";
+        evlog: "evlog";
+        factory_droid: "factory_droid";
+        firebase_crashlytics: "firebase_crashlytics";
+        fluent_bit: "fluent_bit";
+        fly_io: "fly_io";
+        gcp: "gcp";
+        gemini_cli: "gemini_cli";
+        github_actions: "github_actions";
+        github_audit_log: "github_audit_log";
+        github_copilot: "github_copilot";
+        github_webhooks: "github_webhooks";
+        grafana_alloy: "grafana_alloy";
+        hermes_agent: "hermes_agent";
+        inngest: "inngest";
+        jamf_pro: "jamf_pro";
+        jenkins: "jenkins";
+        langchain: "langchain";
+        linear_webhooks: "linear_webhooks";
+        mastra: "mastra";
+        modal: "modal";
+        neon: "neon";
+        netlify: "netlify";
+        new_relic: "new_relic";
+        new_relic_browser: "new_relic_browser";
+        northflank: "northflank";
+        oh_my_pi: "oh_my_pi";
+        okta: "okta";
+        openclaw: "openclaw";
+        openhands: "openhands";
+        openrouter: "openrouter";
+        osquery: "osquery";
+        otel: "otel";
+        otel_collector: "otel_collector";
+        otel_metrics: "otel_metrics";
+        otel_traces: "otel_traces";
+        palo_alto: "palo_alto";
+        plain: "plain";
+        porter: "porter";
+        posthog: "posthog";
+        posthog_sdk: "posthog_sdk";
+        prometheus: "prometheus";
+        railway: "railway";
+        render: "render";
+        respan: "respan";
+        runs_on: "runs_on";
+        sazabi_browser_sdk: "sazabi_browser_sdk";
+        sazabi_react_native_sdk: "sazabi_react_native_sdk";
+        sentinelone: "sentinelone";
+        sentry: "sentry";
+        sentry_platform: "sentry_platform";
+        shopify_webhooks: "shopify_webhooks";
+        signoz: "signoz";
+        stripe_webhooks: "stripe_webhooks";
+        supabase: "supabase";
+        tailscale: "tailscale";
+        temporal: "temporal";
+        trigger_dev: "trigger_dev";
+        unkey: "unkey";
+        vault: "vault";
+        vector: "vector";
+        vercel: "vercel";
+        warpbuild: "warpbuild";
+        webhook_events: "webhook_events";
+        workos: "workos";
+        zscaler: "zscaler";
+    }>>;
+    projectId: z.ZodUUID;
+}, z.core.$strip>, z.ZodObject<{
+    stats: z.ZodArray<z.ZodObject<{
+        instanceId: z.ZodUUID;
+        totalBytes: z.ZodNumber;
+        bytesPerHour: z.ZodNumber;
+        lastIngestedAt: z.ZodNullable<z.ZodString>;
+    }, z.core.$strip>>;
+}, z.core.$strip>, "api">;
 export declare const logSourcesContract: {
+    readonly instanceVolumeStats: {
+        readonly get: import("@orpc/contract").ContractProcedure<z.ZodObject<{
+            provider: z.ZodOptional<z.ZodEnum<{
+                auditd: "auditd";
+                auth0: "auth0";
+                aws_api_gateway: "aws_api_gateway";
+                aws_guardduty: "aws_guardduty";
+                aws_vpc_flow_logs: "aws_vpc_flow_logs";
+                aws_waf: "aws_waf";
+                buildkite: "buildkite";
+                claude_agent_sdk: "claude_agent_sdk";
+                claude_code: "claude_code";
+                cloudflare: "cloudflare";
+                cloudflare_workers: "cloudflare_workers";
+                cloudtrail: "cloudtrail";
+                cloudwatch: "cloudwatch";
+                codex: "codex";
+                convex: "convex";
+                cursor: "cursor";
+                cve_now: "cve_now";
+                datadog: "datadog";
+                daytona: "daytona";
+                devin_cli: "devin_cli";
+                digital_ocean: "digital_ocean";
+                doppler: "doppler";
+                e2b: "e2b";
+                elastic_cloud: "elastic_cloud";
+                evlog: "evlog";
+                factory_droid: "factory_droid";
+                firebase_crashlytics: "firebase_crashlytics";
+                fluent_bit: "fluent_bit";
+                fly_io: "fly_io";
+                gcp: "gcp";
+                gemini_cli: "gemini_cli";
+                github_actions: "github_actions";
+                github_audit_log: "github_audit_log";
+                github_copilot: "github_copilot";
+                github_webhooks: "github_webhooks";
+                grafana_alloy: "grafana_alloy";
+                hermes_agent: "hermes_agent";
+                inngest: "inngest";
+                jamf_pro: "jamf_pro";
+                jenkins: "jenkins";
+                langchain: "langchain";
+                linear_webhooks: "linear_webhooks";
+                mastra: "mastra";
+                modal: "modal";
+                neon: "neon";
+                netlify: "netlify";
+                new_relic: "new_relic";
+                new_relic_browser: "new_relic_browser";
+                northflank: "northflank";
+                oh_my_pi: "oh_my_pi";
+                okta: "okta";
+                openclaw: "openclaw";
+                openhands: "openhands";
+                openrouter: "openrouter";
+                osquery: "osquery";
+                otel: "otel";
+                otel_collector: "otel_collector";
+                otel_metrics: "otel_metrics";
+                otel_traces: "otel_traces";
+                palo_alto: "palo_alto";
+                plain: "plain";
+                porter: "porter";
+                posthog: "posthog";
+                posthog_sdk: "posthog_sdk";
+                prometheus: "prometheus";
+                railway: "railway";
+                render: "render";
+                respan: "respan";
+                runs_on: "runs_on";
+                sazabi_browser_sdk: "sazabi_browser_sdk";
+                sazabi_react_native_sdk: "sazabi_react_native_sdk";
+                sentinelone: "sentinelone";
+                sentry: "sentry";
+                sentry_platform: "sentry_platform";
+                shopify_webhooks: "shopify_webhooks";
+                signoz: "signoz";
+                stripe_webhooks: "stripe_webhooks";
+                supabase: "supabase";
+                tailscale: "tailscale";
+                temporal: "temporal";
+                trigger_dev: "trigger_dev";
+                unkey: "unkey";
+                vault: "vault";
+                vector: "vector";
+                vercel: "vercel";
+                warpbuild: "warpbuild";
+                webhook_events: "webhook_events";
+                workos: "workos";
+                zscaler: "zscaler";
+            }>>;
+            projectId: z.ZodUUID;
+        }, z.core.$strip>, z.ZodObject<{
+            stats: z.ZodArray<z.ZodObject<{
+                instanceId: z.ZodUUID;
+                totalBytes: z.ZodNumber;
+                bytesPerHour: z.ZodNumber;
+                lastIngestedAt: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>>;
+        }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+    };
     readonly listProviders: import("@orpc/contract").ContractProcedure<z.ZodObject<{}, z.core.$strip>, z.ZodObject<{
         providers: z.ZodArray<z.ZodObject<{
             id: z.ZodString;
@@ -2663,6 +2986,7 @@ export declare const logSourcesContract: {
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -2817,6 +3141,7 @@ export declare const logSourcesContract: {
                 elastic_cloud: "elastic_cloud";
                 evlog: "evlog";
                 factory_droid: "factory_droid";
+                firebase_crashlytics: "firebase_crashlytics";
                 fluent_bit: "fluent_bit";
                 fly_io: "fly_io";
                 gcp: "gcp";
@@ -2922,6 +3247,7 @@ export declare const logSourcesContract: {
             elastic_cloud: "elastic_cloud";
             evlog: "evlog";
             factory_droid: "factory_droid";
+            firebase_crashlytics: "firebase_crashlytics";
             fluent_bit: "fluent_bit";
             fly_io: "fly_io";
             gcp: "gcp";
@@ -3110,6 +3436,7 @@ export declare const logSourcesContract: {
                 elastic_cloud: "elastic_cloud";
                 evlog: "evlog";
                 factory_droid: "factory_droid";
+                firebase_crashlytics: "firebase_crashlytics";
                 fluent_bit: "fluent_bit";
                 fly_io: "fly_io";
                 gcp: "gcp";
@@ -3305,6 +3632,7 @@ export declare const logSourcesContract: {
                 elastic_cloud: "elastic_cloud";
                 evlog: "evlog";
                 factory_droid: "factory_droid";
+                firebase_crashlytics: "firebase_crashlytics";
                 fluent_bit: "fluent_bit";
                 fly_io: "fly_io";
                 gcp: "gcp";
@@ -3379,6 +3707,7 @@ export declare const logSourcesContract: {
                 single: "single";
             }>>;
             createdAt: z.ZodString;
+            projectId: z.ZodOptional<z.ZodUUID>;
             streams: z.ZodArray<z.ZodObject<{
                 id: z.ZodString;
                 logSourceId: z.ZodString;
@@ -3536,6 +3865,7 @@ export declare const logSourcesContract: {
                 elastic_cloud: "elastic_cloud";
                 evlog: "evlog";
                 factory_droid: "factory_droid";
+                firebase_crashlytics: "firebase_crashlytics";
                 fluent_bit: "fluent_bit";
                 fly_io: "fly_io";
                 gcp: "gcp";

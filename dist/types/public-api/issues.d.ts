@@ -180,6 +180,34 @@ export declare const IssueFixSchema: z.ZodObject<{
     }, z.core.$strip>>;
 }, z.core.$strip>;
 export type IssueFix = z.infer<typeof IssueFixSchema>;
+/** One entry of an issue's content after its report (`issues.get` `updates`). */
+export declare const IssueUpdateSchema: z.ZodObject<{
+    eventId: z.ZodString;
+    eventType: z.ZodEnum<{
+        fix_requested: "fix_requested";
+        ignored: "ignored";
+        muted: "muted";
+        rejected: "rejected";
+        resolved: "resolved";
+        unmuted: "unmuted";
+        updated: "updated";
+    }>;
+    kind: z.ZodEnum<{
+        attached_report: "attached_report";
+        investigation_report: "investigation_report";
+        update: "update";
+    }>;
+    actorType: z.ZodEnum<{
+        agent: "agent";
+        system: "system";
+        user: "user";
+    }>;
+    note: z.ZodNullable<z.ZodString>;
+    content: z.ZodNullable<z.ZodString>;
+    threadId: z.ZodNullable<z.ZodString>;
+    createdAt: z.ZodString;
+}, z.core.$strip>;
+export type IssueUpdate = z.infer<typeof IssueUpdateSchema>;
 export declare const IssueDetailSchema: z.ZodObject<{
     id: z.ZodString;
     projectId: z.ZodString;
@@ -235,7 +263,34 @@ export declare const IssueDetailSchema: z.ZodObject<{
     issueThreadId: z.ZodNullable<z.ZodString>;
     threadId: z.ZodNullable<z.ZodString>;
     report: z.ZodNullable<z.ZodString>;
-    latestUpdate: z.ZodNullable<z.ZodString>;
+    updates: z.ZodArray<z.ZodObject<{
+        eventId: z.ZodString;
+        eventType: z.ZodEnum<{
+            fix_requested: "fix_requested";
+            ignored: "ignored";
+            muted: "muted";
+            rejected: "rejected";
+            resolved: "resolved";
+            unmuted: "unmuted";
+            updated: "updated";
+        }>;
+        kind: z.ZodEnum<{
+            attached_report: "attached_report";
+            investigation_report: "investigation_report";
+            update: "update";
+        }>;
+        actorType: z.ZodEnum<{
+            agent: "agent";
+            system: "system";
+            user: "user";
+        }>;
+        note: z.ZodNullable<z.ZodString>;
+        content: z.ZodNullable<z.ZodString>;
+        threadId: z.ZodNullable<z.ZodString>;
+        createdAt: z.ZodString;
+    }, z.core.$strip>>;
+    updatesCursor: z.ZodNullable<z.ZodString>;
+    investigationThreadIds: z.ZodArray<z.ZodString>;
     slackChannels: z.ZodArray<z.ZodObject<{
         channelId: z.ZodNullable<z.ZodString>;
         channelName: z.ZodNullable<z.ZodString>;
@@ -886,6 +941,8 @@ export declare const SearchIssuesOutputSchema: z.ZodObject<{
 export type SearchIssuesOutput = z.infer<typeof SearchIssuesOutputSchema>;
 export declare const GetIssueInputSchema: z.ZodObject<{
     issueId: z.ZodString;
+    updatesCursor: z.ZodOptional<z.ZodString>;
+    updatesLimit: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
 }, z.core.$strip>;
 export type GetIssueInput = z.infer<typeof GetIssueInputSchema>;
 export declare const GetIssueOutputSchema: z.ZodObject<{
@@ -944,7 +1001,34 @@ export declare const GetIssueOutputSchema: z.ZodObject<{
         issueThreadId: z.ZodNullable<z.ZodString>;
         threadId: z.ZodNullable<z.ZodString>;
         report: z.ZodNullable<z.ZodString>;
-        latestUpdate: z.ZodNullable<z.ZodString>;
+        updates: z.ZodArray<z.ZodObject<{
+            eventId: z.ZodString;
+            eventType: z.ZodEnum<{
+                fix_requested: "fix_requested";
+                ignored: "ignored";
+                muted: "muted";
+                rejected: "rejected";
+                resolved: "resolved";
+                unmuted: "unmuted";
+                updated: "updated";
+            }>;
+            kind: z.ZodEnum<{
+                attached_report: "attached_report";
+                investigation_report: "investigation_report";
+                update: "update";
+            }>;
+            actorType: z.ZodEnum<{
+                agent: "agent";
+                system: "system";
+                user: "user";
+            }>;
+            note: z.ZodNullable<z.ZodString>;
+            content: z.ZodNullable<z.ZodString>;
+            threadId: z.ZodNullable<z.ZodString>;
+            createdAt: z.ZodString;
+        }, z.core.$strip>>;
+        updatesCursor: z.ZodNullable<z.ZodString>;
+        investigationThreadIds: z.ZodArray<z.ZodString>;
         slackChannels: z.ZodArray<z.ZodObject<{
             channelId: z.ZodNullable<z.ZodString>;
             channelName: z.ZodNullable<z.ZodString>;
@@ -2233,6 +2317,8 @@ export declare const searchIssues: import("../orpc-contracts/index.js").Operatio
 }, z.core.$strip>, "api">;
 export declare const getIssue: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     issueId: z.ZodString;
+    updatesCursor: z.ZodOptional<z.ZodString>;
+    updatesLimit: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
 }, z.core.$strip>, z.ZodObject<{
     issue: z.ZodObject<{
         id: z.ZodString;
@@ -2289,7 +2375,34 @@ export declare const getIssue: import("../orpc-contracts/index.js").OperationDef
         issueThreadId: z.ZodNullable<z.ZodString>;
         threadId: z.ZodNullable<z.ZodString>;
         report: z.ZodNullable<z.ZodString>;
-        latestUpdate: z.ZodNullable<z.ZodString>;
+        updates: z.ZodArray<z.ZodObject<{
+            eventId: z.ZodString;
+            eventType: z.ZodEnum<{
+                fix_requested: "fix_requested";
+                ignored: "ignored";
+                muted: "muted";
+                rejected: "rejected";
+                resolved: "resolved";
+                unmuted: "unmuted";
+                updated: "updated";
+            }>;
+            kind: z.ZodEnum<{
+                attached_report: "attached_report";
+                investigation_report: "investigation_report";
+                update: "update";
+            }>;
+            actorType: z.ZodEnum<{
+                agent: "agent";
+                system: "system";
+                user: "user";
+            }>;
+            note: z.ZodNullable<z.ZodString>;
+            content: z.ZodNullable<z.ZodString>;
+            threadId: z.ZodNullable<z.ZodString>;
+            createdAt: z.ZodString;
+        }, z.core.$strip>>;
+        updatesCursor: z.ZodNullable<z.ZodString>;
+        investigationThreadIds: z.ZodArray<z.ZodString>;
         slackChannels: z.ZodArray<z.ZodObject<{
             channelId: z.ZodNullable<z.ZodString>;
             channelName: z.ZodNullable<z.ZodString>;
@@ -3507,6 +3620,8 @@ export declare const issuesContract: {
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly get: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         issueId: z.ZodString;
+        updatesCursor: z.ZodOptional<z.ZodString>;
+        updatesLimit: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
     }, z.core.$strip>, z.ZodObject<{
         issue: z.ZodObject<{
             id: z.ZodString;
@@ -3563,7 +3678,34 @@ export declare const issuesContract: {
             issueThreadId: z.ZodNullable<z.ZodString>;
             threadId: z.ZodNullable<z.ZodString>;
             report: z.ZodNullable<z.ZodString>;
-            latestUpdate: z.ZodNullable<z.ZodString>;
+            updates: z.ZodArray<z.ZodObject<{
+                eventId: z.ZodString;
+                eventType: z.ZodEnum<{
+                    fix_requested: "fix_requested";
+                    ignored: "ignored";
+                    muted: "muted";
+                    rejected: "rejected";
+                    resolved: "resolved";
+                    unmuted: "unmuted";
+                    updated: "updated";
+                }>;
+                kind: z.ZodEnum<{
+                    attached_report: "attached_report";
+                    investigation_report: "investigation_report";
+                    update: "update";
+                }>;
+                actorType: z.ZodEnum<{
+                    agent: "agent";
+                    system: "system";
+                    user: "user";
+                }>;
+                note: z.ZodNullable<z.ZodString>;
+                content: z.ZodNullable<z.ZodString>;
+                threadId: z.ZodNullable<z.ZodString>;
+                createdAt: z.ZodString;
+            }, z.core.$strip>>;
+            updatesCursor: z.ZodNullable<z.ZodString>;
+            investigationThreadIds: z.ZodArray<z.ZodString>;
             slackChannels: z.ZodArray<z.ZodObject<{
                 channelId: z.ZodNullable<z.ZodString>;
                 channelName: z.ZodNullable<z.ZodString>;
