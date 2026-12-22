@@ -1,6 +1,6 @@
 import type { ContractRouterClient } from "@orpc/contract";
 import type { OtlpLogsRequest } from "../otlp-contracts/index.js";
-import type { ProjectRegion, PublicApiContract } from "../public-api/index.js";
+import type { ProjectRegion, PublicApiContract } from "../public-api-contracts/index.js";
 import { z } from "zod";
 import type { ClientFetch } from "./fetch.js";
 /**

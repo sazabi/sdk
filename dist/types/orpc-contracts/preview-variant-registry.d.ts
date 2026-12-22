@@ -15,7 +15,7 @@
  * the design doc's own words: "a small read endpoint backed by
  * ArgoCD/Application state, or something Exec already exposes? Needs a
  * concrete owner before PR 6." At the time this module was written, Exec's
- * deployment-status operations (`packages/contracts/exec/src/deployments.ts`)
+ * deployment-status operations (`packages/exec-contracts/src/deployments.ts`)
  * model per-environment, per-unit deployment state — nothing that lists the
  * ephemeral, per-`(PR, changed service)` Applications a preview variant
  * renders as. Building a new backend endpoint for this is out of scope for

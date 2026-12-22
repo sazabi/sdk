@@ -1,4 +1,4 @@
-import { type LogQuerySpecV2 } from "../log-query/index.js";
+import { type LogQuerySpecV2 } from "../log-query-protocol/index.js";
 import { z } from "zod";
 /**
  * Version-2 artifact definitions (https://github.com/sazabi/design-docs/tree/main/app/mdx-dashboards). A v2
@@ -347,7 +347,7 @@ export declare const artifactViewSchemaByType: {
                 id: z.ZodString;
                 query: z.ZodOptional<z.ZodObject<{
                     version: z.ZodLiteral<2>;
-                    predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -368,7 +368,7 @@ export declare const artifactViewSchemaByType: {
                     } | {
                         kind: "key";
                         key: string;
-                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -605,7 +605,7 @@ export declare const artifactViewSchemaByType: {
                         }>;
                     }, z.core.$strict>, z.ZodObject<{
                         op: z.ZodLiteral<"ratio">;
-                        numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                        numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -626,7 +626,7 @@ export declare const artifactViewSchemaByType: {
                         } | {
                             kind: "key";
                             key: string;
-                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -764,7 +764,7 @@ export declare const artifactViewSchemaByType: {
         rows: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             label: z.ZodString;
-            predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -785,7 +785,7 @@ export declare const artifactViewSchemaByType: {
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -1102,7 +1102,7 @@ export declare const staticArtifactV2Schema: z.ZodDiscriminatedUnion<[z.ZodObjec
                 id: z.ZodString;
                 query: z.ZodOptional<z.ZodObject<{
                     version: z.ZodLiteral<2>;
-                    predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -1123,7 +1123,7 @@ export declare const staticArtifactV2Schema: z.ZodDiscriminatedUnion<[z.ZodObjec
                     } | {
                         kind: "key";
                         key: string;
-                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -1360,7 +1360,7 @@ export declare const staticArtifactV2Schema: z.ZodDiscriminatedUnion<[z.ZodObjec
                         }>;
                     }, z.core.$strict>, z.ZodObject<{
                         op: z.ZodLiteral<"ratio">;
-                        numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                        numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -1381,7 +1381,7 @@ export declare const staticArtifactV2Schema: z.ZodDiscriminatedUnion<[z.ZodObjec
                         } | {
                             kind: "key";
                             key: string;
-                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -1519,7 +1519,7 @@ export declare const staticArtifactV2Schema: z.ZodDiscriminatedUnion<[z.ZodObjec
         rows: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             label: z.ZodString;
-            predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -1540,7 +1540,7 @@ export declare const staticArtifactV2Schema: z.ZodDiscriminatedUnion<[z.ZodObjec
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -1761,7 +1761,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
     type: z.ZodLiteral<"area_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -1782,7 +1782,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -2019,7 +2019,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -2040,7 +2040,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -2115,7 +2115,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
     type: z.ZodLiteral<"bar_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -2136,7 +2136,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -2373,7 +2373,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -2394,7 +2394,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -2465,7 +2465,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
     type: z.ZodLiteral<"pie_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -2486,7 +2486,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -2723,7 +2723,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -2744,7 +2744,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -2815,7 +2815,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
     type: z.ZodLiteral<"heatmap_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -2836,7 +2836,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -3073,7 +3073,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -3094,7 +3094,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -3164,7 +3164,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
     type: z.ZodLiteral<"treemap_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -3185,7 +3185,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -3422,7 +3422,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -3443,7 +3443,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -3513,7 +3513,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
     type: z.ZodLiteral<"gauge_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -3534,7 +3534,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -3771,7 +3771,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -3792,7 +3792,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -3875,7 +3875,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
     type: z.ZodLiteral<"timeseries">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -3896,7 +3896,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -4133,7 +4133,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -4154,7 +4154,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -4233,7 +4233,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
     type: z.ZodLiteral<"table">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -4254,7 +4254,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -4491,7 +4491,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -4512,7 +4512,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -4578,7 +4578,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
                 id: z.ZodString;
                 query: z.ZodOptional<z.ZodObject<{
                     version: z.ZodLiteral<2>;
-                    predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -4599,7 +4599,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
                     } | {
                         kind: "key";
                         key: string;
-                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -4836,7 +4836,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
                         }>;
                     }, z.core.$strict>, z.ZodObject<{
                         op: z.ZodLiteral<"ratio">;
-                        numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                        numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -4857,7 +4857,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
                         } | {
                             kind: "key";
                             key: string;
-                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -4995,7 +4995,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         rows: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             label: z.ZodString;
-            predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -5016,7 +5016,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -5102,7 +5102,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
     type: z.ZodLiteral<"metric">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -5123,7 +5123,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -5360,7 +5360,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -5381,7 +5381,7 @@ export declare const queryArtifactV2Schema: z.ZodPreprocess<z.ZodDiscriminatedUn
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -5632,7 +5632,7 @@ export declare const renderableArtifactSchema: z.ZodDiscriminatedUnion<[z.ZodObj
                 id: z.ZodString;
                 query: z.ZodOptional<z.ZodObject<{
                     version: z.ZodLiteral<2>;
-                    predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -5653,7 +5653,7 @@ export declare const renderableArtifactSchema: z.ZodDiscriminatedUnion<[z.ZodObj
                     } | {
                         kind: "key";
                         key: string;
-                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -5890,7 +5890,7 @@ export declare const renderableArtifactSchema: z.ZodDiscriminatedUnion<[z.ZodObj
                         }>;
                     }, z.core.$strict>, z.ZodObject<{
                         op: z.ZodLiteral<"ratio">;
-                        numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                        numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -5911,7 +5911,7 @@ export declare const renderableArtifactSchema: z.ZodDiscriminatedUnion<[z.ZodObj
                         } | {
                             kind: "key";
                             key: string;
-                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -6049,7 +6049,7 @@ export declare const renderableArtifactSchema: z.ZodDiscriminatedUnion<[z.ZodObj
         rows: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             label: z.ZodString;
-            predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -6070,7 +6070,7 @@ export declare const renderableArtifactSchema: z.ZodDiscriminatedUnion<[z.ZodObj
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -6572,7 +6572,7 @@ export declare const staticArtifactDefinitionSchema: z.ZodUnion<readonly [z.ZodD
                 id: z.ZodString;
                 query: z.ZodOptional<z.ZodObject<{
                     version: z.ZodLiteral<2>;
-                    predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -6593,7 +6593,7 @@ export declare const staticArtifactDefinitionSchema: z.ZodUnion<readonly [z.ZodD
                     } | {
                         kind: "key";
                         key: string;
-                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -6830,7 +6830,7 @@ export declare const staticArtifactDefinitionSchema: z.ZodUnion<readonly [z.ZodD
                         }>;
                     }, z.core.$strict>, z.ZodObject<{
                         op: z.ZodLiteral<"ratio">;
-                        numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                        numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -6851,7 +6851,7 @@ export declare const staticArtifactDefinitionSchema: z.ZodUnion<readonly [z.ZodD
                         } | {
                             kind: "key";
                             key: string;
-                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -6989,7 +6989,7 @@ export declare const staticArtifactDefinitionSchema: z.ZodUnion<readonly [z.ZodD
         rows: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             label: z.ZodString;
-            predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -7010,7 +7010,7 @@ export declare const staticArtifactDefinitionSchema: z.ZodUnion<readonly [z.ZodD
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -7516,7 +7516,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
                 id: z.ZodString;
                 query: z.ZodOptional<z.ZodObject<{
                     version: z.ZodLiteral<2>;
-                    predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -7537,7 +7537,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
                     } | {
                         kind: "key";
                         key: string;
-                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -7774,7 +7774,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
                         }>;
                     }, z.core.$strict>, z.ZodObject<{
                         op: z.ZodLiteral<"ratio">;
-                        numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                        numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -7795,7 +7795,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
                         } | {
                             kind: "key";
                             key: string;
-                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -7933,7 +7933,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         rows: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             label: z.ZodString;
-            predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -7954,7 +7954,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -8162,7 +8162,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
     type: z.ZodLiteral<"area_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -8183,7 +8183,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -8420,7 +8420,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -8441,7 +8441,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -8516,7 +8516,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
     type: z.ZodLiteral<"bar_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -8537,7 +8537,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -8774,7 +8774,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -8795,7 +8795,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -8866,7 +8866,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
     type: z.ZodLiteral<"pie_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -8887,7 +8887,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -9124,7 +9124,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -9145,7 +9145,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -9216,7 +9216,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
     type: z.ZodLiteral<"heatmap_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -9237,7 +9237,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -9474,7 +9474,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -9495,7 +9495,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -9565,7 +9565,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
     type: z.ZodLiteral<"treemap_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -9586,7 +9586,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -9823,7 +9823,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -9844,7 +9844,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -9914,7 +9914,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
     type: z.ZodLiteral<"gauge_chart">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -9935,7 +9935,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -10172,7 +10172,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -10193,7 +10193,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -10276,7 +10276,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
     type: z.ZodLiteral<"timeseries">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -10297,7 +10297,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -10534,7 +10534,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -10555,7 +10555,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -10634,7 +10634,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
     type: z.ZodLiteral<"table">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -10655,7 +10655,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -10892,7 +10892,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -10913,7 +10913,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -10979,7 +10979,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
                 id: z.ZodString;
                 query: z.ZodOptional<z.ZodObject<{
                     version: z.ZodLiteral<2>;
-                    predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -11000,7 +11000,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
                     } | {
                         kind: "key";
                         key: string;
-                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -11237,7 +11237,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
                         }>;
                     }, z.core.$strict>, z.ZodObject<{
                         op: z.ZodLiteral<"ratio">;
-                        numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                        numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -11258,7 +11258,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
                         } | {
                             kind: "key";
                             key: string;
-                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                             kind: "body_json";
                             path: string[];
                         } | {
@@ -11396,7 +11396,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         rows: z.ZodOptional<z.ZodArray<z.ZodObject<{
             id: z.ZodString;
             label: z.ZodString;
-            predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -11417,7 +11417,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -11503,7 +11503,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
     type: z.ZodLiteral<"metric">;
     query: z.ZodPreprocess<z.ZodObject<{
         version: z.ZodLiteral<2>;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -11524,7 +11524,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -11761,7 +11761,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             }>;
         }, z.core.$strict>, z.ZodObject<{
             op: z.ZodLiteral<"ratio">;
-            numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -11782,7 +11782,7 @@ export declare const artifactDefinitionSchema: z.ZodUnion<readonly [z.ZodDiscrim
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {

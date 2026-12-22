@@ -54,7 +54,7 @@ declare const tableViewShape: z.ZodObject<{
             id: z.ZodString;
             query: z.ZodOptional<z.ZodObject<{
                 version: z.ZodLiteral<2>;
-                predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                     kind: "body_json";
                     path: string[];
                 } | {
@@ -75,7 +75,7 @@ declare const tableViewShape: z.ZodObject<{
                 } | {
                     kind: "key";
                     key: string;
-                }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                     kind: "body_json";
                     path: string[];
                 } | {
@@ -312,7 +312,7 @@ declare const tableViewShape: z.ZodObject<{
                     }>;
                 }, z.core.$strict>, z.ZodObject<{
                     op: z.ZodLiteral<"ratio">;
-                    numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -333,7 +333,7 @@ declare const tableViewShape: z.ZodObject<{
                     } | {
                         kind: "key";
                         key: string;
-                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -471,7 +471,7 @@ declare const tableViewShape: z.ZodObject<{
     rows: z.ZodOptional<z.ZodArray<z.ZodObject<{
         id: z.ZodString;
         label: z.ZodString;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -492,7 +492,7 @@ declare const tableViewShape: z.ZodObject<{
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -578,7 +578,7 @@ export declare const tableViewSchema: z.ZodObject<{
             id: z.ZodString;
             query: z.ZodOptional<z.ZodObject<{
                 version: z.ZodLiteral<2>;
-                predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                     kind: "body_json";
                     path: string[];
                 } | {
@@ -599,7 +599,7 @@ export declare const tableViewSchema: z.ZodObject<{
                 } | {
                     kind: "key";
                     key: string;
-                }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                     kind: "body_json";
                     path: string[];
                 } | {
@@ -836,7 +836,7 @@ export declare const tableViewSchema: z.ZodObject<{
                     }>;
                 }, z.core.$strict>, z.ZodObject<{
                     op: z.ZodLiteral<"ratio">;
-                    numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                    numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -857,7 +857,7 @@ export declare const tableViewSchema: z.ZodObject<{
                     } | {
                         kind: "key";
                         key: string;
-                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                    }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                         kind: "body_json";
                         path: string[];
                     } | {
@@ -995,7 +995,7 @@ export declare const tableViewSchema: z.ZodObject<{
     rows: z.ZodOptional<z.ZodArray<z.ZodObject<{
         id: z.ZodString;
         label: z.ZodString;
-        predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+        predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {
@@ -1016,7 +1016,7 @@ export declare const tableViewSchema: z.ZodObject<{
         } | {
             kind: "key";
             key: string;
-        }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+        }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
             kind: "body_json";
             path: string[];
         } | {

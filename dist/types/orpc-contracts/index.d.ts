@@ -1,6 +1,6 @@
 export type { ContractClientOptions } from "./create-contract-client.js";
 export { createContractClient } from "./create-contract-client.js";
-export { defineOperation } from "./define-operation.js";
+export { defineOperation, type OperationDefinitionInput, } from "./define-operation.js";
 export type { BuildPreviewVariantHostnameOptions } from "./preview-variant-hostname.js";
 export { buildPreviewVariantHostname } from "./preview-variant-hostname.js";
 export type { CachedPreviewVariantRegistryOptions, PreviewVariantRegistry, } from "./preview-variant-registry.js";
@@ -17,3 +17,4 @@ export { isPublicReadKind, PUBLIC_READ_KINDS, type PublicReadKind, } from "./pub
 export { isShareLinkKind, SHARE_LINK_KINDS, type ShareLinkKind, } from "./share-link.js";
 export { isSignedOAuthStateKind, SIGNED_OAUTH_STATE_KINDS, type SignedOAuthStateKind, } from "./signed-oauth-state.js";
 export { isVendorLookupKind, VENDOR_LOOKUP_OUTPUT_KEYS, type VendorLookupKind, } from "./vendor-lookup.js";
+export { type BrowserHandoff, pendingHandoff } from "./browser-handoff.js";

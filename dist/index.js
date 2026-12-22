@@ -2,7 +2,24 @@
 import { createORPCClient, ORPCError as ORPCError2 } from "@orpc/client";
 import { OpenAPILink } from "@orpc/openapi-client/fetch";
 import { z as z3 } from "zod";
-// ../../contracts/public-api/src/agent-stream.ts
+// ../orpc-contracts/src/browser-handoff.ts
+var pendingHandoff = (descriptor, output) => {
+  const url = output[descriptor.url];
+  if (typeof url !== "string" || !url) {
+    throw new Error("Browser handoff did not return a link.");
+  }
+  const attemptId = descriptor.attemptId && output[descriptor.attemptId];
+  const userCode = descriptor.userCode && output[descriptor.userCode];
+  const expiresAt = output.expiresAt;
+  return {
+    status: "pending",
+    url,
+    ...typeof attemptId === "string" ? { attemptId } : {},
+    ...typeof userCode === "string" ? { userCode } : {},
+    ...typeof expiresAt === "string" ? { expiresAt } : {}
+  };
+};
+// ../public-api-contracts/src/agent-stream.ts
 import { z } from "zod";
 var RunStartedStreamEventSchema = z.object({
   type: z.literal("run_started"),
@@ -732,8 +749,8 @@ var public_api_client_contract_gen_default = {
           path: "/intake/overview",
           tags: ["Intake"],
           operationId: "intake.get",
-          summary: "Read project intake volume",
-          description: "Get project intake volume by source type, including traffic outside configured streams. Defaults to the last 24 hours, with a maximum lookback of 90 days. The hourly rate uses the final hour of the window or the full window when shorter."
+          summary: "Read intake volume",
+          description: "Get intake volume by source type, including traffic outside configured streams. Defaults to the last 24 hours, with a maximum lookback of 90 days. The hourly rate uses the final hour of the window or the full window when shorter."
         }
       }
     }
@@ -761,7 +778,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Account Metrics"],
           operationId: "accountMetrics.get",
           summary: "Query account metrics",
-          description: "Read an organization's intake and activity metrics over a bounded window. Count metrics are current snapshots timestamped when observed; their from/to window does not select historical state. Issue resolution and open counts use the latest resolution, so reopening an issue can change earlier buckets."
+          description: "Read an organization's intake and activity metrics over a bounded window. Count metrics and source health are current snapshots timestamped when observed; their from/to window does not select historical state. Issue resolution and open counts use the latest resolution, so reopening an issue can change earlier buckets."
         }
       }
     }
@@ -815,7 +832,7 @@ var public_api_client_contract_gen_default = {
           tags: ["AgentDispatches"],
           operationId: "agentDispatches.list",
           summary: "List agent dispatches",
-          description: "Read the coding agent attempts in a project, on an issue or in a thread."
+          description: "List coding agent attempts in readable threads. Omit `projectId` to search readable projects in the active organization; a project-bound sign-in stays in its project. The limit applies to the newest visible attempts across those projects. Requires a signed-in person."
         }
       }
     },
@@ -922,7 +939,7 @@ var public_api_client_contract_gen_default = {
             tags: ["AgentDispatches"],
             operationId: "agentDispatches.projectDefault.get",
             summary: "Read the project's fix setting",
-            description: "The project's fix setting: the agent `issues.fixes.create` hands off to when it names no `agent`, a connected coding agent account (with the vendor environment the next launch prefers) or Sazabi's agent, and whether every new issue starts a fix. Set only by a person, with `agentDispatches.projectDefault.update` or the dashboard (the project's Code settings, Make default on the connection page, the Fix dialog); a handoff never sets or changes it. With no selection and several coding agents connected, an `issues.fixes.create` that names no `agent` is refused. `connectionBroken` says the selected connection is disconnected or needs attention, so fixes go to Sazabi's agent until it reconnects."
+            description: "The project's fix setting: the agent `issues.fixes.create` hands off to when it names no `agent`, a connected coding agent account (with the vendor environment the next launch prefers) or Sazabi's agent, and whether every new issue starts a fix. A person sets it with `agentDispatches.projectDefault.update` or `sazabi projects fix-settings update --agent <connection-id>`. A handoff leaves it unchanged. With no selection and several coding agents connected, an `issues.fixes.create` that names no `agent` is refused. `connectionBroken` says the selected connection is disconnected or needs attention, so fixes go to Sazabi's agent until it reconnects."
           }
         }
       },
@@ -977,6 +994,280 @@ var public_api_client_contract_gen_default = {
         operationId: "me.get",
         summary: "Get the current credential",
         description: "Return the identity and available context for the current credential."
+      }
+    }
+  },
+  account: {
+    security: {
+      get: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "account.security.get",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "GET",
+            path: "/account/security",
+            tags: ["Profile"],
+            operationId: "account.security.get",
+            summary: "Get your account security settings",
+            description: "See whether you have a password or authenticator and which proofs you can use to request a step-up token."
+          }
+        }
+      }
+    },
+    stepUp: {
+      emailCode: {
+        create: {
+          "~orpc": {
+            errorMap: {},
+            meta: {
+              operationId: "account.stepUp.emailCode.create",
+              backend: "api",
+              pagination: "none",
+              async: "sync",
+              examples: [],
+              mcpSafety: {
+                readOnlyHint: false,
+                destructiveHint: false,
+                idempotentHint: false,
+                openWorldHint: true
+              }
+            },
+            route: {
+              method: "POST",
+              path: "/account/step-up/email-code",
+              tags: ["Profile"],
+              operationId: "account.stepUp.emailCode.create",
+              summary: "Send yourself a step-up email code",
+              description: "Send a one-time code to your account email when you have neither a password nor a verified authenticator."
+            }
+          }
+        }
+      },
+      create: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "account.stepUp.create",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: false,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/account/step-up",
+            tags: ["Profile"],
+            operationId: "account.stepUp.create",
+            summary: "Create a step-up token",
+            description: "Verify a password or code and issue a single-use token for one operation. The token expires in five minutes."
+          }
+        }
+      }
+    },
+    password: {
+      update: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "account.password.update",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "PUT",
+            path: "/account/password",
+            tags: ["Profile"],
+            operationId: "account.password.update",
+            summary: "Change your password",
+            description: "Change your current password and sign out your other sessions. Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
+          }
+        }
+      },
+      create: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "account.password.create",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/account/password",
+            tags: ["Profile"],
+            operationId: "account.password.create",
+            summary: "Set your first password",
+            description: "Set a password for an account without one and sign out your other sessions. Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
+          }
+        }
+      }
+    },
+    twoFactor: {
+      enable: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "account.twoFactor.enable",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: false,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/account/two-factor/enable",
+            tags: ["Profile"],
+            operationId: "account.twoFactor.enable",
+            summary: "Set up an authenticator",
+            description: "Start or resume authenticator setup. Confirm it with account.twoFactor.verify. Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
+          }
+        }
+      },
+      verify: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "account.twoFactor.verify",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: false,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/account/two-factor/verify",
+            tags: ["Profile"],
+            operationId: "account.twoFactor.verify",
+            summary: "Confirm your authenticator setup",
+            description: "Verify a code from your pending authenticator, turn on two-factor authentication and return your backup codes."
+          }
+        }
+      },
+      disable: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "account.twoFactor.disable",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/account/two-factor/disable",
+            tags: ["Profile"],
+            operationId: "account.twoFactor.disable",
+            summary: "Disable your two-factor authentication",
+            description: "Remove your authenticator and its backup codes. Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
+          }
+        }
+      },
+      backupCodes: {
+        get: {
+          "~orpc": {
+            errorMap: {},
+            meta: {
+              operationId: "account.twoFactor.backupCodes.get",
+              backend: "api",
+              pagination: "none",
+              async: "sync",
+              examples: [],
+              mcpSafety: {
+                readOnlyHint: false,
+                destructiveHint: false,
+                idempotentHint: false,
+                openWorldHint: false
+              }
+            },
+            route: {
+              method: "POST",
+              path: "/account/two-factor/backup-codes/view",
+              tags: ["Profile"],
+              operationId: "account.twoFactor.backupCodes.get",
+              summary: "Get your remaining backup codes",
+              description: "Show your unused backup codes. Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
+            }
+          }
+        },
+        create: {
+          "~orpc": {
+            errorMap: {},
+            meta: {
+              operationId: "account.twoFactor.backupCodes.create",
+              backend: "api",
+              pagination: "none",
+              async: "sync",
+              examples: [],
+              mcpSafety: {
+                readOnlyHint: false,
+                destructiveHint: true,
+                idempotentHint: false,
+                openWorldHint: false
+              }
+            },
+            route: {
+              method: "POST",
+              path: "/account/two-factor/backup-codes",
+              tags: ["Profile"],
+              operationId: "account.twoFactor.backupCodes.create",
+              summary: "Replace your backup codes",
+              description: "Replace your backup codes with a new set. The old ones stop working. Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
+            }
+          }
+        }
       }
     }
   },
@@ -1191,7 +1482,7 @@ var public_api_client_contract_gen_default = {
             tags: ["Connections"],
             operationId: "connections.attention.list",
             summary: "List the connections that need attention",
-            description: "List the connected accounts, integrations, MCP connectors, log sources and sandbox CLIs of the organization (or one project) that need attention, each with its recovery action and re-grant link, plus the coverage of each kind. Answers for a signed-in person."
+            description: "List the connections that need attention for the signed-in user, the active organization, and the selected project. With no project selected, include all readable projects in the active organization, or only the credential’s own project for a project-bound sign-in. Each item includes a recovery action and re-grant link when available."
           }
         }
       }
@@ -1248,7 +1539,113 @@ var public_api_client_contract_gen_default = {
           tags: ["Profile"],
           operationId: "profile.update",
           summary: "Update your profile",
-          description: "Change your display name. User credentials only: a key has no person to rename."
+          description: "Change your display name or profile picture. Set image to null to remove it. User credentials only."
+        }
+      }
+    }
+  },
+  phoneNumber: {
+    get: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "phoneNumber.get",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "GET",
+          path: "/me/phone-number",
+          tags: ["Profile"],
+          operationId: "phoneNumber.get",
+          summary: "Get your phone number",
+          description: "Get your phone number and whether it is verified, or null if you have no number. User credentials only."
+        }
+      }
+    },
+    create: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "phoneNumber.create",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "POST",
+          path: "/me/phone-number",
+          tags: ["Profile"],
+          operationId: "phoneNumber.create",
+          summary: "Request a phone verification code",
+          description: "Send a one-time SMS code to an E.164 number. Requests are limited to five per number per hour, ten per IP per hour, with a 60-second resend cooldown. User credentials only."
+        }
+      }
+    },
+    verify: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "phoneNumber.verify",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "POST",
+          path: "/me/phone-number/verify",
+          tags: ["Profile"],
+          operationId: "phoneNumber.verify",
+          summary: "Verify your phone number",
+          description: "Confirm the pending phone number with the SMS verification code. User credentials only."
+        }
+      }
+    },
+    remove: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "phoneNumber.remove",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "DELETE",
+          path: "/me/phone-number",
+          tags: ["Profile"],
+          operationId: "phoneNumber.remove",
+          summary: "Remove your phone number",
+          description: "Remove your phone number and turn off SMS notification preferences. User credentials only."
         }
       }
     }
@@ -1330,7 +1727,7 @@ var public_api_client_contract_gen_default = {
           tags: ["StatusPages"],
           operationId: "statusPages.list",
           summary: "List status pages",
-          description: "List the project's status pages."
+          description: "List status pages in one project or, without a project ID, across readable projects in the active organization where status pages are enabled. A project-bound credential only lists its own project."
         }
       }
     },
@@ -1945,7 +2342,7 @@ var public_api_client_contract_gen_default = {
           tags: ["Dashboards"],
           operationId: "dashboards.list",
           summary: "List dashboards",
-          description: "List the project's available dashboards: title, description, document version, revision, timestamps, and your capabilities. Metadata only; never runs queries."
+          description: "List dashboards in one project, or omit projectId for all readable projects in the active organization where dashboards are enabled. Project-bound credentials stay in their project. Metadata only; never runs queries."
         }
       }
     },
@@ -2479,6 +2876,32 @@ export const errorCount = errors.results?.kind === "table"
         }
       }
     },
+    sql: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "logs.sql",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "POST",
+          path: "/logs/sql",
+          tags: ["Logs"],
+          operationId: "logs.sql",
+          summary: "Run read-only ClickHouse SQL over project logs",
+          description: "Run one read-only ClickHouse SELECT (optionally starting with WITH) over the project's logs, errors, resources, or rollups. Send an absolute window and bind both {from:DateTime64(9)} and {to:DateTime64(9)} in the SQL. Read limits are enforced by the server. A successful read returns columns, rows, and a saved queryId for replay with logs.executeQuery. No model is called."
+        }
+      }
+    },
     executeQueryById: {
       "~orpc": {
         errorMap: {},
@@ -2555,7 +2978,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["Logs"],
             operationId: "logs.queries.list",
             summary: "List log queries",
-            description: "List the project's stored log queries, newest first: every `logs.ask` question that ran a query and every spec run with `logs.executeQuery`. Runs of an earlier query by its `queryId` are not listed; each names the query it ran as `parentId` and is read with `logs.queries.get`. Items carry no spec; read one with `logs.queries.get`."
+            description: "List stored log queries, newest first. Omit `projectId` to list all readable projects in the active organization; a project-bound credential stays in its own project. Lists `logs.ask` questions that ran a query and specs run with `logs.executeQuery`, not runs of an earlier query by ID. To read a spec, pass the item's `queryId` and `projectId` to `logs.queries.get`."
           }
         }
       }
@@ -2610,7 +3033,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Log Sources"],
           operationId: "logSources.list",
           summary: "List log sources",
-          description: "List log sources within one project."
+          description: "List log sources of one project, or of every readable project in the active organization when no project is named. A project-bound key stays in its project."
         }
       }
     },
@@ -2637,7 +3060,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["Log Sources"],
             operationId: "logSources.instanceVolumeStats.get",
             summary: "Get log source intake rates",
-            description: "Get accepted bytes, bytes per hour, and last receipt for each log source in a project's last hour. Optionally filter by provider."
+            description: "Get accepted bytes, bytes per hour, and last receipt per log source over the last hour. Optionally filter by project or provider."
           }
         }
       }
@@ -2824,7 +3247,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Log Streams"],
           operationId: "logStreams.list",
           summary: "List log streams",
-          description: "List the log streams that belong to a log source, or every log stream in the project when no log source is named."
+          description: "List the log streams that belong to a log source, or every log stream in the project when no log source is named. Name neither to list every log stream of every readable project in the active organization. A project-bound key stays in its project."
         }
       }
     },
@@ -3222,6 +3645,11 @@ export const errorCount = errors.results?.kind === "table"
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
+          },
+          browserHandoff: {
+            completedBy: "caller",
+            url: "url",
+            attemptId: "attemptId"
           }
         },
         route: {
@@ -3230,7 +3658,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Connected Accounts"],
           operationId: "connectedAccounts.beginConnect",
           summary: "Begin a connected account connect flow",
-          description: "Begin a browser connect flow for a connected-account provider. Returns a vendor URL to open in a browser and an attempt to poll; the vendor exchange completes server-side and no token ever reaches the caller.",
+          description: "Begin a browser connect flow for a connected-account provider. Open the vendor URL in a browser and poll `connectedAccounts.getConnectAttempt` with the returned attempt ID. The vendor exchange completes server-side and no token reaches the caller.",
           successStatus: 201
         }
       }
@@ -3310,6 +3738,32 @@ export const errorCount = errors.results?.kind === "table"
           operationId: "connectedAccounts.disconnect",
           summary: "Disconnect a connected account",
           description: "Disconnect the calling user's connected account for a provider (soft delete)."
+        }
+      }
+    },
+    update: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "connectedAccounts.update",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "PATCH",
+          path: "/connected-accounts/{provider}",
+          tags: ["Connected Accounts"],
+          operationId: "connectedAccounts.update",
+          summary: "Update a connected account",
+          description: "Set which GitHub credential Sazabi uses to open pull requests for the calling user."
         }
       }
     }
@@ -3516,6 +3970,11 @@ export const errorCount = errors.results?.kind === "table"
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
+          },
+          browserHandoff: {
+            completedBy: "caller",
+            url: "url",
+            attemptId: "attemptId"
           }
         },
         route: {
@@ -3524,8 +3983,38 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Integrations"],
           operationId: "integrations.beginConnect",
           summary: "Begin a browser connect flow",
-          description: "Begin a browser connect flow for an OAuth or app-installation provider. Returns a vendor URL to open in a browser and an attempt to poll; the vendor exchange completes server-side and no token ever reaches the caller.",
+          description: "Begin a browser connect flow for an OAuth or app-installation provider. Open the vendor URL in a browser and poll `integrations.getConnectAttempt` with the returned attempt ID. The vendor exchange completes server-side and no token reaches the caller.",
           successStatus: 201
+        }
+      }
+    },
+    channelCatalogs: {
+      refreshes: {
+        create: {
+          "~orpc": {
+            errorMap: {},
+            meta: {
+              operationId: "integrations.channelCatalogs.refreshes.create",
+              backend: "api",
+              pagination: "none",
+              async: "sync",
+              examples: [],
+              mcpSafety: {
+                readOnlyHint: false,
+                destructiveHint: true,
+                idempotentHint: false,
+                openWorldHint: false
+              }
+            },
+            route: {
+              method: "POST",
+              path: "/integrations/channel-catalogs/refreshes",
+              tags: ["Integrations"],
+              operationId: "integrations.channelCatalogs.refreshes.create",
+              summary: "Refresh a chat channel catalog",
+              description: "Request a background refresh of the organization's Slack or Microsoft Teams channel catalog."
+            }
+          }
         }
       }
     },
@@ -3544,6 +4033,11 @@ export const errorCount = errors.results?.kind === "table"
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
+            },
+            browserHandoff: {
+              completedBy: "link-holder",
+              url: "verificationUrl",
+              userCode: "userCode"
             }
           },
           route: {
@@ -3552,7 +4046,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["Integrations"],
             operationId: "integrations.codexDeviceLogin.beginConnect",
             summary: "Start Codex sign-in with ChatGPT",
-            description: "Start a temporary Codex device-code sign-in for a project. Answers with the code to enter in ChatGPT; poll the status for approval."
+            description: "Start a temporary Codex device-code sign-in for a project. Enter the returned code in ChatGPT and poll `integrations.codexDeviceLogin.getStatus` with the returned login ID."
           }
         }
       },
@@ -3650,6 +4144,10 @@ export const errorCount = errors.results?.kind === "table"
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
+            },
+            browserHandoff: {
+              completedBy: "link-holder",
+              url: "authorizationUrl"
             }
           },
           route: {
@@ -3658,7 +4156,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["Integrations"],
             operationId: "integrations.claude.beginConnect",
             summary: "Start Claude subscription sign-in",
-            description: "Create a short-lived Claude Code OAuth authorization request."
+            description: "Create a short-lived Claude Code OAuth authorization request. After the person authorizes in the browser, call `integrations.claude.finish` with the returned login ID and the authorization code from Claude."
           }
         }
       },
@@ -3737,7 +4235,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Integrations"],
           operationId: "integrations.getActiveCLIAttempt",
           summary: "Get an active CLI connect attempt",
-          description: "Return the newest pending, non-expired CLI-initiated connect attempt for the given provider, or null if none exists. Used by the dashboard to show a 'connection in progress from your terminal' message."
+          description: "Return the newest pending, non-expired CLI-initiated connect attempt for the given provider, or null if none exists."
         }
       }
     },
@@ -3764,6 +4262,244 @@ export const errorCount = errors.results?.kind === "table"
           operationId: "integrations.disconnectConnection",
           summary: "Disconnect an integration connection",
           description: "Disconnect an integration connection (soft delete). Always succeeds regardless of stored credential state; cached vendor catalogs and routing derived from the connection are removed."
+        }
+      }
+    },
+    settings: {
+      get: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "integrations.settings.get",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "GET",
+            path: "/integrations/connections/{connectionId}/settings",
+            tags: ["Integrations"],
+            operationId: "integrations.settings.get",
+            summary: "Read integration settings",
+            description: "Return the connection's saved settings. Write-only credentials are omitted."
+          }
+        }
+      },
+      options: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "integrations.settings.options",
+            backend: "api",
+            pagination: "cursor",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "GET",
+            path: "/integrations/connections/{connectionId}/settings/options",
+            tags: ["Integrations"],
+            operationId: "integrations.settings.options",
+            summary: "Get integration settings options",
+            description: "Return the vendor's settings JSON Schema with available choices for Jira and incident.io. Set choices to false to get the static schema without calling the vendor. PagerDuty, Rootly, Better Stack, Linear and GitHub return their static schema. Slack, Microsoft Teams and Discord connections are refused; their settings use the chat settings flags."
+          }
+        }
+      },
+      update: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "integrations.settings.update",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "PATCH",
+            path: "/integrations/connections/{connectionId}/settings",
+            tags: ["Integrations"],
+            operationId: "integrations.settings.update",
+            summary: "Update integration settings",
+            description: "Apply a partial update using the vendor's settings schema. Omitted fields keep their current values. Returns the updated settings and schema."
+          }
+        }
+      }
+    },
+    services: {
+      list: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "integrations.services.list",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "GET",
+            path: "/integrations/connections/{connectionId}/services",
+            tags: ["Integrations"],
+            operationId: "integrations.services.list",
+            summary: "List integration services",
+            description: "List services available through the connection and show which Sazabi has added and which is the default. Set provisioned to list only added services."
+          }
+        }
+      },
+      add: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "integrations.services.add",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/integrations/connections/{connectionId}/services",
+            tags: ["Integrations"],
+            operationId: "integrations.services.add",
+            summary: "Add an integration service",
+            description: "Add a vendor service for alert routing. The first added service becomes the default. Omit serviceName to resolve the name from the vendor."
+          }
+        }
+      },
+      setDefault: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "integrations.services.setDefault",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "PUT",
+            path: "/integrations/connections/{connectionId}/services/{serviceId}/default",
+            tags: ["Integrations"],
+            operationId: "integrations.services.setDefault",
+            summary: "Set the default integration service",
+            description: "Use an added service as the fallback for alerts without a service destination."
+          }
+        }
+      },
+      rotateKey: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "integrations.services.rotateKey",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "POST",
+            path: "/integrations/connections/{connectionId}/services/{serviceId}/rotate-key",
+            tags: ["Integrations"],
+            operationId: "integrations.services.rotateKey",
+            summary: "Rotate an integration service key",
+            description: "Replace the alert routing key for an added service. The new secret key is stored by Sazabi."
+          }
+        }
+      },
+      remove: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "integrations.services.remove",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "DELETE",
+            path: "/integrations/connections/{connectionId}/services/{serviceId}",
+            tags: ["Integrations"],
+            operationId: "integrations.services.remove",
+            summary: "Remove an integration service",
+            description: "Remove an added service, its routing key and the project destinations that use it."
+          }
+        }
+      }
+    },
+    test: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "integrations.test",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "POST",
+          path: "/integrations/connections/{connectionId}/test",
+          tags: ["Integrations"],
+          operationId: "integrations.test",
+          summary: "Test an integration connection",
+          description: "Check any integration connection's credentials with its vendor and record its health. Discord also sends a test message. Alert channels like incident.io also send a test alert."
         }
       }
     },
@@ -4429,6 +5165,170 @@ export const errorCount = errors.results?.kind === "table"
       }
     }
   },
+  alertRules: {
+    list: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "alertRules.list",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          },
+          published: false
+        },
+        route: {
+          method: "GET",
+          path: "/alert-rules",
+          tags: ["Alert rules"],
+          operationId: "alertRules.list",
+          summary: "List alert rules",
+          description: "List the project's active and paused alert rules."
+        }
+      }
+    },
+    get: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "alertRules.get",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          },
+          published: false
+        },
+        route: {
+          method: "GET",
+          path: "/alert-rules/{alertRuleId}",
+          tags: ["Alert rules"],
+          operationId: "alertRules.get",
+          summary: "Get an alert rule",
+          description: "Read one alert rule in the project."
+        }
+      }
+    },
+    options: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "alertRules.options",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: false
+          },
+          published: false
+        },
+        route: {
+          method: "GET",
+          path: "/alert-rules/options",
+          tags: ["Alert rules"],
+          operationId: "alertRules.options",
+          summary: "Get alert rule options",
+          description: "List destinations and conditions available for alert routing."
+        }
+      }
+    },
+    create: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "alertRules.create",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          },
+          published: false
+        },
+        route: {
+          method: "POST",
+          path: "/alert-rules",
+          tags: ["Alert rules"],
+          operationId: "alertRules.create",
+          summary: "Create an alert rule",
+          description: "Create a rule for issue alerts and choose which follow-ups to send."
+        }
+      }
+    },
+    update: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "alertRules.update",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          },
+          published: false
+        },
+        route: {
+          method: "PUT",
+          path: "/alert-rules/{alertRuleId}",
+          tags: ["Alert rules"],
+          operationId: "alertRules.update",
+          summary: "Update an alert rule",
+          description: "Update only the supplied fields. Pass an empty list to clear destinations."
+        }
+      }
+    },
+    delete: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "alertRules.delete",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: true,
+            openWorldHint: false
+          },
+          published: false
+        },
+        route: {
+          method: "DELETE",
+          path: "/alert-rules/{alertRuleId}",
+          tags: ["Alert rules"],
+          operationId: "alertRules.delete",
+          summary: "Delete an alert rule",
+          description: "Delete an alert rule without deleting its destinations or historical match attribution."
+        }
+      }
+    }
+  },
   notificationDeliveryRules: {
     list: {
       "~orpc": {
@@ -4452,7 +5352,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Notification delivery rules"],
           operationId: "notificationDeliveryRules.list",
           summary: "List delivery rules",
-          description: "List the positive delivery rules for a project."
+          description: "List positive delivery rules oldest first. Omit projectId to list across readable projects in the active organization. Project-bound keys stay in their project."
         }
       }
     },
@@ -4584,7 +5484,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Task creation rules"],
           operationId: "taskCreationRules.list",
           summary: "List task creation rules",
-          description: "List the automatic task creation rules for a project in evaluation priority order."
+          description: "List automatic task creation rules in evaluation priority order within each project. Omit projectId to list every readable project in the active organization. Project-bound credentials stay in their own project."
         }
       }
     },
@@ -4849,7 +5749,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["MCP Connectors"],
           operationId: "mcpConnectors.list",
           summary: "List MCP connectors",
-          description: "List configured MCP connectors within one project with provider, status, and enabled-tool count."
+          description: "List configured MCP connectors across readable projects in the active organization, or within one project when specified. Each connector includes its project, status, and enabled-tool count."
         }
       }
     },
@@ -5025,6 +5925,11 @@ export const errorCount = errors.results?.kind === "table"
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
+          },
+          browserHandoff: {
+            completedBy: "caller",
+            url: "authorizationUrl",
+            attemptId: "requestId"
           }
         },
         route: {
@@ -5033,7 +5938,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["MCP Connectors"],
           operationId: "mcpConnectors.beginOAuthInstall",
           summary: "Begin an MCP connector OAuth install",
-          description: "Begin an OAuth browser flow to install or reconnect a preset or custom MCP connector. Open the authorization URL in the user's browser, then poll getMcpOAuthInstallAttempt with the returned connectionId and requestId to check this attempt's completion.",
+          description: "Begin an OAuth browser flow to install or reconnect a preset or custom MCP connector. Open the authorization URL in the user's browser, then poll `mcpConnectors.getOAuthInstallAttempt` with the returned connectionId and requestId to check this attempt's completion.",
           successStatus: 201
         }
       }
@@ -5088,7 +5993,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Sandbox Environment Variables"],
           operationId: "sandboxEnvironmentVariables.list",
           summary: "List sandbox environment variables",
-          description: "List configured custom sandbox environment variable keys for a project without exposing secret values."
+          description: "List configured custom sandbox environment variable keys without exposing secret values. Omit projectId to list across readable projects in the active organization. Project-bound keys stay in their project."
         }
       }
     },
@@ -5330,7 +6235,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Sandbox CLIs"],
           operationId: "sandboxClis.listConnections",
           summary: "List CLI connections",
-          description: "List a project's stored and integration-backed sandbox CLI connections without returning secret values."
+          description: "List stored and integration-backed sandbox CLI connections without returning secret values. Omit projectId to list across readable projects in the active organization. Project-bound keys stay in their project."
         }
       }
     },
@@ -5463,7 +6368,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Scripts"],
           operationId: "scripts.list",
           summary: "List scripts",
-          description: "List durable bash scripts stored for a project."
+          description: "List saved scripts, newest first, in one project or in every readable project in the active organization when projectId is omitted. Project-bound credentials stay in their own project."
         }
       }
     },
@@ -5702,7 +6607,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Memory"],
           operationId: "memory.list",
           summary: "List memory documents",
-          description: "List project memory catalog rows without embedding search."
+          description: "List memory catalog rows without embedding search. Omit projectId to list across readable projects in the active organization. Project-bound keys stay in their project."
         }
       }
     },
@@ -5783,7 +6688,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Support Tickets"],
           operationId: "supportTickets.create",
           summary: "File a support ticket",
-          description: "File a support ticket or feature request with Sazabi support. The requester is the authenticated person; replies arrive in the dashboard support widget and by email.",
+          description: "File a support ticket or feature request with Sazabi support. The requester is the authenticated person; the requester can read replies in the CLI or by email.",
           successStatus: 201
         }
       }
@@ -5862,7 +6767,33 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Support Tickets"],
           operationId: "supportTickets.get",
           summary: "Get one of your support tickets",
-          description: "Get a support ticket the authenticated person filed, by ticket number or id. A ticket someone else filed is reported as not found."
+          description: "Get a support ticket and its customer-visible conversation by ticket number or id. A ticket someone else filed is reported as not found."
+        }
+      }
+    },
+    reply: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "supportTickets.reply",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "POST",
+          path: "/support-tickets/{ticketId}/reply",
+          tags: ["Support Tickets"],
+          operationId: "supportTickets.reply",
+          summary: "Reply to one of your support tickets",
+          description: "Send a message in the authenticated person's support ticket conversation, by ticket number or id."
         }
       }
     }
@@ -6225,7 +7156,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Organizations"],
           operationId: "organizations.update",
           summary: "Update an organization",
-          description: "Update one organization."
+          description: "Change the name or logo of an organization you own. Set logo to null to remove it."
         }
       }
     },
@@ -6336,6 +7267,7 @@ export const errorCount = errors.results?.kind === "table"
                     email: "alex@example.com",
                     imageUrl: null,
                     role: "admin",
+                    effectiveRole: "owner",
                     isOwner: true,
                     createdAt: "2026-01-01T00:00:00.000Z"
                   }
@@ -6857,7 +7789,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Public Keys"],
           operationId: "publicKeys.list",
           summary: "List public keys",
-          description: "List public keys and their plaintext values within one project."
+          description: "List public keys and their plaintext values. Omit projectId to list across readable projects in the active organization; a project-bound key stays in its project. Each key names its project."
         }
       }
     },
@@ -6930,7 +7862,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Public Keys"],
           operationId: "publicKeys.volumeStats",
           summary: "Get public key intake statistics",
-          description: "Get the last hour's bytes, event count, and intake rate by public key ID, along with each key's last received time."
+          description: "Get the last hour's bytes, event count, and intake rate by public key ID, along with each key's last received time. Omit projectId to include all readable projects in the active organization; a project-bound key stays in its project."
         }
       }
     },
@@ -7105,7 +8037,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["SSO"],
             operationId: "sso.connections.upsert",
             summary: "Create or update the SSO connection",
-            description: "Create the organization's SSO connection or change it. Identity fields need an owner or a key that can manage SSO; other fields need an admin."
+            description: "Create the organization's SSO connection or change it. Identity fields need an owner or a key that can manage SSO. Other fields need an admin. When signed in as yourself: Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
           }
         }
       },
@@ -7131,7 +8063,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["SSO"],
             operationId: "sso.connections.delete",
             summary: "Delete the SSO connection",
-            description: "Delete the organization's SSO connection and end the sessions and MCP access of the people who signed in through it. Refused while any domain enforces SSO."
+            description: "Delete the organization's SSO connection and end the sessions and MCP access of the people who signed in through it. Refused while any domain enforces SSO. When signed in as yourself: Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
           }
         }
       },
@@ -7149,6 +8081,10 @@ export const errorCount = errors.results?.kind === "table"
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
+            },
+            browserHandoff: {
+              completedBy: "link-holder",
+              url: "signInUrl"
             }
           },
           route: {
@@ -7157,7 +8093,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["SSO"],
             operationId: "sso.connections.test",
             summary: "Test the SSO connection",
-            description: "Start a test sign-in through the SSO connection. Open the returned URL in a browser and sign in at the identity provider; a successful round trip marks the connection tested."
+            description: "Start a test sign-in through the SSO connection. Open the returned URL in a browser and sign in at the identity provider; a successful round trip marks the connection tested. Check the result with `sso.connections.get`."
           }
         }
       }
@@ -7377,6 +8313,32 @@ export const errorCount = errors.results?.kind === "table"
             inputStructure: "detailed"
           }
         }
+      },
+      update: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "sso.domains.update",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "PUT",
+            path: "/sso/domains/{domain}/enforcement",
+            tags: ["SSO"],
+            operationId: "sso.domains.update",
+            summary: "Change SSO enforcement for a domain",
+            description: "Require or stop requiring single sign-on for a verified domain. Only an owner signed in as themselves can change it. Turning it on ends sessions and MCP access for accounts on that domain. Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
+          }
+        }
       }
     },
     breakGlass: {
@@ -7465,7 +8427,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["SSO"],
             operationId: "sso.breakGlass.setOwners",
             summary: "Set break-glass owners",
-            description: "Name up to two owners, by email, who can sign in with an email code and an authenticator while single sign-on is enforced. Only an owner signed in to the dashboard can make this change; any other caller is refused. An address that isn't an owner of the organization with an authenticator set up answers `break_glass_owner_ineligible`."
+            description: "Name up to two owners, by email, who can sign in with an email code and an authenticator while single sign-on is enforced. An owner must be signed in as themselves. An ineligible address answers `break_glass_owner_ineligible`. Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
           }
         }
       }
@@ -7583,7 +8545,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["SSO"],
             operationId: "sso.scim.enable",
             summary: "Turn SCIM on",
-            description: "Turn SCIM on for the organization's SSO connection and return its first token. The token is shown only in this answer. Needs an owner or a key that can manage SSO, a connection that is turned on, and a plan that includes SSO. When SCIM is already on, the answer has `enabled: false`, no token, and changes nothing."
+            description: "Turn SCIM on for the organization's SSO connection and return its first token. The token is shown only in this answer. Needs an owner or a key that can manage SSO, a connection that is turned on, and a plan that includes SSO. When SCIM is already on, the answer has `enabled: false`, no token, and changes nothing. When signed in as yourself: Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
           }
         }
       },
@@ -7641,7 +8603,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["SSO"],
             operationId: "sso.scim.rotateToken",
             summary: "Rotate the SCIM token",
-            description: "Issue a new SCIM token, shown only in this answer, and set the current one to expire in 24 hours so the identity provider can be updated. Needs an owner or a key that can manage SSO. Answers `scim_token_limit` while the connection already has two live tokens."
+            description: "Issue a new SCIM token, shown only in this answer, and set the current one to expire in 24 hours so the identity provider can be updated. Needs an owner or a key that can manage SSO. Answers `scim_token_limit` while the connection already has two live tokens. When signed in as yourself: Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
           }
         }
       },
@@ -7689,7 +8651,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["SSO"],
             operationId: "sso.scim.disable",
             summary: "Turn SCIM off",
-            description: "Turn SCIM off and revoke every token at once. Users, memberships and SCIM records are kept. Needs an owner or a key that can manage SSO. Answers `scim_only` while the connection is SCIM only."
+            description: "Turn SCIM off and revoke every token at once. Users, memberships and SCIM records are kept. Needs an owner or a key that can manage SSO. Answers `scim_only` while the connection is SCIM only. When signed in as yourself: Needs a step-up token. Call account.stepUp.create first, or call account.stepUp.emailCode.create then account.stepUp.create for email proof. Pass the returned stepUpToken. It expires in five minutes and works once for the named operation."
           }
         }
       },
@@ -8264,7 +9226,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["Projects"],
             operationId: "projects.codeReviewSettings.get",
             summary: "Get code review settings",
-            description: "Read a project's Settings > Code fields: automatic code review, review on push, pull request approval, security review, Logging review (switch, delivery mode, daily auto-commit limit) and the git commit author. Requires access to the project; changing them requires settings:write permission."
+            description: "Read a project's code review configuration, including review on push, pull request approval, security review, Logging review, and the git commit author. In the CLI, run `sazabi projects code-review`. Project access is required. Changing these settings requires settings:write permission."
           }
         }
       },
@@ -8290,63 +9252,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["Projects"],
             operationId: "projects.codeReviewSettings.update",
             summary: "Update code review settings",
-            description: "Change any of a project's Settings > Code fields; an omitted field is left unchanged and at least one must be sent. Turning on code review, review on push, pull request approval or Logging review needs the plan's code-review entitlement and code review to be available for the project. A custom git commit author needs both a name and an email. User credentials require settings:write permission in the project and the organization."
-          }
-        }
-      }
-    },
-    dailyRecapSettings: {
-      get: {
-        "~orpc": {
-          errorMap: {},
-          meta: {
-            operationId: "projects.dailyRecapSettings.get",
-            backend: "api",
-            pagination: "none",
-            async: "sync",
-            examples: [],
-            mcpSafety: {
-              readOnlyHint: true,
-              destructiveHint: false,
-              idempotentHint: true,
-              openWorldHint: false
-            },
-            published: false
-          },
-          route: {
-            method: "GET",
-            path: "/projects/{projectId}/daily-recap-settings",
-            tags: ["Projects"],
-            operationId: "projects.dailyRecapSettings.get",
-            summary: "Get daily recap settings",
-            description: "Read a project's daily recap settings: whether it sends, its time zone and local send hour, and whether quiet days are skipped. Answers only for projects daily recaps are rolled out to."
-          }
-        }
-      },
-      update: {
-        "~orpc": {
-          errorMap: {},
-          meta: {
-            operationId: "projects.dailyRecapSettings.update",
-            backend: "api",
-            pagination: "none",
-            async: "sync",
-            examples: [],
-            mcpSafety: {
-              readOnlyHint: false,
-              destructiveHint: true,
-              idempotentHint: false,
-              openWorldHint: false
-            },
-            published: false
-          },
-          route: {
-            method: "PATCH",
-            path: "/projects/{projectId}/daily-recap-settings",
-            tags: ["Projects"],
-            operationId: "projects.dailyRecapSettings.update",
-            summary: "Update daily recap settings",
-            description: "Change any of a project's daily recap settings; an omitted field is left unchanged and at least one must be sent. The time zone must be an IANA name. User credentials require settings:write permission in the project. Answers only for projects daily recaps are rolled out to."
+            description: "Update a project's code review configuration. In the CLI, see `sazabi projects code-review --help`. Send at least one field. Omitted fields keep their current values. Turning on code review, review on push, pull request approval or Logging review needs the plan's code-review entitlement and code review to be available for the project. A custom git commit author needs both a name and an email. User credentials require settings:write permission in the project and the organization."
           }
         }
       }
@@ -8452,7 +9358,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Projects"],
           operationId: "projects.update",
           summary: "Update a project",
-          description: "Change a project's name or component lifecycle lock by ID. Send at least one of name or componentLifecycleLocked. Requires `settings:write` access to the project."
+          description: "Change a project's name, component lifecycle lock, or sensitive data redaction by ID. Send at least one of name, componentLifecycleLocked, or redactSensitiveData. Requires `settings:write` access to the project."
         }
       }
     },
@@ -8646,145 +9552,6 @@ export const errorCount = errors.results?.kind === "table"
       }
     }
   },
-  recaps: {
-    list: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "recaps.list",
-          backend: "api",
-          pagination: "cursor",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: true,
-            destructiveHint: false,
-            idempotentHint: true,
-            openWorldHint: false
-          },
-          published: false
-        },
-        route: {
-          method: "GET",
-          path: "/recaps",
-          tags: ["Recaps"],
-          operationId: "recaps.list",
-          summary: "List daily recaps",
-          description: "List a project's daily recaps, newest day first. Answers only for projects daily recaps are rolled out to."
-        }
-      }
-    },
-    get: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "recaps.get",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: true,
-            destructiveHint: false,
-            idempotentHint: true,
-            openWorldHint: false
-          },
-          published: false
-        },
-        route: {
-          method: "GET",
-          path: "/recaps/{date}",
-          tags: ["Recaps"],
-          operationId: "recaps.get",
-          summary: "Get a daily recap",
-          description: "Get a project's daily recap for one local day, with its facts. Answers only for projects daily recaps are rolled out to."
-        }
-      }
-    },
-    render: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "recaps.render",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: false,
-            destructiveHint: true,
-            idempotentHint: false,
-            openWorldHint: false
-          },
-          published: false
-        },
-        route: {
-          method: "POST",
-          path: "/recaps/render",
-          tags: ["Recaps"],
-          operationId: "recaps.render",
-          summary: "Render a daily recap",
-          description: "Render a project's recap for a local day from the data as it stands now, without storing or sending it. The result has the template text only: the written summary and the merged pull requests are added when the recap is built to send. Answers only for projects daily recaps are rolled out to."
-        }
-      }
-    }
-  },
-  deploys: {
-    create: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "deploys.create",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: false,
-            destructiveHint: true,
-            idempotentHint: false,
-            openWorldHint: false
-          },
-          published: false
-        },
-        route: {
-          method: "POST",
-          path: "/deploys",
-          tags: ["Deploys"],
-          operationId: "deploys.create",
-          summary: "Record a deploy",
-          description: "Record that a service was deployed, usually from CI once a rollout starts. Daily recaps list it beside the deploys they find in the logs, and a record wins when both describe the same service and version within the hour. User credentials require data-source:write permission in the project. Answers only for projects daily recaps are rolled out to."
-        }
-      }
-    },
-    list: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "deploys.list",
-          backend: "api",
-          pagination: "cursor",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: true,
-            destructiveHint: false,
-            idempotentHint: true,
-            openWorldHint: false
-          },
-          published: false
-        },
-        route: {
-          method: "GET",
-          path: "/deploys",
-          tags: ["Deploys"],
-          operationId: "deploys.list",
-          summary: "List deploys",
-          description: "List the deploys a project recorded, newest first. Answers only for projects daily recaps are rolled out to."
-        }
-      }
-    }
-  },
   search: {
     threads: {
       "~orpc": {
@@ -8840,7 +9607,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Search"],
           operationId: "search.threads",
           summary: "Search threads",
-          description: "Search threads within one project."
+          description: "Search threads in one project, or across every project you can read in the active organization when no project is named."
         }
       }
     },
@@ -8898,7 +9665,61 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Search"],
           operationId: "search.messages",
           summary: "Search messages",
-          description: "Search messages within one project."
+          description: "Search messages in one project, or across every project you can read in the active organization when no project is named."
+        }
+      }
+    }
+  },
+  attachments: {
+    create: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "attachments.create",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "POST",
+          path: "/attachments",
+          tags: ["Attachments"],
+          operationId: "attachments.create",
+          summary: "Create an attachment upload URL",
+          description: "Get a five-minute URL to upload a file. Send the returned MIME type as Content-Type and the declared file size as Content-Length."
+        }
+      }
+    },
+    register: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "attachments.register",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          }
+        },
+        route: {
+          method: "POST",
+          path: "/attachments/register",
+          tags: ["Attachments"],
+          operationId: "attachments.register",
+          summary: "Register an uploaded attachment",
+          description: "Register a file after uploading it. Pass the returned attachmentId when sending a message."
         }
       }
     }
@@ -9341,7 +10162,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Threads"],
           operationId: "threads.update",
           summary: "Update a thread",
-          description: "Update a thread's status."
+          description: "Update a thread's title, status, or both."
         }
       }
     },
@@ -9519,6 +10340,34 @@ export const errorCount = errors.results?.kind === "table"
           operationId: "threads.listShareLinks",
           summary: "List thread share links",
           description: "List active public share links for a thread."
+        }
+      }
+    },
+    shareLinks: {
+      get: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "threads.shareLinks.get",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "GET",
+            path: "/public/thread-shares/{id}",
+            tags: ["Threads"],
+            operationId: "threads.shareLinks.get",
+            summary: "Read a shared thread snapshot",
+            description: "Read a thread's shared transcript and cited issue cards without authentication. Unknown and revoked links return 404."
+          }
         }
       }
     },
@@ -9720,7 +10569,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Pull Requests"],
           operationId: "pullRequests.list",
           summary: "List pull requests",
-          description: "List pull requests that Sazabi opened, optionally filtered by status, repository, and requesting user."
+          description: "List pull requests that Sazabi opened, optionally filtered by status, repository, and requesting user. Omit projectId to list across readable projects in the active organization. Project-bound keys stay in their project."
         }
       }
     }
@@ -9775,7 +10624,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Issues"],
           operationId: "issues.list",
           summary: "List issues",
-          description: "List issues in a project newest first, optionally filtered by status, severity, type, category, component, or suspected-cause pull request. Takes no search text: to find issues by text, use issues.search."
+          description: "List issues newest first, optionally filtered by status, severity, type, category, component, or suspected-cause pull request. Omit projectId to list across every readable project in the active organization; a project-bound key stays in its project. Takes no search text: to find issues by text, use issues.search."
         }
       }
     },
@@ -9801,7 +10650,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Issues"],
           operationId: "issues.search",
           summary: "Search issues",
-          description: "Search issues in a project by text, best match first: ranked word and meaning search over name, description and reports, within the same filters as issues.list."
+          description: "Search issues by text, best match first: ranked word and meaning search over name, description and reports, within the same filters as issues.list. Omit projectId to search across every readable project in the active organization; a project-bound key stays in its project."
         }
       }
     },
@@ -11228,6 +12077,11 @@ export const errorCount = errors.results?.kind === "table"
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
+          },
+          browserHandoff: {
+            completedBy: "link-holder",
+            url: "checkoutUrl",
+            attemptId: "sessionId"
           }
         },
         route: {
@@ -11236,7 +12090,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Billing"],
           operationId: "billing.createCheckoutSession",
           summary: "Create a checkout session",
-          description: "Create a hosted Stripe Checkout session for first-time subscribe from the terminal. Requires a user credential with `billing:manage`."
+          description: "Create a hosted Stripe Checkout session for first-time subscribe from the terminal. Requires a user credential with `billing:manage`. Poll `billing.getCheckoutSessionStatus` with the returned session ID."
         }
       }
     },
@@ -11280,6 +12134,10 @@ export const errorCount = errors.results?.kind === "table"
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
+          },
+          browserHandoff: {
+            completedBy: "link-holder",
+            url: "portalUrl"
           }
         },
         route: {
@@ -11288,7 +12146,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Billing"],
           operationId: "billing.createPortalSession",
           summary: "Create a billing portal session",
-          description: "Create a Stripe Customer Portal session for updating the payment method. Requires a user credential with `billing:manage`."
+          description: "Create a Stripe Customer Portal session for updating the payment method. Requires a user credential with `billing:manage`. After the person finishes, check the payment method with `billing.getPaymentMethod`."
         }
       }
     },
@@ -11446,7 +12304,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Onboarding Tasks"],
           operationId: "tasks.list",
           summary: "List onboarding tasks",
-          description: "List all onboarding and setup tasks for a project, including their current completion status and a description of what is required to complete each task."
+          description: "List onboarding and setup tasks and their current status for one project, or for all readable projects in the active organization when no project is selected."
         }
       }
     },
@@ -11659,7 +12517,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Recommendations"],
           operationId: "recommendations.list",
           summary: "List recommendations",
-          description: "List a project's configuration recommendations (data sources, MCP connectors, sandbox CLIs, integrations, and unlinked repositories) with each item's live connection status."
+          description: "List configuration recommendations (data sources, MCP connectors, sandbox CLIs, integrations, and unlinked repositories) with each item's live connection status. Omit projectId to list across readable projects in the active organization. Project-bound keys stay in their project."
         }
       }
     }
@@ -11687,7 +12545,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Sensors"],
           operationId: "sensors.list",
           summary: "List sensors",
-          description: "List the sensors that watch a project's logs, with each one's name, description and status."
+          description: "List sensors in one project, or in every readable project in the active organization when projectId is omitted. Project-bound credentials stay in their own project."
         }
       }
     },
@@ -11741,7 +12599,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Signals"],
           operationId: "signals.list",
           summary: "List signals",
-          description: "List a project's signals, newest first, filtered by type, sensor or creation time."
+          description: "List signals newest first, optionally filtered by type, sensor or creation time. Without a project filter, lists all readable projects in the active organization. A project-bound credential stays in its own project."
         }
       }
     },
@@ -11821,7 +12679,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Repos"],
           operationId: "repos.list",
           summary: "List repositories",
-          description: "List the repositories available to a project — every repository reachable through the organization's GitHub App installations, the caller's personal forge connections, and integrations — with each one's linked status. Archived repositories are hidden unless includeArchived is set or the repository is already linked."
+          description: "List repositories reachable through organization installations, personal forge connections, and integrations. Without a project ID, list each readable project in the active organization with its own link status and base branch. A project-bound credential stays in its project. Archived repositories are hidden unless includeArchived is set or the repository is linked to that project."
         }
       }
     },
@@ -11877,6 +12735,62 @@ export const errorCount = errors.results?.kind === "table"
           successStatus: 204
         }
       }
+    },
+    branches: {
+      list: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "repos.branches.list",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: true,
+              destructiveHint: false,
+              idempotentHint: true,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "GET",
+            path: "/repos/{repoId}/branches",
+            tags: ["Repos"],
+            operationId: "repos.branches.list",
+            summary: "List a linked repository's branches",
+            description: "List branches for a linked GitHub repository through its connected access source. Requires project read permission."
+          }
+        }
+      }
+    },
+    baseBranch: {
+      update: {
+        "~orpc": {
+          errorMap: {},
+          meta: {
+            operationId: "repos.baseBranch.update",
+            backend: "api",
+            pagination: "none",
+            async: "sync",
+            examples: [],
+            mcpSafety: {
+              readOnlyHint: false,
+              destructiveHint: true,
+              idempotentHint: false,
+              openWorldHint: false
+            }
+          },
+          route: {
+            method: "PATCH",
+            path: "/repos/{repoId}/base-branch",
+            tags: ["Repos"],
+            operationId: "repos.baseBranch.update",
+            summary: "Update a linked repository's base branch",
+            description: "Set an existing GitHub branch as the base branch for a linked repository. Pass null to follow the repository's default branch on any forge. Requires project settings write permission."
+          }
+        }
+      }
     }
   },
   components: {
@@ -11902,7 +12816,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Components"],
           operationId: "components.list",
           summary: "List components",
-          description: "List components in a project. Request status to get a project-wide summary and up to 1,000 components in one response, with each component's status at the end of the window and its operational percentage over the window. The status window can be at most 7 days long and defaults to the 7 days ending now."
+          description: "List components in one project or every readable project in the active organization. Request status to get a summary and up to 1,000 components in one response, with each component's status at the end of the window and its operational percentage over the window. The status window can be at most 7 days long and defaults to the 7 days ending now."
         }
       }
     },
@@ -12217,7 +13131,7 @@ export const errorCount = errors.results?.kind === "table"
             tags: ["Components"],
             operationId: "components.incidents.list",
             summary: "List status-page issues",
-            description: "List status-page issues in a project."
+            description: "List status-page issues across all readable projects in the active organization, or restrict results with projectId. A project-bound key stays in its own project."
           }
         }
       }
@@ -12252,17 +13166,25 @@ export const errorCount = errors.results?.kind === "table"
 };
 
 // src/index.ts
+var generatedContract = public_api_client_contract_gen_default;
+var ownProperty = (value, key) => typeof value === "object" && value !== null && Object.hasOwn(value, key) ? value[key] : undefined;
+var browserHandoffFor = (operationId) => {
+  const node = operationId.split(".").reduce(ownProperty, generatedContract);
+  const metadata = ownProperty(ownProperty(node, "~orpc"), "meta");
+  return ownProperty(metadata, "browserHandoff");
+};
 var DEFAULT_API_BASE_URL2 = "https://api.sazabi.com";
 var DEFAULT_AUTH_API_BASE_URL = "https://api.platform.sazabi.com";
 var DEFAULT_DEVICE_CLIENT_ID = "sazabi-cli";
 var DEVICE_CODE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:device_code";
 var createClient = (options) => {
-  const raw = createORPCClient(new OpenAPILink(public_api_client_contract_gen_default, {
+  const raw = createORPCClient(new OpenAPILink(generatedContract, {
     url: withApiVersion2(options.apiBaseUrl ?? DEFAULT_API_BASE_URL2),
     headers: async () => {
-      const headers = new Headers({
-        authorization: `Bearer ${await options.credentialProvider.getToken()}`
-      });
+      const headers = new Headers;
+      const token = await options.credentialProvider.getToken();
+      if (token)
+        headers.set("authorization", `Bearer ${token}`);
       if (options.clientSource) {
         headers.set("x-sazabi-client-source", options.clientSource);
       }
@@ -12277,6 +13199,18 @@ var createClient = (options) => {
       return headers;
     },
     fetch: options.fetch,
+    ...options.refuseBrowserHandoffs ? {
+      interceptors: [
+        (interceptor) => {
+          if (browserHandoffFor(interceptor.path.join("."))) {
+            throw new ORPCError2("BROWSER_HANDOFF_DISABLED", {
+              message: "This operation requires a person to finish in a browser, and browser handoffs are disabled."
+            });
+          }
+          return interceptor.next();
+        }
+      ]
+    } : {},
     customErrorResponseBodyDecoder: (body, response) => {
       const apiError = toApiErrorPayload(body);
       if (!apiError) {
@@ -12298,7 +13232,7 @@ var createClient = (options) => {
           ...apiError.planSlug !== undefined ? { planSlug: apiError.planSlug } : {},
           ...apiError.limit !== undefined ? { limit: apiError.limit } : {},
           ...apiError.current !== undefined ? { current: apiError.current } : {},
-          ...apiError.actionPath !== undefined ? { actionPath: apiError.actionPath } : {},
+          ...apiError.actionCommand !== undefined ? { actionCommand: apiError.actionCommand } : {},
           ...apiError.retryAfterSeconds !== undefined ? { retryAfterSeconds: apiError.retryAfterSeconds } : {},
           ...apiError.issues !== undefined ? { issues: apiError.issues } : {},
           ...apiError.diagnostics !== undefined ? { diagnostics: apiError.diagnostics } : {},
@@ -12329,6 +13263,32 @@ var createClient = (options) => {
   return {
     raw,
     me: async () => raw.me({}),
+    account: {
+      security: { get: () => raw.account.security.get({}) },
+      stepUp: {
+        create: (input) => raw.account.stepUp.create(input),
+        emailCode: {
+          create: (input) => raw.account.stepUp.emailCode.create(input)
+        }
+      },
+      password: {
+        update: (input) => raw.account.password.update(input),
+        create: (input) => raw.account.password.create(input)
+      },
+      twoFactor: {
+        enable: (input) => raw.account.twoFactor.enable(input),
+        verify: (input) => raw.account.twoFactor.verify(input),
+        disable: (input) => raw.account.twoFactor.disable(input),
+        backupCodes: {
+          get: (input) => raw.account.twoFactor.backupCodes.get(input),
+          create: (input) => raw.account.twoFactor.backupCodes.create(input)
+        }
+      }
+    },
+    sso: {
+      domains: { update: (input) => raw.sso.domains.update(input) },
+      breakGlass: { setOwners: (input) => raw.sso.breakGlass.setOwners(input) }
+    },
     artifacts: {
       list: async (input = {}) => raw.artifacts.list(await resolveProjectScopedInput(options.credentialProvider, input)),
       listIssueArtifacts: async (input) => raw.artifacts.listIssueArtifacts(input),
@@ -12341,7 +13301,7 @@ var createClient = (options) => {
       }
     },
     dashboards: {
-      list: async (input = {}) => raw.dashboards.list(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.list")),
+      list: async (input = {}) => raw.dashboards.list(await resolveProjectScopedInput(options.credentialProvider, input)),
       get: async (input) => raw.dashboards.get(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.get")),
       validate: async (input) => raw.dashboards.validate(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.validate")),
       create: async (input) => raw.dashboards.create(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "dashboards.create")),
@@ -12362,7 +13322,7 @@ var createClient = (options) => {
       surfaces: raw.statusPages.surfaces,
       reports: raw.statusPages.reports,
       public: raw.statusPages.public,
-      list: async (input = {}) => raw.statusPages.list(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "statusPages.list")),
+      list: async (input = {}) => raw.statusPages.list(await resolveProjectScopedInput(options.credentialProvider, input)),
       create: async (input) => raw.statusPages.create(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "statusPages.create"))
     },
     logs: {
@@ -12492,8 +13452,8 @@ var createClient = (options) => {
       }
     },
     search: {
-      threads: async (input) => raw.search.threads(await resolveProjectScopedInput(options.credentialProvider, input)),
-      messages: async (input) => raw.search.messages(await resolveProjectScopedInput(options.credentialProvider, input))
+      threads: async (input) => raw.search.threads(input),
+      messages: async (input) => raw.search.messages(input)
     },
     projects: {
       getIssueDetectionSettings: async (input) => raw.projects.getIssueDetectionSettings(input),
@@ -12501,10 +13461,6 @@ var createClient = (options) => {
       codeReviewSettings: {
         get: async (input) => raw.projects.codeReviewSettings.get(input),
         update: async (input) => raw.projects.codeReviewSettings.update(input)
-      },
-      dailyRecapSettings: {
-        get: async (input) => raw.projects.dailyRecapSettings.get(input),
-        update: async (input) => raw.projects.dailyRecapSettings.update(input)
       },
       members: {
         list: async (input) => raw.projects.members.list(input),
@@ -12530,8 +13486,12 @@ var createClient = (options) => {
       list: async (input) => raw.messages.list(input),
       append: async (input) => createDeferredHandle(raw, await raw.messages.append(resolveAppendMessageInput(input)))
     },
+    attachments: {
+      create: async (input) => raw.attachments.create(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+      register: async (input) => raw.attachments.register(await resolveOrganizationScopedInput(options.credentialProvider, input))
+    },
     threads: {
-      list: async (input = {}) => raw.threads.list(await resolveListThreadsInput(options.credentialProvider, input)),
+      list: async (input = {}) => raw.threads.list(input),
       get: async (input) => raw.threads.get(input),
       getStatus: async (input) => raw.threads.getStatus(input),
       stop: async (input) => raw.threads.stop(input),
@@ -12541,11 +13501,12 @@ var createClient = (options) => {
       setVisibility: async (input) => raw.threads.setVisibility(input),
       createShareLink: async (input) => raw.threads.createShareLink(input),
       listShareLinks: async (input) => raw.threads.listShareLinks(input),
+      shareLinks: { get: raw.threads.shareLinks.get },
       revokeShareLink: async (input) => raw.threads.revokeShareLink(input),
       stream: async (input) => agentStreams.streamThread(input)
     },
     runs: {
-      list: async (input = {}) => raw.runs.list(await resolveListRunsInput(options.credentialProvider, input)),
+      list: async (input = {}) => raw.runs.list(input),
       listForThread: async (input) => raw.runs.listForThread(input),
       get: async (input) => raw.runs.get(input),
       cancel: async (input) => raw.runs.cancel(input),
@@ -12593,9 +13554,31 @@ var createClient = (options) => {
       beginConnect: async (input) => raw.connectedAccounts.beginConnect(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "connectedAccounts.beginConnect")),
       getConnectAttempt: async (input) => raw.connectedAccounts.getConnectAttempt(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "connectedAccounts.getConnectAttempt")),
       list: async (input = {}) => raw.connectedAccounts.list(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "connectedAccounts.list")),
+      update: async (input) => raw.connectedAccounts.update(input),
       disconnect: async (input) => raw.connectedAccounts.disconnect(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "connectedAccounts.disconnect"))
     },
     integrations: {
+      settings: {
+        get: async (input) => raw.integrations.settings.get(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+        options: async (input) => raw.integrations.settings.options(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+        update: async (input) => raw.integrations.settings.update(await resolveOrganizationScopedInput(options.credentialProvider, input))
+      },
+      services: {
+        list: async (input) => raw.integrations.services.list(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+        add: async (input) => raw.integrations.services.add(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+        setDefault: async (input) => raw.integrations.services.setDefault(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+        rotateKey: async (input) => raw.integrations.services.rotateKey(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+        remove: async (input) => raw.integrations.services.remove(await resolveOrganizationScopedInput(options.credentialProvider, input))
+      },
+      test: async (input) => raw.integrations.test(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+      codexDeviceLogin: {
+        create: async (input) => raw.integrations.codexDeviceLogin.create(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.codexDeviceLogin.create"))
+      },
+      channelCatalogs: {
+        refreshes: {
+          create: async (input) => raw.integrations.channelCatalogs.refreshes.create(await resolveOrganizationScopedInput(options.credentialProvider, input))
+        }
+      },
       listProviders: async (input = {}) => raw.integrations.listProviders(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.listProviders")),
       listConnections: async (input = {}) => raw.integrations.listConnections(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.listConnections")),
       getConnection: async (input) => raw.integrations.getConnection(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.getConnection")),
@@ -12690,10 +13673,14 @@ var createClient = (options) => {
         limit: 50,
         ...input
       })),
-      get: async (input) => raw.supportTickets.get(await resolveOrganizationScopedInput(options.credentialProvider, input))
+      get: async (input) => raw.supportTickets.get(await resolveOrganizationScopedInput(options.credentialProvider, input)),
+      reply: async (input) => raw.supportTickets.reply(await resolveOrganizationScopedInput(options.credentialProvider, input))
     },
     scripts: {
-      list: async (input = {}) => raw.scripts.list(await resolveProjectScopedInput(options.credentialProvider, input)),
+      list: async (input = {}) => {
+        const scoped = await resolveProjectScopedInput(options.credentialProvider, input);
+        return raw.scripts.list(scoped.projectId ? scoped : await resolveOrganizationScopedInput(options.credentialProvider, scoped));
+      },
       get: async (input) => raw.scripts.get(await resolveProjectScopedInput(options.credentialProvider, input)),
       create: async (input) => raw.scripts.create(await resolveProjectScopedInput(options.credentialProvider, input)),
       update: async (input) => raw.scripts.update(await resolveProjectScopedInput(options.credentialProvider, input)),
@@ -12751,7 +13738,7 @@ var createClient = (options) => {
       list: async (input = {}) => raw.pullRequests.list(await resolveProjectScopedInput(options.credentialProvider, input))
     },
     components: {
-      list: async (input = {}) => raw.components.list(await resolveProjectScopedInput(options.credentialProvider, input)),
+      list: (input = {}) => raw.components.list(input),
       get: async (input) => raw.components.get(input),
       register: async (input) => raw.components.register(await resolveProjectScopedInput(options.credentialProvider, input)),
       deregister: async (input) => raw.components.deregister(input),
@@ -12799,7 +13786,10 @@ var createClient = (options) => {
       getPaymentMethod: async (input = {}) => raw.billing.getPaymentMethod(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "billing.getPaymentMethod"))
     },
     tasks: {
-      list: async (input = {}) => raw.tasks.list(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "tasks.list")),
+      list: async (input = {}) => {
+        const scoped = await resolveProjectScopedInput(options.credentialProvider, input);
+        return raw.tasks.list(scoped.projectId ? scoped : await resolveOrganizationScopedInput(options.credentialProvider, scoped));
+      },
       skip: async (input) => raw.tasks.skip(await resolveOrganizationScopedInput(options.credentialProvider, await resolveProjectScopedInput(options.credentialProvider, input))),
       unskip: async (input) => raw.tasks.unskip(await resolveOrganizationScopedInput(options.credentialProvider, await resolveProjectScopedInput(options.credentialProvider, input))),
       create: async (input) => createTrackerTask(input, "tasks.create"),
@@ -12812,11 +13802,6 @@ var createClient = (options) => {
     recommendations: {
       list: async (input = {}) => raw.recommendations.list(await resolveProjectScopedInput(options.credentialProvider, input))
     },
-    recaps: {
-      list: async (input = {}) => raw.recaps.list(await resolveProjectScopedInput(options.credentialProvider, input)),
-      get: async (input) => raw.recaps.get(await resolveProjectScopedInput(options.credentialProvider, input)),
-      render: async (input = {}) => raw.recaps.render(await resolveProjectScopedInput(options.credentialProvider, input))
-    },
     connections: {
       attention: {
         list: async (input = {}) => raw.connections.attention.list(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "connections.attention.list"))
@@ -12825,20 +13810,25 @@ var createClient = (options) => {
         list: async () => raw.connections.accountAttention.list({})
       }
     },
-    profile: { update: async (input) => raw.profile.update(input) },
+    profile: { update: (input) => raw.profile.update(input) },
+    phoneNumber: {
+      get: () => raw.phoneNumber.get({}),
+      create: (input) => raw.phoneNumber.create(input),
+      verify: (input) => raw.phoneNumber.verify(input),
+      remove: () => raw.phoneNumber.remove({})
+    },
     notificationPreferences: {
       list: async () => raw.notificationPreferences.list({}),
       update: async (input) => raw.notificationPreferences.update(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "notificationPreferences.update"))
-    },
-    deploys: {
-      create: async (input) => raw.deploys.create(await resolveProjectScopedInput(options.credentialProvider, input)),
-      list: async (input = {}) => raw.deploys.list(await resolveProjectScopedInput(options.credentialProvider, input))
     },
     accountMetrics: {
       get: async (input) => raw.accountMetrics.get(await resolveOrganizationScopedInput(options.credentialProvider, input))
     },
     sensors: {
-      list: async (input = {}) => raw.sensors.list(await resolveProjectScopedInput(options.credentialProvider, input)),
+      list: async (input = {}) => {
+        const scoped = await resolveProjectScopedInput(options.credentialProvider, input);
+        return raw.sensors.list(scoped.projectId ? scoped : await resolveOrganizationScopedInput(options.credentialProvider, scoped));
+      },
       get: async (input) => raw.sensors.get(await resolveProjectScopedInput(options.credentialProvider, input))
     },
     signals: {
@@ -12849,7 +13839,21 @@ var createClient = (options) => {
       getUsage: async (input = {}) => raw.repos.getUsage(await resolveProjectScopedInput(options.credentialProvider, input)),
       list: async (input = {}) => raw.repos.list(await resolveProjectScopedInput(options.credentialProvider, input)),
       add: async (input) => raw.repos.add(await resolveProjectScopedInput(options.credentialProvider, input)),
-      remove: async (input) => raw.repos.remove(await resolveProjectScopedInput(options.credentialProvider, input))
+      remove: async (input) => raw.repos.remove(await resolveProjectScopedInput(options.credentialProvider, input)),
+      branches: {
+        list: async (input) => raw.repos.branches.list(await resolveProjectScopedInput(options.credentialProvider, input))
+      },
+      baseBranch: {
+        update: async (input) => raw.repos.baseBranch.update(await resolveProjectScopedInput(options.credentialProvider, input))
+      }
+    },
+    alertRules: {
+      list: async (input = {}) => raw.alertRules.list(await resolveProjectScopedInput(options.credentialProvider, input)),
+      options: async (input = {}) => raw.alertRules.options(await resolveProjectScopedInput(options.credentialProvider, input)),
+      get: async (input) => raw.alertRules.get(await resolveProjectScopedInput(options.credentialProvider, input)),
+      create: async (input) => raw.alertRules.create(await resolveProjectScopedInput(options.credentialProvider, input)),
+      update: async (input) => raw.alertRules.update(await resolveProjectScopedInput(options.credentialProvider, input)),
+      delete: async (input) => raw.alertRules.delete(await resolveProjectScopedInput(options.credentialProvider, input))
     },
     notificationDeliveryRules: {
       list: async (input = {}) => raw.notificationDeliveryRules.list(await resolveProjectScopedInput(options.credentialProvider, input)),
@@ -13014,14 +14018,6 @@ var resolveRequiredProjectScopedInput = async (credentialProvider, input, operat
   }
   return { ...input, projectId };
 };
-var resolveListThreadsInput = async (credentialProvider, input) => {
-  const projectId = input.projectId ?? await credentialProvider.getProjectId?.();
-  return projectId ? { ...input, projectId } : input;
-};
-var resolveListRunsInput = async (credentialProvider, input) => {
-  const projectId = input.projectId ?? await credentialProvider.getProjectId?.();
-  return projectId ? { ...input, projectId } : input;
-};
 var resolveCreateThreadInput = async (credentialProvider, input) => {
   const projectId = input.projectId ?? await credentialProvider.getProjectId?.();
   return projectId ? { ...input, projectId } : input;
@@ -13030,6 +14026,7 @@ var resolveAppendMessageInput = (input) => {
   return {
     threadId: input.threadId,
     message: input.message,
+    ...input.attachmentIds ? { attachmentIds: input.attachmentIds } : {},
     ...input.delivery ? { delivery: input.delivery } : {},
     wait: input.wait ?? true,
     timeoutSeconds: input.timeoutSeconds ?? 20
@@ -13057,7 +14054,7 @@ var toApiErrorPayload = (value) => {
     ...typeof record.planSlug === "string" || record.planSlug === null ? { planSlug: record.planSlug } : {},
     ...typeof record.limit === "boolean" || typeof record.limit === "string" || typeof record.limit === "number" || record.limit === null ? { limit: record.limit } : {},
     ...typeof record.current === "number" ? { current: record.current } : {},
-    ...typeof record.actionPath === "string" ? { actionPath: record.actionPath } : {},
+    ...typeof record.actionCommand === "string" ? { actionCommand: record.actionCommand } : {},
     ...typeof record.retryAfterSeconds === "number" ? { retryAfterSeconds: record.retryAfterSeconds } : {},
     ...Array.isArray(record.issues) ? { issues: toApiErrorIssues(record.issues) } : {},
     ...toApiErrorDetails(record.details),
@@ -13167,8 +14164,10 @@ export {
   ProgressStreamEventSchema,
   PublicAgentStreamEventSchema,
   PublicAgentStreamEventTypeSchema,
+  browserHandoffFor,
   createClient,
   forwardLogsExamples,
+  pendingHandoff,
   pollDeviceAuthorization,
   startDeviceAuthorization
 };

@@ -6,17 +6,16 @@
  * owner, and the owner resolves the input id to one live record and hands the
  * handler only what that record names, so the handler cannot name another
  * record. Each kind is the record the link names, the input key that holds
- * its id, and the surface that forwards it. The list is closed; a new share
+ * its id, and the surfaces that forward it. The list is closed; a new share
  * link is a new kind here, recorded with its ruling.
  */
 export declare const SHARE_LINK_KINDS: {
     /**
-     * A thread's snapshot, as services/api's `snapshots.get` and
-     * `snapshots.streamingStatus` answer it today: the `snapshots` row is the
-     * link, and a deleted row is a revoked link.
+     * A thread's snapshot, read on the dashboard and public API. The
+     * `snapshots` row is the link, and a deleted row is a revoked link.
      */
     readonly snapshot: {
-        readonly surface: "dashboard";
+        readonly surfaces: readonly ["dashboard", "public_api"];
         readonly idKey: "id";
     };
     /**
@@ -27,7 +26,7 @@ export declare const SHARE_LINK_KINDS: {
      * only that page's published content.
      */
     readonly status_page: {
-        readonly surface: "public_api";
+        readonly surfaces: readonly ["public_api"];
         readonly idKey: "slug";
     };
 };

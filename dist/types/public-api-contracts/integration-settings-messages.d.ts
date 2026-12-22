@@ -1,0 +1,1 @@
+export declare const CHAT_SETTINGS_FLAGS_MESSAGE = "Slack, Microsoft Teams and Discord connections use --default-project, --clear-default-project, --automatic-responses and --acknowledgement; --data, --data-file and --schema are for other connections.";

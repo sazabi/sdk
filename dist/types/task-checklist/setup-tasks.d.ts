@@ -60,18 +60,6 @@ export declare const SETUP_TASKS: readonly [{
     readonly description: "Connect a sandbox CLI so agents can use your infrastructure and deployment tooling from inside the agent sandbox during investigations.";
     readonly instructions: "Go to Settings > Sandbox and connect a CLI. Sazabi validates the credentials and makes the CLI available in every agent sandbox for this project.";
     readonly category: "setup";
-}, {
-    readonly id: "explore_integrations";
-    readonly label: "Explore integrations";
-    readonly description: "Visit the integrations page to discover available third-party integrations for your project.";
-    readonly instructions: "Go to Settings > Integrations to browse the available integrations. Click any integration to view setup instructions and connect it to your project.";
-    readonly category: "setup";
-}, {
-    readonly id: "visit_status_page";
-    readonly label: "Visit components page";
-    readonly description: "Visit your project's Components page to see the health of each component Sazabi tracks and the issues affecting it.";
-    readonly instructions: "Click Components in the project navigation sidebar to open the page.";
-    readonly category: "setup";
 }];
 /** The setup card ids, as a literal union for per-surface maps. */
 export type SetupTaskKey = (typeof SETUP_TASKS)[number]["id"];

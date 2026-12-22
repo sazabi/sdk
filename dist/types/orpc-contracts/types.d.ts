@@ -1,11 +1,12 @@
 import type { AnySchema, ContractProcedure, InferSchemaInput, InferSchemaOutput, Route } from "@orpc/contract";
+import type { BrowserHandoff } from "./browser-handoff.js";
 import type { FleetJobKind } from "./fleet-job.js";
 import type { PublicReadKind } from "./public-read.js";
 import type { ShareLinkKind } from "./share-link.js";
 import type { SignedOAuthStateKind } from "./signed-oauth-state.js";
 import type { VendorLookupKind } from "./vendor-lookup.js";
 export type OperationPagination = "none" | "cursor" | "page";
-export type OperationAsyncMode = "sync" | "deferred" | "returns-redirect-url" | "websocket";
+export type OperationAsyncMode = "sync" | "deferred" | "websocket";
 /** MCP safety hints for clients that present approval decisions. */
 export interface OperationMcpSafety {
     readOnlyHint: boolean;
@@ -21,6 +22,7 @@ export interface OperationRouteDefinition {
     successDescription?: Route["successDescription"];
     deprecated?: Route["deprecated"];
     inputStructure?: Route["inputStructure"];
+    spec?: Route["spec"];
 }
 export interface OperationExample<InputValue, OutputValue> {
     name: string;
@@ -232,6 +234,7 @@ export interface OperationContractMetadata<TBackend extends string = string> {
      * their HTTP verb must declare the correct values here.
      */
     mcpSafety?: OperationMcpSafety;
+    browserHandoff?: BrowserHandoff;
 }
 export interface OperationDefinition<InputSchema extends AnySchema, OutputSchema extends AnySchema, TBackend extends string = string> {
     operationId: string;
@@ -260,6 +263,7 @@ export interface OperationDefinition<InputSchema extends AnySchema, OutputSchema
     published?: false;
     /** Caller-facing safety hints; authorization remains in the owner. */
     mcpSafety?: Partial<OperationMcpSafety>;
+    browserHandoff?: BrowserHandoff<Extract<keyof InferSchemaOutput<OutputSchema>, string> | (unknown extends InferSchemaOutput<OutputSchema> ? string : never)>;
     /**
      * True when every call needs the user's explicit confirmation before it
      * runs. The hosted MCP server asks through MCP elicitation and refuses a

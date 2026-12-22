@@ -40,7 +40,7 @@ export { ONBOARDING_CARD_BY_ID, ONBOARDING_FLOW, ONBOARDING_TASKS, type Onboardi
 export { SAMPLE_ISSUE, SAMPLE_ISSUE_CARD_ID, SAMPLE_ISSUE_INTRO, type SampleIssueStatus, } from "./sample-issue.js";
 export { SETUP_TASKS, type SetupTaskKey } from "./setup-tasks.js";
 export { applicabilityFor, CARDS_WITHOUT_BACK, COMMITMENT_FLOW_ENTRIES, dependenciesFor, isSkippable, isTaskSkippedInLedger, type OrgTaskSkipLedger, SKIPPABLE_TASKS, TASK_APPLICABILITY, TASK_APPLICABILITY_RULES, TASK_DEPENDENCIES, type TaskApplicabilityRule, TASKS_WITH_SKIP_LEDGER, } from "./rules.js";
-export declare const TASK_KEYS: readonly ["set_up_billing", "connect_github_account", "install_github_app", "configure_code_search", "install_slack_app", "configure_slack_alerts", "join_slack_connect_channel", "trigger_sample_issue", "invite_team", "connect_log_sources", "add_mcp_connectors", "install_cli", "customize_sandbox", "send_message", "explore_integrations", "visit_status_page", "configure_auto_top_up"];
+export declare const TASK_KEYS: readonly ["set_up_billing", "connect_github_account", "install_github_app", "configure_code_search", "install_slack_app", "configure_slack_alerts", "join_slack_connect_channel", "trigger_sample_issue", "invite_team", "connect_log_sources", "add_mcp_connectors", "install_cli", "customize_sandbox", "send_message", "configure_auto_top_up"];
 export type TaskKey = (typeof TASK_KEYS)[number];
 /** Task keys written to org_task_completions. */
 export declare const ORG_TASK_KEYS: readonly ["set_up_billing", "connect_github_account", "install_github_app", "install_slack_app", "configure_slack_alerts", "join_slack_connect_channel", "invite_team", "add_mcp_connectors", "configure_auto_top_up"];
@@ -56,7 +56,7 @@ export type ProjectTaskKey = (typeof PROJECT_TASK_KEYS)[number];
  * alone, with no live check, and a key-based caller (no person) gets no row.
  * The three scope lists are disjoint.
  */
-export declare const USER_TASK_KEYS: readonly ["install_cli", "send_message", "explore_integrations", "visit_status_page"];
+export declare const USER_TASK_KEYS: readonly ["install_cli", "send_message"];
 export type UserTaskKey = (typeof USER_TASK_KEYS)[number];
 /**
  * Who a task's completion belongs to: one person, the whole organization, or
@@ -301,13 +301,6 @@ export type TaskChecklistStatus = {
         installCli: boolean;
         customizeSandbox: boolean;
         sendMessage: boolean;
-        exploreIntegrations: boolean;
-        /**
-         * Whether the viewer visited the Components page, or `null` when the
-         * `components-page` flag hides that page and they never visited it, which
-         * hides the task from the checklist.
-         */
-        visitStatusPage: boolean | null;
         /**
          * Whether auto top-up (automatic reload) is enabled, or `null` when the
          * task is not applicable to this organization (no active credit-balance

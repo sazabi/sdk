@@ -23,37 +23,37 @@ export declare const ONBOARDING_CARDS: readonly [{
     readonly id: "set_up_billing";
     readonly label: "Choose a plan";
     readonly description: "Choose the plan your organization starts on.";
-    readonly instructions: "Select one of the plans shown. Paid plans complete checkout before you continue.";
+    readonly instructions: "Run `sazabi onboarding steps get set_up_billing` to see the available plans and checkout instructions.";
     readonly category: "onboarding";
 }, {
     readonly id: "connect_github_account";
     readonly label: "Connect GitHub account";
     readonly description: "Link your personal GitHub login so code search can list the repositories you have access to.";
-    readonly instructions: "Go to Settings > Connected accounts and connect GitHub. You will be redirected to GitHub to authorize your personal account.";
+    readonly instructions: "Run 'sazabi connected-accounts connect github'. Authorize your personal account in the browser.";
     readonly category: "onboarding";
 }, {
     readonly id: "install_github_app";
     readonly label: "Install GitHub App";
     readonly description: "Install the Sazabi GitHub App on your GitHub organization to enable code search, pull request mention handling, and repository-triggered agent runs.";
-    readonly instructions: "Go to Settings > Integrations and connect GitHub (install the Sazabi GitHub App on your GitHub organization).";
+    readonly instructions: "Run `sazabi integrations connect github` and authorize the Sazabi GitHub App for your organization.";
     readonly category: "onboarding";
 }, {
     readonly id: "configure_code_search";
     readonly label: "Configure code search";
     readonly description: "Link at least one GitHub repository to your project so agents can search and read your codebase during investigations.";
-    readonly instructions: "Go to Settings > Code and click 'Add' under Git repositories. Select the GitHub repositories you want agents to have access to.";
+    readonly instructions: "Run `sazabi repos add <owner/name>` for each repository you want agents to access.";
     readonly category: "onboarding";
 }, {
     readonly id: "install_slack_app";
     readonly label: "Install Slack App";
     readonly description: "Connect Slack so your team receives issue alerts and can trigger agent runs from chat.";
-    readonly instructions: "Go to Settings > Integrations and connect Slack. You will be redirected to authorize the Sazabi app on your workspace.";
+    readonly instructions: "Run `sazabi integrations connect slack` and authorize the Sazabi app for your workspace.";
     readonly category: "onboarding";
 }, {
     readonly id: "configure_slack_alerts";
     readonly label: "Configure Slack alerts";
     readonly description: "Select a Slack channel to receive issue alerts and agent summaries when something goes wrong in production.";
-    readonly instructions: "Go to Settings > Notifications under Project and select a Slack channel for issue alerts. Sazabi will post issue alerts and agent summaries to that channel.";
+    readonly instructions: "Run `sazabi onboarding steps get configure_slack_alerts` for the commands to choose a Slack channel and route issue alerts to it.";
     readonly category: "onboarding";
 }, {
     readonly id: "join_slack_connect_channel";
@@ -65,7 +65,7 @@ export declare const ONBOARDING_CARDS: readonly [{
     readonly id: "trigger_sample_issue";
     readonly label: "Resolve your first issue";
     readonly description: "Resolve a test issue to see how Sazabi presents an incident: what happened, why it happened, and how to fix it. This shows you the shape of a real issue before your own telemetry produces one.";
-    readonly instructions: "Open the 'Resolve your first issue' step during onboarding and resolve the test issue Sazabi created with your first project. From the CLI, 'sazabi onboarding' shows that test issue; run 'sazabi onboarding steps complete trigger_sample_issue' to resolve it.";
+    readonly instructions: "Run `sazabi onboarding steps get trigger_sample_issue` to read the test issue. Run `sazabi onboarding steps complete trigger_sample_issue` to resolve it.";
     readonly category: "onboarding";
 }];
 /**

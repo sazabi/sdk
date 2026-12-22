@@ -55,7 +55,7 @@ export declare const tableDatasetSchema: z.ZodPipe<z.ZodUnknown, z.ZodObject<{
         id: z.ZodString;
         query: z.ZodOptional<z.ZodObject<{
             version: z.ZodLiteral<2>;
-            predicate: z.ZodType<import("../log-query/index.js").PredicateTree<{
+            predicate: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -76,7 +76,7 @@ export declare const tableDatasetSchema: z.ZodPipe<z.ZodUnknown, z.ZodObject<{
             } | {
                 kind: "key";
                 key: string;
-            }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+            }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                 kind: "body_json";
                 path: string[];
             } | {
@@ -313,7 +313,7 @@ export declare const tableDatasetSchema: z.ZodPipe<z.ZodUnknown, z.ZodObject<{
                 }>;
             }, z.core.$strict>, z.ZodObject<{
                 op: z.ZodLiteral<"ratio">;
-                numerator: z.ZodType<import("../log-query/index.js").PredicateTree<{
+                numerator: z.ZodType<import("../log-query-protocol/index.js").PredicateTree<{
                     kind: "body_json";
                     path: string[];
                 } | {
@@ -334,7 +334,7 @@ export declare const tableDatasetSchema: z.ZodPipe<z.ZodUnknown, z.ZodObject<{
                 } | {
                     kind: "key";
                     key: string;
-                }>, unknown, z.core.$ZodTypeInternals<import("../log-query/index.js").PredicateTree<{
+                }>, unknown, z.core.$ZodTypeInternals<import("../log-query-protocol/index.js").PredicateTree<{
                     kind: "body_json";
                     path: string[];
                 } | {

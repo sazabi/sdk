@@ -463,4 +463,3 @@ export declare const universalChartArtifactFileSchema: z.ZodDiscriminatedUnion<[
         title: z.ZodOptional<z.ZodString>;
     }, z.core.$strict>;
 }, z.core.$strict>], "type">;
-export type UniversalChartArtifactFile = z.infer<typeof universalChartArtifactFileSchema>;

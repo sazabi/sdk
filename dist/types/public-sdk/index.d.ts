@@ -1,9 +1,13 @@
 import type { ContractRouterClient, InferContractRouterInputs, InferContractRouterOutputs } from "@orpc/contract";
-import type { AgentDispatch, AgentDispatchProjectDefaultOutput, CancelAgentDispatchInput, GetAgentDispatchInput, CreateAgentDispatchInput, ListAgentDispatchesInput, ListAgentDispatchesOutput, ReplyAgentDispatchInput, SetAgentDispatchProjectDefaultInput, CreateWebhookInput, CreateWebhookOutput, DeleteArtifactInput, DeleteArtifactOutput, DeleteWebhookInput, DeleteWebhookOutput, DownloadArtifactDatasetsInput, DownloadArtifactDatasetsOutput, DownloadArtifactInput, DownloadArtifactOutput, EnableWebhookInput, EnableWebhookOutput, GetArtifactDatasetsInput, GetArtifactDatasetsOutput, GetArtifactInput, GetArtifactOutput, GetWebhookInput, GetWebhookOutput, ListArtifactsInput, ListArtifactsOutput, ListIssueArtifactsInput, ListIssueArtifactsOutput, ListWebhookDeliveriesInput, ListWebhookDeliveriesOutput, ListWebhooksInput, ListWebhooksOutput, RotateWebhookSecretInput, RotateWebhookSecretOutput, SubscribeWebhookInput, SubscribeWebhookOutput, TestWebhookInput, TestWebhookOutput, UnsubscribeWebhookInput, UnsubscribeWebhookOutput, UpdateWebhookInput, UpdateWebhookOutput, AddReposInput, AddReposOutput, GetRepoCapacityInput, GetRepoCapacityOutput, AddTeamMemberInput, AddTeamMemberOutput, AssignComponentTeamInput, AssignComponentTeamOutput, AutoTopUpSettings, BeginConnectedAccountConnectInput, BeginConnectedAccountConnectOutput, BeginIntegrationConnectInput, BeginIntegrationConnectOutput, BeginMcpOAuthInstallInput, BeginMcpOAuthInstallOutput, CancelRunInput, CancelRunOutput, ChangePlanInput, ChangePlanOutput, CheckoutSessionStatus, CommentOnTaskInput, CommentOnTaskOutput, CommentOnWorkItemInput, CommentOnWorkItemOutput, CommitComponentMergeInput, CommitComponentMergeOutput, CommitComponentReactivationInput, CommitComponentReactivationOutput, CreateCheckoutSessionInput, CreateCheckoutSessionOutput, CreateDeliveryRuleInput, CreateDeliveryRuleOutput, CreateTaskCreationRuleInput, CreateTaskCreationRuleOutput, DeleteTaskCreationRuleInput, DeleteTaskCreationRuleOutput, GetTaskCreationRuleInput, GetTaskCreationRuleOutput, ListTaskCreationRulesInput, ListTaskCreationRulesOutput, ReorderTaskCreationRulesInput, ReorderTaskCreationRulesOutput, GetTaskStatusMappingInput, GetTaskStatusMappingOutput, TaskStatusMappingOptionsInput, TaskStatusMappingOptionsOutput, UpdateTaskStatusMappingInput, UpdateTaskStatusMappingOutput, UpdateTaskCreationRuleInput, UpdateTaskCreationRuleOutput, CreateIntegrationConnectionInput, CreateIntegrationConnectionOutput, CreateIssueInput, CreateIssueOutput, CreateLogSourceInput, CreateLogSourceOutput, CreateLogStreamInput, CreateLogStreamOutput, CreateMcpConnectorInput, CreateMcpConnectorOutput, CreateSlackChannelInput, CreateSlackChannelOutput, CreatePortalSessionInput, CreatePortalSessionOutput, CreateProjectInput, CreateProjectMemoryInput, CreateProjectMemoryOutput, CreateProjectOutput, CreateProjectScriptInput, CreateProjectScriptOutput, CreatePublicKeyOutput, CreateSecretKeyInput, CreateSecretKeyOutput, CreateTeamInput, CreateTeamOutput, CreateThreadShareLinkInput, CreateThreadShareLinkOutput, CreateUserOrganizationInput, CreateUserOrganizationOutput, CreateTaskInput, CreateTaskOutput, CreateWorkItemInput, CreateWorkItemOutput, DeactivatePublicKeyInput, DeactivatePublicKeyOutput, DeleteDeliveryRuleInput, DeleteDeliveryRuleOutput, DeleteKeyOutput, DeleteLogSourceInput, DeleteLogSourceOutput, DeleteLogStreamInput, DeleteLogStreamOutput, DeleteProjectMemoryInput, DeleteProjectMemoryOutput, DeleteProjectScriptInput, DeleteProjectScriptOutput, DeleteSandboxEnvironmentVariableInput, DeleteSandboxEnvironmentVariableOutput, DeleteSandboxCliInput, DeleteSandboxCliOutput, DeleteSecretKeyInput, DeleteTeamInput, DeleteTeamOutput, DeliveryRuleOptionsOutput, DeregisterComponentInput, DeregisterComponentOutput, DisconnectConnectedAccountInput, DisconnectConnectedAccountOutput, DisconnectIntegrationConnectionInput, DisconnectIntegrationConnectionOutput, DisconnectMcpConnectorInput, EnsureLogForwardingPublicKeyInput, FinishOnboardingInput, FinishOnboardingOutput, FinishOnboardingSlackConnectInput, FinishOnboardingSlackConnectOutput, ForkThreadInput, ForkThreadOutput, GetRatedUsageInput, GetRatedUsageOutput, GetAccruedUsageChargesInput, GetAccruedUsageChargesOutput, GetAutoTopUpInput, GetBillingSummaryInput, GetBillingSummaryOutput, GetBillingUsageInput, GetBillingUsageOutput, GetCheckoutSessionStatusInput, GetComponentInput, GetComponentOutput, GetConnectedAccountConnectAttemptInput, GetConnectedAccountConnectAttemptOutput, GetIntegrationConnectAttemptInput, GetIntegrationConnectAttemptOutput, GetIntegrationConnectionInput, GetIntegrationConnectionOutput, GetIssueInput, GetIssueOutput, GetIssueAgentPromptInput, GetIssueAgentPromptOutput, ListIssueHistoryInput, ListIssueHistoryOutput, RequestIssueFixInput, RequestIssueFixOutput, MarkIssueReadInput, MarkIssueUnreadInput, IssueReadStateOutput, GetIssueRejectionContextInput, GetIssueRejectionContextOutput, GetKeyInput, GetLogSourceInput, GetLogSourceOutput, GetLogSourceDetailsInput, GetLogSourceDetailsOutput, GetLogStreamInput, GetLogStreamOutput, GetMcpConnectorDetailsInput, GetMcpConnectorDetailsOutput, GetMcpConnectorInput, GetMcpConnectorOutput, GetMcpOAuthInstallAttemptInput, GetMcpOAuthInstallAttemptOutput, GetOnboardingStateInput, GetOnboardingStateOutput, GetOrganizationInput, GetOrganizationOutput, GetPaymentMethodInput, GetProjectDetailsOutput, GetProjectInput, GetProjectMemoryInput, GetProjectMemoryOutput, GetProjectNotificationChannelsInput, GetProjectNotificationChannelsOutput, GetProjectScriptInput, GetProjectScriptOutput, GetSandboxEnvironmentVariableInput, GetSandboxEnvironmentVariableOutput, GetPublicKeyOutput, GetRunInput, GetRunOutput, GetSecretKeyInput, GetSecretKeyOutput, GetStatusTimelineInput, GetStatusTimelineOutput, GetThreadInput, GetThreadOutput, GetThreadStatusInput, GetThreadStatusOutput, IgnoreIssueInput, IgnoreIssueOutput, InviteMemberInput, InviteMemberOutput, ListBillingTransactionsInput, ListBillingTransactionsOutput, ListComponentsInput, ListComponentsOutput, ListConnectedAccountsInput, ListConnectedAccountsOutput, ListDeliveryRulesInput, ListDeliveryRulesOutput, ListIntegrationConnectionsInput, ListIntegrationConnectionsOutput, ListIntegrationProvidersInput, ListIntegrationProvidersOutput, ListInvitationsInput, ListInvitationsOutput, LinkIssuePullRequestInput, LinkIssuePullRequestOutput, LinkIssueTaskInput, LinkIssueTaskOutput, CreateIssueTaskInput, CreateIssueTaskOutput, UnlinkIssuePullRequestInput, UnlinkIssuePullRequestOutput, ListIssuesInput, ListIssuesOutput, ListKeysInput, ProjectKeyStatsInput, ProjectKeyStatsOutput, ListLogSourceProvidersOutput, ListLogSourcesInput, ListLogSourcesOutput, GetLogStreamOptionsInput, GetLogStreamOptionsOutput, ListLogStreamsInput, ListLogStreamsOutput, ListMcpConnectorsInput, ListMcpConnectorsOutput, ListMcpProvidersOutput, ListMembersInput, ListMembersOutput, ListMessagesInput, ListMessagesOutput, ListOrganizationsOutput, ListPlansInput, ListPlansOutput, ListProjectMemoryInput, ListProjectMemoryOutput, ListProjectScriptsInput, ListProjectScriptsOutput, ListProjectsInput, ListProjectsOutput, ListPublicKeysOutput, ListPullRequestsInput, ListPullRequestsOutput, ListRecommendationsInput, ListRecommendationsOutput, ListSensorsInput, ListSensorsOutput, GetSensorInput, GetSensorOutput, ListSignalsInput, ListSignalsOutput, GetSignalInput, GetSignalOutput, ResolveFeatureFlagsInput, ResolveFeatureFlagsOutput, ListReposInput, ListReposOutput, ListRunsInput, ListRunsOutput, ListSandboxEnvironmentVariablesInput, ListSandboxEnvironmentVariablesOutput, ListSandboxCliConnectionsInput, ListSandboxCliConnectionsOutput, ListSandboxCliTypesOutput, ListSecretKeysInput, ListSecretKeysOutput, ListStatusIncidentsInput, ListStatusIncidentsOutput, ListTasksInput, ListTasksOutput, GetTeamInput, GetTeamOutput, ListTeamMembersInput, ListTeamMembersOutput, ListTeamsInput, ListTeamsOutput, ListThreadRunsInput, ListThreadRunsOutput, ListThreadShareLinksInput, ListThreadShareLinksOutput, ListThreadsInput, ListThreadsOutput, ListUsageGrantsInput, ListUsageGrantsOutput, ListUsageInvoicesInput, ListUsageInvoicesOutput, AskLogsInput, CreateDashboardInput, DashboardWriteOutput, DeleteDashboardInput, DeleteDashboardOutput, ListDashboardRecordsInput, ListDashboardRecordsOutput, GetDashboardInput, GetDashboardOutput, ListDashboardsInput, ListDashboardsOutput, RenderDashboardInput, RenderDashboardOutput, UpdateDashboardInput, ValidateDashboardInput, ValidateDashboardOutput, AskLogsOutput, ExecuteLogQueryInput, ExecuteLogQueryOutput, GetLogQueryInput, GetLogQueryOutput, ListLogQueriesInput, ListLogQueriesOutput, MeOutput, MuteIssueInput, MuteIssueOutput, PaymentMethodSummary, PreviewComponentMergeInput, PreviewComponentMergeOutput, PreviewComponentReactivationInput, PreviewComponentReactivationOutput, PutComponentRepositoriesInput, PutComponentRepositoriesOutput, PreviewPlanChangeInput, PreviewPlanChangeOutput, PublicApiContract, PurchaseCreditsInput, PurchaseCreditsOutput, PutProjectMemoryInput, PutProjectMemoryOutput, ReassignLogStreamInput, ReassignLogStreamOutput, RemoveLogStreamSignatureSecretInput, RemoveLogStreamSignatureSecretOutput, RetryLogStreamInput, RetryLogStreamOutput, RotateLogStreamSignatureSecretInput, RotateLogStreamSignatureSecretOutput, RegisterComponentInput, RegisterComponentOutput, RemoveMemberInput, RemoveMemberOutput, RemoveRepoInput, RemoveRepoOutput, RemoveTeamMemberInput, RemoveTeamMemberOutput, RenameComponentInput, RenameComponentOutput, UpdateComponentInput, UpdateComponentOutput, ReopenIssueInput, ReopenIssueOutput, RejectIssueInput, RejectIssueOutput, ResolveIssueInput, ResolveIssueOutput, ResumeSubscriptionCancellationOutput, RevokeInvitationInput, RevokeInvitationOutput, RevokeThreadShareLinkInput, RevokeThreadShareLinkOutput, ScheduleSubscriptionCancellationOutput, SearchIssuesInput, SearchIssuesOutput, SearchMessagesInput, SearchMessagesOutput, SearchProjectMemoryInput, SearchProjectMemoryOutput, SearchThreadsInput, SearchThreadsOutput, SetMcpConnectorReadOnlyInput, SetMcpConnectorReadOnlyOutput, SetThreadVisibilityInput, SetThreadVisibilityOutput, EnsureOnboardingDefaultProjectInput, EnsureOnboardingDefaultProjectOutput, CompleteOnboardingSampleIssueInput, CompleteOnboardingSampleIssueOutput, SkipOnboardingSampleIssueInput, SkipOnboardingSampleIssueOutput, SkipTaskInput, SkipTaskOutput, StopThreadInput, StopThreadOutput, UnskipTaskInput, UnskipTaskOutput, SubscriptionCancellationInput, SubscriptionCancellationPreview, CreateSupportTicketInput, CreateSupportTicketOutput, GetSupportTicketAvailabilityOutput, GetSupportTicketInput, GetSupportTicketOutput, ListSupportTicketsInput, ListSupportTicketsOutput, TestSandboxCliInput, TestSandboxCliOutput, TransitionTaskInput, TransitionTaskOutput, TransitionWorkItemInput, TransitionWorkItemOutput, UnmuteIssueInput, UnmuteIssueOutput, UpdateIssueInput, UpdateIssueOutput, UpdateAutoTopUpInput, UpdateDeliveryRuleInput, UpdateDeliveryRuleOutput, UpdateIntegrationConnectionCredentialsInput, UpdateIntegrationConnectionCredentialsOutput, UpdateKeyInput, UpdatePublicKeyOutput, UpdateLogSourceInput, UpdateLogSourceOutput, UpdateLogStreamInput, UpdateLogStreamOutput, UpdateMcpConnectorInput, UpdateMcpConnectorOutput, UpdateMemberRoleInput, UpdateMemberRoleOutput, UpdateOrganizationInput, UpdateOrganizationOutput, UpdateProjectMemoryInput, UpdateProjectMemoryOutput, UpdateProjectScriptInput, UpdateProjectScriptOutput, UpdateSecretKeyInput, UpdateTeamInput, UpdateTeamOutput, UpdateThreadInput, UpdateThreadOutput, UpsertSandboxCliInput, UpsertSandboxCliOutput, UpsertSandboxEnvironmentVariablesInput, UpsertSandboxEnvironmentVariablesOutput, CreateLogStreamsInput, CreateLogStreamsOutput, DeleteProjectInput, DeleteProjectOutput, DeleteSandboxInitScriptInput, DeleteSandboxInitScriptOutput, DeleteMicrosoftTeamsChannelProjectMappingInput, DeleteMicrosoftTeamsChannelProjectMappingOutput, DeleteSlackChannelProjectMappingInput, DeleteSlackChannelProjectMappingOutput, GetActiveCLIAttemptInput, GetActiveCLIAttemptOutput, GetLinearAutomationConfigurationInput, GetLinearAutomationConfigurationOutput, GetLogStreamVolumeStatsInput, GetLogStreamVolumeStatsOutput, GetSandboxInitScriptInput, GetSandboxInitScriptOutput, GetDiscordConfigurationInput, GetDiscordConfigurationOutput, GetMicrosoftTeamsConfigurationInput, GetMicrosoftTeamsConfigurationOutput, ListDiscordChannelProjectMappingsInput, ListDiscordChannelProjectMappingsOutput, ListDiscordChannelsInput, ListDiscordChannelsOutput, UpsertDiscordChannelProjectMappingInput, UpsertDiscordChannelProjectMappingOutput, DeleteDiscordChannelProjectMappingInput, DeleteDiscordChannelProjectMappingOutput, GetSlackConfigurationInput, GetSlackConfigurationOutput, ListMicrosoftTeamsChannelProjectMappingsInput, ListMicrosoftTeamsChannelProjectMappingsOutput, ListSlackChannelProjectMappingsInput, ListSlackChannelProjectMappingsOutput, ReassignAndReopenIssueInput, ReassignAndReopenIssueOutput, SetMicrosoftTeamsChannelProjectMappingInput, SetMicrosoftTeamsChannelProjectMappingOutput, SetSlackChannelProjectMappingInput, SetSlackChannelProjectMappingOutput, SkipOnboardingGithubAppInstallationInput, SkipOnboardingGithubAppInstallationOutput, SkipOnboardingIntegrationInput, SkipOnboardingIntegrationOutput, UpdateLinearAutomationConfigurationInput, UpdateLinearAutomationConfigurationOutput, UpdateDiscordConfigurationInput, UpdateDiscordConfigurationOutput, UpdateMicrosoftTeamsConfigurationInput, UpdateMicrosoftTeamsConfigurationOutput, UpdateProjectInput, ProjectIssueDetectionSettings, UpdateProjectIssueDetectionSettingsInput, UpdateProjectOutput, UpdateSlackConfigurationInput, UpdateSlackConfigurationOutput, UpsertSandboxInitScriptInput, UpsertSandboxInitScriptOutput } from "../public-api/index.js";
+import type { BrowserHandoff } from "../orpc-contracts/index.js";
+import type { AgentDispatch, AgentDispatchProjectDefaultOutput, CancelAgentDispatchInput, GetAgentDispatchInput, CreateAgentDispatchInput, ListAgentDispatchesInput, ListAgentDispatchesOutput, ReplyAgentDispatchInput, SetAgentDispatchProjectDefaultInput, CreateWebhookInput, CreateWebhookOutput, DeleteArtifactInput, DeleteArtifactOutput, DeleteWebhookInput, DeleteWebhookOutput, DownloadArtifactDatasetsInput, DownloadArtifactDatasetsOutput, DownloadArtifactInput, DownloadArtifactOutput, EnableWebhookInput, EnableWebhookOutput, GetArtifactDatasetsInput, GetArtifactDatasetsOutput, GetArtifactInput, GetArtifactOutput, GetWebhookInput, GetWebhookOutput, ListArtifactsInput, ListArtifactsOutput, ListIssueArtifactsInput, ListIssueArtifactsOutput, ListWebhookDeliveriesInput, ListWebhookDeliveriesOutput, ListWebhooksInput, ListWebhooksOutput, RotateWebhookSecretInput, RotateWebhookSecretOutput, SubscribeWebhookInput, SubscribeWebhookOutput, TestWebhookInput, TestWebhookOutput, UnsubscribeWebhookInput, UnsubscribeWebhookOutput, UpdateWebhookInput, UpdateWebhookOutput, AddReposInput, AddReposOutput, GetRepoCapacityInput, GetRepoCapacityOutput, ListRepoBranchesInput, ListRepoBranchesOutput, UpdateRepoBaseBranchInput, UpdateRepoBaseBranchOutput, AddTeamMemberInput, AddTeamMemberOutput, CreateAttachmentInput, CreateAttachmentOutput, RegisterAttachmentInput, RegisterAttachmentOutput, AssignComponentTeamInput, AssignComponentTeamOutput, AutoTopUpSettings, BeginConnectedAccountConnectInput, BeginConnectedAccountConnectOutput, BeginIntegrationConnectInput, BeginIntegrationConnectOutput, BeginMcpOAuthInstallInput, BeginMcpOAuthInstallOutput, CancelRunInput, CancelRunOutput, ChangePlanInput, ChangePlanOutput, CheckoutSessionStatus, CommentOnTaskInput, CommentOnTaskOutput, CommentOnWorkItemInput, CommentOnWorkItemOutput, CommitComponentMergeInput, CommitComponentMergeOutput, CommitComponentReactivationInput, CommitComponentReactivationOutput, CreateCheckoutSessionInput, CreateCheckoutSessionOutput, CreateDeliveryRuleInput, CreateDeliveryRuleOutput, CreateTaskCreationRuleInput, CreateTaskCreationRuleOutput, DeleteTaskCreationRuleInput, DeleteTaskCreationRuleOutput, GetTaskCreationRuleInput, GetTaskCreationRuleOutput, ListTaskCreationRulesInput, ListTaskCreationRulesOutput, ReorderTaskCreationRulesInput, ReorderTaskCreationRulesOutput, GetTaskStatusMappingInput, GetTaskStatusMappingOutput, TaskStatusMappingOptionsInput, TaskStatusMappingOptionsOutput, UpdateTaskStatusMappingInput, UpdateTaskStatusMappingOutput, UpdateTaskCreationRuleInput, UpdateTaskCreationRuleOutput, CreateIntegrationConnectionInput, CreateIntegrationConnectionOutput, CreateIssueInput, CreateIssueOutput, CreateLogSourceInput, CreateLogSourceOutput, CreateLogStreamInput, CreateLogStreamOutput, CreateMcpConnectorInput, CreateMcpConnectorOutput, CreateSlackChannelInput, CreateSlackChannelOutput, CreatePortalSessionInput, CreatePortalSessionOutput, CreateProjectInput, CreateProjectMemoryInput, CreateProjectMemoryOutput, CreateProjectOutput, CreateProjectScriptInput, CreateProjectScriptOutput, CreatePublicKeyOutput, CreateSecretKeyInput, CreateSecretKeyOutput, CreateTeamInput, CreateTeamOutput, CreateThreadShareLinkInput, CreateThreadShareLinkOutput, CreateUserOrganizationInput, CreateUserOrganizationOutput, CreateTaskInput, CreateTaskOutput, CreateWorkItemInput, CreateWorkItemOutput, DeactivatePublicKeyInput, DeactivatePublicKeyOutput, DeleteDeliveryRuleInput, DeleteDeliveryRuleOutput, DeleteKeyOutput, DeleteLogSourceInput, DeleteLogSourceOutput, DeleteLogStreamInput, DeleteLogStreamOutput, DeleteProjectMemoryInput, DeleteProjectMemoryOutput, DeleteProjectScriptInput, DeleteProjectScriptOutput, DeleteSandboxEnvironmentVariableInput, DeleteSandboxEnvironmentVariableOutput, DeleteSandboxCliInput, DeleteSandboxCliOutput, DeleteSecretKeyInput, DeleteTeamInput, DeleteTeamOutput, DeliveryRuleOptionsOutput, DeregisterComponentInput, DeregisterComponentOutput, DisconnectConnectedAccountInput, DisconnectConnectedAccountOutput, DisconnectIntegrationConnectionInput, DisconnectIntegrationConnectionOutput, DisconnectMcpConnectorInput, EnsureLogForwardingPublicKeyInput, FinishOnboardingInput, FinishOnboardingOutput, FinishOnboardingSlackConnectInput, FinishOnboardingSlackConnectOutput, ForkThreadInput, ForkThreadOutput, GetRatedUsageInput, GetRatedUsageOutput, GetAccruedUsageChargesInput, GetAccruedUsageChargesOutput, GetAutoTopUpInput, GetBillingSummaryInput, GetBillingSummaryOutput, GetBillingUsageInput, GetBillingUsageOutput, GetCheckoutSessionStatusInput, GetComponentInput, GetComponentOutput, GetConnectedAccountConnectAttemptInput, GetConnectedAccountConnectAttemptOutput, GetIntegrationConnectAttemptInput, GetIntegrationConnectAttemptOutput, GetIntegrationConnectionInput, GetIntegrationConnectionOutput, GetIssueInput, GetIssueOutput, GetIssueAgentPromptInput, GetIssueAgentPromptOutput, ListIssueHistoryInput, ListIssueHistoryOutput, RequestIssueFixInput, RequestIssueFixOutput, MarkIssueReadInput, MarkIssueUnreadInput, IssueReadStateOutput, GetIssueRejectionContextInput, GetIssueRejectionContextOutput, GetKeyInput, GetLogSourceInput, GetLogSourceOutput, GetLogSourceDetailsInput, GetLogSourceDetailsOutput, GetLogStreamInput, GetLogStreamOutput, GetMcpConnectorDetailsInput, GetMcpConnectorDetailsOutput, GetMcpConnectorInput, GetMcpConnectorOutput, GetMcpOAuthInstallAttemptInput, GetMcpOAuthInstallAttemptOutput, GetOnboardingStateInput, GetOnboardingStateOutput, GetOrganizationInput, GetOrganizationOutput, GetPaymentMethodInput, GetProjectDetailsOutput, GetProjectInput, GetProjectMemoryInput, GetProjectMemoryOutput, GetProjectNotificationChannelsInput, GetProjectNotificationChannelsOutput, GetProjectScriptInput, GetProjectScriptOutput, GetSandboxEnvironmentVariableInput, GetSandboxEnvironmentVariableOutput, GetPublicKeyOutput, GetRunInput, GetRunOutput, GetSecretKeyInput, GetSecretKeyOutput, GetStatusTimelineInput, GetStatusTimelineOutput, GetThreadInput, GetThreadOutput, GetThreadStatusInput, GetThreadStatusOutput, IgnoreIssueInput, IgnoreIssueOutput, InviteMemberInput, InviteMemberOutput, ListBillingTransactionsInput, ListBillingTransactionsOutput, ListComponentsInput, ListComponentsOutput, ListConnectedAccountsInput, ListConnectedAccountsOutput, UpdateConnectedAccountInput, UpdateConnectedAccountOutput, ListDeliveryRulesInput, ListDeliveryRulesOutput, ListIntegrationConnectionsInput, ListIntegrationConnectionsOutput, ListIntegrationProvidersInput, ListIntegrationProvidersOutput, ListInvitationsInput, ListInvitationsOutput, LinkIssuePullRequestInput, LinkIssuePullRequestOutput, LinkIssueTaskInput, LinkIssueTaskOutput, CreateIssueTaskInput, CreateIssueTaskOutput, UnlinkIssuePullRequestInput, UnlinkIssuePullRequestOutput, ListIssuesInput, ListIssuesOutput, ListKeysInput, ProjectKeyStatsInput, ProjectKeyStatsOutput, ListLogSourceProvidersOutput, ListLogSourcesInput, ListLogSourcesOutput, GetLogStreamOptionsInput, GetLogStreamOptionsOutput, ListLogStreamsInput, ListLogStreamsOutput, ListMcpConnectorsInput, ListMcpConnectorsOutput, ListMcpProvidersOutput, ListMembersInput, ListMembersOutput, ListMessagesInput, ListMessagesOutput, ListOrganizationsOutput, ListPlansInput, ListPlansOutput, ListProjectMemoryInput, ListProjectMemoryOutput, ListProjectScriptsInput, ListProjectScriptsOutput, ListProjectsInput, ListProjectsOutput, ListPublicKeysOutput, ListPullRequestsInput, ListPullRequestsOutput, ListRecommendationsInput, ListRecommendationsOutput, ListSensorsInput, ListSensorsOutput, GetSensorInput, GetSensorOutput, ListSignalsInput, ListSignalsOutput, GetSignalInput, GetSignalOutput, ResolveFeatureFlagsInput, ResolveFeatureFlagsOutput, ListReposInput, ListReposOutput, ListRunsInput, ListRunsOutput, ListSandboxEnvironmentVariablesInput, ListSandboxEnvironmentVariablesOutput, ListSandboxCliConnectionsInput, ListSandboxCliConnectionsOutput, ListSandboxCliTypesOutput, ListSecretKeysInput, ListSecretKeysOutput, ListStatusIncidentsInput, ListStatusIncidentsOutput, ListTasksInput, ListTasksOutput, GetTeamInput, GetTeamOutput, ListTeamMembersInput, ListTeamMembersOutput, ListTeamsInput, ListTeamsOutput, ListThreadRunsInput, ListThreadRunsOutput, ListThreadShareLinksInput, ListThreadShareLinksOutput, ListThreadsInput, ListThreadsOutput, ListUsageGrantsInput, ListUsageGrantsOutput, ListUsageInvoicesInput, ListUsageInvoicesOutput, AskLogsInput, CreateDashboardInput, DashboardWriteOutput, DeleteDashboardInput, DeleteDashboardOutput, ListDashboardRecordsInput, ListDashboardRecordsOutput, GetDashboardInput, GetDashboardOutput, ListDashboardsInput, ListDashboardsOutput, RenderDashboardInput, RenderDashboardOutput, UpdateDashboardInput, ValidateDashboardInput, ValidateDashboardOutput, AskLogsOutput, ExecuteLogQueryInput, ExecuteLogQueryOutput, GetLogQueryInput, GetLogQueryOutput, ListLogQueriesInput, ListLogQueriesOutput, MeOutput, MuteIssueInput, MuteIssueOutput, PaymentMethodSummary, PreviewComponentMergeInput, PreviewComponentMergeOutput, PreviewComponentReactivationInput, PreviewComponentReactivationOutput, PutComponentRepositoriesInput, PutComponentRepositoriesOutput, PreviewPlanChangeInput, PreviewPlanChangeOutput, PublicApiContract, PurchaseCreditsInput, PurchaseCreditsOutput, PutProjectMemoryInput, PutProjectMemoryOutput, ReassignLogStreamInput, ReassignLogStreamOutput, RemoveLogStreamSignatureSecretInput, RemoveLogStreamSignatureSecretOutput, RetryLogStreamInput, RetryLogStreamOutput, RotateLogStreamSignatureSecretInput, RotateLogStreamSignatureSecretOutput, RegisterComponentInput, RegisterComponentOutput, RemoveMemberInput, RemoveMemberOutput, RemoveRepoInput, RemoveRepoOutput, RemoveTeamMemberInput, RemoveTeamMemberOutput, RenameComponentInput, RenameComponentOutput, UpdateComponentInput, UpdateComponentOutput, ReopenIssueInput, ReopenIssueOutput, RejectIssueInput, RejectIssueOutput, ResolveIssueInput, ResolveIssueOutput, ResumeSubscriptionCancellationOutput, RevokeInvitationInput, RevokeInvitationOutput, RevokeThreadShareLinkInput, RevokeThreadShareLinkOutput, ScheduleSubscriptionCancellationOutput, SearchIssuesInput, SearchIssuesOutput, SearchMessagesInput, SearchMessagesOutput, SearchProjectMemoryInput, SearchProjectMemoryOutput, SearchThreadsInput, SearchThreadsOutput, SetMcpConnectorReadOnlyInput, SetMcpConnectorReadOnlyOutput, SetThreadVisibilityInput, SetThreadVisibilityOutput, EnsureOnboardingDefaultProjectInput, EnsureOnboardingDefaultProjectOutput, CompleteOnboardingSampleIssueInput, CompleteOnboardingSampleIssueOutput, SkipOnboardingSampleIssueInput, SkipOnboardingSampleIssueOutput, SkipTaskInput, SkipTaskOutput, StopThreadInput, StopThreadOutput, UnskipTaskInput, UnskipTaskOutput, SubscriptionCancellationInput, SubscriptionCancellationPreview, CreateSupportTicketInput, CreateSupportTicketOutput, GetSupportTicketAvailabilityOutput, GetSupportTicketInput, GetSupportTicketOutput, ListSupportTicketsInput, ListSupportTicketsOutput, ReplyToSupportTicketInput, ReplyToSupportTicketOutput, TestSandboxCliInput, TestSandboxCliOutput, TransitionTaskInput, TransitionTaskOutput, TransitionWorkItemInput, TransitionWorkItemOutput, UnmuteIssueInput, UnmuteIssueOutput, UpdateIssueInput, UpdateIssueOutput, UpdateAutoTopUpInput, UpdateDeliveryRuleInput, UpdateDeliveryRuleOutput, UpdateIntegrationConnectionCredentialsInput, UpdateIntegrationConnectionCredentialsOutput, UpdateKeyInput, UpdatePublicKeyOutput, UpdateLogSourceInput, UpdateLogSourceOutput, UpdateLogStreamInput, UpdateLogStreamOutput, UpdateMcpConnectorInput, UpdateMcpConnectorOutput, UpdateMemberRoleInput, UpdateMemberRoleOutput, UpdateOrganizationInput, UpdateOrganizationOutput, UpdateProjectMemoryInput, UpdateProjectMemoryOutput, UpdateProjectScriptInput, UpdateProjectScriptOutput, UpdateSecretKeyInput, UpdateTeamInput, UpdateTeamOutput, UpdateThreadInput, UpdateThreadOutput, UpsertSandboxCliInput, UpsertSandboxCliOutput, UpsertSandboxEnvironmentVariablesInput, UpsertSandboxEnvironmentVariablesOutput, CreateLogStreamsInput, CreateLogStreamsOutput, DeleteProjectInput, DeleteProjectOutput, DeleteSandboxInitScriptInput, DeleteSandboxInitScriptOutput, DeleteMicrosoftTeamsChannelProjectMappingInput, DeleteMicrosoftTeamsChannelProjectMappingOutput, DeleteSlackChannelProjectMappingInput, DeleteSlackChannelProjectMappingOutput, GetActiveCLIAttemptInput, GetActiveCLIAttemptOutput, GetLinearAutomationConfigurationInput, GetLinearAutomationConfigurationOutput, GetLogStreamVolumeStatsInput, GetLogStreamVolumeStatsOutput, GetSandboxInitScriptInput, GetSandboxInitScriptOutput, GetDiscordConfigurationInput, GetDiscordConfigurationOutput, GetMicrosoftTeamsConfigurationInput, GetMicrosoftTeamsConfigurationOutput, ListDiscordChannelProjectMappingsInput, ListDiscordChannelProjectMappingsOutput, ListDiscordChannelsInput, ListDiscordChannelsOutput, UpsertDiscordChannelProjectMappingInput, UpsertDiscordChannelProjectMappingOutput, DeleteDiscordChannelProjectMappingInput, DeleteDiscordChannelProjectMappingOutput, GetSlackConfigurationInput, GetSlackConfigurationOutput, ListMicrosoftTeamsChannelProjectMappingsInput, ListMicrosoftTeamsChannelProjectMappingsOutput, ListSlackChannelProjectMappingsInput, ListSlackChannelProjectMappingsOutput, ReassignAndReopenIssueInput, ReassignAndReopenIssueOutput, SetMicrosoftTeamsChannelProjectMappingInput, SetMicrosoftTeamsChannelProjectMappingOutput, SetSlackChannelProjectMappingInput, SetSlackChannelProjectMappingOutput, SkipOnboardingGithubAppInstallationInput, SkipOnboardingGithubAppInstallationOutput, SkipOnboardingIntegrationInput, SkipOnboardingIntegrationOutput, UpdateLinearAutomationConfigurationInput, UpdateLinearAutomationConfigurationOutput, UpdateDiscordConfigurationInput, UpdateDiscordConfigurationOutput, UpdateMicrosoftTeamsConfigurationInput, UpdateMicrosoftTeamsConfigurationOutput, UpdateProjectInput, ProjectIssueDetectionSettings, UpdateProjectIssueDetectionSettingsInput, UpdateProjectOutput, UpdateSlackConfigurationInput, UpdateSlackConfigurationOutput, UpsertSandboxInitScriptInput, UpsertSandboxInitScriptOutput } from "../public-api-contracts/index.js";
 import { type AgentEventStream, type AgentRunStreamParams, type AgentThreadStreamParams } from "./agent-stream-transports.js";
 import type { ClientFetch } from "./fetch.js";
 export type { ClientFetch } from "./fetch.js";
 import { type ForwardLogsOutput, type ForwardLogsParams } from "./log-transports.js";
+export { type BrowserHandoff, pendingHandoff } from "../orpc-contracts/index.js";
+/** Reads the operation's label without loading server-side schemas. */
+export declare const browserHandoffFor: (operationId: string) => BrowserHandoff | undefined;
 /**
  * Input and output of every contract operation, for the few whose contract
  * module exports no named `<Operation>Input` / `<Operation>Output` type
@@ -12,8 +16,10 @@ import { type ForwardLogsOutput, type ForwardLogsParams } from "./log-transports
  */
 type ContractInputs = InferContractRouterInputs<PublicApiContract>;
 type ContractOutputs = InferContractRouterOutputs<PublicApiContract>;
-export type { AgentStreamControlFrame, AgentStreamCursor, PublicAgentStreamEvent, PublicAgentStreamEventType, } from "../public-api/index.js";
-export { AgentStreamControlFrameSchema, PublicAgentStreamEventSchema, PublicAgentStreamEventTypeSchema, ProgressStreamEventSchema, } from "../public-api/index.js";
+type CreateCodexAccessTokenConnectionInput = ContractInputs["integrations"]["codexDeviceLogin"]["create"];
+type CreateChannelCatalogRefreshInput = ContractInputs["integrations"]["channelCatalogs"]["refreshes"]["create"];
+export type { AgentStreamControlFrame, AgentStreamCursor, PublicAgentStreamEvent, PublicAgentStreamEventType, } from "../public-api-contracts/index.js";
+export { AgentStreamControlFrameSchema, PublicAgentStreamEventSchema, PublicAgentStreamEventTypeSchema, ProgressStreamEventSchema, } from "../public-api-contracts/index.js";
 export type { AgentEventStream, AgentRunStreamParams, AgentStreamCredentialProvider, AgentThreadStreamParams, } from "./agent-stream-transports.js";
 export type { ForwardLogsInput, ForwardLogsOutput, ForwardLogsParams, } from "./log-transports.js";
 export { ForwardLogsInputSchema, ForwardLogsOutputSchema, forwardLogsExamples, } from "./log-transports.js";
@@ -29,6 +35,7 @@ export interface CredentialProvider {
  * Runtime configuration for the public API SDK.
  */
 export interface CreateClientOptions {
+    refuseBrowserHandoffs?: boolean;
     apiBaseUrl?: string;
     credentialProvider: CredentialProvider;
     fetch?: ClientFetch;
@@ -57,7 +64,10 @@ export interface CreateClientOptions {
  */
 export interface CreateThreadParams {
     message: string;
+    attachmentIds?: string[];
     projectId?: string;
+    /** Stable id for retrying a create with the same first message. */
+    requestId?: string;
     wait?: boolean;
     timeoutSeconds?: number;
     /** Purpose the thread is started for; `support` opens a conversation with Sazabi support. */
@@ -69,6 +79,7 @@ export interface CreateThreadParams {
  * Caller-facing input for deferred message append.
  */
 export interface AppendMessageParams {
+    attachmentIds?: string[];
     delivery?: "steer" | "queue";
     threadId: string;
     message: string;
@@ -152,9 +163,44 @@ export type DeviceAuthorizationPollResult = DeviceAuthorizationPending | DeviceA
 type RawStatusPagesClient = ContractRouterClient<PublicApiContract>["statusPages"];
 /** The input a raw client method takes. */
 type RawInput<Method> = Method extends (input: infer Input, ...rest: never[]) => unknown ? NonNullable<Input> : never;
+type IntegrationOperations<Group extends "settings" | "services"> = {
+    [Operation in keyof ContractInputs["integrations"][Group] & keyof ContractOutputs["integrations"][Group]]: (input: ContractInputs["integrations"][Group][Operation]) => Promise<ContractOutputs["integrations"][Group][Operation]>;
+};
 export interface PublicSdkClient {
     raw: ContractRouterClient<PublicApiContract>;
     me(): Promise<MeOutput>;
+    account: {
+        security: {
+            get: () => Promise<ContractOutputs["account"]["security"]["get"]>;
+        };
+        stepUp: {
+            create: (input: ContractInputs["account"]["stepUp"]["create"]) => Promise<ContractOutputs["account"]["stepUp"]["create"]>;
+            emailCode: {
+                create: (input: ContractInputs["account"]["stepUp"]["emailCode"]["create"]) => Promise<ContractOutputs["account"]["stepUp"]["emailCode"]["create"]>;
+            };
+        };
+        password: {
+            update: (input: ContractInputs["account"]["password"]["update"]) => Promise<ContractOutputs["account"]["password"]["update"]>;
+            create: (input: ContractInputs["account"]["password"]["create"]) => Promise<ContractOutputs["account"]["password"]["create"]>;
+        };
+        twoFactor: {
+            enable: (input: ContractInputs["account"]["twoFactor"]["enable"]) => Promise<ContractOutputs["account"]["twoFactor"]["enable"]>;
+            verify: (input: ContractInputs["account"]["twoFactor"]["verify"]) => Promise<ContractOutputs["account"]["twoFactor"]["verify"]>;
+            disable: (input: ContractInputs["account"]["twoFactor"]["disable"]) => Promise<ContractOutputs["account"]["twoFactor"]["disable"]>;
+            backupCodes: {
+                get: (input: ContractInputs["account"]["twoFactor"]["backupCodes"]["get"]) => Promise<ContractOutputs["account"]["twoFactor"]["backupCodes"]["get"]>;
+                create: (input: ContractInputs["account"]["twoFactor"]["backupCodes"]["create"]) => Promise<ContractOutputs["account"]["twoFactor"]["backupCodes"]["create"]>;
+            };
+        };
+    };
+    sso: {
+        domains: {
+            update: (input: ContractInputs["sso"]["domains"]["update"]) => Promise<ContractOutputs["sso"]["domains"]["update"]>;
+        };
+        breakGlass: {
+            setOwners: (input: ContractInputs["sso"]["breakGlass"]["setOwners"]) => Promise<ContractOutputs["sso"]["breakGlass"]["setOwners"]>;
+        };
+    };
     artifacts: {
         list(input?: Partial<ListArtifactsInput>): Promise<ListArtifactsOutput>;
         listIssueArtifacts(input: ListIssueArtifactsInput): Promise<ListIssueArtifactsOutput>;
@@ -189,9 +235,10 @@ export interface PublicSdkClient {
         delete(input: DeleteDashboardInput): Promise<DeleteDashboardOutput>;
     };
     /**
-     * Public status pages (`statusPages.*`). `projectId` on list and create
-     * defaults to the credential's project; every other call names the page by
-     * id or slug. `public` reads a published page with no credential.
+     * Public status pages (`statusPages.*`). List uses the configured project
+     * when present; otherwise it lists readable projects in the active org,
+     * subject to the credential's scope. Create requires one project.
+     * `public` reads a published page with no credential.
      */
     statusPages: Omit<RawStatusPagesClient, "list" | "create"> & {
         list(input?: Partial<RawInput<RawStatusPagesClient["list"]>>): ReturnType<RawStatusPagesClient["list"]>;
@@ -287,16 +334,10 @@ export interface PublicSdkClient {
         getIssueDetectionSettings(input: GetProjectInput): Promise<ProjectIssueDetectionSettings>;
         updateIssueDetectionSettings(input: UpdateProjectIssueDetectionSettingsInput): Promise<ProjectIssueDetectionSettings>;
         codeReviewSettings: {
-            /** A project's Settings > Code fields: code review, security review, Logging review and git commit author (GET /projects/{projectId}/code-review-settings). */
+            /** A project's code review settings: code review, security review, Logging review and git commit author (GET /projects/{projectId}/code-review-settings). */
             get(input: ContractInputs["projects"]["codeReviewSettings"]["get"]): Promise<ContractOutputs["projects"]["codeReviewSettings"]["get"]>;
-            /** Changes any of a project's Settings > Code fields; omitted fields stay unchanged (PATCH /projects/{projectId}/code-review-settings). */
+            /** Changes any of a project's code review settings; omitted fields stay unchanged (PATCH /projects/{projectId}/code-review-settings). */
             update(input: ContractInputs["projects"]["codeReviewSettings"]["update"]): Promise<ContractOutputs["projects"]["codeReviewSettings"]["update"]>;
-        };
-        dailyRecapSettings: {
-            /** A project's daily recap settings: on or off, time zone, send hour, quiet days (GET /projects/{projectId}/daily-recap-settings). Unpublished while daily recaps roll out. */
-            get(input: ContractInputs["projects"]["dailyRecapSettings"]["get"]): Promise<ContractOutputs["projects"]["dailyRecapSettings"]["get"]>;
-            /** Changes any of a project's daily recap settings; omitted fields stay unchanged (PATCH /projects/{projectId}/daily-recap-settings). */
-            update(input: ContractInputs["projects"]["dailyRecapSettings"]["update"]): Promise<ContractOutputs["projects"]["dailyRecapSettings"]["update"]>;
         };
         /** Who can reach a project (GET|POST /projects/{projectId}/members, PATCH|DELETE .../members/{userId}). Writes need a user credential. */
         members: {
@@ -325,6 +366,10 @@ export interface PublicSdkClient {
         list(input: Pick<ListMessagesInput, "threadId"> & Partial<Omit<ListMessagesInput, "threadId">>): Promise<ListMessagesOutput>;
         append(input: AppendMessageParams): Promise<DeferredHandle>;
     };
+    attachments: {
+        create(input: CreateAttachmentInput): Promise<CreateAttachmentOutput>;
+        register(input: RegisterAttachmentInput): Promise<RegisterAttachmentOutput>;
+    };
     threads: {
         list(input?: Partial<ListThreadsInput>): Promise<ListThreadsOutput>;
         get(input: GetThreadInput): Promise<GetThreadOutput>;
@@ -336,6 +381,9 @@ export interface PublicSdkClient {
         setVisibility(input: SetThreadVisibilityInput): Promise<SetThreadVisibilityOutput>;
         createShareLink(input: CreateThreadShareLinkInput): Promise<CreateThreadShareLinkOutput>;
         listShareLinks(input: ListThreadShareLinksInput): Promise<ListThreadShareLinksOutput>;
+        shareLinks: {
+            get(input: ContractInputs["threads"]["shareLinks"]["get"]): Promise<ContractOutputs["threads"]["shareLinks"]["get"]>;
+        };
         revokeShareLink(input: RevokeThreadShareLinkInput): Promise<RevokeThreadShareLinkOutput>;
         /**
          * Opens a Server-Sent Events stream of the thread's live agent-run events.
@@ -402,9 +450,21 @@ export interface PublicSdkClient {
         beginConnect(input: BeginConnectedAccountConnectInput): Promise<BeginConnectedAccountConnectOutput>;
         getConnectAttempt(input: GetConnectedAccountConnectAttemptInput): Promise<GetConnectedAccountConnectAttemptOutput>;
         list(input?: Partial<ListConnectedAccountsInput>): Promise<ListConnectedAccountsOutput>;
+        update(input: UpdateConnectedAccountInput): Promise<UpdateConnectedAccountOutput>;
         disconnect(input: DisconnectConnectedAccountInput): Promise<DisconnectConnectedAccountOutput>;
     };
     integrations: {
+        settings: IntegrationOperations<"settings">;
+        services: IntegrationOperations<"services">;
+        test(input: ContractInputs["integrations"]["test"]): Promise<ContractOutputs["integrations"]["test"]>;
+        codexDeviceLogin: {
+            create(input: Omit<CreateCodexAccessTokenConnectionInput, "organizationId"> & Partial<Pick<CreateCodexAccessTokenConnectionInput, "organizationId">>): Promise<ContractOutputs["integrations"]["codexDeviceLogin"]["create"]>;
+        };
+        channelCatalogs: {
+            refreshes: {
+                create(input: Omit<CreateChannelCatalogRefreshInput, "organizationId"> & Partial<Pick<CreateChannelCatalogRefreshInput, "organizationId">>): Promise<ContractOutputs["integrations"]["channelCatalogs"]["refreshes"]["create"]>;
+            };
+        };
         listProviders(input?: Partial<ListIntegrationProvidersInput>): Promise<ListIntegrationProvidersOutput>;
         listConnections(input?: Partial<ListIntegrationConnectionsInput>): Promise<ListIntegrationConnectionsOutput>;
         getConnection(input: GetIntegrationConnectionInput): Promise<GetIntegrationConnectionOutput>;
@@ -515,6 +575,7 @@ export interface PublicSdkClient {
         availability(): Promise<GetSupportTicketAvailabilityOutput>;
         list(input?: Omit<ListSupportTicketsInput, "organizationId" | "limit"> & Partial<Pick<ListSupportTicketsInput, "organizationId" | "limit">>): Promise<ListSupportTicketsOutput>;
         get(input: Omit<GetSupportTicketInput, "organizationId"> & Partial<Pick<GetSupportTicketInput, "organizationId">>): Promise<GetSupportTicketOutput>;
+        reply(input: ReplyToSupportTicketInput): Promise<ReplyToSupportTicketOutput>;
     };
     issues: {
         create(input: Omit<CreateIssueInput, "projectId"> & Partial<Pick<CreateIssueInput, "projectId">>): Promise<CreateIssueOutput>;
@@ -679,12 +740,6 @@ export interface PublicSdkClient {
     recommendations: {
         list(input?: Partial<ListRecommendationsInput>): Promise<ListRecommendationsOutput>;
     };
-    /** A project's daily recaps (unpublished while daily recaps roll out). */
-    recaps: {
-        list(input?: Partial<ContractInputs["recaps"]["list"]>): Promise<ContractOutputs["recaps"]["list"]>;
-        get(input: Pick<ContractInputs["recaps"]["get"], "date"> & Partial<ContractInputs["recaps"]["get"]>): Promise<ContractOutputs["recaps"]["get"]>;
-        render(input?: Partial<ContractInputs["recaps"]["render"]>): Promise<ContractOutputs["recaps"]["render"]>;
-    };
     /** Connected accounts and integrations that need attention (GET /connections/attention, GET /connections/account-attention). */
     connections: {
         attention: {
@@ -694,19 +749,21 @@ export interface PublicSdkClient {
             list(): Promise<ContractOutputs["connections"]["accountAttention"]["list"]>;
         };
     };
-    /** The signed-in user's own name (PATCH /me); user credentials only. */
+    /** The signed-in user's own name and profile picture (PATCH /me). */
     profile: {
         update(input: ContractInputs["profile"]["update"]): Promise<ContractOutputs["profile"]["update"]>;
+    };
+    /** Phone verification and SMS settings for the signed-in user. */
+    phoneNumber: {
+        get(): Promise<ContractOutputs["phoneNumber"]["get"]>;
+        create(input: ContractInputs["phoneNumber"]["create"]): Promise<ContractOutputs["phoneNumber"]["create"]>;
+        verify(input: ContractInputs["phoneNumber"]["verify"]): Promise<ContractOutputs["phoneNumber"]["verify"]>;
+        remove(): Promise<ContractOutputs["phoneNumber"]["remove"]>;
     };
     /** The signed-in user's account-wide notification preferences (GET|PUT /me/notification-preferences); user credentials only. */
     notificationPreferences: {
         list(): Promise<ContractOutputs["notificationPreferences"]["list"]>;
         update(input: Partial<ContractInputs["notificationPreferences"]["update"]> & Pick<ContractInputs["notificationPreferences"]["update"], "channel" | "notificationType" | "enabled">): Promise<ContractOutputs["notificationPreferences"]["update"]>;
-    };
-    /** Deploys a project records, read by daily recaps (unpublished while daily recaps roll out). */
-    deploys: {
-        create(input: Pick<ContractInputs["deploys"]["create"], "service" | "version"> & Partial<ContractInputs["deploys"]["create"]>): Promise<ContractOutputs["deploys"]["create"]>;
-        list(input?: Partial<ContractInputs["deploys"]["list"]>): Promise<ContractOutputs["deploys"]["list"]>;
     };
     accountMetrics: {
         get(input: ContractInputs["accountMetrics"]["get"]): Promise<ContractOutputs["accountMetrics"]["get"]>;
@@ -724,6 +781,20 @@ export interface PublicSdkClient {
         list(input?: Partial<ListReposInput>): Promise<ListReposOutput>;
         add(input: Omit<AddReposInput, "projectId"> & Partial<Pick<AddReposInput, "projectId">>): Promise<AddReposOutput>;
         remove(input: Omit<RemoveRepoInput, "projectId"> & Partial<Pick<RemoveRepoInput, "projectId">>): Promise<RemoveRepoOutput>;
+        branches: {
+            list(input: Omit<ListRepoBranchesInput, "projectId"> & Partial<Pick<ListRepoBranchesInput, "projectId">>): Promise<ListRepoBranchesOutput>;
+        };
+        baseBranch: {
+            update(input: Omit<UpdateRepoBaseBranchInput, "projectId"> & Partial<Pick<UpdateRepoBaseBranchInput, "projectId">>): Promise<UpdateRepoBaseBranchOutput>;
+        };
+    };
+    alertRules: {
+        list(input?: ContractInputs["alertRules"]["list"]): Promise<ContractOutputs["alertRules"]["list"]>;
+        options(input?: ContractInputs["alertRules"]["options"]): Promise<ContractOutputs["alertRules"]["options"]>;
+        get(input: ContractInputs["alertRules"]["get"]): Promise<ContractOutputs["alertRules"]["get"]>;
+        create(input: ContractInputs["alertRules"]["create"]): Promise<ContractOutputs["alertRules"]["create"]>;
+        update(input: ContractInputs["alertRules"]["update"]): Promise<ContractOutputs["alertRules"]["update"]>;
+        delete(input: ContractInputs["alertRules"]["delete"]): Promise<ContractOutputs["alertRules"]["delete"]>;
     };
     notificationDeliveryRules: {
         list(input?: Partial<ListDeliveryRulesInput>): Promise<ListDeliveryRulesOutput>;
