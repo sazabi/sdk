@@ -853,7 +853,7 @@ export declare const ListIssuesOutputSchema: z.ZodObject<{
 }, z.core.$strip>;
 export type ListIssuesOutput = z.infer<typeof ListIssuesOutputSchema>;
 export declare const SearchIssuesInputSchema: z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodString>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     limit: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
     cursor: z.ZodOptional<z.ZodString>;
     status: z.ZodOptional<z.ZodEnum<{
@@ -2246,7 +2246,7 @@ export declare const listIssues: import("../orpc-contracts/index.js").OperationD
     nextCursor: z.ZodNullable<z.ZodString>;
 }, z.core.$strip>, "api">;
 export declare const searchIssues: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodString>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     limit: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
     cursor: z.ZodOptional<z.ZodString>;
     status: z.ZodOptional<z.ZodEnum<{
@@ -3563,7 +3563,7 @@ export declare const issuesContract: {
         nextCursor: z.ZodNullable<z.ZodString>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly search: import("@orpc/contract").ContractProcedure<z.ZodObject<{
-        projectId: z.ZodOptional<z.ZodString>;
+        projectId: z.ZodOptional<z.ZodUUID>;
         limit: z.ZodDefault<z.ZodCoercedNumber<unknown>>;
         cursor: z.ZodOptional<z.ZodString>;
         status: z.ZodOptional<z.ZodEnum<{

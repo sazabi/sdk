@@ -15320,7 +15320,7 @@ export declare const publicApiContract: {
             nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly search: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
             limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
             cursor: import("zod").ZodOptional<import("zod").ZodString>;
             status: import("zod").ZodOptional<import("zod").ZodEnum<{
@@ -34732,7 +34732,7 @@ export declare const publicApiOperations: {
             nextCursor: import("zod").ZodNullable<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, "api">;
         readonly search: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
-            projectId: import("zod").ZodOptional<import("zod").ZodString>;
+            projectId: import("zod").ZodOptional<import("zod").ZodUUID>;
             limit: import("zod").ZodDefault<import("zod").ZodCoercedNumber<unknown>>;
             cursor: import("zod").ZodOptional<import("zod").ZodString>;
             status: import("zod").ZodOptional<import("zod").ZodEnum<{
