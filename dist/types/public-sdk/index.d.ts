@@ -234,7 +234,7 @@ export interface PublicSdkClient {
     logs: {
         /** Answers a natural-language question about stored logs (POST /logs/ask). */
         ask(input: AskLogsInput): Promise<AskLogsOutput>;
-        /** Runs a log query by `queryId` or from a `spec`, with no model (POST /logs/queries/execute). */
+        /** Runs an earlier query's SQL again by `queryId`, with no model (POST /logs/queries/{queryId}/execute). */
         executeQuery(input: ExecuteLogQueryInput): Promise<ExecuteLogQueryOutput>;
         queries: {
             /** One stored log query by `queryId`, with its spec (GET /logs/queries/{queryId}). */

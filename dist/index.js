@@ -2132,127 +2132,7 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
           backend: "api",
           pagination: "none",
           async: "sync",
-          examples: [
-            {
-              name: "count-lines-per-service",
-              input: {
-                projectId: "11111111-1111-4111-8111-111111111111",
-                spec: {
-                  version: 2,
-                  predicate: {
-                    op: "and",
-                    children: []
-                  },
-                  dimensions: [
-                    {
-                      kind: "service"
-                    }
-                  ],
-                  measure: {
-                    op: "count"
-                  },
-                  output: "table"
-                },
-                window: {
-                  kind: "absolute",
-                  from: "2026-09-29T09:00:00.000Z",
-                  to: "2026-09-29T10:00:00.000Z"
-                },
-                limit: 10
-              },
-              output: {
-                queryId: "22222222-2222-4222-8222-222222222222",
-                status: "ok",
-                explanation: "count per service, 2026-09-29 09:00–10:00 UTC",
-                results: {
-                  kind: "table",
-                  columns: ["service"],
-                  measure: "count",
-                  groups: [
-                    {
-                      key: ["api"],
-                      value: 18240
-                    },
-                    {
-                      key: ["worker"],
-                      value: 6112
-                    }
-                  ],
-                  matched: 2,
-                  total: 24352,
-                  truncated: false
-                },
-                window: {
-                  from: "2026-09-29T09:00:00.000Z",
-                  to: "2026-09-29T10:00:00.000Z"
-                },
-                meta: {
-                  coverage: {
-                    from: "2026-09-29T09:00:00.000Z",
-                    to: "2026-09-29T10:00:00.000Z",
-                    status: "complete"
-                  }
-                },
-                attempts: [],
-                timings: {
-                  executeMs: 184,
-                  totalMs: 212
-                }
-              }
-            },
-            {
-              name: "rerun-by-query-id",
-              input: {
-                projectId: "11111111-1111-4111-8111-111111111111",
-                queryId: "22222222-2222-4222-8222-222222222222",
-                window: {
-                  kind: "relative",
-                  lookbackSeconds: 86400
-                },
-                limit: 5
-              },
-              output: {
-                queryId: "33333333-3333-4333-8333-333333333333",
-                parentId: "22222222-2222-4222-8222-222222222222",
-                status: "ok",
-                explanation: "count per service, 2026-09-28 10:00 – 2026-09-29 10:00 UTC",
-                results: {
-                  kind: "table",
-                  columns: ["service"],
-                  measure: "count",
-                  groups: [
-                    {
-                      key: ["api"],
-                      value: 412907
-                    },
-                    {
-                      key: ["worker"],
-                      value: 139550
-                    }
-                  ],
-                  matched: 2,
-                  total: 552457,
-                  truncated: false
-                },
-                window: {
-                  from: "2026-09-28T10:00:00.000Z",
-                  to: "2026-09-29T10:00:00.000Z"
-                },
-                meta: {
-                  coverage: {
-                    from: "2026-09-28T10:00:00.000Z",
-                    to: "2026-09-29T10:00:00.000Z",
-                    status: "complete"
-                  }
-                },
-                attempts: [],
-                timings: {
-                  executeMs: 391,
-                  totalMs: 420
-                }
-              }
-            }
-          ],
+          examples: [],
           mcpSafety: {
             readOnlyHint: true,
             destructiveHint: false,
@@ -2262,11 +2142,11 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
         },
         route: {
           method: "POST",
-          path: "/logs/queries/execute",
+          path: "/logs/queries/{queryId}/execute",
           tags: ["Logs"],
           operationId: "logs.executeQuery",
-          summary: "Run a log query",
-          description: "Run a log query with no model involved, given either the `queryId` of an earlier `logs.ask` answer or `logs.executeQuery` run, or a `spec` written in the log query spec (its JSON Schema is this operation's `spec` input; `sazabi logs query schema` prints it). Runs over `window` (by default the same absolute times a `queryId` read, or the last hour for a `spec`; a relative `window` ends now, which asks the same question again over the latest period), with an optional `limit`, or narrowed to the log lines of one `group` of a table. Returns the same envelope as `logs.ask` without an answer: `results`, what was measured (`explanation`), the part of the window the numbers cover (`meta`), and a new `queryId` naming this run (its query and the times it read). A run by `queryId` names that id as `parentId`. `rows` results page: when more lines matched than `limit` holds the envelope carries a `nextCursor`, and passing it as `cursor` with the same query reads the next `limit` lines over the same times; a table, series, value or kinds result returns at most `limit` groups and never pages. An unknown `queryId` is not found; a `spec` the service cannot run is refused with what to change; asking the question again yields a new id."
+          summary: "Run an earlier log query again",
+          description: "Run the SQL of an earlier `logs.ask` answer or `logs.sql` run again, by its `queryId`, with no model involved. Runs over `window` (by default the same absolute times the query read; a relative `window` ends now, which asks the same question again over the latest period). Returns the same envelope as `logs.ask` without an answer: `results`, what was run (`statements`), and a new `queryId` naming this run, which names the original as `parentId`. An unknown `queryId` is not found; a query saved as a spec (the retired query system) is refused with a pointer to `logs.sql`. To run new SQL use `logs.sql`; the former `POST /logs/queries/execute` with a `spec` is gone and answers 410."
         }
       }
     },
@@ -2293,33 +2173,6 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
           operationId: "logs.sql",
           summary: "Run read-only ClickHouse SQL over project logs",
           description: "Run one read-only ClickHouse SELECT (optionally starting with WITH) over the project's logs, errors, resources, or rollups. Send an absolute window and bind both {from:DateTime64(9)} and {to:DateTime64(9)} in the SQL. Read limits are enforced by the server. A successful read returns columns, rows, and a saved queryId. No model is called."
-        }
-      }
-    },
-    executeQueryById: {
-      "~orpc": {
-        errorMap: {},
-        meta: {
-          operationId: "logs.executeQueryById",
-          backend: "api",
-          pagination: "none",
-          async: "sync",
-          examples: [],
-          mcpSafety: {
-            readOnlyHint: true,
-            destructiveHint: false,
-            idempotentHint: true,
-            openWorldHint: false
-          }
-        },
-        route: {
-          method: "POST",
-          path: "/logs/queries/{queryId}/execute",
-          tags: ["Logs"],
-          operationId: "logs.executeQueryById",
-          summary: "Run an earlier log query (deprecated)",
-          description: "Deprecated alias for `POST /logs/queries/execute` with a `queryId`; removed on 2027-03-01. Run the query behind an earlier `logs.ask` answer again, by its `queryId`, with no model involved: over the window the answer covered or a new one, with a new `limit`, or narrowed to the log lines of one `group` of a table. Returns `results` without an answer, and a new `queryId` whose `parentId` is the one that was run. An unknown id is not found; asking the question again yields a new id.",
-          deprecated: true
         }
       }
     },
