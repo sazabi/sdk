@@ -1782,7 +1782,7 @@ var public_api_client_contract_gen_default = {
                 version: 2,
                 params: [],
                 functions: ["queryLogs"],
-                byteSize: 509
+                byteSize: 521
               }
             }
           ],
@@ -1847,18 +1847,12 @@ var public_api_client_contract_gen_default = {
                   title: "Service health",
                   description: "Errors across services",
                   source: `export const errors = await queryLogs({
-  spec: {
-    version: 2,
-    predicate: { op: "compare", field: { kind: "severity" }, comparator: "gte", value: "ERROR" },
-    dimensions: [],
-    measure: { op: "count" },
-    output: "table",
-  },
+  sql: "SELECT sum(rows) AS errors FROM rollups WHERE signal = 'logs' AND severity_class(log_severity_number, log_severity_text) = 'error' AND minute >= {from:DateTime64(9)} AND minute < {to:DateTime64(9)}",
   window: range,
 });
 
-export const errorCount = errors.results?.kind === "table"
-  ? errors.results.groups[0]?.value ?? 0
+export const errorCount = errors.statements?.[0]?.rows.length === 1
+  ? errors.statements[0].rows[0][0]
   : null;
 
 <Card title="Errors">
@@ -1909,18 +1903,12 @@ export const errorCount = errors.results?.kind === "table"
                   title: "Service health",
                   description: "Errors across services",
                   source: `export const errors = await queryLogs({
-  spec: {
-    version: 2,
-    predicate: { op: "compare", field: { kind: "severity" }, comparator: "gte", value: "ERROR" },
-    dimensions: [],
-    measure: { op: "count" },
-    output: "table",
-  },
+  sql: "SELECT sum(rows) AS errors FROM rollups WHERE signal = 'logs' AND severity_class(log_severity_number, log_severity_text) = 'error' AND minute >= {from:DateTime64(9)} AND minute < {to:DateTime64(9)}",
   window: range,
 });
 
-export const errorCount = errors.results?.kind === "table"
-  ? errors.results.groups[0]?.value ?? 0
+export const errorCount = errors.statements?.[0]?.rows.length === 1
+  ? errors.statements[0].rows[0][0]
   : null;
 
 <Card title="Errors">
@@ -1957,7 +1945,7 @@ export const errorCount = errors.results?.kind === "table"
           tags: ["Dashboards"],
           operationId: "dashboards.create",
           summary: "Create a dashboard",
-          description: "To create a version 2 dashboard, send input { version: 2, title, description, source }. The source is MDX; live data comes from exported cells that call await queryLogs({ spec, window: range }). The API compiles the source without running its cells. Generate a dashboard UUID and reuse it on retries. The response's revision is the baseRevision for the next update. To create a version 1 dashboard, send input { source } with a leading DashboardMeta instead.",
+          description: "To create a version 2 dashboard, send input { version: 2, title, description, source }. The source is MDX; live data comes from exported cells that call await queryLogs({ sql, window: range }), where sql is one read-only ClickHouse SELECT over logs, errors, resources or rollups that binds {from:DateTime64(9)} and {to:DateTime64(9)}; a cell that passes spec is refused when it runs. The API compiles the source without running its cells. Generate a dashboard UUID and reuse it on retries. The response's revision is the baseRevision for the next update. To create a version 1 dashboard, send input { source } with a leading DashboardMeta instead.",
           successStatus: 201
         }
       }
@@ -1981,18 +1969,12 @@ export const errorCount = errors.results?.kind === "table"
                   title: "Checkout health",
                   description: "Errors across services",
                   source: `export const errors = await queryLogs({
-  spec: {
-    version: 2,
-    predicate: { op: "compare", field: { kind: "severity" }, comparator: "gte", value: "ERROR" },
-    dimensions: [],
-    measure: { op: "count" },
-    output: "table",
-  },
+  sql: "SELECT sum(rows) AS errors FROM rollups WHERE signal = 'logs' AND severity_class(log_severity_number, log_severity_text) = 'error' AND minute >= {from:DateTime64(9)} AND minute < {to:DateTime64(9)}",
   window: range,
 });
 
-export const errorCount = errors.results?.kind === "table"
-  ? errors.results.groups[0]?.value ?? 0
+export const errorCount = errors.statements?.[0]?.rows.length === 1
+  ? errors.statements[0].rows[0][0]
   : null;
 
 <Card title="Errors">
