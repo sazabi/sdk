@@ -195,6 +195,7 @@ export declare const GetBillingSummaryOutputSchema: z.ZodObject<{
     planSlug: z.ZodNullable<z.ZodString>;
     currency: z.ZodNullable<z.ZodString>;
     currentBalance: z.ZodNullable<z.ZodString>;
+    projectedDepletionAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     cycleCredits: z.ZodNullable<z.ZodString>;
     targetCreditBalance: z.ZodNullable<z.ZodString>;
     currentCycle: z.ZodNullable<z.ZodObject<{
@@ -388,6 +389,7 @@ export declare const GetBillingUsageInputSchema: z.ZodObject<{
         current: "current";
         previous: "previous";
     }>>;
+    bucketMinutes: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
 }, z.core.$strip>;
 export type GetBillingUsageInput = z.infer<typeof GetBillingUsageInputSchema>;
 export declare const BillingUsageRowSchema: z.ZodObject<{
@@ -426,6 +428,24 @@ export declare const BillingUsageRowSchema: z.ZodObject<{
     }>>;
 }, z.core.$strip>;
 export type BillingUsageRow = z.infer<typeof BillingUsageRowSchema>;
+export declare const BillingUsageBucketSchema: z.ZodObject<{
+    bucketStartsAt: z.ZodString;
+    dimension: z.ZodEnum<{
+        ai_tokens: "ai_tokens";
+        automation_runs_completed: "automation_runs_completed";
+        input_tokens: "input_tokens";
+        issues_created: "issues_created";
+        log_queries_executed: "log_queries_executed";
+        log_questions_answered: "log_questions_answered";
+        logs_accepted_bytes: "logs_accepted_bytes";
+        logs_ingested_bytes: "logs_ingested_bytes";
+        logs_query_bytes_scanned: "logs_query_bytes_scanned";
+        output_tokens: "output_tokens";
+        pull_request_reviews_completed: "pull_request_reviews_completed";
+        pull_requests_created: "pull_requests_created";
+    }>;
+    creditsConsumed: z.ZodString;
+}, z.core.$strip>;
 export declare const GetBillingUsageOutputSchema: z.ZodObject<{
     cycle: z.ZodNullable<z.ZodObject<{
         startsAt: z.ZodString;
@@ -467,6 +487,24 @@ export declare const GetBillingUsageOutputSchema: z.ZodObject<{
             zero_rated: "zero_rated";
         }>>;
     }, z.core.$strip>>;
+    buckets: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        bucketStartsAt: z.ZodString;
+        dimension: z.ZodEnum<{
+            ai_tokens: "ai_tokens";
+            automation_runs_completed: "automation_runs_completed";
+            input_tokens: "input_tokens";
+            issues_created: "issues_created";
+            log_queries_executed: "log_queries_executed";
+            log_questions_answered: "log_questions_answered";
+            logs_accepted_bytes: "logs_accepted_bytes";
+            logs_ingested_bytes: "logs_ingested_bytes";
+            logs_query_bytes_scanned: "logs_query_bytes_scanned";
+            output_tokens: "output_tokens";
+            pull_request_reviews_completed: "pull_request_reviews_completed";
+            pull_requests_created: "pull_requests_created";
+        }>;
+        creditsConsumed: z.ZodString;
+    }, z.core.$strip>>>;
 }, z.core.$strip>;
 export type GetBillingUsageOutput = z.infer<typeof GetBillingUsageOutputSchema>;
 export declare const ListBillingTransactionsInputSchema: z.ZodObject<{
@@ -612,6 +650,7 @@ export declare const getBillingSummary: import("../orpc-contracts/index.js").Ope
     planSlug: z.ZodNullable<z.ZodString>;
     currency: z.ZodNullable<z.ZodString>;
     currentBalance: z.ZodNullable<z.ZodString>;
+    projectedDepletionAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     cycleCredits: z.ZodNullable<z.ZodString>;
     targetCreditBalance: z.ZodNullable<z.ZodString>;
     currentCycle: z.ZodNullable<z.ZodObject<{
@@ -804,6 +843,7 @@ export declare const getBillingUsage: import("../orpc-contracts/index.js").Opera
         current: "current";
         previous: "previous";
     }>>;
+    bucketMinutes: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
 }, z.core.$strip>, z.ZodObject<{
     cycle: z.ZodNullable<z.ZodObject<{
         startsAt: z.ZodString;
@@ -845,6 +885,24 @@ export declare const getBillingUsage: import("../orpc-contracts/index.js").Opera
             zero_rated: "zero_rated";
         }>>;
     }, z.core.$strip>>;
+    buckets: z.ZodOptional<z.ZodArray<z.ZodObject<{
+        bucketStartsAt: z.ZodString;
+        dimension: z.ZodEnum<{
+            ai_tokens: "ai_tokens";
+            automation_runs_completed: "automation_runs_completed";
+            input_tokens: "input_tokens";
+            issues_created: "issues_created";
+            log_queries_executed: "log_queries_executed";
+            log_questions_answered: "log_questions_answered";
+            logs_accepted_bytes: "logs_accepted_bytes";
+            logs_ingested_bytes: "logs_ingested_bytes";
+            logs_query_bytes_scanned: "logs_query_bytes_scanned";
+            output_tokens: "output_tokens";
+            pull_request_reviews_completed: "pull_request_reviews_completed";
+            pull_requests_created: "pull_requests_created";
+        }>;
+        creditsConsumed: z.ZodString;
+    }, z.core.$strip>>>;
 }, z.core.$strip>, "api">;
 export declare const listBillingTransactions: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     organizationId: z.ZodOptional<z.ZodString>;
@@ -2564,6 +2622,7 @@ export declare const billingContract: {
         planSlug: z.ZodNullable<z.ZodString>;
         currency: z.ZodNullable<z.ZodString>;
         currentBalance: z.ZodNullable<z.ZodString>;
+        projectedDepletionAt: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         cycleCredits: z.ZodNullable<z.ZodString>;
         targetCreditBalance: z.ZodNullable<z.ZodString>;
         currentCycle: z.ZodNullable<z.ZodObject<{
@@ -2756,6 +2815,7 @@ export declare const billingContract: {
             current: "current";
             previous: "previous";
         }>>;
+        bucketMinutes: z.ZodOptional<z.ZodCoercedNumber<unknown>>;
     }, z.core.$strip>, z.ZodObject<{
         cycle: z.ZodNullable<z.ZodObject<{
             startsAt: z.ZodString;
@@ -2797,6 +2857,24 @@ export declare const billingContract: {
                 zero_rated: "zero_rated";
             }>>;
         }, z.core.$strip>>;
+        buckets: z.ZodOptional<z.ZodArray<z.ZodObject<{
+            bucketStartsAt: z.ZodString;
+            dimension: z.ZodEnum<{
+                ai_tokens: "ai_tokens";
+                automation_runs_completed: "automation_runs_completed";
+                input_tokens: "input_tokens";
+                issues_created: "issues_created";
+                log_queries_executed: "log_queries_executed";
+                log_questions_answered: "log_questions_answered";
+                logs_accepted_bytes: "logs_accepted_bytes";
+                logs_ingested_bytes: "logs_ingested_bytes";
+                logs_query_bytes_scanned: "logs_query_bytes_scanned";
+                output_tokens: "output_tokens";
+                pull_request_reviews_completed: "pull_request_reviews_completed";
+                pull_requests_created: "pull_requests_created";
+            }>;
+            creditsConsumed: z.ZodString;
+        }, z.core.$strip>>>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly getAccruedUsageCharges: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         organizationId: z.ZodOptional<z.ZodString>;

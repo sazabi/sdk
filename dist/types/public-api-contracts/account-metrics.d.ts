@@ -24,7 +24,7 @@ export declare const AccountMetricsGetInputSchema: z.ZodObject<{
     }>>;
     timeZone: z.ZodOptional<z.ZodString>;
     compareTo: z.ZodOptional<z.ZodLiteral<"previousPeriod">>;
-    projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     groupBy: z.ZodOptional<z.ZodArray<z.ZodEnum<{
         component: "component";
         logSource: "logSource";
@@ -83,7 +83,7 @@ export declare const getAccountMetrics: import("../orpc-contracts/index.js").Ope
     }>>;
     timeZone: z.ZodOptional<z.ZodString>;
     compareTo: z.ZodOptional<z.ZodLiteral<"previousPeriod">>;
-    projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     groupBy: z.ZodOptional<z.ZodArray<z.ZodEnum<{
         component: "component";
         logSource: "logSource";

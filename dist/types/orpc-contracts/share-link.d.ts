@@ -18,17 +18,6 @@ export declare const SHARE_LINK_KINDS: {
         readonly surfaces: readonly ["dashboard", "public_api"];
         readonly idKey: "id";
     };
-    /**
-     * A published status page (https://github.com/sazabi/design-docs/tree/main/app/public-status-pages), as
-     * public-api's anonymous `statusPages.public.*` reads answer it: the slug of
-     * a published, unsuspended, live `status_pages` row is the link, and hiding,
-     * suspending, deleting or renaming the page revokes it. The handler reads
-     * only that page's published content.
-     */
-    readonly status_page: {
-        readonly surfaces: readonly ["public_api"];
-        readonly idKey: "slug";
-    };
 };
 export type ShareLinkKind = keyof typeof SHARE_LINK_KINDS;
 export declare const isShareLinkKind: (value: string) => value is ShareLinkKind;

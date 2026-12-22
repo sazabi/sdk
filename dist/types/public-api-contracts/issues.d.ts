@@ -782,7 +782,7 @@ export declare const ListIssuesInputSchema: z.ZodObject<{
     }>>;
     componentId: z.ZodOptional<z.ZodString>;
     causedByPullRequestUrl: z.ZodOptional<z.ZodString>;
-    projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     sort: z.ZodOptional<z.ZodEnum<{
         newest: "newest";
         oldest: "oldest";
@@ -2178,7 +2178,7 @@ export declare const listIssues: import("../orpc-contracts/index.js").OperationD
     }>>;
     componentId: z.ZodOptional<z.ZodString>;
     causedByPullRequestUrl: z.ZodOptional<z.ZodString>;
-    projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     sort: z.ZodOptional<z.ZodEnum<{
         newest: "newest";
         oldest: "oldest";
@@ -3495,7 +3495,7 @@ export declare const issuesContract: {
         }>>;
         componentId: z.ZodOptional<z.ZodString>;
         causedByPullRequestUrl: z.ZodOptional<z.ZodString>;
-        projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+        projectId: z.ZodOptional<z.ZodUUID>;
         sort: z.ZodOptional<z.ZodEnum<{
             newest: "newest";
             oldest: "oldest";

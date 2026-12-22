@@ -631,7 +631,7 @@ export declare const listLogSourceProviders: import("../orpc-contracts/index.js"
     }, z.core.$strip>>;
 }, z.core.$strip>, "api">;
 export declare const ListLogSourcesInputSchema: z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     provider: z.ZodOptional<z.ZodEnum<{
         auditd: "auditd";
         auth0: "auth0";
@@ -896,7 +896,7 @@ export declare const ListLogSourcesOutputSchema: z.ZodObject<{
 export type ListLogSourcesInput = z.infer<typeof ListLogSourcesInputSchema>;
 export type ListLogSourcesOutput = z.infer<typeof ListLogSourcesOutputSchema>;
 export declare const listLogSources: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
-    projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     provider: z.ZodOptional<z.ZodEnum<{
         auditd: "auditd";
         auth0: "auth0";
@@ -2971,7 +2971,7 @@ export declare const logSourcesContract: {
         }, z.core.$strip>>;
     }, z.core.$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     readonly list: import("@orpc/contract").ContractProcedure<z.ZodObject<{
-        projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+        projectId: z.ZodOptional<z.ZodUUID>;
         provider: z.ZodOptional<z.ZodEnum<{
             auditd: "auditd";
             auth0: "auth0";

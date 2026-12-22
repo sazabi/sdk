@@ -31,7 +31,7 @@ export interface OperationExample<InputValue, OutputValue> {
 }
 /**
  * The access rule of a domain owner's operation, as data
- * (https://github.com/sazabi/design-docs/tree/main/infrastructure/domain-owning-services): a record the
+ * (https://github.com/sazabi/engineering-docs/tree/main/infrastructure/domain-owning-services): a record the
  * operation acts on; for an operation that reads no tenant data, any
  * authenticated caller; for a user's own data, that user; for what the
  * caller's own identity names, the caller; for a Sazabi operator's

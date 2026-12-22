@@ -10,7 +10,7 @@ import { z } from "zod";
  */
 export declare const ListLogStreamsInputSchema: z.ZodObject<{
     logSourceId: z.ZodOptional<z.ZodString>;
-    projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     enabled: z.ZodOptional<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
     componentId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>;
@@ -73,7 +73,7 @@ export type ListLogStreamsInput = z.infer<typeof ListLogStreamsInputSchema>;
 export type ListLogStreamsOutput = z.infer<typeof ListLogStreamsOutputSchema>;
 export declare const listLogStreams: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     logSourceId: z.ZodOptional<z.ZodString>;
-    projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+    projectId: z.ZodOptional<z.ZodUUID>;
     enabled: z.ZodOptional<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
     componentId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
@@ -1002,7 +1002,7 @@ export declare const logStreamsContract: {
     };
     readonly list: import("@orpc/contract").ContractProcedure<z.ZodObject<{
         logSourceId: z.ZodOptional<z.ZodString>;
-        projectId: z.ZodOptional<z.ZodUnion<readonly [z.ZodUUID, z.ZodLiteral<"all">]>>;
+        projectId: z.ZodOptional<z.ZodUUID>;
         enabled: z.ZodOptional<z.ZodUnion<readonly [z.ZodBoolean, z.ZodCodec<z.ZodString, z.ZodBoolean>]>>;
         componentId: z.ZodOptional<z.ZodString>;
     }, z.core.$strip>, z.ZodObject<{

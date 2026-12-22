@@ -368,7 +368,7 @@ export declare const FLEET_JOB_OUTPUT_KEYS: {
     readonly plane_teardown_target: readonly ["result", "reason", "projectsRevoked"];
     /**
      * The daily security scan's scan
-     * (https://github.com/sazabi/design-docs/tree/main/agent/ongoing-security-scans): one bounded page of
+     * (https://github.com/sazabi/engineering-docs/tree/main/agent/ongoing-security-scans): one bounded page of
      * organizations eligible for automatic scans, each repository an eligible
      * project links with the facts of its latest scans (kinds, statuses,
      * commits, scanner generation, failure codes, times), and the cursor to the
@@ -377,7 +377,7 @@ export declare const FLEET_JOB_OUTPUT_KEYS: {
     readonly security_scan_due_targets: readonly ["targets", "organizationId", "projectId", "repositoryId", "active", "lastScan", "kind", "status", "commitSha", "failureCode", "finishedAt", "baseCommitSha", "lastFullScan", "scannerGeneration", "lastFailureCode", "nextCursor"];
     /**
      * The daily security scan drip's scan
-     * (https://github.com/sazabi/design-docs/tree/main/agent/ongoing-security-scans): one bounded page of
+     * (https://github.com/sazabi/engineering-docs/tree/main/agent/ongoing-security-scans): one bounded page of
      * organizations with filing on and unfiled confirmed findings, each with
      * the files (project, repository, path) of the finding groups the drip
      * would consider first, and the cursor to the next page. Read-only; the
