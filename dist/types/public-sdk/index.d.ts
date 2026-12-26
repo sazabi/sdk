@@ -18,6 +18,14 @@ type ContractInputs = InferContractRouterInputs<PublicApiContract>;
 type ContractOutputs = InferContractRouterOutputs<PublicApiContract>;
 type CreateCodexAccessTokenConnectionInput = ContractInputs["integrations"]["codexDeviceLogin"]["create"];
 type CreateChannelCatalogRefreshInput = ContractInputs["integrations"]["channelCatalogs"]["refreshes"]["create"];
+type CodexDeviceLoginInputs = ContractInputs["integrations"]["codexDeviceLogin"];
+type CodexDeviceLoginOutputs = ContractOutputs["integrations"]["codexDeviceLogin"];
+type ClaudeSignInInputs = ContractInputs["integrations"]["claude"];
+type ClaudeSignInOutputs = ContractOutputs["integrations"]["claude"];
+/** An input whose required organization the client fills from its context. */
+type OrganizationFromContext<Input extends {
+    organizationId: string;
+}> = Omit<Input, "organizationId"> & Partial<Pick<Input, "organizationId">>;
 export type { AgentStreamControlFrame, AgentStreamCursor, PublicAgentStreamEvent, PublicAgentStreamEventType, } from "../public-api-contracts/index.js";
 export { AgentStreamControlFrameSchema, PublicAgentStreamEventSchema, PublicAgentStreamEventTypeSchema, ProgressStreamEventSchema, } from "../public-api-contracts/index.js";
 export type { AgentEventStream, AgentRunStreamParams, AgentStreamCredentialProvider, AgentThreadStreamParams, } from "./agent-stream-transports.js";
@@ -444,6 +452,13 @@ export interface PublicSdkClient {
         test(input: ContractInputs["integrations"]["test"]): Promise<ContractOutputs["integrations"]["test"]>;
         codexDeviceLogin: {
             create(input: Omit<CreateCodexAccessTokenConnectionInput, "organizationId"> & Partial<Pick<CreateCodexAccessTokenConnectionInput, "organizationId">>): Promise<ContractOutputs["integrations"]["codexDeviceLogin"]["create"]>;
+            beginConnect(input: OrganizationFromContext<CodexDeviceLoginInputs["beginConnect"]>): Promise<CodexDeviceLoginOutputs["beginConnect"]>;
+            getStatus(input: OrganizationFromContext<CodexDeviceLoginInputs["getStatus"]>): Promise<CodexDeviceLoginOutputs["getStatus"]>;
+            finish(input: OrganizationFromContext<CodexDeviceLoginInputs["finish"]>): Promise<CodexDeviceLoginOutputs["finish"]>;
+        };
+        claude: {
+            beginConnect(input: OrganizationFromContext<ClaudeSignInInputs["beginConnect"]>): Promise<ClaudeSignInOutputs["beginConnect"]>;
+            finish(input: OrganizationFromContext<ClaudeSignInInputs["finish"]>): Promise<ClaudeSignInOutputs["finish"]>;
         };
         channelCatalogs: {
             refreshes: {
@@ -767,6 +782,9 @@ export interface PublicSdkClient {
         };
     };
     alertRules: {
+        append(input: Omit<ContractInputs["alertRules"]["append"], "projectId"> & {
+            projectId?: string;
+        }): Promise<ContractOutputs["alertRules"]["append"]>;
         list(input?: ContractInputs["alertRules"]["list"]): Promise<ContractOutputs["alertRules"]["list"]>;
         options(input?: ContractInputs["alertRules"]["options"]): Promise<ContractOutputs["alertRules"]["options"]>;
         get(input: ContractInputs["alertRules"]["get"]): Promise<ContractOutputs["alertRules"]["get"]>;

@@ -1,12 +1,40 @@
 import { z } from "zod";
-export declare const AlertRuleMentionsSchema: z.ZodObject<{
-    slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-    userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-    broadcast: z.ZodNullable<z.ZodEnum<{
-        channel: "channel";
-        here: "here";
-    }>>;
-}, z.core.$strict>;
+/**
+ * Delivery options for one destination. Their shape belongs to the
+ * destination's channel kind (`@sazabi/notifications` destination options),
+ * so this contract only carries them and asks that registry to validate.
+ */
+export declare const AlertRuleDestinationOptionsSchema: z.ZodRecord<z.ZodString, z.ZodUnknown>;
+export declare const AlertRuleDestinationInputSchema: z.ZodObject<{
+    channel: z.ZodEnum<{
+        better_stack: "better_stack";
+        discord_channel: "discord_channel";
+        incident_io: "incident_io";
+        pagerduty: "pagerduty";
+        rootly: "rootly";
+        slack_channel: "slack_channel";
+        teams_channel: "teams_channel";
+        webhook: "webhook";
+    }>;
+    destinationKey: z.ZodString;
+    options: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+}, z.core.$strip>;
+export declare const AlertRuleDestinationSchema: z.ZodObject<{
+    id: z.ZodString;
+    channel: z.ZodEnum<{
+        better_stack: "better_stack";
+        discord_channel: "discord_channel";
+        incident_io: "incident_io";
+        pagerduty: "pagerduty";
+        rootly: "rootly";
+        slack_channel: "slack_channel";
+        teams_channel: "teams_channel";
+        webhook: "webhook";
+    }>;
+    destinationKey: z.ZodString;
+    displayName: z.ZodString;
+    options: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+}, z.core.$strip>;
 export declare const AlertRuleConditionSchema: z.ZodObject<{
     severities: z.ZodOptional<z.ZodArray<z.ZodEnum<{
         critical: "critical";
@@ -61,18 +89,11 @@ export declare const CreateAlertRuleInputSchema: z.ZodObject<{
             webhook: "webhook";
         }>;
         destinationKey: z.ZodString;
+        options: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strip>>>;
     sendUpdates: z.ZodDefault<z.ZodBoolean>;
     sendReminders: z.ZodDefault<z.ZodBoolean>;
     sendClosures: z.ZodDefault<z.ZodBoolean>;
-    mentions: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        broadcast: z.ZodNullable<z.ZodEnum<{
-            channel: "channel";
-            here: "here";
-        }>>;
-    }, z.core.$strict>>>;
 }, z.core.$strict>;
 export declare const UpdateAlertRuleInputSchema: z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;
@@ -98,14 +119,6 @@ export declare const UpdateAlertRuleInputSchema: z.ZodObject<{
     sendUpdates: z.ZodOptional<z.ZodBoolean>;
     sendReminders: z.ZodOptional<z.ZodBoolean>;
     sendClosures: z.ZodOptional<z.ZodBoolean>;
-    mentions: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        broadcast: z.ZodNullable<z.ZodEnum<{
-            channel: "channel";
-            here: "here";
-        }>>;
-    }, z.core.$strict>>>;
     destinations: z.ZodOptional<z.ZodArray<z.ZodObject<{
         channel: z.ZodEnum<{
             better_stack: "better_stack";
@@ -118,6 +131,7 @@ export declare const UpdateAlertRuleInputSchema: z.ZodObject<{
             webhook: "webhook";
         }>;
         destinationKey: z.ZodString;
+        options: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strip>>>;
 }, z.core.$strict>;
 export declare const AlertRuleSchema: z.ZodObject<{
@@ -142,14 +156,6 @@ export declare const AlertRuleSchema: z.ZodObject<{
     sendUpdates: z.ZodBoolean;
     sendReminders: z.ZodBoolean;
     sendClosures: z.ZodBoolean;
-    mentions: z.ZodNullable<z.ZodObject<{
-        slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        broadcast: z.ZodNullable<z.ZodEnum<{
-            channel: "channel";
-            here: "here";
-        }>>;
-    }, z.core.$strict>>;
     id: z.ZodString;
     projectId: z.ZodString;
     isDefault: z.ZodBoolean;
@@ -167,6 +173,7 @@ export declare const AlertRuleSchema: z.ZodObject<{
         }>;
         destinationKey: z.ZodString;
         displayName: z.ZodString;
+        options: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strip>>;
     createdAt: z.ZodString;
     updatedAt: z.ZodString;
@@ -194,14 +201,6 @@ export declare const AlertRuleListSchema: z.ZodObject<{
         sendUpdates: z.ZodBoolean;
         sendReminders: z.ZodBoolean;
         sendClosures: z.ZodBoolean;
-        mentions: z.ZodNullable<z.ZodObject<{
-            slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-            userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-            broadcast: z.ZodNullable<z.ZodEnum<{
-                channel: "channel";
-                here: "here";
-            }>>;
-        }, z.core.$strict>>;
         id: z.ZodString;
         projectId: z.ZodString;
         isDefault: z.ZodBoolean;
@@ -219,10 +218,12 @@ export declare const AlertRuleListSchema: z.ZodObject<{
             }>;
             destinationKey: z.ZodString;
             displayName: z.ZodString;
+            options: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
         }, z.core.$strip>>;
         createdAt: z.ZodString;
         updatedAt: z.ZodString;
     }, z.core.$strip>>;
+    recordingWithoutDestinations: z.ZodBoolean;
 }, z.core.$strip>;
 export declare const AlertRuleOptionsSchema: z.ZodObject<{
     destinations: z.ZodArray<z.ZodObject<{
@@ -335,14 +336,6 @@ export declare const listAlertRules: import("../orpc-contracts/index.js").Operat
         sendUpdates: z.ZodBoolean;
         sendReminders: z.ZodBoolean;
         sendClosures: z.ZodBoolean;
-        mentions: z.ZodNullable<z.ZodObject<{
-            slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-            userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-            broadcast: z.ZodNullable<z.ZodEnum<{
-                channel: "channel";
-                here: "here";
-            }>>;
-        }, z.core.$strict>>;
         id: z.ZodString;
         projectId: z.ZodString;
         isDefault: z.ZodBoolean;
@@ -360,10 +353,12 @@ export declare const listAlertRules: import("../orpc-contracts/index.js").Operat
             }>;
             destinationKey: z.ZodString;
             displayName: z.ZodString;
+            options: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
         }, z.core.$strip>>;
         createdAt: z.ZodString;
         updatedAt: z.ZodString;
     }, z.core.$strip>>;
+    recordingWithoutDestinations: z.ZodBoolean;
 }, z.core.$strip>, "api">;
 export declare const getAlertRule: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
     projectId: z.ZodOptional<z.ZodString>;
@@ -390,14 +385,6 @@ export declare const getAlertRule: import("../orpc-contracts/index.js").Operatio
     sendUpdates: z.ZodBoolean;
     sendReminders: z.ZodBoolean;
     sendClosures: z.ZodBoolean;
-    mentions: z.ZodNullable<z.ZodObject<{
-        slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        broadcast: z.ZodNullable<z.ZodEnum<{
-            channel: "channel";
-            here: "here";
-        }>>;
-    }, z.core.$strict>>;
     id: z.ZodString;
     projectId: z.ZodString;
     isDefault: z.ZodBoolean;
@@ -415,6 +402,7 @@ export declare const getAlertRule: import("../orpc-contracts/index.js").Operatio
         }>;
         destinationKey: z.ZodString;
         displayName: z.ZodString;
+        options: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strip>>;
     createdAt: z.ZodString;
     updatedAt: z.ZodString;
@@ -536,18 +524,11 @@ export declare const createAlertRule: import("../orpc-contracts/index.js").Opera
             webhook: "webhook";
         }>;
         destinationKey: z.ZodString;
+        options: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strip>>>;
     sendUpdates: z.ZodDefault<z.ZodBoolean>;
     sendReminders: z.ZodDefault<z.ZodBoolean>;
     sendClosures: z.ZodDefault<z.ZodBoolean>;
-    mentions: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        broadcast: z.ZodNullable<z.ZodEnum<{
-            channel: "channel";
-            here: "here";
-        }>>;
-    }, z.core.$strict>>>;
 }, z.core.$strict>, z.ZodObject<{
     name: z.ZodString;
     enabled: z.ZodBoolean;
@@ -570,14 +551,6 @@ export declare const createAlertRule: import("../orpc-contracts/index.js").Opera
     sendUpdates: z.ZodBoolean;
     sendReminders: z.ZodBoolean;
     sendClosures: z.ZodBoolean;
-    mentions: z.ZodNullable<z.ZodObject<{
-        slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        broadcast: z.ZodNullable<z.ZodEnum<{
-            channel: "channel";
-            here: "here";
-        }>>;
-    }, z.core.$strict>>;
     id: z.ZodString;
     projectId: z.ZodString;
     isDefault: z.ZodBoolean;
@@ -595,6 +568,7 @@ export declare const createAlertRule: import("../orpc-contracts/index.js").Opera
         }>;
         destinationKey: z.ZodString;
         displayName: z.ZodString;
+        options: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strip>>;
     createdAt: z.ZodString;
     updatedAt: z.ZodString;
@@ -623,14 +597,6 @@ export declare const updateAlertRule: import("../orpc-contracts/index.js").Opera
     sendUpdates: z.ZodOptional<z.ZodBoolean>;
     sendReminders: z.ZodOptional<z.ZodBoolean>;
     sendClosures: z.ZodOptional<z.ZodBoolean>;
-    mentions: z.ZodOptional<z.ZodNullable<z.ZodObject<{
-        slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        broadcast: z.ZodNullable<z.ZodEnum<{
-            channel: "channel";
-            here: "here";
-        }>>;
-    }, z.core.$strict>>>;
     destinations: z.ZodOptional<z.ZodArray<z.ZodObject<{
         channel: z.ZodEnum<{
             better_stack: "better_stack";
@@ -643,6 +609,7 @@ export declare const updateAlertRule: import("../orpc-contracts/index.js").Opera
             webhook: "webhook";
         }>;
         destinationKey: z.ZodString;
+        options: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strip>>>;
 }, z.core.$strict>, z.ZodObject<{
     name: z.ZodString;
@@ -666,14 +633,6 @@ export declare const updateAlertRule: import("../orpc-contracts/index.js").Opera
     sendUpdates: z.ZodBoolean;
     sendReminders: z.ZodBoolean;
     sendClosures: z.ZodBoolean;
-    mentions: z.ZodNullable<z.ZodObject<{
-        slackUserIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        userGroupIds: z.ZodArray<z.ZodString & z.ZodType<string, string, z.core.$ZodTypeInternals<string, string>>>;
-        broadcast: z.ZodNullable<z.ZodEnum<{
-            channel: "channel";
-            here: "here";
-        }>>;
-    }, z.core.$strict>>;
     id: z.ZodString;
     projectId: z.ZodString;
     isDefault: z.ZodBoolean;
@@ -691,6 +650,7 @@ export declare const updateAlertRule: import("../orpc-contracts/index.js").Opera
         }>;
         destinationKey: z.ZodString;
         displayName: z.ZodString;
+        options: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
     }, z.core.$strip>>;
     createdAt: z.ZodString;
     updatedAt: z.ZodString;
@@ -700,4 +660,78 @@ export declare const deleteAlertRule: import("../orpc-contracts/index.js").Opera
     alertRuleId: z.ZodString;
 }, z.core.$strict>, z.ZodObject<{
     removed: z.ZodBoolean;
+}, z.core.$strip>, "api">;
+/** A rule's id, or `default` for the project's default rule (created on first use). */
+export declare const AppendAlertRuleTargetSchema: z.ZodUnion<readonly [z.ZodLiteral<"default">, z.ZodString]>;
+export declare const AppendAlertRuleDestinationsInputSchema: z.ZodObject<{
+    projectId: z.ZodString;
+    alertRuleId: z.ZodUnion<readonly [z.ZodLiteral<"default">, z.ZodString]>;
+    destinations: z.ZodArray<z.ZodObject<{
+        channel: z.ZodEnum<{
+            better_stack: "better_stack";
+            discord_channel: "discord_channel";
+            incident_io: "incident_io";
+            pagerduty: "pagerduty";
+            rootly: "rootly";
+            slack_channel: "slack_channel";
+            teams_channel: "teams_channel";
+            webhook: "webhook";
+        }>;
+        destinationKey: z.ZodString;
+        options: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+    }, z.core.$strip>>;
+}, z.core.$strict>;
+/** The requested destinations as saved, in request order. */
+export declare const AppendAlertRuleDestinationsOutputSchema: z.ZodObject<{
+    destinations: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        channel: z.ZodEnum<{
+            better_stack: "better_stack";
+            discord_channel: "discord_channel";
+            incident_io: "incident_io";
+            pagerduty: "pagerduty";
+            rootly: "rootly";
+            slack_channel: "slack_channel";
+            teams_channel: "teams_channel";
+            webhook: "webhook";
+        }>;
+        destinationKey: z.ZodString;
+        displayName: z.ZodString;
+        options: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+    }, z.core.$strip>>;
+}, z.core.$strip>;
+export declare const appendAlertRuleDestinations: import("../orpc-contracts/index.js").OperationDefinition<z.ZodObject<{
+    projectId: z.ZodString;
+    alertRuleId: z.ZodUnion<readonly [z.ZodLiteral<"default">, z.ZodString]>;
+    destinations: z.ZodArray<z.ZodObject<{
+        channel: z.ZodEnum<{
+            better_stack: "better_stack";
+            discord_channel: "discord_channel";
+            incident_io: "incident_io";
+            pagerduty: "pagerduty";
+            rootly: "rootly";
+            slack_channel: "slack_channel";
+            teams_channel: "teams_channel";
+            webhook: "webhook";
+        }>;
+        destinationKey: z.ZodString;
+        options: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+    }, z.core.$strip>>;
+}, z.core.$strict>, z.ZodObject<{
+    destinations: z.ZodArray<z.ZodObject<{
+        id: z.ZodString;
+        channel: z.ZodEnum<{
+            better_stack: "better_stack";
+            discord_channel: "discord_channel";
+            incident_io: "incident_io";
+            pagerduty: "pagerduty";
+            rootly: "rootly";
+            slack_channel: "slack_channel";
+            teams_channel: "teams_channel";
+            webhook: "webhook";
+        }>;
+        destinationKey: z.ZodString;
+        displayName: z.ZodString;
+        options: z.ZodNullable<z.ZodRecord<z.ZodString, z.ZodUnknown>>;
+    }, z.core.$strip>>;
 }, z.core.$strip>, "api">;

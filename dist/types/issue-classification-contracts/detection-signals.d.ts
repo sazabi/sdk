@@ -663,7 +663,7 @@ export declare const DETECTION_SIGNALS: {
     };
     readonly risky_code: {
         readonly label: "Risky code";
-        readonly description: "Code scanning flags missing auth checks, auth bypasses or injection risks in new commits.";
+        readonly description: "Missing auth checks, auth bypasses or injection risks in new commits.";
         readonly example: "An endpoint added without an authorization check.";
         readonly group: "security";
         readonly categories: readonly ["exposure"];

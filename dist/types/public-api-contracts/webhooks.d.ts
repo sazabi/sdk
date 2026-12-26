@@ -514,6 +514,23 @@ export declare const SignalWebhookEnvelopeSchema: z.ZodObject<{
             }>;
             message: z.ZodOptional<z.ZodString>;
         }, z.core.$strip>, z.ZodObject<{
+            transition: z.ZodLiteral<"resumed">;
+            sensor: z.ZodObject<{
+                id: z.ZodString;
+                name: z.ZodString;
+                description: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>;
+            since: z.ZodString;
+        }, z.core.$strip>, z.ZodObject<{
+            transition: z.ZodLiteral<"invalid">;
+            sensor: z.ZodObject<{
+                id: z.ZodString;
+                name: z.ZodString;
+                description: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>;
+            since: z.ZodString;
+            message: z.ZodString;
+        }, z.core.$strip>, z.ZodObject<{
             transition: z.ZodLiteral<"reset">;
             since: z.ZodString;
         }, z.core.$strip>], "transition">;
@@ -801,6 +818,23 @@ export declare const WebhookEnvelopeSchema: z.ZodUnion<readonly [z.ZodObject<{
                 scan_budget: "scan_budget";
             }>;
             message: z.ZodOptional<z.ZodString>;
+        }, z.core.$strip>, z.ZodObject<{
+            transition: z.ZodLiteral<"resumed">;
+            sensor: z.ZodObject<{
+                id: z.ZodString;
+                name: z.ZodString;
+                description: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>;
+            since: z.ZodString;
+        }, z.core.$strip>, z.ZodObject<{
+            transition: z.ZodLiteral<"invalid">;
+            sensor: z.ZodObject<{
+                id: z.ZodString;
+                name: z.ZodString;
+                description: z.ZodNullable<z.ZodString>;
+            }, z.core.$strip>;
+            since: z.ZodString;
+            message: z.ZodString;
         }, z.core.$strip>, z.ZodObject<{
             transition: z.ZodLiteral<"reset">;
             since: z.ZodString;

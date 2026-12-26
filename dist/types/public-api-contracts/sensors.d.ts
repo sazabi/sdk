@@ -5,6 +5,7 @@ declare const SensorSchema: z.ZodObject<{
     description: z.ZodNullable<z.ZodString>;
     status: z.ZodEnum<{
         firing: "firing";
+        invalid: "invalid";
         ok: "ok";
         stopped: "stopped";
     }>;
@@ -23,6 +24,7 @@ export declare const ListSensorsOutputSchema: z.ZodObject<{
         description: z.ZodNullable<z.ZodString>;
         status: z.ZodEnum<{
             firing: "firing";
+            invalid: "invalid";
             ok: "ok";
             stopped: "stopped";
         }>;
@@ -42,6 +44,7 @@ export declare const GetSensorOutputSchema: z.ZodObject<{
         description: z.ZodNullable<z.ZodString>;
         status: z.ZodEnum<{
             firing: "firing";
+            invalid: "invalid";
             ok: "ok";
             stopped: "stopped";
         }>;
@@ -59,6 +62,7 @@ export declare const listSensors: import("../orpc-contracts/index.js").Operation
         description: z.ZodNullable<z.ZodString>;
         status: z.ZodEnum<{
             firing: "firing";
+            invalid: "invalid";
             ok: "ok";
             stopped: "stopped";
         }>;
@@ -75,6 +79,7 @@ export declare const getSensor: import("../orpc-contracts/index.js").OperationDe
         description: z.ZodNullable<z.ZodString>;
         status: z.ZodEnum<{
             firing: "firing";
+            invalid: "invalid";
             ok: "ok";
             stopped: "stopped";
         }>;

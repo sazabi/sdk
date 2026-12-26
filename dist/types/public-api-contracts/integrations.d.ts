@@ -62,6 +62,7 @@ export declare const startCodexDeviceLogin: import("../orpc-contracts/index.js")
     organizationId: z.ZodString;
     projectId: z.ZodString;
     accountLabel: z.ZodOptional<z.ZodString>;
+    reconnectConnectionId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     loginId: z.ZodString;
     status: z.ZodLiteral<"code_shown">;
@@ -105,6 +106,7 @@ export declare const startClaudeOAuthLogin: import("../orpc-contracts/index.js")
     organizationId: z.ZodString;
     projectId: z.ZodString;
     accountLabel: z.ZodOptional<z.ZodString>;
+    reconnectConnectionId: z.ZodOptional<z.ZodString>;
 }, z.core.$strip>, z.ZodObject<{
     loginId: z.ZodString;
     authorizationUrl: z.ZodString;

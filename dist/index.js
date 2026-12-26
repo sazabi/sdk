@@ -84,7 +84,7 @@ var ArtifactStreamEventSchema = z.object({
   type: z.literal("artifact"),
   name: z.string().describe("Artifact kind (for example table, timeseries)."),
   data: z.unknown().optional().describe("Artifact payload; shape depends on name."),
-  toolCallId: z.string().describe("Tool call that produced the artifact.")
+  toolCallId: z.string().describe("Tool call ID on interactive streams, or an opaque evidence handle on background streams.")
 });
 var ErrorStreamEventSchema = z.object({
   type: z.literal("error"),
@@ -770,7 +770,8 @@ var public_api_client_contract_gen_default = {
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -824,7 +825,8 @@ var public_api_client_contract_gen_default = {
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -1474,7 +1476,8 @@ var public_api_client_contract_gen_default = {
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -1691,7 +1694,8 @@ var public_api_client_contract_gen_default = {
             destructiveHint: true,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PUT",
@@ -2897,7 +2901,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             completedBy: "caller",
             url: "url",
             attemptId: "attemptId"
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -2924,7 +2929,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -2950,7 +2956,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -2976,7 +2983,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "DELETE",
@@ -3030,7 +3038,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3056,7 +3065,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3082,7 +3092,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3109,7 +3120,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -3137,7 +3149,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -3164,7 +3177,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3190,7 +3204,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -3222,7 +3237,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             completedBy: "caller",
             url: "url",
             attemptId: "attemptId"
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -3251,7 +3267,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
                 destructiveHint: true,
                 idempotentHint: false,
                 openWorldHint: false
-              }
+              },
+              organizationInput: "optional"
             },
             route: {
               method: "POST",
@@ -3448,7 +3465,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3474,7 +3492,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3500,7 +3519,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "DELETE",
@@ -3527,7 +3547,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -3553,7 +3574,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -3579,7 +3601,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "PATCH",
@@ -3607,7 +3630,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -3633,7 +3657,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -3659,7 +3684,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "PUT",
@@ -3685,7 +3711,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -3711,7 +3738,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "DELETE",
@@ -3738,7 +3766,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -3764,7 +3793,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -3790,7 +3820,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -3816,7 +3847,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3842,7 +3874,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -3868,7 +3901,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3894,7 +3928,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -3920,7 +3955,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3946,7 +3982,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -3972,7 +4009,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -3998,7 +4036,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -4025,7 +4064,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -4051,7 +4091,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PUT",
@@ -4077,7 +4118,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "DELETE",
@@ -4103,7 +4145,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -4129,7 +4172,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PUT",
@@ -4155,7 +4199,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "DELETE",
@@ -4182,7 +4227,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -4208,7 +4254,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "PATCH",
@@ -4236,7 +4283,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -4262,7 +4310,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "PATCH",
@@ -4290,7 +4339,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -4318,7 +4368,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -4344,7 +4395,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "PUT",
@@ -4370,7 +4422,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "DELETE",
@@ -4572,6 +4625,33 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
           operationId: "alertRules.delete",
           summary: "Delete an alert rule",
           description: "Delete an alert rule without deleting its destinations or historical match attribution."
+        }
+      }
+    },
+    append: {
+      "~orpc": {
+        errorMap: {},
+        meta: {
+          operationId: "alertRules.append",
+          backend: "api",
+          pagination: "none",
+          async: "sync",
+          examples: [],
+          mcpSafety: {
+            readOnlyHint: false,
+            destructiveHint: true,
+            idempotentHint: false,
+            openWorldHint: false
+          },
+          published: false
+        },
+        route: {
+          method: "POST",
+          path: "/alert-rules/{alertRuleId}/destinations",
+          tags: ["Alert rules"],
+          operationId: "alertRules.append",
+          summary: "Add alert rule destinations",
+          description: "Add destinations to one alert rule, or to the project's default rule with `default`, without replacing its settings or existing destinations. Unlike update, concurrent adds never overwrite each other. Adding one that is already attached keeps it, and replaces its options only when options are supplied."
         }
       }
     }
@@ -4882,7 +4962,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -4908,7 +4989,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -4934,7 +5016,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -5793,7 +5876,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -5846,7 +5930,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -5872,7 +5957,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -5898,7 +5984,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -5927,7 +6014,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             idempotentHint: false,
             openWorldHint: false
           },
-          published: false
+          published: false,
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -5953,7 +6041,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -5979,7 +6068,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -6005,7 +6095,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -6031,7 +6122,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -6057,7 +6149,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -6084,7 +6177,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -6111,7 +6205,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -6393,7 +6488,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -6440,7 +6536,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -6512,7 +6609,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -6558,7 +6656,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -6631,7 +6730,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -6682,7 +6782,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -6708,7 +6809,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -6735,7 +6837,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -6788,7 +6891,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -6842,7 +6946,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -7116,7 +7221,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -7142,7 +7248,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "PUT",
@@ -7168,7 +7275,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "DELETE",
@@ -7198,7 +7306,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             browserHandoff: {
               completedBy: "link-holder",
               url: "signInUrl"
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -7225,7 +7334,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -7275,7 +7385,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -7325,7 +7436,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -7376,7 +7488,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -7441,7 +7554,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "PUT",
@@ -7591,7 +7705,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -7650,7 +7765,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -7708,7 +7824,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -7756,7 +7873,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -7814,7 +7932,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -7872,7 +7991,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -7930,7 +8050,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: true,
               idempotentHint: false,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "POST",
@@ -7989,7 +8110,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
                 destructiveHint: false,
                 idempotentHint: true,
                 openWorldHint: false
-              }
+              },
+              organizationInput: "optional"
             },
             route: {
               method: "GET",
@@ -8041,7 +8163,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -8090,7 +8213,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -8133,7 +8257,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -8177,7 +8302,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -8222,7 +8348,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -8384,7 +8511,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -8436,7 +8564,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -8798,7 +8927,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -8824,7 +8954,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -10396,7 +10527,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -10424,7 +10556,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -10451,7 +10584,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -10772,7 +10906,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -10798,7 +10933,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -10824,7 +10960,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -10851,7 +10988,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
               destructiveHint: false,
               idempotentHint: true,
               openWorldHint: false
-            }
+            },
+            organizationInput: "optional"
           },
           route: {
             method: "GET",
@@ -10878,7 +11016,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -10904,7 +11043,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -10930,7 +11070,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -10956,7 +11097,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -10982,7 +11124,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PUT",
@@ -11008,7 +11151,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11034,7 +11178,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -11060,7 +11205,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11086,7 +11232,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11112,7 +11259,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11138,7 +11286,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11164,7 +11313,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11195,7 +11345,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             completedBy: "link-holder",
             url: "checkoutUrl",
             attemptId: "sessionId"
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11221,7 +11372,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -11251,7 +11403,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
           browserHandoff: {
             completedBy: "link-holder",
             url: "portalUrl"
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11277,7 +11430,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -11303,7 +11457,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -11329,7 +11484,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11355,7 +11511,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "PATCH",
@@ -11381,7 +11538,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "DELETE",
@@ -11409,7 +11567,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -11435,7 +11594,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11461,7 +11621,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11487,7 +11648,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11514,7 +11676,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11540,7 +11703,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: true,
             idempotentHint: false,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "POST",
@@ -11568,7 +11732,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -11650,7 +11815,8 @@ export const errorCount = errors.statements?.[0]?.rows.length === 1
             destructiveHint: false,
             idempotentHint: true,
             openWorldHint: false
-          }
+          },
+          organizationInput: "optional"
         },
         route: {
           method: "GET",
@@ -12286,6 +12452,22 @@ var browserHandoffFor = (operationId) => {
   const metadata = ownProperty(ownProperty(node, "~orpc"), "meta");
   return ownProperty(metadata, "browserHandoff");
 };
+var takesOptionalOrganization = (path) => {
+  const node = path.reduce(ownProperty, generatedContract);
+  const metadata = ownProperty(ownProperty(node, "~orpc"), "meta");
+  return ownProperty(metadata, "organizationInput") === "optional";
+};
+var withContextOrganization = async (credentialProvider, path, input) => {
+  if (!takesOptionalOrganization(path))
+    return input;
+  if (input !== undefined && (typeof input !== "object" || input === null))
+    return input;
+  const fields = input ?? {};
+  if (fields.organizationId !== undefined)
+    return input;
+  const organizationId = await credentialProvider.getOrganizationId?.();
+  return organizationId ? { ...fields, organizationId } : input;
+};
 var DEFAULT_API_BASE_URL2 = "https://api.sazabi.com";
 var DEFAULT_AUTH_API_BASE_URL = "https://api.platform.sazabi.com";
 var DEFAULT_DEVICE_CLIENT_ID = "sazabi-cli";
@@ -12312,18 +12494,19 @@ var createClient = (options) => {
       return headers;
     },
     fetch: options.fetch,
-    ...options.refuseBrowserHandoffs ? {
-      interceptors: [
-        (interceptor) => {
-          if (browserHandoffFor(interceptor.path.join("."))) {
-            throw new ORPCError2("BROWSER_HANDOFF_DISABLED", {
-              message: "This operation requires a person to finish in a browser, and browser handoffs are disabled."
-            });
-          }
-          return interceptor.next();
+    interceptors: [
+      async (call) => {
+        if (options.refuseBrowserHandoffs && browserHandoffFor(call.path.join("."))) {
+          throw new ORPCError2("BROWSER_HANDOFF_DISABLED", {
+            message: "This operation requires a person to finish in a browser, and browser handoffs are disabled."
+          });
         }
-      ]
-    } : {},
+        return call.next({
+          ...call,
+          input: await withContextOrganization(options.credentialProvider, call.path, call.input)
+        });
+      }
+    ],
     customErrorResponseBodyDecoder: (body, response) => {
       const apiError = toApiErrorPayload(body);
       if (!apiError) {
@@ -12672,7 +12855,14 @@ var createClient = (options) => {
       },
       test: async (input) => raw.integrations.test(await resolveOrganizationScopedInput(options.credentialProvider, input)),
       codexDeviceLogin: {
-        create: async (input) => raw.integrations.codexDeviceLogin.create(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.codexDeviceLogin.create"))
+        create: async (input) => raw.integrations.codexDeviceLogin.create(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.codexDeviceLogin.create")),
+        beginConnect: async (input) => raw.integrations.codexDeviceLogin.beginConnect(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.codexDeviceLogin.beginConnect")),
+        getStatus: async (input) => raw.integrations.codexDeviceLogin.getStatus(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.codexDeviceLogin.getStatus")),
+        finish: async (input) => raw.integrations.codexDeviceLogin.finish(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.codexDeviceLogin.finish"))
+      },
+      claude: {
+        beginConnect: async (input) => raw.integrations.claude.beginConnect(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.claude.beginConnect")),
+        finish: async (input) => raw.integrations.claude.finish(await resolveRequiredOrganizationScopedInput(options.credentialProvider, input, "integrations.claude.finish"))
       },
       channelCatalogs: {
         refreshes: {
@@ -12938,6 +13128,7 @@ var createClient = (options) => {
       }
     },
     alertRules: {
+      append: async (input) => raw.alertRules.append(await resolveRequiredProjectScopedInput(options.credentialProvider, input, "alertRules.append")),
       list: async (input = {}) => raw.alertRules.list(await resolveProjectScopedInput(options.credentialProvider, input)),
       options: async (input = {}) => raw.alertRules.options(await resolveProjectScopedInput(options.credentialProvider, input)),
       get: async (input) => raw.alertRules.get(await resolveProjectScopedInput(options.credentialProvider, input)),

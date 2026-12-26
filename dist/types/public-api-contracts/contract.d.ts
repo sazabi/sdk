@@ -8194,6 +8194,7 @@ export declare const publicApiContract: {
                 organizationId: import("zod").ZodString;
                 projectId: import("zod").ZodString;
                 accountLabel: import("zod").ZodOptional<import("zod").ZodString>;
+                reconnectConnectionId: import("zod").ZodOptional<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                 loginId: import("zod").ZodString;
                 status: import("zod").ZodLiteral<"code_shown">;
@@ -8239,6 +8240,7 @@ export declare const publicApiContract: {
                 organizationId: import("zod").ZodString;
                 projectId: import("zod").ZodString;
                 accountLabel: import("zod").ZodOptional<import("zod").ZodString>;
+                reconnectConnectionId: import("zod").ZodOptional<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                 loginId: import("zod").ZodString;
                 authorizationUrl: import("zod").ZodString;
@@ -9197,14 +9199,6 @@ export declare const publicApiContract: {
                 sendUpdates: import("zod").ZodBoolean;
                 sendReminders: import("zod").ZodBoolean;
                 sendClosures: import("zod").ZodBoolean;
-                mentions: import("zod").ZodNullable<import("zod").ZodObject<{
-                    slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                    userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                    broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                        channel: "channel";
-                        here: "here";
-                    }>>;
-                }, import("zod/v4/core").$strict>>;
                 id: import("zod").ZodString;
                 projectId: import("zod").ZodString;
                 isDefault: import("zod").ZodBoolean;
@@ -9222,10 +9216,12 @@ export declare const publicApiContract: {
                     }>;
                     destinationKey: import("zod").ZodString;
                     displayName: import("zod").ZodString;
+                    options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
                 }, import("zod/v4/core").$strip>>;
                 createdAt: import("zod").ZodString;
                 updatedAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>>;
+            recordingWithoutDestinations: import("zod").ZodBoolean;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
         readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -9252,14 +9248,6 @@ export declare const publicApiContract: {
             sendUpdates: import("zod").ZodBoolean;
             sendReminders: import("zod").ZodBoolean;
             sendClosures: import("zod").ZodBoolean;
-            mentions: import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>;
             id: import("zod").ZodString;
             projectId: import("zod").ZodString;
             isDefault: import("zod").ZodBoolean;
@@ -9277,6 +9265,7 @@ export declare const publicApiContract: {
                 }>;
                 destinationKey: import("zod").ZodString;
                 displayName: import("zod").ZodString;
+                options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>;
             createdAt: import("zod").ZodString;
             updatedAt: import("zod").ZodString;
@@ -9398,18 +9387,11 @@ export declare const publicApiContract: {
                     webhook: "webhook";
                 }>;
                 destinationKey: import("zod").ZodString;
+                options: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>>;
             sendUpdates: import("zod").ZodDefault<import("zod").ZodBoolean>;
             sendReminders: import("zod").ZodDefault<import("zod").ZodBoolean>;
             sendClosures: import("zod").ZodDefault<import("zod").ZodBoolean>;
-            mentions: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             name: import("zod").ZodString;
             enabled: import("zod").ZodBoolean;
@@ -9432,14 +9414,6 @@ export declare const publicApiContract: {
             sendUpdates: import("zod").ZodBoolean;
             sendReminders: import("zod").ZodBoolean;
             sendClosures: import("zod").ZodBoolean;
-            mentions: import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>;
             id: import("zod").ZodString;
             projectId: import("zod").ZodString;
             isDefault: import("zod").ZodBoolean;
@@ -9457,6 +9431,7 @@ export declare const publicApiContract: {
                 }>;
                 destinationKey: import("zod").ZodString;
                 displayName: import("zod").ZodString;
+                options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>;
             createdAt: import("zod").ZodString;
             updatedAt: import("zod").ZodString;
@@ -9485,14 +9460,6 @@ export declare const publicApiContract: {
             sendUpdates: import("zod").ZodOptional<import("zod").ZodBoolean>;
             sendReminders: import("zod").ZodOptional<import("zod").ZodBoolean>;
             sendClosures: import("zod").ZodOptional<import("zod").ZodBoolean>;
-            mentions: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>>;
             destinations: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                 channel: import("zod").ZodEnum<{
                     better_stack: "better_stack";
@@ -9505,6 +9472,7 @@ export declare const publicApiContract: {
                     webhook: "webhook";
                 }>;
                 destinationKey: import("zod").ZodString;
+                options: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             name: import("zod").ZodString;
@@ -9528,14 +9496,6 @@ export declare const publicApiContract: {
             sendUpdates: import("zod").ZodBoolean;
             sendReminders: import("zod").ZodBoolean;
             sendClosures: import("zod").ZodBoolean;
-            mentions: import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>;
             id: import("zod").ZodString;
             projectId: import("zod").ZodString;
             isDefault: import("zod").ZodBoolean;
@@ -9553,6 +9513,7 @@ export declare const publicApiContract: {
                 }>;
                 destinationKey: import("zod").ZodString;
                 displayName: import("zod").ZodString;
+                options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>;
             createdAt: import("zod").ZodString;
             updatedAt: import("zod").ZodString;
@@ -9562,6 +9523,41 @@ export declare const publicApiContract: {
             alertRuleId: import("zod").ZodString;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             removed: import("zod").ZodBoolean;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly append: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            projectId: import("zod").ZodString;
+            alertRuleId: import("zod").ZodUnion<readonly [import("zod").ZodLiteral<"default">, import("zod").ZodString]>;
+            destinations: import("zod").ZodArray<import("zod").ZodObject<{
+                channel: import("zod").ZodEnum<{
+                    better_stack: "better_stack";
+                    discord_channel: "discord_channel";
+                    incident_io: "incident_io";
+                    pagerduty: "pagerduty";
+                    rootly: "rootly";
+                    slack_channel: "slack_channel";
+                    teams_channel: "teams_channel";
+                    webhook: "webhook";
+                }>;
+                destinationKey: import("zod").ZodString;
+                options: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strip>>;
+        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+            destinations: import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                channel: import("zod").ZodEnum<{
+                    better_stack: "better_stack";
+                    discord_channel: "discord_channel";
+                    incident_io: "incident_io";
+                    pagerduty: "pagerduty";
+                    rootly: "rootly";
+                    slack_channel: "slack_channel";
+                    teams_channel: "teams_channel";
+                    webhook: "webhook";
+                }>;
+                destinationKey: import("zod").ZodString;
+                displayName: import("zod").ZodString;
+                options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
     readonly notificationDeliveryRules: {
@@ -17334,6 +17330,7 @@ export declare const publicApiContract: {
                 description: import("zod").ZodNullable<import("zod").ZodString>;
                 status: import("zod").ZodEnum<{
                     firing: "firing";
+                    invalid: "invalid";
                     ok: "ok";
                     stopped: "stopped";
                 }>;
@@ -17350,6 +17347,7 @@ export declare const publicApiContract: {
                 description: import("zod").ZodNullable<import("zod").ZodString>;
                 status: import("zod").ZodEnum<{
                     firing: "firing";
+                    invalid: "invalid";
                     ok: "ok";
                     stopped: "stopped";
                 }>;
@@ -17466,6 +17464,23 @@ export declare const publicApiContract: {
                     }>;
                     message: import("zod").ZodOptional<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                    transition: import("zod").ZodLiteral<"resumed">;
+                    sensor: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        name: import("zod").ZodString;
+                        description: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                    since: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                    transition: import("zod").ZodLiteral<"invalid">;
+                    sensor: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        name: import("zod").ZodString;
+                        description: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                    since: import("zod").ZodString;
+                    message: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     transition: import("zod").ZodLiteral<"reset">;
                     since: import("zod").ZodString;
                 }, import("zod/v4/core").$strip>], "transition">;
@@ -17571,6 +17586,23 @@ export declare const publicApiContract: {
                         scan_budget: "scan_budget";
                     }>;
                     message: import("zod").ZodOptional<import("zod").ZodString>;
+                }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                    transition: import("zod").ZodLiteral<"resumed">;
+                    sensor: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        name: import("zod").ZodString;
+                        description: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                    since: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                    transition: import("zod").ZodLiteral<"invalid">;
+                    sensor: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        name: import("zod").ZodString;
+                        description: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                    since: import("zod").ZodString;
+                    message: import("zod").ZodString;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     transition: import("zod").ZodLiteral<"reset">;
                     since: import("zod").ZodString;
@@ -26957,6 +26989,7 @@ export declare const publicApiOperations: {
                 organizationId: import("zod").ZodString;
                 projectId: import("zod").ZodString;
                 accountLabel: import("zod").ZodOptional<import("zod").ZodString>;
+                reconnectConnectionId: import("zod").ZodOptional<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                 loginId: import("zod").ZodString;
                 status: import("zod").ZodLiteral<"code_shown">;
@@ -27002,6 +27035,7 @@ export declare const publicApiOperations: {
                 organizationId: import("zod").ZodString;
                 projectId: import("zod").ZodString;
                 accountLabel: import("zod").ZodOptional<import("zod").ZodString>;
+                reconnectConnectionId: import("zod").ZodOptional<import("zod").ZodString>;
             }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                 loginId: import("zod").ZodString;
                 authorizationUrl: import("zod").ZodString;
@@ -27960,14 +27994,6 @@ export declare const publicApiOperations: {
                 sendUpdates: import("zod").ZodBoolean;
                 sendReminders: import("zod").ZodBoolean;
                 sendClosures: import("zod").ZodBoolean;
-                mentions: import("zod").ZodNullable<import("zod").ZodObject<{
-                    slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                    userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                    broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                        channel: "channel";
-                        here: "here";
-                    }>>;
-                }, import("zod/v4/core").$strict>>;
                 id: import("zod").ZodString;
                 projectId: import("zod").ZodString;
                 isDefault: import("zod").ZodBoolean;
@@ -27985,10 +28011,12 @@ export declare const publicApiOperations: {
                     }>;
                     destinationKey: import("zod").ZodString;
                     displayName: import("zod").ZodString;
+                    options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
                 }, import("zod/v4/core").$strip>>;
                 createdAt: import("zod").ZodString;
                 updatedAt: import("zod").ZodString;
             }, import("zod/v4/core").$strip>>;
+            recordingWithoutDestinations: import("zod").ZodBoolean;
         }, import("zod/v4/core").$strip>, "api">;
         readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
@@ -28015,14 +28043,6 @@ export declare const publicApiOperations: {
             sendUpdates: import("zod").ZodBoolean;
             sendReminders: import("zod").ZodBoolean;
             sendClosures: import("zod").ZodBoolean;
-            mentions: import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>;
             id: import("zod").ZodString;
             projectId: import("zod").ZodString;
             isDefault: import("zod").ZodBoolean;
@@ -28040,6 +28060,7 @@ export declare const publicApiOperations: {
                 }>;
                 destinationKey: import("zod").ZodString;
                 displayName: import("zod").ZodString;
+                options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>;
             createdAt: import("zod").ZodString;
             updatedAt: import("zod").ZodString;
@@ -28161,18 +28182,11 @@ export declare const publicApiOperations: {
                     webhook: "webhook";
                 }>;
                 destinationKey: import("zod").ZodString;
+                options: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>>;
             sendUpdates: import("zod").ZodDefault<import("zod").ZodBoolean>;
             sendReminders: import("zod").ZodDefault<import("zod").ZodBoolean>;
             sendClosures: import("zod").ZodDefault<import("zod").ZodBoolean>;
-            mentions: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             name: import("zod").ZodString;
             enabled: import("zod").ZodBoolean;
@@ -28195,14 +28209,6 @@ export declare const publicApiOperations: {
             sendUpdates: import("zod").ZodBoolean;
             sendReminders: import("zod").ZodBoolean;
             sendClosures: import("zod").ZodBoolean;
-            mentions: import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>;
             id: import("zod").ZodString;
             projectId: import("zod").ZodString;
             isDefault: import("zod").ZodBoolean;
@@ -28220,6 +28226,7 @@ export declare const publicApiOperations: {
                 }>;
                 destinationKey: import("zod").ZodString;
                 displayName: import("zod").ZodString;
+                options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>;
             createdAt: import("zod").ZodString;
             updatedAt: import("zod").ZodString;
@@ -28248,14 +28255,6 @@ export declare const publicApiOperations: {
             sendUpdates: import("zod").ZodOptional<import("zod").ZodBoolean>;
             sendReminders: import("zod").ZodOptional<import("zod").ZodBoolean>;
             sendClosures: import("zod").ZodOptional<import("zod").ZodBoolean>;
-            mentions: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>>;
             destinations: import("zod").ZodOptional<import("zod").ZodArray<import("zod").ZodObject<{
                 channel: import("zod").ZodEnum<{
                     better_stack: "better_stack";
@@ -28268,6 +28267,7 @@ export declare const publicApiOperations: {
                     webhook: "webhook";
                 }>;
                 destinationKey: import("zod").ZodString;
+                options: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>>;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             name: import("zod").ZodString;
@@ -28291,14 +28291,6 @@ export declare const publicApiOperations: {
             sendUpdates: import("zod").ZodBoolean;
             sendReminders: import("zod").ZodBoolean;
             sendClosures: import("zod").ZodBoolean;
-            mentions: import("zod").ZodNullable<import("zod").ZodObject<{
-                slackUserIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                userGroupIds: import("zod").ZodArray<import("zod").ZodString & import("zod").ZodType<string, string, import("zod/v4/core").$ZodTypeInternals<string, string>>>;
-                broadcast: import("zod").ZodNullable<import("zod").ZodEnum<{
-                    channel: "channel";
-                    here: "here";
-                }>>;
-            }, import("zod/v4/core").$strict>>;
             id: import("zod").ZodString;
             projectId: import("zod").ZodString;
             isDefault: import("zod").ZodBoolean;
@@ -28316,6 +28308,7 @@ export declare const publicApiOperations: {
                 }>;
                 destinationKey: import("zod").ZodString;
                 displayName: import("zod").ZodString;
+                options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
             }, import("zod/v4/core").$strip>>;
             createdAt: import("zod").ZodString;
             updatedAt: import("zod").ZodString;
@@ -28325,6 +28318,41 @@ export declare const publicApiOperations: {
             alertRuleId: import("zod").ZodString;
         }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
             removed: import("zod").ZodBoolean;
+        }, import("zod/v4/core").$strip>, "api">;
+        readonly appendAlertRuleDestinations: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            projectId: import("zod").ZodString;
+            alertRuleId: import("zod").ZodUnion<readonly [import("zod").ZodLiteral<"default">, import("zod").ZodString]>;
+            destinations: import("zod").ZodArray<import("zod").ZodObject<{
+                channel: import("zod").ZodEnum<{
+                    better_stack: "better_stack";
+                    discord_channel: "discord_channel";
+                    incident_io: "incident_io";
+                    pagerduty: "pagerduty";
+                    rootly: "rootly";
+                    slack_channel: "slack_channel";
+                    teams_channel: "teams_channel";
+                    webhook: "webhook";
+                }>;
+                destinationKey: import("zod").ZodString;
+                options: import("zod").ZodOptional<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strip>>;
+        }, import("zod/v4/core").$strict>, import("zod").ZodObject<{
+            destinations: import("zod").ZodArray<import("zod").ZodObject<{
+                id: import("zod").ZodString;
+                channel: import("zod").ZodEnum<{
+                    better_stack: "better_stack";
+                    discord_channel: "discord_channel";
+                    incident_io: "incident_io";
+                    pagerduty: "pagerduty";
+                    rootly: "rootly";
+                    slack_channel: "slack_channel";
+                    teams_channel: "teams_channel";
+                    webhook: "webhook";
+                }>;
+                destinationKey: import("zod").ZodString;
+                displayName: import("zod").ZodString;
+                options: import("zod").ZodNullable<import("zod").ZodRecord<import("zod").ZodString, import("zod").ZodUnknown>>;
+            }, import("zod/v4/core").$strip>>;
         }, import("zod/v4/core").$strip>, "api">;
     };
     readonly notificationDeliveryRules: {
@@ -36097,6 +36125,7 @@ export declare const publicApiOperations: {
                 description: import("zod").ZodNullable<import("zod").ZodString>;
                 status: import("zod").ZodEnum<{
                     firing: "firing";
+                    invalid: "invalid";
                     ok: "ok";
                     stopped: "stopped";
                 }>;
@@ -36113,6 +36142,7 @@ export declare const publicApiOperations: {
                 description: import("zod").ZodNullable<import("zod").ZodString>;
                 status: import("zod").ZodEnum<{
                     firing: "firing";
+                    invalid: "invalid";
                     ok: "ok";
                     stopped: "stopped";
                 }>;
@@ -36229,6 +36259,23 @@ export declare const publicApiOperations: {
                     }>;
                     message: import("zod").ZodOptional<import("zod").ZodString>;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                    transition: import("zod").ZodLiteral<"resumed">;
+                    sensor: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        name: import("zod").ZodString;
+                        description: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                    since: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                    transition: import("zod").ZodLiteral<"invalid">;
+                    sensor: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        name: import("zod").ZodString;
+                        description: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                    since: import("zod").ZodString;
+                    message: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     transition: import("zod").ZodLiteral<"reset">;
                     since: import("zod").ZodString;
                 }, import("zod/v4/core").$strip>], "transition">;
@@ -36334,6 +36381,23 @@ export declare const publicApiOperations: {
                         scan_budget: "scan_budget";
                     }>;
                     message: import("zod").ZodOptional<import("zod").ZodString>;
+                }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                    transition: import("zod").ZodLiteral<"resumed">;
+                    sensor: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        name: import("zod").ZodString;
+                        description: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                    since: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                    transition: import("zod").ZodLiteral<"invalid">;
+                    sensor: import("zod").ZodObject<{
+                        id: import("zod").ZodString;
+                        name: import("zod").ZodString;
+                        description: import("zod").ZodNullable<import("zod").ZodString>;
+                    }, import("zod/v4/core").$strip>;
+                    since: import("zod").ZodString;
+                    message: import("zod").ZodString;
                 }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
                     transition: import("zod").ZodLiteral<"reset">;
                     since: import("zod").ZodString;

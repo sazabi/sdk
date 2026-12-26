@@ -77,6 +77,20 @@ export declare const FLEET_JOB_OUTPUT_KEYS: {
      */
     readonly billable_run_token_rows: readonly ["rows", "organizationId", "projectId", "runId", "usageOccurredAt", "stepId", "modelId", "inputTokens", "cachedInputTokens", "cacheWriteInputTokens", "outputTokens", "textTokens", "reasoningTokens"];
     /**
+     * The value usage feed: the issues, automation runs, pull requests and
+     * pull request reviews billing's value source family bills, one source
+     * at a time, by recognition time inside a window or by id, for
+     * services/temporal-consumer's materializer activity to turn into usage
+     * facts. Read-only.
+     */
+    readonly billable_value_usage_rows: readonly ["rows", "source", "sourceRowId", "organizationId", "projectId", "dimension", "usageOccurredAt", "metadata"];
+    /**
+     * The value usage feed's pending boundaries: for each organization, the
+     * earliest billable automation run that has not finished, which holds
+     * billing's coverage for that organization back. Read-only.
+     */
+    readonly pending_automation_run_boundaries: readonly ["boundaries", "organizationId", "occurredAt"];
+    /**
      * The GitCafe mention's run slot read: one live run by its id,
      * which services/temporal-consumer's mention activity derives from the
      * vendor's repository and event ids rather than the tenant, with only its
@@ -366,25 +380,6 @@ export declare const FLEET_JOB_OUTPUT_KEYS: {
      * keys it revoked.
      */
     readonly plane_teardown_target: readonly ["result", "reason", "projectsRevoked"];
-    /**
-     * The daily security scan's scan
-     * (https://github.com/sazabi/engineering-docs/tree/main/agent/ongoing-security-scans): one bounded page of
-     * organizations eligible for automatic scans, each repository an eligible
-     * project links with the facts of its latest scans (kinds, statuses,
-     * commits, scanner generation, failure codes, times), and the cursor to the
-     * next page. Read-only; the scans themselves are queued per organization.
-     */
-    readonly security_scan_due_targets: readonly ["targets", "organizationId", "projectId", "repositoryId", "active", "lastScan", "kind", "status", "commitSha", "failureCode", "finishedAt", "baseCommitSha", "lastFullScan", "scannerGeneration", "lastFailureCode", "nextCursor"];
-    /**
-     * The daily security scan drip's scan
-     * (https://github.com/sazabi/engineering-docs/tree/main/agent/ongoing-security-scans): one bounded page of
-     * organizations with filing on and unfiled confirmed findings, each with
-     * the files (project, repository, path) of the finding groups the drip
-     * would consider first, and the cursor to the next page. Read-only; the
-     * filing runs per organization through
-     * `securityScans.system.dripConfirmedFindings`.
-     */
-    readonly security_scan_drip_candidates: readonly ["organizations", "organizationId", "files", "projectId", "repositoryId", "path", "nextCursor"];
 };
 export type FleetJobKind = keyof typeof FLEET_JOB_OUTPUT_KEYS;
 export declare const isFleetJobKind: (value: string) => value is FleetJobKind;
