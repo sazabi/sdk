@@ -1,7 +1,7 @@
 /**
  * Every cross-surface rule about a task card, keyed by task id.
  *
- * A task definition (`onboarding-tasks.ts`, `setup-tasks.ts`) is identity and
+ * A task definition (`onboarding-tasks.ts`, `actions.ts`) is identity and
  * copy only — id, label, description, instructions, category. Everything that
  * is a *rule* about a card lives here instead of on the card, so a rule is
  * read from one table rather than hunted across sixteen literals:

@@ -1,5 +1,6 @@
 /**
- * The setup guide's task definitions.
+ * The setup guide's task definitions, and which of them are the static
+ * actions recommendations serve (`STATIC_ACTION_KEYS`).
  *
  * A definition is identity and copy only — id, label, description,
  * instructions, category. Rules live in `rules.ts`; which page or terminal
@@ -9,11 +10,11 @@
  * Setup cards (renamed from `GETTING_STARTED_TASKS`, the registry-v2
  * one-vocabulary decision — the wire `list` value keeps its legacy
  * `getting-started` spelling for published-client compatibility) are shown in
- * the web Setup guide and the CLI's `sazabi setup-tasks list` in this order,
+ * the web Setup guide in this order,
  * and walked by neither onboarding tour unless `onboarding-tasks.ts` gives
  * one a place in the flow as well (`connect_log_sources`), which
- * keeps it here; `sazabi setup-tasks get <id>` names
- * the standalone command that completes each card (the onboarding
+ * keeps it here; `sazabi recommendations get action:<key>` names
+ * the command that completes each card among `STATIC_ACTION_KEYS` (the onboarding
  * walk never mentions or chains into the setup checklist; its recap ends at
  * "Onboarding complete."). Promoting a card into the tour is a cut-paste into
  * `onboarding-tasks.ts` plus a flow line.
@@ -63,3 +64,38 @@ export declare const SETUP_TASKS: readonly [{
 }];
 /** The setup card ids, as a literal union for per-surface maps. */
 export type SetupTaskKey = (typeof SETUP_TASKS)[number]["id"];
+/**
+ * The one static action that is not a setup task: an anonymous organization's way
+ * off the Anonymous plan. It has no Setup guide card and no completion row;
+ * core's static action read lists it only while the organization is on Anonymous,
+ * and accepting an owner invitation moves the organization to Free in the
+ * same transaction that seats the owner, so it is done exactly when it
+ * leaves the list.
+ */
+export declare const INVITE_OWNER_STATIC_ACTION: {
+    readonly id: "invite_owner";
+    readonly label: "Invite an owner";
+    readonly description: "Invite an owner by email to move this organization from the Anonymous plan to Free. You can invite yourself.";
+    readonly scope: "organization";
+};
+/**
+ * The static actions: the fixed steps defined here in code, as opposed to
+ * actions an agent generates. `recommendations.list` serves them in this
+ * priority order: the static actions still to do first, in this order, then
+ * the connections. Connecting log sources leads because the review that
+ * recommends connections needs logs first; then the owner handoff (anonymous
+ * organizations only); then GitHub (code search needs one of its two steps)
+ * and Slack (alerts need the app), which make Sazabi useful to the person
+ * setting it up; then the team; and the personal action last. Every
+ * static action but `invite_owner` is a setup task, done by the same rule as
+ * its task. The other setup tasks ask for work a connection recommendation
+ * already names one by one, `set_up_billing` is not a static action, and
+ * neither is `install_cli`: the CLI is how Sazabi is used, so anyone reading
+ * the list already has it.
+ */
+export declare const STATIC_ACTION_KEYS: readonly ["connect_log_sources", "invite_owner", "connect_github_account", "install_github_app", "configure_code_search", "install_slack_app", "configure_slack_alerts", "invite_team", "send_message"];
+export type StaticActionKey = (typeof STATIC_ACTION_KEYS)[number];
+/** The static actions that are setup tasks: every one but `invite_owner`. */
+export type StaticTaskActionKey = Exclude<StaticActionKey, typeof INVITE_OWNER_STATIC_ACTION.id>;
+/** A static action's fixed priority, 1 first: its place in {@link STATIC_ACTION_KEYS}. */
+export declare const staticActionPriority: (key: StaticActionKey) => number;

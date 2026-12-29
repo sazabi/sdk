@@ -9,7 +9,7 @@ import { z } from "zod";
  * Deliberately separate from `tasks.ts`, which owns the onboarding
  * task-checklist listing (`GET /tasks`, operation `tasks.list`) — that
  * surface keeps its route per the naming ruling (the checklist CLI moved to
- * `sazabi onboarding tasks`; the REST listing stays wire-compatible).
+ * `sazabi onboarding tasks`, now removed; the REST listing stays wire-compatible).
  */
 export declare const TaskAttributionSchema: z.ZodObject<{
     kind: z.ZodEnum<{

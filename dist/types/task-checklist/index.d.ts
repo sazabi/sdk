@@ -5,7 +5,7 @@
  * Packaging contract:
  * - A **task definition is identity and copy only**: `id`, `label`,
  *   `description`, `instructions`, `category`. Definitions live in
- *   `onboarding-tasks.ts` (walk order) and `setup-tasks.ts` (the setup
+ *   `onboarding-tasks.ts` (walk order) and `actions.ts` (the setup
  *   guide), and together they are the single source of truth for every card.
  * - **Rules about cards live in `rules.ts`**, keyed by task id —
  *   dependencies, skip-ledger membership, whether a walk offers Skip, and
@@ -38,7 +38,7 @@ import { type OnboardingFlowEntry } from "./onboarding-tasks.js";
 import { type TaskApplicabilityRule } from "./rules.js";
 export { ONBOARDING_CARD_BY_ID, ONBOARDING_FLOW, ONBOARDING_TASKS, type OnboardingFlowEntry, type OnboardingTaskKey, } from "./onboarding-tasks.js";
 export { SAMPLE_ISSUE, SAMPLE_ISSUE_CARD_ID, SAMPLE_ISSUE_INTRO, type SampleIssueStatus, } from "./sample-issue.js";
-export { SETUP_TASKS, type SetupTaskKey } from "./setup-tasks.js";
+export { STATIC_ACTION_KEYS, type StaticActionKey, staticActionPriority, INVITE_OWNER_STATIC_ACTION, SETUP_TASKS, type SetupTaskKey, type StaticTaskActionKey, } from "./actions.js";
 export { applicabilityFor, CARDS_WITHOUT_BACK, COMMITMENT_FLOW_ENTRIES, dependenciesFor, isSkippable, isTaskSkippedInLedger, type OrgTaskSkipLedger, SKIPPABLE_TASKS, TASK_APPLICABILITY, TASK_APPLICABILITY_RULES, TASK_DEPENDENCIES, type TaskApplicabilityRule, TASKS_WITH_SKIP_LEDGER, } from "./rules.js";
 export declare const TASK_KEYS: readonly ["set_up_billing", "connect_github_account", "install_github_app", "configure_code_search", "install_slack_app", "configure_slack_alerts", "join_slack_connect_channel", "trigger_sample_issue", "invite_team", "connect_log_sources", "add_mcp_connectors", "install_cli", "customize_sandbox", "send_message", "configure_auto_top_up"];
 export type TaskKey = (typeof TASK_KEYS)[number];

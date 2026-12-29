@@ -69,7 +69,7 @@ export declare const ONBOARDING_CARDS: readonly [{
     readonly category: "onboarding";
 }];
 /**
- * The setup cards the tour also walks: defined once in `setup-tasks.ts` and
+ * The setup cards the tour also walks: defined once in `actions.ts` and
  * listed in the Setup guide, with a place in {@link ONBOARDING_FLOW} as well.
  * Both read the same done fact, so finishing the card in either place
  * finishes it in both, and a skip in the tour leaves the guide's row open.

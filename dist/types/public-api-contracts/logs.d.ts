@@ -520,6 +520,7 @@ export declare const LogAskEnvelopeSchema: z.ZodObject<{
             }>;
         }, z.core.$strip>>;
         rows: z.ZodArray<z.ZodArray<z.ZodUnknown>>;
+        scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>>;
     meta: z.ZodNullable<z.ZodObject<{
         coverage: z.ZodObject<{
@@ -536,6 +537,8 @@ export declare const LogAskEnvelopeSchema: z.ZodObject<{
             }>>;
         }, z.core.$strip>;
     }, z.core.$strip>>;
+    scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    hint: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
@@ -859,6 +862,7 @@ export declare const AskLogsOutputSchema: z.ZodObject<{
             }>;
         }, z.core.$strip>>;
         rows: z.ZodArray<z.ZodArray<z.ZodUnknown>>;
+        scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>>;
     meta: z.ZodNullable<z.ZodObject<{
         coverage: z.ZodObject<{
@@ -875,6 +879,8 @@ export declare const AskLogsOutputSchema: z.ZodObject<{
             }>>;
         }, z.core.$strip>;
     }, z.core.$strip>>;
+    scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    hint: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
@@ -1198,6 +1204,7 @@ export declare const ExecuteLogQueryOutputSchema: z.ZodObject<{
             }>;
         }, z.core.$strip>>;
         rows: z.ZodArray<z.ZodArray<z.ZodUnknown>>;
+        scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>>;
     meta: z.ZodNullable<z.ZodObject<{
         coverage: z.ZodObject<{
@@ -1214,6 +1221,8 @@ export declare const ExecuteLogQueryOutputSchema: z.ZodObject<{
             }>>;
         }, z.core.$strip>;
     }, z.core.$strip>>;
+    scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    hint: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
@@ -1550,6 +1559,7 @@ export declare const askLogs: import("../orpc-contracts/index.js").OperationDefi
             }>;
         }, z.core.$strip>>;
         rows: z.ZodArray<z.ZodArray<z.ZodUnknown>>;
+        scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>>;
     meta: z.ZodNullable<z.ZodObject<{
         coverage: z.ZodObject<{
@@ -1566,6 +1576,8 @@ export declare const askLogs: import("../orpc-contracts/index.js").OperationDefi
             }>>;
         }, z.core.$strip>;
     }, z.core.$strip>>;
+    scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    hint: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
@@ -1902,6 +1914,7 @@ export declare const runLogSql: import("../orpc-contracts/index.js").OperationDe
             }>;
         }, z.core.$strip>>;
         rows: z.ZodArray<z.ZodArray<z.ZodUnknown>>;
+        scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>>;
     meta: z.ZodNullable<z.ZodObject<{
         coverage: z.ZodObject<{
@@ -1918,6 +1931,8 @@ export declare const runLogSql: import("../orpc-contracts/index.js").OperationDe
             }>>;
         }, z.core.$strip>;
     }, z.core.$strip>>;
+    scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    hint: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
@@ -2250,6 +2265,7 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
             }>;
         }, z.core.$strip>>;
         rows: z.ZodArray<z.ZodArray<z.ZodUnknown>>;
+        scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
     }, z.core.$strip>>>;
     meta: z.ZodNullable<z.ZodObject<{
         coverage: z.ZodObject<{
@@ -2266,6 +2282,8 @@ export declare const executeLogQuery: import("../orpc-contracts/index.js").Opera
             }>>;
         }, z.core.$strip>;
     }, z.core.$strip>>;
+    scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+    hint: z.ZodOptional<z.ZodNullable<z.ZodString>>;
     rejection: z.ZodOptional<z.ZodObject<{
         code: z.ZodEnum<{
             bucket_too_fine: "bucket_too_fine";
@@ -2765,6 +2783,7 @@ export declare const logsContract: {
                 }>;
             }, z.core.$strip>>;
             rows: z.ZodArray<z.ZodArray<z.ZodUnknown>>;
+            scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         }, z.core.$strip>>>;
         meta: z.ZodNullable<z.ZodObject<{
             coverage: z.ZodObject<{
@@ -2781,6 +2800,8 @@ export declare const logsContract: {
                 }>>;
             }, z.core.$strip>;
         }, z.core.$strip>>;
+        scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        hint: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         rejection: z.ZodOptional<z.ZodObject<{
             code: z.ZodEnum<{
                 bucket_too_fine: "bucket_too_fine";
@@ -3113,6 +3134,7 @@ export declare const logsContract: {
                 }>;
             }, z.core.$strip>>;
             rows: z.ZodArray<z.ZodArray<z.ZodUnknown>>;
+            scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         }, z.core.$strip>>>;
         meta: z.ZodNullable<z.ZodObject<{
             coverage: z.ZodObject<{
@@ -3129,6 +3151,8 @@ export declare const logsContract: {
                 }>>;
             }, z.core.$strip>;
         }, z.core.$strip>>;
+        scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        hint: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         rejection: z.ZodOptional<z.ZodObject<{
             code: z.ZodEnum<{
                 bucket_too_fine: "bucket_too_fine";
@@ -3457,6 +3481,7 @@ export declare const logsContract: {
                 }>;
             }, z.core.$strip>>;
             rows: z.ZodArray<z.ZodArray<z.ZodUnknown>>;
+            scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
         }, z.core.$strip>>>;
         meta: z.ZodNullable<z.ZodObject<{
             coverage: z.ZodObject<{
@@ -3473,6 +3498,8 @@ export declare const logsContract: {
                 }>>;
             }, z.core.$strip>;
         }, z.core.$strip>>;
+        scannedBytes: z.ZodOptional<z.ZodNullable<z.ZodNumber>>;
+        hint: z.ZodOptional<z.ZodNullable<z.ZodString>>;
         rejection: z.ZodOptional<z.ZodObject<{
             code: z.ZodEnum<{
                 bucket_too_fine: "bucket_too_fine";

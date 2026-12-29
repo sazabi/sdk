@@ -62,7 +62,6 @@ export declare const TaskSchema: z.ZodObject<{
         user: "user";
     }>;
 }, z.core.$strip>;
-export type Task = z.infer<typeof TaskSchema>;
 export declare const ListTasksInputSchema: z.ZodObject<{
     organizationId: z.ZodOptional<z.ZodString>;
     projectId: z.ZodOptional<z.ZodString>;

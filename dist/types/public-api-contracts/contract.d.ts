@@ -5123,6 +5123,7 @@ export declare const publicApiContract: {
                     }>;
                 }, import("zod/v4/core").$strip>>;
                 rows: import("zod").ZodArray<import("zod").ZodArray<import("zod").ZodUnknown>>;
+                scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
             }, import("zod/v4/core").$strip>>>;
             meta: import("zod").ZodNullable<import("zod").ZodObject<{
                 coverage: import("zod").ZodObject<{
@@ -5139,6 +5140,8 @@ export declare const publicApiContract: {
                     }>>;
                 }, import("zod/v4/core").$strip>;
             }, import("zod/v4/core").$strip>>;
+            scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
+            hint: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
@@ -5471,6 +5474,7 @@ export declare const publicApiContract: {
                     }>;
                 }, import("zod/v4/core").$strip>>;
                 rows: import("zod").ZodArray<import("zod").ZodArray<import("zod").ZodUnknown>>;
+                scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
             }, import("zod/v4/core").$strip>>>;
             meta: import("zod").ZodNullable<import("zod").ZodObject<{
                 coverage: import("zod").ZodObject<{
@@ -5487,6 +5491,8 @@ export declare const publicApiContract: {
                     }>>;
                 }, import("zod/v4/core").$strip>;
             }, import("zod/v4/core").$strip>>;
+            scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
+            hint: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
@@ -5815,6 +5821,7 @@ export declare const publicApiContract: {
                     }>;
                 }, import("zod/v4/core").$strip>>;
                 rows: import("zod").ZodArray<import("zod").ZodArray<import("zod").ZodUnknown>>;
+                scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
             }, import("zod/v4/core").$strip>>>;
             meta: import("zod").ZodNullable<import("zod").ZodObject<{
                 coverage: import("zod").ZodObject<{
@@ -5831,6 +5838,8 @@ export declare const publicApiContract: {
                     }>>;
                 }, import("zod/v4/core").$strip>;
             }, import("zod/v4/core").$strip>>;
+            scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
+            hint: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
@@ -17280,9 +17289,18 @@ export declare const publicApiContract: {
         readonly list: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
             componentId: import("zod").ZodOptional<import("zod").ZodString>;
+            includeDismissed: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            recommendations: import("zod").ZodArray<import("zod").ZodObject<{
+            recommendations: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                 projectId: import("zod").ZodString;
+                id: import("zod").ZodString;
+                type: import("zod").ZodLiteral<"connection">;
+                title: import("zod").ZodString;
+                scope: import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                    user: "user";
+                }>;
                 kind: import("zod").ZodEnum<{
                     integration: "integration";
                     log_source: "log_source";
@@ -17316,7 +17334,108 @@ export declare const publicApiContract: {
                         lastSeenAt: import("zod").ZodString;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>;
-            }, import("zod/v4/core").$strip>>;
+                dismissed: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                projectId: import("zod").ZodNullable<import("zod").ZodString>;
+                id: import("zod").ZodString;
+                type: import("zod").ZodLiteral<"action">;
+                title: import("zod").ZodString;
+                scope: import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                    user: "user";
+                }>;
+                reason: import("zod").ZodNullable<import("zod").ZodString>;
+                key: import("zod").ZodString;
+                priority: import("zod").ZodNumber;
+                status: import("zod").ZodEnum<{
+                    done: "done";
+                    recommended: "recommended";
+                }>;
+                dismissed: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>], "type">>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly get: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            id: import("zod").ZodString;
+            projectId: import("zod").ZodOptional<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            recommendation: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                id: import("zod").ZodString;
+                type: import("zod").ZodLiteral<"connection">;
+                title: import("zod").ZodString;
+                scope: import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                    user: "user";
+                }>;
+                kind: import("zod").ZodEnum<{
+                    integration: "integration";
+                    log_source: "log_source";
+                    mcp_connector: "mcp_connector";
+                    repository: "repository";
+                    sandbox_cli: "sandbox_cli";
+                }>;
+                targetId: import("zod").ZodString;
+                reason: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodEnum<{
+                    connected: "connected";
+                    recommended: "recommended";
+                }>;
+                priority: import("zod").ZodNumber;
+                components: import("zod").ZodArray<import("zod").ZodObject<{
+                    id: import("zod").ZodString;
+                    name: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>>;
+                provenance: import("zod").ZodObject<{
+                    signalSources: import("zod").ZodArray<import("zod").ZodEnum<{
+                        connection: "connection";
+                        logs: "logs";
+                        repo: "repo";
+                        slack: "slack";
+                        website: "website";
+                    }>>;
+                    repositories: import("zod").ZodArray<import("zod").ZodObject<{
+                        sourceType: import("zod").ZodLiteral<"repo">;
+                        sourceKey: import("zod").ZodString;
+                        firstSeenAt: import("zod").ZodString;
+                        lastSeenAt: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>>;
+                }, import("zod/v4/core").$strip>;
+                dismissed: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                projectId: import("zod").ZodNullable<import("zod").ZodString>;
+                id: import("zod").ZodString;
+                type: import("zod").ZodLiteral<"action">;
+                title: import("zod").ZodString;
+                scope: import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                    user: "user";
+                }>;
+                reason: import("zod").ZodNullable<import("zod").ZodString>;
+                key: import("zod").ZodString;
+                priority: import("zod").ZodNumber;
+                status: import("zod").ZodEnum<{
+                    done: "done";
+                    recommended: "recommended";
+                }>;
+                dismissed: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>], "type">;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly dismiss: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            id: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            id: import("zod").ZodString;
+            dismissed: import("zod").ZodBoolean;
+            dismissedAt: import("zod").ZodNullable<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
+        readonly undismiss: import("@orpc/contract").ContractProcedure<import("zod").ZodObject<{
+            id: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            id: import("zod").ZodString;
+            dismissed: import("zod").ZodBoolean;
+            dismissedAt: import("zod").ZodNullable<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, Record<never, never>, import("../orpc-contracts/index.js").OperationContractMetadata<"api">>;
     };
     readonly sensors: {
@@ -23918,6 +24037,7 @@ export declare const publicApiOperations: {
                     }>;
                 }, import("zod/v4/core").$strip>>;
                 rows: import("zod").ZodArray<import("zod").ZodArray<import("zod").ZodUnknown>>;
+                scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
             }, import("zod/v4/core").$strip>>>;
             meta: import("zod").ZodNullable<import("zod").ZodObject<{
                 coverage: import("zod").ZodObject<{
@@ -23934,6 +24054,8 @@ export declare const publicApiOperations: {
                     }>>;
                 }, import("zod/v4/core").$strip>;
             }, import("zod/v4/core").$strip>>;
+            scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
+            hint: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
@@ -24266,6 +24388,7 @@ export declare const publicApiOperations: {
                     }>;
                 }, import("zod/v4/core").$strip>>;
                 rows: import("zod").ZodArray<import("zod").ZodArray<import("zod").ZodUnknown>>;
+                scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
             }, import("zod/v4/core").$strip>>>;
             meta: import("zod").ZodNullable<import("zod").ZodObject<{
                 coverage: import("zod").ZodObject<{
@@ -24282,6 +24405,8 @@ export declare const publicApiOperations: {
                     }>>;
                 }, import("zod/v4/core").$strip>;
             }, import("zod/v4/core").$strip>>;
+            scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
+            hint: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
@@ -24610,6 +24735,7 @@ export declare const publicApiOperations: {
                     }>;
                 }, import("zod/v4/core").$strip>>;
                 rows: import("zod").ZodArray<import("zod").ZodArray<import("zod").ZodUnknown>>;
+                scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
             }, import("zod/v4/core").$strip>>>;
             meta: import("zod").ZodNullable<import("zod").ZodObject<{
                 coverage: import("zod").ZodObject<{
@@ -24626,6 +24752,8 @@ export declare const publicApiOperations: {
                     }>>;
                 }, import("zod/v4/core").$strip>;
             }, import("zod/v4/core").$strip>>;
+            scannedBytes: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodNumber>>;
+            hint: import("zod").ZodOptional<import("zod").ZodNullable<import("zod").ZodString>>;
             rejection: import("zod").ZodOptional<import("zod").ZodObject<{
                 code: import("zod").ZodEnum<{
                     bucket_too_fine: "bucket_too_fine";
@@ -36075,9 +36203,18 @@ export declare const publicApiOperations: {
         readonly list: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
             projectId: import("zod").ZodOptional<import("zod").ZodString>;
             componentId: import("zod").ZodOptional<import("zod").ZodString>;
+            includeDismissed: import("zod").ZodOptional<import("zod").ZodUnion<readonly [import("zod").ZodBoolean, import("zod").ZodCodec<import("zod").ZodString, import("zod").ZodBoolean>]>>;
         }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
-            recommendations: import("zod").ZodArray<import("zod").ZodObject<{
+            recommendations: import("zod").ZodArray<import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
                 projectId: import("zod").ZodString;
+                id: import("zod").ZodString;
+                type: import("zod").ZodLiteral<"connection">;
+                title: import("zod").ZodString;
+                scope: import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                    user: "user";
+                }>;
                 kind: import("zod").ZodEnum<{
                     integration: "integration";
                     log_source: "log_source";
@@ -36111,7 +36248,108 @@ export declare const publicApiOperations: {
                         lastSeenAt: import("zod").ZodString;
                     }, import("zod/v4/core").$strip>>;
                 }, import("zod/v4/core").$strip>;
-            }, import("zod/v4/core").$strip>>;
+                dismissed: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                projectId: import("zod").ZodNullable<import("zod").ZodString>;
+                id: import("zod").ZodString;
+                type: import("zod").ZodLiteral<"action">;
+                title: import("zod").ZodString;
+                scope: import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                    user: "user";
+                }>;
+                reason: import("zod").ZodNullable<import("zod").ZodString>;
+                key: import("zod").ZodString;
+                priority: import("zod").ZodNumber;
+                status: import("zod").ZodEnum<{
+                    done: "done";
+                    recommended: "recommended";
+                }>;
+                dismissed: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>], "type">>;
+        }, import("zod/v4/core").$strip>, "api">;
+        readonly get: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            id: import("zod").ZodString;
+            projectId: import("zod").ZodOptional<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            recommendation: import("zod").ZodDiscriminatedUnion<[import("zod").ZodObject<{
+                projectId: import("zod").ZodString;
+                id: import("zod").ZodString;
+                type: import("zod").ZodLiteral<"connection">;
+                title: import("zod").ZodString;
+                scope: import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                    user: "user";
+                }>;
+                kind: import("zod").ZodEnum<{
+                    integration: "integration";
+                    log_source: "log_source";
+                    mcp_connector: "mcp_connector";
+                    repository: "repository";
+                    sandbox_cli: "sandbox_cli";
+                }>;
+                targetId: import("zod").ZodString;
+                reason: import("zod").ZodNullable<import("zod").ZodString>;
+                status: import("zod").ZodEnum<{
+                    connected: "connected";
+                    recommended: "recommended";
+                }>;
+                priority: import("zod").ZodNumber;
+                components: import("zod").ZodArray<import("zod").ZodObject<{
+                    id: import("zod").ZodString;
+                    name: import("zod").ZodString;
+                }, import("zod/v4/core").$strip>>;
+                provenance: import("zod").ZodObject<{
+                    signalSources: import("zod").ZodArray<import("zod").ZodEnum<{
+                        connection: "connection";
+                        logs: "logs";
+                        repo: "repo";
+                        slack: "slack";
+                        website: "website";
+                    }>>;
+                    repositories: import("zod").ZodArray<import("zod").ZodObject<{
+                        sourceType: import("zod").ZodLiteral<"repo">;
+                        sourceKey: import("zod").ZodString;
+                        firstSeenAt: import("zod").ZodString;
+                        lastSeenAt: import("zod").ZodString;
+                    }, import("zod/v4/core").$strip>>;
+                }, import("zod/v4/core").$strip>;
+                dismissed: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+                projectId: import("zod").ZodNullable<import("zod").ZodString>;
+                id: import("zod").ZodString;
+                type: import("zod").ZodLiteral<"action">;
+                title: import("zod").ZodString;
+                scope: import("zod").ZodEnum<{
+                    organization: "organization";
+                    project: "project";
+                    user: "user";
+                }>;
+                reason: import("zod").ZodNullable<import("zod").ZodString>;
+                key: import("zod").ZodString;
+                priority: import("zod").ZodNumber;
+                status: import("zod").ZodEnum<{
+                    done: "done";
+                    recommended: "recommended";
+                }>;
+                dismissed: import("zod").ZodBoolean;
+            }, import("zod/v4/core").$strip>], "type">;
+        }, import("zod/v4/core").$strip>, "api">;
+        readonly dismiss: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            id: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            id: import("zod").ZodString;
+            dismissed: import("zod").ZodBoolean;
+            dismissedAt: import("zod").ZodNullable<import("zod").ZodString>;
+        }, import("zod/v4/core").$strip>, "api">;
+        readonly undismiss: import("../orpc-contracts/index.js").OperationDefinition<import("zod").ZodObject<{
+            id: import("zod").ZodString;
+        }, import("zod/v4/core").$strip>, import("zod").ZodObject<{
+            id: import("zod").ZodString;
+            dismissed: import("zod").ZodBoolean;
+            dismissedAt: import("zod").ZodNullable<import("zod").ZodString>;
         }, import("zod/v4/core").$strip>, "api">;
     };
     readonly sensors: {
